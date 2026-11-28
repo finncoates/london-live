@@ -1574,6 +1574,12 @@ function trkFor(t, p, ve, vn){
   const pick = cur || cand.filter(c => c.dir).sort((a, b) => a.q.d - b.q.d)[0] || cand.filter(c => c.side > 0.8).sort((a, b) => a.side - b.side)[0] || cand.sort((a, b) => a.q.d - b.q.d)[0];
   t.trk = pick.tr; return Object.assign(pick.q, {t:pick.tr}); }
 // nearest point on a track: {p, d metres, i segment, se/sn its direction (unit, east/north, first point → last)}
+// the nearest main-line or light-rail track within r m of p: {p (on it), ang (along it, on screen)}, or null (cached by place)
+const ONT = new Map();
+function onTrack(p, r = 80){ const k = Math.round(p[0]*20000) + ',' + Math.round(p[1]*20000); if(ONT.has(k)) return ONT.get(k);
+  let best = null, loading = false; for(const e of trkNear(p, r)){ if(e.kind !== 'r' && e.kind !== 'l') continue; const o = trkOn(e, p); if(o && o.d < r && (!best || o.d < best.d)) best = o; }
+  for(let i = Math.floor((p[0] - 0.001)*10); i <= Math.floor((p[0] + 0.001)*10); i++) for(let j = Math.floor((p[1] - 0.0015)*10); j <= Math.floor((p[1] + 0.0015)*10); j++) if(trkSquare(i, j) === null) loading = true;
+  const v = best ? {p:best.p, ang:Math.atan2(-best.sn, best.se)} : null; if(!loading){ ONT.set(k, v); if(ONT.size > 20000) ONT.clear(); } return v; }
 function trkOn(tr, p){ const P = tr.pts, kx = Math.cos(p[0]*rad); let best = null;
   for(let i = 1; i < P.length; i++){ const a = P[i-1], b = P[i], dx = (b[1]-a[1])*kx, dy = b[0]-a[0], L2 = dx*dx + dy*dy; if(!L2) continue;
     const u = Math.max(0, Math.min(1, ((p[1]-a[1])*kx*dx + (p[0]-a[0])*dy)/L2)), q = [a[0] + dy*u, a[1] + (b[1]-a[1])*u], d = Math.hypot((q[1]-p[1])*kx, q[0]-p[0])*111320;
@@ -3153,10 +3159,11 @@ function drawGps(ctx, s, hl0, hw0, mpp){
     ctx.globalAlpha = (LF.city && !lfMatch(g)) || LF.id || (PL.draw && PL.sel >= 0 && !$('plan').hidden && !PL.trips?.has(String(g.v.id).slice(3))) ? 0.2 : // (a journey chosen in Directions: everything else faded)
        !g.v.line && !g.v.dest && !g.v.coach && vkind(g.v) === 'bus' ? 0.45 : 1; // a bus out of service: faded
     { const tg = now < (g.cu || 0) ? FADE_A : 1; g.fa = (g.fa ?? 1) + (tg - (g.fa ?? 1))*0.12; ctx.globalAlpha *= g.fa; } // catching up with where it really is: see-through
-    const p = gpsPos(g, now), c = scr(p); if(c.x < -30 || c.y < -30 || c.x > s.x + 30 || c.y > s.y + 30) continue;
+    let p = gpsPos(g, now), c = scr(p); if(c.x < -30 || c.y < -30 || c.x > s.x + 30 || c.y > s.y + 30) continue;
+    g.tAng = null; if(PV.z >= 13 && vkind(g.v) === 'train' && !g.v.rpts && !g.v.plat){ const o = onTrack(p); if(o){ p = o.p; c = scr(p); g.tAng = o.ang; } } g.drawP = p; /* a train is always drawn on a track: a live GPS fix a few metres off (Madrid's Cercanías, 17 m) put onto the nearest within 80 m, lying along it */
     if((g.v.tram || g.v.metro) && PV.z >= 12){ const sh = laneShift(g.v, p); if(sh){ c.x += sh.x; c.y += sh.y; } } // on its own line where lines run side by side
     { const fo = FAN && FAN.get(g); if(fo){ c.x += fo.x; c.y += fo.y; } } // piled at a station: side by side (fanOut)
-    let ang = g.pAng != null ? g.pAng : g.v.segAng != null ? g.v.segAng : g.v.brg != null ? (g.v.brg - 90)*rad : g.ang ?? 0; // on a known line: its direction
+    let ang = g.pAng != null ? g.pAng : g.tAng != null ? (Math.abs(Math.atan2(Math.sin(g.tAng - (g.ang ?? g.tAng)), Math.cos(g.tAng - (g.ang ?? g.tAng)))) > Math.PI/2 ? g.tAng + Math.PI : g.tAng) : g.v.segAng != null ? g.v.segAng : g.v.brg != null ? (g.v.brg - 90)*rad : g.ang ?? 0; // on a known line: its direction
     if(g.v.segAng == null && g.v.brg == null && (g.to[0] !== g.from[0] || g.to[1] !== g.from[1])) ang = Math.atan2(-(g.to[0] - g.from[0]), (g.to[1] - g.from[1])*cosLat);
     if(vkind(g.v) === 'bus' && !coachOf(g.v) && PV.z >= 13){ const ra = busAngAt(g.v, p, ang); if(ra != null) ang = ra; } // a bus along the road it's on (a GPS heading or a timetable shape between stops pointed it across corners)
     g.ang = ang;
@@ -3781,7 +3788,7 @@ function vlistFill(){ const box = document.getElementById('vlist'); if(!box || !
 document.getElementById('vlist')?.addEventListener('toggle', vlistFill); setInterval(vlistFill, 10000);
 window.__GPSL = () => GPS.list; window.__gpsPos = (g, t) => gpsPos(g, t);
 window.__testVeh = kind => { for(const pass of [0, 1]) for(const g of GPS.list.values()) if((!kind || vkind(g.v) === kind) && (pass || String(g.v.id).startsWith('tf:')) && g.v.trip){ openGFollow(g); GF.on = true; renderGFollow(); return g.v.id; } return null; }; // (a timetable one first; else a live one: Bordeaux's trams are all live now)
-window.__frames = () => MOVING.frames || 0; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
+window.__frames = () => MOVING.frames || 0; window.__drawnAt = g => g.drawP; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
 window.__testRide = () => { for(const t of trains.values()) if(t.d && !t.rail && t.line){ setLive(true); follow(t, 15); setRide(true); return t.key; } return null; };
 // tools: give the trains calling at a station platforms (as Darwin would), then read where they stand
 window.__platGive = crs => { const P = Object.keys(RAIL.plats?.[crs] || {}); let k = 0; for(const t of trains.values()) if(t.rail && t.ahead && t.ahead.some(a => a[0] === crs)) t.plats = {...t.plats, [crs]:P[k++ % P.length]}; return {plats:P.length, given:k}; };
