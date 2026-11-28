@@ -1693,6 +1693,11 @@ async function platBoards(){
         const d = Math.abs(a[1] - here.ms); if(d < bd && (!sv.destination || !t.towards || t.towards === sv.destination || sv.destination.includes(t.towards) || t.towards.includes(sv.destination))){ bd = d; best = t; } }
       if(best){ best.plats ||= {}; best.plats[crs] ||= String(sv.platform).toUpperCase(); if(+sv.length > 0) best.coaches = +sv.length; } } } }
 setInterval(() => platBoards().catch(() => {}), 30000); setTimeout(() => platBoards().catch(() => {}), 6000);
+// a run's fraction of its time → its fraction of the way: a trapezoid speed profile (accelerating ta s, braking tb s,
+// each at most a quarter of the run), the same time overall; ends it runs through without stopping kept at full speed
+function easeRun(f, T, startStop, endStop, [ta0, tb0]){ if(f <= 0 || f >= 1 || !(T > 0)) return Math.max(0, Math.min(1, f));
+  const ta = startStop ? Math.min(ta0, T/4) : 0, tb = endStop ? Math.min(tb0, T/4) : 0, v = 1/(T - ta/2 - tb/2), t = f*T;
+  if(t < ta) return 0.5*v*t*t/ta; if(t > T - tb){ const u = T - t; return 1 - 0.5*v*u*u/tb; } return v*(ta/2 + t - ta); }
 function placeTrain(t){
   const r = placeTrain0(t); t.onPlat = null;
   // a TfL train whose stop before isn't given (an Elizabeth line train due in at Paddington's main line), its platform not
@@ -1702,7 +1707,7 @@ function placeTrain(t){
     const pl = Object.keys(RAIL.plats[t.cur]).find(k => PLAT_OK.test(k) && !used.has(t.cur + ' ' + k) && platPathL(t.cur, k, t.line) && RAIL.platL?.get(t.cur + '|' + k + '|' + t.line) === true);
     if(pl) (t.platG ||= {})[t.cur] = pl; }
   if(!r || !(t.plats || t.platG) || !RAIL.plats) return r;
-  const T = t.ahead || [], f = t.f ?? 0, L = r.path ? r.path.len : 0, nbOf = S => { const j = T.findIndex(a => a[0] === S); return (T[j - 1] || T[j + 1] || [])[0]; };
+  const T = t.ahead || [], f = t.fe ?? t.f ?? 0, L = r.path ? r.path.len : 0, nbOf = S => { const j = T.findIndex(a => a[0] === S); return (T[j - 1] || T[j + 1] || [])[0]; };
   // standing at a station (arrived, waiting to leave, or at the end of its run)
   if(!r.path || f >= 0.999 || (f <= 0.001 && t.curPrev)){ const S = !r.path || f >= 0.999 ? t.cur : t.curPrev, I = !t.pass?.has(S) && platInfo(t, S, nbOf(S)), p = I && platAt(I, 0, S === t.cur ? 'in' : 'out');
     if(p){ t.onPlat = S + ' ' + p.plat; return p; } return r; }
@@ -1752,7 +1757,9 @@ function placeTrain0(t){
   // trains don't reverse: if a prediction slips, hold position instead of sliding back
   const sk = prev+'>'+next;
   if(t.fk === sk && f < t.f) f = t.f; else { t.fk = sk; t.f = f; }
-  return Object.assign(along(path, f), {path, s:Math.max(0, Math.min(1, f))*path.len}); // (s: how far along it, so it needn't be found again)
+  // speeding up out of a station and braking into the next (not where it only runs through); its time there unchanged
+  const fe = t.fe = easeRun(f, segT, !t.pass?.has(prev), !t.pass?.has(next), t.rail ? [55, 45] : [22, 20]);
+  return Object.assign(along(path, fe), {path, s:Math.max(0, Math.min(1, fe))*path.len}); // (s: how far along it, so it needn't be found again)
 }
 
 // ---------- drawing ----------
