@@ -27,7 +27,10 @@ no tracking.
 
 In London every train runs on its own track: Tube and Elizabeth line trains in their tunnels, main-line trains on the
 fast or slow lines they really use, each standing at its real platform; tracks shared by a TfL line and main-line trains
-are drawn as such (Brockley), as are the Tyne and Wear Metro's at Sunderland and Sheffield's tram-train.
+are drawn as such (Brockley), as are the Tyne and Wear Metro's at Sunderland and Sheffield's tram-train. Trains speed up
+out of a station and slow into the next, keep their distance from the train ahead on the same track (one train to a
+platform at a terminus), and are drawn their real length: the coaches the departure boards give, else their operator's
+usual train. A train is always drawn on a track: a live GPS position a few metres off is put onto the nearest one.
 
 Solid vehicles are live positions; pale ones with a coloured edge are placed from the timetable; a see-through one is
 catching up with where a new report says it really is, or is on a line that is suspended or closed for the night (TfL
