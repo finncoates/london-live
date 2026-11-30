@@ -1775,7 +1775,7 @@ function placeTrain0(t){
   const sk = prev+'>'+next;
   if(t.fk === sk && f < t.f) f = t.f; else { t.fk = sk; t.f = f; }
   // speeding up out of a station and braking into the next (not where it only runs through); its time there unchanged
-  let fe = easeRun(f, segT, !t.pass?.has(prev), !t.pass?.has(next), t.rail ? [55, 45] : [22, 20]);
+  let fe = easeRun(f, segT, !t.pass?.has(prev), !t.pass?.has(next) && !(t.plats?.[next] || t.platG?.[next]), t.rail ? [55, 45] : [22, 20]); /* (no braking where its platform there is known: the platform stretch places it as it comes in; braked as well, it ran ahead to the platform's end, then went back as it stopped) */
   // one track, one train at a time: one following another on the same stretch stays its length and 60 m behind (two
   // Jubilee trains were drawn side by side at London Bridge, two Bakerloo 42 m apart); never moved back
   { const G = FOLLOW.get(t.line + '|' + sk); if(G && G.length > 1 && path.len > 0){ const gap = ((t.rail ? trainLenM(t) : (REAL_SIZE[l.mode] || REAL_SIZE.tube)[0]) + 60)/path.len; let lim = 1;
