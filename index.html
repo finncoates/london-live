@@ -1493,7 +1493,7 @@ function trkRoute0(loose, A, B, corridor, goalPl, kind = 'r', avoid = [], hand =
   const cost = new Map(), memo = new Map(), w = e => { let m = memo.get(e); if(m == null){ const mid = e.pts[Math.floor(e.pts.length/2)], [sd, d] = side(mid); m = d > 400 ? 50 : (sd*hand < -1.5 ? 3 : 1);
     if(line && e.lines && !e.lines.includes(line)) m *= 4; // another line's track (the Northern's Bank and Charing Cross branches, the District beside the Piccadilly)
     if(avoid.length && avoid.some(q => Math.abs(q[0][0] - mid[0]) < 0.004 && q.some((x, i) => i && segDist(mid, q[i-1], x) < 4))) m *= 2.5;
-    if(stopping && line === 'nr' && e.lines && e.lines.some(x => x !== 'nr')) m *= 0.8; memo.set(e, m); } return m; };
+    if(stopping && line === 'nr' && e.lines && e.lines.some(x => x !== 'nr')) m *= stopping === 'pass' ? 1.3 : 0.8; memo.set(e, m); } return m; }; /* (and one running through both ends keeps off them: the fast lines, Honor Oak Park to Brockley) */
   const heap = [], push = x => { heap.push(x); let i = heap.length - 1; while(i){ const j = (i - 1) >> 1; if(heap[j].c <= x.c) break; heap[i] = heap[j]; i = j; } heap[i] = x; };
   const pop = () => { const top = heap[0], x = heap.pop(); if(heap.length){ let i = 0; for(;;){ let j = 2*i + 1; if(j >= heap.length) break; if(j + 1 < heap.length && heap[j+1].c < heap[j].c) j++; if(heap[j].c >= x.c) break; heap[i] = heap[j]; i = j; } heap[i] = x; } return top; };
   const bad = (e, fw) => e.d && (fw ? e.d < 0 : e.d > 0) ? 20 : 1; // against the way trains use it
@@ -1614,7 +1614,17 @@ function drawPlatNums(ctx, s){
 function platPath(crs, pl){ const P = RAIL.plats && RAIL.plats[crs]; if(!P) return null;
   const c = RAIL.platC || (RAIL.platC = new Map()), k = crs + '|' + pl; if(c.has(k)) return c.get(k); // (asked every frame for every train: the answer kept)
   const n = String(pl).match(/^\d+/)?.[0], q = P[pl] || (n && n !== pl ? P[n] : null) || (n && P[Object.keys(P).find(k => k.match(/^\d+/)?.[0] === n)]); if(!q){ c.set(k, null); return null; } // "1" where 1A/1B are mapped (New Street), "5A" where only 5 is
-  const cum = [0]; for(let i = 1; i < q.length; i++) cum.push(cum[i-1] + dist(q[i-1], q[i])); const r = {pts:q, cum, len:cum.at(-1), plat:true}; c.set(k, r); return r; }
+  const q2 = /^940G/.test(crs) ? q : platOnShared(q); if(q2 === undefined){ const cum = [0]; for(let i = 1; i < q.length; i++) cum.push(cum[i-1] + dist(q[i-1], q[i])); return {pts:q, cum, len:cum.at(-1), plat:true}; } /* (its tracks still loading: asked again) */
+  const Q = q2 || q, cum = [0]; for(let i = 1; i < Q.length; i++) cum.push(cum[i-1] + dist(Q[i-1], Q[i])); const r = {pts:Q, cum, len:cum.at(-1), plat:true}; c.set(k, r); return r; }
+// a main-line platform where TfL's trains call (the Overground, the Elizabeth line) lies on the track they use: OSM's
+// platform can follow the platform's own middle, nearer the fast line beside it (Brockley's 2: stopping trains were sent
+// along the fast line); its points put onto the TfL-shared track within 8 m, if there is one. undefined: tracks loading
+// a platform's middle on a track TfL's trains share (true), on one they don't (false); undefined while loading
+function onShared(q){ const mid = q[Math.floor(q.length/2)]; let best = null; for(const e of trkNear(mid, 3)){ if(e.kind !== 'r') continue; const o = trkOn(e, mid); if(o && o.d < 3 && (!best || o.d < best.d)) best = {d:o.d, s:!!(e.lines && e.lines.some(x => x !== 'nr'))}; } return best ? best.s : undefined; }
+function platOnShared(q){ const mid = q[Math.floor(q.length/2)];
+  for(let i = Math.floor((mid[0] - 0.001)*10); i <= Math.floor((mid[0] + 0.001)*10); i++) for(let j = Math.floor((mid[1] - 0.0015)*10); j <= Math.floor((mid[1] + 0.0015)*10); j++) if(trkSquare(i, j) === null) return undefined;
+  let best = null; for(const e of trkNear(mid, 8)){ if(e.kind !== 'r' || !e.lines || !e.lines.some(x => x !== 'nr')) continue; const o = trkOn(e, mid); if(o && o.d < 8 && (!best || o.d < best.o.d)) best = {e, o}; }
+  if(!best || best.o.d < 0.8) return null; return q.map(p => { const o = trkOn(best.e, p); return o && o.d < 12 ? o.p : p; }); }
 // a station's platforms that suit a train: 'end' (dead ends: where its run ends), 'through' (the track runs on past
 // both ends), null (any) → [[name, points], ...]; undefined while the tracks there load
 function platsFor(crs, want){ const P = RAIL.plats?.[crs]; if(!P) return []; const all = Object.entries(P).filter(([k]) => PLAT_OK.test(k)); if(!want) return all;
@@ -1742,14 +1752,15 @@ function placeTrain0(t){
   if(KS && PV && PV.z >= TRK.Z - 1 && trkHere() && mc && inViewM(path.pts[0], path.pts.at(-1))){
     const plA = t.plats?.[prev] || t.platG?.[prev], plB = t.plats?.[next], LW = longHop(path.pts) ? [Math.round(mc.lat()*10)/10, Math.round(mc.lng()*10)/10] : null, rk = prev + '>' + next + '|' + (plB || '') + '|' + (plA || '') + (LW ? '|w' + LW : '');
     if(!t.rt || t.rt.k !== rk){ const pa = plA && platPathL(prev, plA, t.rail ? null : l.id), was = !pa && t.rt?.r && t.rt.k.split('|')[0].endsWith('>' + prev) ? t.rt.r.pts.at(-1) : null; // (where its last stretch ended: it sets off from there)
-      const A = pa ? along(pa, 0.5).p : was || path.pts[0], gp = plB && platPathL(next, plB, t.rail ? null : l.id);
+      const gp = plB && platPathL(next, plB, t.rail ? null : l.id), paOK = pa && !(t.rail && gp && !t.pass?.has(prev) && !t.pass?.has(next) && onShared(gp.pts) === true && onShared(pa.pts) === false); /* (calling at both: its platform here on the slow line TfL shares, the one it left on not: that one's number doesn't match the map's (New Cross Gate's 2): it sets off from the station) */
+      const A = paOK ? along(pa, 0.5).p : pa ? path.pts[0] : was || path.pts[0]; /* (a doubted platform: not from where the last stretch ended on it either) */
       // its platform there not known: one that suits it (a dead end where its run ends, a through platform where it runs on), whichever its way in reaches
       const T = t.ahead, ends = t.rail && !t.tt && T && T.at(-1)[0] === next, on = t.rail && T && T.findIndex(a => a[0] === next) < T.length - 1, cand = !gp && t.rail && RAIL.plats?.[next] && !t.pass?.has(next) ? platsFor(next, ends ? 'end' : on ? 'through' : null)?.filter(c => !tflOnlyPlat(c[1])) : !gp && !t.rail && RAIL.plats?.[next] ? Object.entries(RAIL.plats[next]).filter(([k]) => PLAT_OK.test(k) && platPathL(next, k, l.id)) : null; /* (a Tube train whose platform TfL gives wrongly, another line's (the Jubilee's westbound at London Bridge said 1, the Northern's): its own line's platform its way in reaches, not the drawn line beside it) */
       const avoid = t.rail ? passedPlats(path, prev, next).concat(...[prev, next].filter(S => t.pass?.has(S) && !t.plats?.[S] && RAIL.plats?.[S]).map(S => Object.values(RAIL.plats[S]))) : [];
       const L = LW && clipLong(path, LW), C = L ? L.sub : path, last = !L || L.i1 === path.pts.length - 1; // (a long stretch: the part near the view)
       const A2 = L && L.i0 > 0 ? C.pts[0] : A, B = !last ? C.pts.at(-1) : gp ? along(gp, 0.5).p : path.pts.at(-1);
-      let r = LW && !L ? null : cand === undefined ? undefined : trkRoute(A2, B, C, !last ? null : gp ? gp.pts : cand && cand.length ? cand.map(c => c[1]) : null, KS, avoid, 1, t.rail ? 'nr' : l.id, t.rail && !t.pass?.has(prev) && !t.pass?.has(next));
-      if(r === null && (gp || cand?.length) && last && !(LW && !L)) r = trkRoute(A2, C.pts.at(-1), C, null, KS, avoid, 1, t.rail ? 'nr' : l.id, t.rail && !t.pass?.has(prev) && !t.pass?.has(next)); // (no way to its platform in the map: the best track there)
+      let r = LW && !L ? null : cand === undefined ? undefined : trkRoute(A2, B, C, !last ? null : gp ? gp.pts : cand && cand.length ? cand.map(c => c[1]) : null, KS, avoid, 1, t.rail ? 'nr' : l.id, t.rail && (t.pass?.has(prev) && t.pass?.has(next) && !t.plats?.[prev] && !t.plats?.[next] ? 'pass' : !t.pass?.has(prev) && !t.pass?.has(next)));
+      if(r === null && (gp || cand?.length) && last && !(LW && !L)) r = trkRoute(A2, C.pts.at(-1), C, null, KS, avoid, 1, t.rail ? 'nr' : l.id, t.rail && (t.pass?.has(prev) && t.pass?.has(next) && !t.plats?.[prev] && !t.plats?.[next] ? 'pass' : !t.pass?.has(prev) && !t.pass?.has(next))); // (no way to its platform in the map: the best track there)
       if(r && L) r = stitchLong(path, L, r);
       if(r === null) t.rtWhy = {A:A2, B, n:C.pts.length, len:Math.round(C.len), first:C.pts[0], last:C.pts.at(-1), gp:!!gp, cand:cand?.length || 0}; // (why not: for checking)
       if(r !== undefined){ t.rt = {k:rk, r}; if(r && cand && cand.length){ const e = r.pts.at(-1), hit = cand.find(([, q]) => q.some((x, i) => i && segDist(e, q[i-1], x) < 5)); if(hit) (t.platG ||= {})[next] = hit[0]; } } } // (undefined: its tracks still loading: asked again next frame)
@@ -1768,7 +1779,7 @@ function placeTrain0(t){
   // one track, one train at a time: one following another on the same stretch stays its length and 60 m behind (two
   // Jubilee trains were drawn side by side at London Bridge, two Bakerloo 42 m apart); never moved back
   { const G = FOLLOW.get(t.line + '|' + sk); if(G && G.length > 1 && path.len > 0){ const gap = ((t.rail ? trainLenM(t) : (REAL_SIZE[l.mode] || REAL_SIZE.tube)[0]) + 60)/path.len; let lim = 1;
-      for(const o of G) if(o !== t && o.fk === sk && o.fe != null && (o.curArr < arr || o.curArr === arr && o.key < t.key)) lim = Math.min(lim, o.fe - gap);
+      for(const o of G) if(o !== t && o.fk === sk && o.fe != null && (o.curArr < arr || o.curArr === arr && o.key < t.key) && !(o.rt?.k && t.rt?.k && o.rt.k !== t.rt.k)) lim = Math.min(lim, o.fe - gap); /* (only on the same track: the same platforms at each end; two trains can run side by side on a fast and a slow line) */
       if(lim <= 0 && (t.fkE !== sk || (t.fe ?? 0) <= 0)) return null; /* (no room behind the one ahead yet: it hasn't really left the last station: not drawn on top of it) */
       if(fe > lim){ fe = Math.max(t.fkE === sk ? t.fe ?? 0 : 0, Math.max(0, lim)); } } }
   t.fe = fe; t.fkE = sk;
