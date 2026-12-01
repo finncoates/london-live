@@ -3874,5 +3874,80 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "stockholm",
+"name": "Stockholm",
+"box": [
+59.1,
+17.55,
+59.75,
+18.45
+],
+"url": "cities/se-stockholm.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "koeln-bonn",
+"name": "Cologne & Bonn",
+"box": [
+50.6,
+6.7,
+51.05,
+7.4
+],
+"url": "cities/de-koeln-bonn.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "duesseldorf",
+"name": "Düsseldorf & Wuppertal",
+"box": [
+51.05,
+6.55,
+51.36,
+7.3
+],
+"url": "cities/de-duesseldorf.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "ruhr",
+"name": "Ruhr (Essen, Dortmund, Duisburg, Bochum)",
+"box": [
+51.36,
+6.55,
+51.7,
+7.8
+],
+"url": "cities/de-ruhr.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "bielefeld",
+"name": "Bielefeld",
+"box": [
+51.92,
+8.35,
+52.12,
+8.7
+],
+"url": "cities/de-bielefeld.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]

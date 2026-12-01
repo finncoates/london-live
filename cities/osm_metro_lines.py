@@ -2,13 +2,16 @@
 # relations, added to a city file: each direction's track joined end to end, its stations, in the given colours.
 #   python -I cities/osm_metro_lines.py region.osm.pbf cities/x.json "Metro de Madrid" '{"L3": ["3", "#FFD000"], "R": ["R", "#7F8C9E"]}' [names]
 #   (OSM ref: [line name in the file, colour]; names: every station renamed after the OSM metro station within 150 m, accents and all)
+#   ROUTES=tram,light_rail (env; default subway) reads those route relations instead; a line's third field gives its kind
+#   ("tram", "metro", "train"), as Stockholm's trams and light rail drawn from OSM where Sweden's timetable needs a key
 import sys as _s; _s.stdout.reconfigure(encoding='utf-8', errors='replace')
-import sys, json, math, osmium
+import sys, os, json, math, osmium
+ROUTES = set(os.environ.get('ROUTES', 'subway').split(','))
 pbf, out, network, want = sys.argv[1], sys.argv[2], sys.argv[3], json.loads(sys.argv[4])
 rels = {}  # ref -> [(way ids in order, [stop node ids], name)]
 for r in osmium.FileProcessor(pbf, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('route')):
     t = r.tags
-    if t.get('route') != 'subway' or network.lower() not in (t.get('network', '') + ' ' + t.get('operator', '')).lower(): continue
+    if t.get('route') not in ROUTES or network.lower() not in (t.get('network', '') + ' ' + t.get('operator', '')).lower(): continue
     ref = t.get('ref', '')
     if ref not in want: continue
     ways = [m.ref for m in r.members if m.type == 'w' and m.role in ('', 'forward', 'backward')]
@@ -29,18 +32,19 @@ def chain(ws):  # the ways joined end to end, each turned the way that continues
         pts += ns[1:] if pts and ns[0] == pts[-1] else ns
     return [list(loc[n]) for n in pts if n in loc]
 d = json.load(open(out, encoding='utf-8')); add = 0
-for ref, (lname, col) in want.items():
+for ref, (lname, col, *kd) in want.items():
+    kind = kd[0] if kd else 'metro'
     for ws, ss, name in rels.get(ref, [])[:2]:  # (both directions: drawn as one where they share the tunnel)
         pts = chain(ws)
-        if len(pts) > 2: d['lines'].append({'name': lname, 'kind': 'metro', 'col': col, 'pts': pts}); add += 1
+        if len(pts) > 2: d['lines'].append({'name': lname, 'kind': kind, 'col': col, 'pts': pts}); add += 1
     seen = set()
     for ws, ss, name in rels.get(ref, []):
         for s in ss:
             if s in loc and nm.get(s) and nm[s] not in seen:
                 seen.add(nm[s]); la, lo = loc[s]
                 hit = next((st for st in d['stations'] if st[1].lower() == nm[s].lower() or math.hypot((st[2] - la)*111, (st[3] - lo)*85) < 0.15), None)
-                if hit: hit[4].append([lname, col, 'metro']) if not any(x[0] == lname for x in hit[4]) else None
-                else: d['stations'].append([f'osm{s}', nm[s], la, lo, [[lname, col, 'metro']]])
+                if hit: hit[4].append([lname, col, kind]) if not any(x[0] == lname for x in hit[4]) else None
+                else: d['stations'].append([f'osm{s}', nm[s], la, lo, [[lname, col, kind]]])
 if len(sys.argv) > 5 and sys.argv[5] == 'names':  # the stations' own names, from OSM's metro stations nearby
     OS = []
     for n in osmium.FileProcessor(pbf, osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('railway', 'public_transport')):
