@@ -3994,5 +3994,410 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "frankfurt",
+"name": "Frankfurt",
+"box": [
+49.95,
+8.45,
+50.3,
+8.9
+],
+"url": "cities/de-frankfurt.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "darmstadt",
+"name": "Darmstadt",
+"box": [
+49.8,
+8.55,
+49.95,
+8.75
+],
+"url": "cities/de-darmstadt.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "kassel",
+"name": "Kassel",
+"box": [
+51.25,
+9.35,
+51.4,
+9.6
+],
+"url": "cities/de-kassel.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "stuttgart",
+"name": "Stuttgart",
+"box": [
+48.65,
+9.0,
+48.9,
+9.35
+],
+"url": "cities/de-stuttgart.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "karlsruhe",
+"name": "Karlsruhe",
+"box": [
+48.9,
+8.25,
+49.12,
+8.55
+],
+"url": "cities/de-karlsruhe.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "mannheim",
+"name": "Mannheim & Heidelberg",
+"box": [
+49.33,
+8.38,
+49.55,
+8.78
+],
+"url": "cities/de-mannheim.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "freiburg",
+"name": "Freiburg",
+"box": [
+47.95,
+7.75,
+48.05,
+7.95
+],
+"url": "cities/de-freiburg.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "ulm",
+"name": "Ulm",
+"box": [
+48.35,
+9.9,
+48.45,
+10.05
+],
+"url": "cities/de-ulm.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "leipzig",
+"name": "Leipzig",
+"box": [
+51.25,
+12.25,
+51.42,
+12.55
+],
+"url": "cities/de-leipzig.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "dresden",
+"name": "Dresden",
+"box": [
+50.98,
+13.6,
+51.12,
+13.9
+],
+"url": "cities/de-dresden.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "chemnitz",
+"name": "Chemnitz",
+"box": [
+50.78,
+12.85,
+50.9,
+13.0
+],
+"url": "cities/de-chemnitz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "zwickau",
+"name": "Zwickau",
+"box": [
+50.68,
+12.45,
+50.75,
+12.55
+],
+"url": "cities/de-zwickau.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "hannover",
+"name": "Hanover",
+"box": [
+52.28,
+9.6,
+52.48,
+9.95
+],
+"url": "cities/de-hannover.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "braunschweig",
+"name": "Braunschweig",
+"box": [
+52.2,
+10.45,
+52.33,
+10.62
+],
+"url": "cities/de-braunschweig.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "bremen",
+"name": "Bremen",
+"box": [
+52.98,
+8.65,
+53.2,
+9.0
+],
+"url": "cities/de-bremen.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "nuernberg",
+"name": "Nuremberg",
+"box": [
+49.35,
+10.95,
+49.55,
+11.2
+],
+"url": "cities/de-nuernberg.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "augsburg",
+"name": "Augsburg",
+"box": [
+48.3,
+10.8,
+48.42,
+10.98
+],
+"url": "cities/de-augsburg.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "wuerzburg",
+"name": "Würzburg",
+"box": [
+49.75,
+9.88,
+49.82,
+10.0
+],
+"url": "cities/de-wuerzburg.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "erfurt",
+"name": "Erfurt",
+"box": [
+50.93,
+10.95,
+51.03,
+11.1
+],
+"url": "cities/de-erfurt.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "magdeburg",
+"name": "Magdeburg",
+"box": [
+52.05,
+11.55,
+52.2,
+11.72
+],
+"url": "cities/de-magdeburg.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "halle",
+"name": "Halle",
+"box": [
+51.42,
+11.9,
+51.55,
+12.05
+],
+"url": "cities/de-halle.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "rostock",
+"name": "Rostock",
+"box": [
+54.05,
+12.0,
+54.2,
+12.2
+],
+"url": "cities/de-rostock.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "valencia",
+"name": "Valencia",
+"box": [
+39.35,
+-0.55,
+39.62,
+-0.25
+],
+"url": "cities/es-valencia.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "alicante",
+"name": "Alicante",
+"box": [
+38.3,
+-0.6,
+38.6,
+-0.3
+],
+"url": "cities/es-alicante.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "sevilla",
+"name": "Seville",
+"box": [
+37.3,
+-6.1,
+37.48,
+-5.85
+],
+"url": "cities/es-sevilla.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "malaga",
+"name": "Málaga",
+"box": [
+36.65,
+-4.55,
+36.77,
+-4.35
+],
+"url": "cities/es-malaga.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "granada",
+"name": "Granada",
+"box": [
+37.1,
+-3.7,
+37.25,
+-3.55
+],
+"url": "cities/es-granada.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]

@@ -50,12 +50,15 @@ def hexcol(c):
     if re.fullmatch(r'#?[0-9a-fA-F]{6}', c): return '#' + c.lstrip('#').upper()
     if re.fullmatch(r'#?[0-9a-fA-F]{3}', c): return '#' + ''.join(ch*2 for ch in c.lstrip('#')).upper()
     return {'red': '#E2231A', 'blue': '#0072BC', 'green': '#00985F', 'yellow': '#FFCC00', 'orange': '#F7941D', 'purple': '#8E3A96', 'brown': '#8B5A2B', 'grey': '#8A8A8A', 'gray': '#8A8A8A', 'pink': '#EC619F', 'black': '#333333'}.get(c.lower())
-lines, stations, n_by = [], [], {}
+lines, stations, n_by, cov = [], [], {}, {}  # cov: each line's drawn points, on a ~35 m grid
 for ref, kind, col, ws, ss in rels:
     ps = [p for p in pieces(ws) if any(inbox(q) for q in p)]
     if not ps: continue
     k = (ref, kind); n_by[k] = n_by.get(k, 0) + 1
-    if n_by[k] > 2: continue  # (each direction once: drawn as one where they share track)
+    if n_by[k] > 2:  # a third variant (a short working, a branch, a diversion) only where it adds track not yet drawn
+        G = cov.get(k, set()); new = sum(1 for p in ps for q in p if (round(q[0]*3000), round(q[1]*2000)) not in G)
+        if new < max(5, 0.1*sum(len(p) for p in ps)): continue
+    for p in ps: cov.setdefault(k, set()).update((round(q[0]*3000), round(q[1]*2000)) for q in p)
     c = hexcol(col) if col else None; c = c or a.default
     for p in ps:
         if len(p) > 2: lines.append({'name': ref, 'kind': kind, 'col': c, 'pts': p})
