@@ -85,6 +85,7 @@ Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM
 | **Andorra** | No railway | Every national bus line | From the timetable | Transitous |
 | **Greece** | Athens (Metro lines 1–3 and the tram on their track, in their own colours), Thessaloniki's metro (both branches); Hellenic Train's railway from OpenStreetMap, 339 stations | Every OASA bus and trolleybus in Attica (491 routes, 8,243 stops) and every OASTH bus in Thessaloniki (388 routes) | From the timetable, with Hellenic Train's live delays | Transitous |
 | **Bulgaria** | Sofia (Metro lines 1–4 and every tram on their track, in their own colours); BDZ's railway from OpenStreetMap, 659 stations | Every bus and trolleybus in Sofia, Plovdiv and Varna | From the timetable, with BDZ's live delays | Transitous |
+| **Romania** | Bucharest (Metrorex M1–M5 and every STB tram on their track, in their own colours), Cluj-Napoca's and Timișoara's trams; the railway from OpenStreetMap, 1,643 stations | Every bus and trolleybus in Bucharest, Cluj-Napoca, Timișoara and Brașov | From the timetable, with CFR's live delays | Transitous |
 
 France's departmental and regional intercity buses (Fluo Grand-Est, Auvergne-Rhône-Alpes's départements, BreizhGo, liO
 Occitanie…) and their school-and-public routes are on the bus map; every circular route keeps its loop.

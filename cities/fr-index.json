@@ -3574,5 +3574,65 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "cluj",
+"name": "Cluj-Napoca",
+"box": [
+46.569,
+23.331,
+46.915,
+23.858
+],
+"url": "cities/ro-cluj.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "brasov",
+"name": "Brașov",
+"box": [
+45.46,
+25.295,
+45.839,
+26.062
+],
+"url": "cities/ro-brasov.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "timisoara",
+"name": "Timișoara",
+"box": [
+45.474,
+20.842,
+45.981,
+21.445
+],
+"url": "cities/ro-timisoara.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "bucharest",
+"name": "Bucharest",
+"box": [
+44.247,
+25.848,
+44.759,
+26.38
+],
+"url": "cities/ro-bucharest.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
