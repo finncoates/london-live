@@ -182,7 +182,7 @@ async function cached(key, ttl, ctx, fn){
 }
 const fail = (msg, status) => Object.assign(new Error(msg), {status});
 // the cities /vehicles?src= serves live (the page switches each on once it is here)
-const LIVE_CITIES = ['gdansk', 'tallinn', 'vilnius', 'warsaw', 'kaunas', 'klaipeda', 'szczecin', 'tampere', 'porto', 'poznan', 'zagreb', 'turin'];
+const LIVE_CITIES = ['gdansk', 'tallinn', 'vilnius', 'warsaw', 'kaunas', 'klaipeda', 'szczecin', 'tampere', 'porto', 'poznan', 'zagreb', 'turin', 'sofia'];
 async function vehicles(url, env, ctx){
   const src = url.searchParams.get('src') || 'bods';
   if(src === 'tfe') return cached('tfe', 15, ctx, async () => {
@@ -199,7 +199,8 @@ async function vehicles(url, env, ctx){
     // GTFS-realtime (protobuf): read with rtVehicles below; a tram told from its line number
     poznan:['https://www.ztm.poznan.pl/pl/dla-deweloperow/getGtfsRtFile?file=vehicle_positions.pb', b => rtCity(b, 'poz', 'Poznań', r => /^\d{1,2}$/.test(r)), 1],
     zagreb:['https://www.zet.hr/gtfs-rt-protobuf', b => rtCity(b, 'zag', 'ZET', r => /^\d{1,2}$/.test(r)), 1],
-    turin:['https://percorsieorari.gtt.to.it/das_gtfsrt/vehicle_position.aspx', b => rtCity(b, 'gtt', 'GTT', r => /^(3|4|9|10|15|16|16CS|16CD)$/.test(r)), 1]};
+    turin:['https://percorsieorari.gtt.to.it/das_gtfsrt/vehicle_position.aspx', b => rtCity(b, 'gtt', 'GTT', r => /^(3|4|9|10|15|16|16CS|16CD)$/.test(r)), 1],
+    sofia:['https://gtfs.sofiatraffic.bg/api/v1/vehicle-positions', parseSofia, 1]};
   if(OPEN[src]) return cached(src, 15, ctx, async () => {
     const r = await fetch(OPEN[src][0], {signal:AbortSignal.timeout(8000), headers:{'user-agent':'LondonLive/1.0 (+https://github.com/finncoates/london-live)'}}); if(!r.ok) throw fail(src + ': HTTP ' + r.status, 502);
     return {src, vehicles:OPEN[src][1](OPEN[src][2] ? new Uint8Array(await r.arrayBuffer()) : await r.text())};
@@ -331,6 +332,11 @@ function parseTampere(txt){ return (JSON.parse(txt).body || []).map(x => { const
 function parsePorto(txt){ return (JSON.parse(txt) || []).map(x => { const c = x.location?.value?.coordinates || [], a = x.annotations?.value || [], rt = (a.find(s => /^stcp:route:/.test(s)) || '').split(':')[2] || '';
   return {id:'opo:' + (x.fleetVehicleId?.value || x.id), line:rt, op:'STCP', dest:'', lat:+c[1], lon:+c[0], brg:x.bearing?.value ?? null, t:x.dateObserved?.value ? Date.parse(x.dateObserved.value) : null, tram:false}; }).filter(v => v.lat && v.lon); }
 // a city's GTFS-realtime vehicle positions → its buses and trams
+// Sofia's live positions name a route by its timetable id (A227, TM27, TB42, M1): its number from the timetable (1 Dec 2026);
+// TM trams, TB trolleybuses, M the metro (drawn from the timetable already, so left out here), A buses
+const SOFIA_ROUTES = Object.fromEntries('A262:46,A274:806,A144:12TM,TB42:22T,TB27:1А,A209:112,A279:44A,A246:109,A79:70,A268:180,A8:77,A211:1Tm,A84:204,A275:115,A96:90А,A4:11,A108:260,TM49:6A,A65:103,A264:97,TM40:15,A227:N4,A57:94,A1:72,TB38:12T,TB45:10TM,TM37:3A,A9:83,A240:6ТМ,TB34:20T,A215:110,A34:117,A225:N2,A25:63,TM32:6,A205:505,A261:200,TM35:7А,A82:88,A183:3ТМ,A32:100,TB39:73,TB36:74,A31:44,A252:X9,A202:12Т,TB3:5,A280:115A,TB21:9А,A76:14,A120:108A,A2:9,A220:184,A70:5,A271:187,TB33:6,A37:120,TB30:7А,A267:182,TM24:10,TB6:6,TM34:18,A26:108,A105:59,A121:8TM,A27:81,A104:27,A93:18A,A90:413,TM29:11,A3:111,TM25:5,TB8:9,TM50:23,A167:294,TB43:288,A276:191,TB37:3TM,A119:83А,A168:7TM,A200:314,TB32:3,TM30:7,A278:192,TM51:4,TM55:27,A42:21,A40:20,TM58:13,A60:310,A273:95,A110:90,A72:7,TB24:123,A242:Y1,TM47:22A,A44:101,A171:59A,A208:11Tm,TM22:22,A201:285,A45:23,TB35:60,A49:28,A234:185,TB10:1,A56:86,TM20:20,A63:66,TM52:12А,A22:56,TM27:1,A277:190,TB26:184,TB46:E186,A259:X43,A54:82,A190:1Tb,A125:5TM,A253:802,TB2:11,A61:61,A91:604,A94:79А,A99:84,A87:305,TM33:12,A263:X1,A28:98,A241:M3,A193:47,A257:49A,A101:42,A217:304,A7:65,A270:183,A131:11TM,A35:118,A226:N3,A77:67,A68:3,A195:49,A6:64,A24:58,A66:1,A247:82A,A41:18,A255:804,A103:150,A58:280,A78:69,A12:102,A98:54,A172:20TM,TB40:Д1,A29:107,A145:10ТМ,A36:119,TM23:8,TB7:7,TB4:8,A100:404,A80:75,A248:19,A174:42A,A256:805,A48:26,A38:12,TM57:92,A95:86А,TB9:2,TM28:3,A55:85,A243:Y2,TB44:6TM,A249:X50,A269:181,A272:188,TB25:84,A147:6TM,TB1:4,A46:24,A182:384,A81:76,A85:213,A224:N1,A52:78,A117:22ТМ,A59:309,A43:22,A106:68,A13:31,A109:30,A254:803,A266:40,A74:8,A50:29,A251:X10,A69:4,TB41:801,TM56:21,A75:10,A53:79'.split(',').map(x => x.split(':')));
+function parseSofia(b){ return rtVehicles(b).filter(v => !/^M\d/.test(v.route || '')).map(v => { const id = String(v.route || ''), tram = /^TM/.test(id), line = SOFIA_ROUTES[id] || id.replace(/^(TM|TB|A)/, '');
+  return {id:'sof:' + (v.vid || v.id), line, op:'Sofia ' + (tram ? 'tram' : /^TB/.test(id) ? 'trolleybus' : 'bus'), dest:'', lat:v.lat, lon:v.lon, brg:v.brg != null ? Math.round(v.brg) : null, t:v.t, tram}; }); }
 function rtCity(b, pre, op, isTram){ return rtVehicles(b).map(v => { const r = String(v.route || v.label.split('/')[0] || '').replace(/U$/, ''), tram = isTram(r);
   return {id:pre + ':' + (v.vid || v.id), line:r, op:op + ' ' + (tram ? 'tram' : 'bus'), dest:'', lat:v.lat, lon:v.lon, brg:v.brg != null ? Math.round(v.brg) : null, t:v.t, tram}; }); }
 // GTFS-realtime vehicle positions from protobuf bytes, without a library: [{id, vid, trip, route, lat, lon, brg, speed, t, label}]
