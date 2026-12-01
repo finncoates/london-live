@@ -2449,9 +2449,11 @@ async function finlandTrains(){
 const inHelsinki = p => p[0] > 59.95 && p[0] < 60.45 && p[1] > 24.3 && p[1] < 25.4;
 const HSL = {client:null, tiles:'', loading:null, n:0};
 const HSL_COL = {bus:'#007AC9', tram:'#00985F', metro:'#FF6319', ferry:'#00B9E4', ubus:'#007AC9', robot:'#007AC9'};
+async function hslLib(){ // (the MQTT library, loaded once, for Helsinki's and the rest of Finland's feeds)
+  if(!window.mqtt) await (HSL.loading ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'; sc.onload = ok; sc.onerror = () => { HSL.loading = null; sc.remove(); no(new Error('could not load the live feed library')); }; document.head.appendChild(sc); })); }
 async function hslConnect(){
   if(HSL.client) return HSL.client;
-  if(!window.mqtt) await (HSL.loading ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'; sc.onload = ok; sc.onerror = () => { HSL.loading = null; sc.remove(); no(new Error('could not load the live feed library')); }; document.head.appendChild(sc); }));
+  await hslLib();
   const c = HSL.client = window.mqtt.connect('wss://mqtt.hsl.fi:443/', {reconnectPeriod:5000});
   c.on('message', (t, m) => { const a = t.split('/'), mode = a[6]; if(mode === 'train' || (mode !== 'tram' && mode !== 'metro' && mode !== 'ferry' && busOff())) return;
     let v; try{ v = JSON.parse(m).VP; }catch(e){ return; } if(!v || !v.lat || !v.long) return;
@@ -2476,6 +2478,41 @@ async function hslWatch(){
   if(HSL.tiles) c.unsubscribe(HSL.tiles.split(',')); c.subscribe(tiles); HSL.tiles = key;
 }
 function hslStop(){ if(HSL.client){ HSL.client.end(true); HSL.client = null; } HSL.tiles = ''; for(const k of GPS.list.keys()) if(k.startsWith('hsl:')) GPS.list.delete(k); }
+// ---- the rest of Finland (Turku, Oulu, Jyväskylä, Kuopio, Lahti… 20 regions): every bus with GPS, live (Digitransit MQTT,
+// open, no key). Each message is one vehicle in GTFS-realtime (protobuf): read by the small decoder below. Tampere comes
+// from its own city feed, Helsinki from HSL's, Finland's trains from Digitraffic: those are left out here.
+function pbFields(u8){ const out = []; let i = 0; const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const vint = () => { let x = 0, m = 1, b; do{ b = u8[i++]; x += (b & 127)*m; m *= 128; }while(b & 128 && i < u8.length); return x; };
+  while(i < u8.length){ const k = vint(), f = Math.floor(k/8), w = k & 7; let v;
+    if(w === 0) v = vint(); else if(w === 1){ v = dv.getFloat64(i, true); i += 8; } else if(w === 5){ v = dv.getFloat32(i, true); i += 4; }
+    else if(w === 2){ const n = vint(); v = u8.subarray(i, i + n); i += n; } else break; out.push([f, w, v]); } return out; }
+const pbGet = (fs, f) => fs.find(x => x[0] === f)?.[2], pbStr = b => b ? new TextDecoder().decode(b) : '';
+function walttiVP(u8){ let fs = pbFields(u8); const ent = pbGet(fs, 2); // a FeedMessage (header, entity) or the VehiclePosition itself
+  if(ent && !pbGet(fs, 3)){ const e = pbFields(ent), vb = pbGet(e, 4); if(vb) fs = pbFields(vb); }
+  const pos = pbGet(fs, 2); if(!pos) return null; const P = pbFields(pos), veh = pbGet(fs, 8), V = veh ? pbFields(veh) : [];
+  return {lat:pbGet(P, 1), lon:pbGet(P, 2), brg:pbGet(P, 3), speed:pbGet(P, 5), ts:pbGet(fs, 5), vid:pbStr(pbGet(V, 1)), label:pbStr(pbGet(V, 2))}; }
+const WL = {client:null, tiles:'', n:0, at:0};
+const inWaltti = p => inFinland(p) && !inHelsinki(p) && !(p[0] > 61.35 && p[0] < 61.65 && p[1] > 23.45 && p[1] < 24.1);
+async function walttiConnect(){
+  if(WL.client) return WL.client; await hslLib();
+  const c = WL.client = window.mqtt.connect('wss://mqtt.digitransit.fi:443/', {reconnectPeriod:30000, keepalive:30, clientId:'londonlive_' + Math.random().toString(36).slice(2, 10)});
+  c.on('message', (t, m) => { const a = t.split('/'), feed = a[3], mode = (a[6] || 'BUS').toLowerCase(); if(feed === 'tampere' || feed === 'digitraffic' || mode === 'rail') return;
+    const kind = mode === 'tram' ? 'tram' : mode === 'ferry' ? 'ferry' : 'bus'; if(kind === 'bus' && busOff()) return;
+    let v; try{ v = walttiVP(m instanceof Uint8Array ? m : new Uint8Array(m)); }catch(e){ return; } if(!v || !isFinite(v.lat) || !isFinite(v.lon) || !v.lat) return;
+    const now = Date.now(), id = 'la:wl:' + feed + ':' + (a[13] || v.vid), at = v.ts ? v.ts*1000 : now; if(now - at > 300000) return; // (silent five minutes: gone)
+    const line = decodeURIComponent(a[18] || '') || v.label || '', col = /^[0-9a-f]{6}$/i.test(a[19] || '') ? '#' + a[19] : null;
+    const vv = {id, line, op:{FOLI:'Föli', LINKKI:'Linkki', OULU:'Oulun joukkoliikenne'}[feed] || feed, dest:decodeURIComponent(a[9] || ''), lat:v.lat, lon:v.lon,
+      brg:v.brg != null && isFinite(v.brg) ? v.brg : null, speed:v.speed != null ? v.speed*3.6 : null, t:at, kind, tram:kind === 'tram', col:kind === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : col};
+    gpsMerge({vehicles:[vv]}, 'la:wl:'); WL.n++; WL.at = now; }); // (one vehicle at a time; ones silent 90 s are dropped)
+  return c; }
+async function walttiWatch(){
+  const b = fetchBounds(); if(!b) return; const sw = b.getSouthWest(), ne = b.getNorthEast(), tiles = [];
+  for(let la = Math.floor(sw.lat()*10); la <= Math.floor(ne.lat()*10); la++) for(let lo = Math.floor(sw.lng()*10); lo <= Math.floor(ne.lng()*10); lo++)
+    tiles.push(`/gtfsrt/vp/+/+/+/+/+/+/+/+/+/+/+/${Math.floor(la/10)};${Math.floor(lo/10)}/${la % 10}${lo % 10}/#`);
+  if(tiles.length > 24) return walttiStop(); const key = tiles.join(); if(key === WL.tiles) return;
+  const c = await walttiConnect(); const m = map.getCenter(); if(!inWaltti([m.lat(), m.lng()]) || map.getZoom() < 11) return walttiStop();
+  if(WL.tiles) c.unsubscribe(WL.tiles.split(',')); c.subscribe(tiles); WL.tiles = key; }
+function walttiStop(){ if(WL.client){ WL.client.end(true); WL.client = null; } WL.tiles = ''; for(const k of GPS.list.keys()) if(k.startsWith('la:wl:')) GPS.list.delete(k); }
 // ---- Norway: every bus, tram, metro, train and ferry with GPS (Entur, open data, no key) ----
 const inNorway = p => p[0] > 57.9 && p[0] < 71.3 && p[1] > 4.4 && p[1] < 31.3 && !(p[0] < 68.8 && p[1] > 12.4 + Math.max(0, p[0] - 63.6)*1.2) && !inFinland(p); // west of the Swedish border
 const NO_COL = {RAIL:'#00A28F', BUS:'#E60000', COACH:'#B3001B', TRAM:'#0B91EF', METRO:'#EC700C', WATER:'#682C88', FERRY:'#682C88'};
@@ -2940,10 +2977,11 @@ async function refreshGps(){ if(document.hidden) return;
   if(inFinland(p) && TRAINS_ON && z >= 5){ // whole-country view works: only a few hundred trains
     gpsOnly('fi:', 'hsl:'); if(GPS.busy) return; GPS.busy = true;
     let hsl = '';
+    if(inWaltti(p) && z >= 11){ try{ await walttiWatch(); }catch(e){} } else if(WL.client) walttiStop(); // (Turku, Oulu, Jyväskylä…: live by MQTT, like Helsinki)
     if(inHelsinki(p) && z >= 12){ try{ await hslWatch(); for(const [k, g] of GPS.list) if(k.startsWith('hsl:') && Date.now() - g.seen > 60000) GPS.list.delete(k);
       const n = [...GPS.list.keys()].filter(k => k.startsWith('hsl:')).length; if(n) refreshGps.hn = 0; if(!n && (refreshGps.hn = (refreshGps.hn || 0) + 1) <= 4){ hsl = ' · Helsinki trams, metro and buses: connecting…'; clearTimeout(refreshGps.ht); refreshGps.ht = setTimeout(refreshGps, 3000); } /* just connected: count again shortly */ else hsl = ` · ${n} ${n === 1 ? 'vehicle' : `trams, metros${busOff() ? '' : ', buses'} and ferries`} in view (HSL, live every second)${busOff() ? '. Turn on Buses for buses too' : ''}`; }catch(e){ hsl = ' · ' + feedErr(e, 'HSL’s live feed'); } }
     else { hslStop(); if(inHelsinki(p)) hsl = ' · zoom in for Helsinki trams, metro and buses'; }
-    try{ gpsMerge(await finlandTrains(), 'fi:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('fi:')).length; BUS.note = `${n} trains moving in Finland (live GPS)${hsl}`; }
+    try{ gpsMerge(await finlandTrains(), 'fi:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('fi:')).length; const wn = [...GPS.list.keys()].filter(k => k.startsWith('la:wl:')).length; BUS.note = `${n} trains moving in Finland (live GPS)${hsl}${wn ? ` · ${wn} buses in view (live GPS)` : ''}`; }
     catch(e){ BUS.note = feedErr(e, 'Finland’s live trains feed'); }
     GPS.busy = false; renderBusNote(); return;
   }
