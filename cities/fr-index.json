@@ -3694,5 +3694,35 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "bratislava",
+"name": "Bratislava",
+"box": [
+48.007,
+16.943,
+48.258,
+17.251
+],
+"url": "cities/sk-bratislava.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "presov",
+"name": "Prešov",
+"box": [
+48.925,
+21.139,
+49.081,
+21.375
+],
+"url": "cities/sk-presov.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
