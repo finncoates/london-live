@@ -2623,12 +2623,17 @@ function gpsOnly(...keep){ keep.push('ais:'); for(const k of [...GPS.list.keys()
 // ---- Berlin & Brandenburg: S-Bahn, U-Bahn, trams, buses, regional trains (VBB "radar": real-time positions, no key) ----
 const inOslo = p => p[0] > 59.75 && p[0] < 60.10 && p[1] > 10.45 && p[1] < 11.05, inBergen = p => p[0] > 60.25 && p[0] < 60.50 && p[1] > 5.15 && p[1] < 5.50, inTrondheim = p => p[0] > 63.35 && p[0] < 63.48 && p[1] > 10.20 && p[1] < 10.60;
 const inBerlin = p => p[0] > 52.2 && p[0] < 52.8 && p[1] > 12.9 && p[1] < 13.9;
+const VBB = {hosts:null, down:0};
 const VBB_COL = {suburban:'#008D4F', subway:'#115D91', tram:'#CC0A22', bus:'#A5027D', regional:'#E30613', express:'#7F7F7F', ferry:'#0080BA'};
 async function berlinVehicles(){
   const b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), c = map.getCenter(), f = x => x.toFixed(4);
   const w = Math.min(0.5, ne.lng() - sw.lng())/2, h = Math.min(0.3, ne.lat() - sw.lat())/2;
-  const r = await fetch(`https://v6.vbb.transport.rest/radar?north=${f(c.lat()+h)}&west=${f(c.lng()-w)}&south=${f(c.lat()-h)}&east=${f(c.lng()+w)}&results=400&duration=30&frames=1&polylines=false`, {signal:AbortSignal.timeout(10000)});
-  if(!r.ok) throw new Error('Berlin live data: HTTP ' + r.status); const j = await r.json(), bus = !busOff();
+  // two copies of the service (BVG's, Berlin; VBB's, Berlin and Brandenburg): whichever answers, the one that last did first
+  // (1 Dec 2026: VBB's stopped answering and Berlin showed nothing at all)
+  const q = `/radar?north=${f(c.lat()+h)}&west=${f(c.lng()-w)}&south=${f(c.lat()-h)}&east=${f(c.lng()+w)}&results=400&duration=30&frames=1&polylines=false`; let r = null, err = null;
+  VBB.hosts ||= ['https://v6.bvg.transport.rest', 'https://v6.vbb.transport.rest'];
+  for(const host of [...VBB.hosts]){ try{ r = await fetch(host + q, {signal:AbortSignal.timeout(8000)}); if(r.ok){ VBB.hosts = [host, ...VBB.hosts.filter(x => x !== host)]; break; } err = new Error('Berlin live data: HTTP ' + r.status); r = null; }catch(e){ err = e; r = null; } }
+  if(!r) throw err || new Error('Berlin live data: no answer'); const j = await r.json(), bus = !busOff();
   return {vehicles:(j.movements || j || []).filter(m => m.location && m.line && (bus || m.line.product !== 'bus')).map(m => { const pr = m.line.product;
     return {id:'de:' + m.tripId, line:m.line.name || '', op:'VBB ' + ({suburban:'S-Bahn', subway:'U-Bahn', tram:'tram', bus:'bus', regional:'regional train', express:'long-distance train', ferry:'ferry'}[pr] || ''),
       dest:m.direction || '', lat:m.location.latitude, lon:m.location.longitude, brg:null, t:null, train:pr === 'suburban' || pr === 'regional' || pr === 'express', metro:pr === 'subway', tram:pr === 'tram',
@@ -3005,13 +3010,13 @@ async function refreshGps(){ if(document.hidden) return;
     catch(e){ BUS.note = feedErr(e, 'The MBTA (Boston)'); }
     GPS.busy = false; renderBusNote(); return;
   }
-  if(inBerlin(p) && TRAINS_ON){
+  if(inBerlin(p) && TRAINS_ON && !(VBB.down > Date.now())){ // (both copies down: the timetable instead, for five minutes, rather than an empty map)
     gpsOnly('de:');
     if(z < 11){ GPS.list.clear(); BUS.note = 'Berlin: zoom in to see S-Bahn, U-Bahn, trams and buses live'; renderBusNote(); return; }
     if(GPS.busy) return; GPS.busy = true;
     try{ gpsMerge(await berlinVehicles(), 'de:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('de:')).length;
       BUS.note = `${n} BVG and S-Bahn ${n === 1 ? 'vehicle' : 'vehicles'} live here (VBB real-time positions)${busOff() ? '. Turn on Buses for buses too' : ''}`; }
-    catch(e){ BUS.note = feedErr(e, 'VBB (Berlin)'); }
+    catch(e){ BUS.note = feedErr(e, 'VBB (Berlin)'); VBB.down = Date.now() + 300000; GPS.busy = false; setTimeout(refreshGps, 500); return; }
     GPS.busy = false; renderBusNote(); return;
   }
   gpsOnly('uk', 'sch:', 'co:', 'tf:', ...(regionOf(p) === 'world' ? ['la:', 'es:'] : [])); schedVehicles(); // (abroad, a city's live vehicles stay while their feed is fetched again: Bordeaux's live trams vanished for a moment every refresh and their timetable copies popped up)
