@@ -181,6 +181,19 @@ async function cached(key, ttl, ctx, fn){
   return data;
 }
 const fail = (msg, status) => Object.assign(new Error(msg), {status});
+// each vehicle's previous position (the last that differed), from this area's last snapshot (kept 5 minutes in the cache):
+// a map just opened starts every vehicle gliding from there at once, instead of standing still until its next report
+async function withPrev(key, out, ctx){
+  const cache = typeof caches !== 'undefined' ? caches.default : null; if(!cache || !out || !out.vehicles) return out;
+  const k = new Request('https://cache.local/' + encodeURIComponent('prev:' + key)); let was = {};
+  try{ const hit = await cache.match(k); if(hit) was = await hit.json(); }catch(e){}
+  const now = {}, at = Date.now();
+  for(const v of out.vehicles){ if(v.id == null || !isFinite(v.lat)) continue; const w = was[v.id], t = v.t || at; let pv = w ? w[3] : null;
+    if(w && (w[0] !== v.lat || w[1] !== v.lon)) pv = [w[0], w[1], w[2]];
+    if(pv && t - pv[2] > 3000 && t - pv[2] < 150000) v.prev = pv; now[v.id] = [v.lat, v.lon, t, pv]; }
+  if(ctx) ctx.waitUntil(cache.put(k, new Response(JSON.stringify(now), {headers:{'cache-control':'max-age=300'}})));
+  return out; }
+
 // the cities /vehicles?src= serves live (the page switches each on once it is here)
 const LIVE_CITIES = ['gdansk', 'tallinn', 'vilnius', 'warsaw', 'kaunas', 'klaipeda', 'szczecin', 'tampere', 'porto', 'poznan', 'zagreb', 'turin', 'sofia', 'hellenic'];
 async function vehicles(url, env, ctx){
@@ -204,7 +217,7 @@ async function vehicles(url, env, ctx){
     hellenic:['https://jbb.ghsq.de/gtfs/railway-gov-gr/VehiclePositions', b => rtVehicles(b).map(v => ({id:'gr:' + (v.trip || v.id), line:'', op:'Hellenic Train', dest:'', lat:v.lat, lon:v.lon, brg:v.brg != null ? Math.round(v.brg) : null, t:v.t, train:true, kind:'train'})), 1]}; // (Greece's trains, live GPS)
   if(OPEN[src]) return cached(src, 15, ctx, async () => {
     const r = await fetch(OPEN[src][0], {signal:AbortSignal.timeout(8000), headers:{'user-agent':'LondonLive/1.0 (+https://github.com/finncoates/london-live)'}}); if(!r.ok) throw fail(src + ': HTTP ' + r.status, 502);
-    return {src, vehicles:OPEN[src][1](OPEN[src][2] ? new Uint8Array(await r.arrayBuffer()) : await r.text())};
+    return withPrev(src, {src, vehicles:OPEN[src][1](OPEN[src][2] ? new Uint8Array(await r.arrayBuffer()) : await r.text())}, ctx);
   });
   if(src === 'bustimes'){ // bustimes.org: every UK operator that shares positions (incl. Cardiff Bus, Lothian, Translink), cached and rounded to be polite
     const b = (url.searchParams.get('bbox') || '').split(',').map(Number);
@@ -214,7 +227,7 @@ async function vehicles(url, env, ctx){
     return cached('bt:' + bb.join(), 20, ctx, async () => {
       const r = await fetch(`https://bustimes.org/vehicles.json?xmin=${bb[0]}&ymin=${bb[1]}&xmax=${bb[2]}&ymax=${bb[3]}`, {headers:{'user-agent':'london-live-map (finncoates.github.io/london-live)'}, signal:AbortSignal.timeout(10000)});
       if(!r.ok) throw fail('bustimes: HTTP ' + r.status, 502);
-      return {src, vehicles:parseBustimes(await r.json())};
+      return withPrev('bt:' + bb.join(), {src, vehicles:parseBustimes(await r.json())}, ctx);
     });
   }
   if(src === 'gdstop'){ // a Gdańsk stop's next departures (ZTM Gdańsk open data; no CORS for browsers), cached 20 s
@@ -258,7 +271,7 @@ async function vehicles(url, env, ctx){
   return cached('bods:' + bb, 15, ctx, async () => {
     const r = await fetch(`https://data.bus-data.dft.gov.uk/api/v1/datafeed/?boundingBox=${bb}&api_key=${encodeURIComponent(env.BODS_KEY)}`, {signal:AbortSignal.timeout(10000)});
     if(!r.ok) throw fail('Bus Open Data: HTTP ' + r.status, 502);
-    return {src, bbox:bb, vehicles:parseSiriVm(await r.text())};
+    return withPrev('bods:' + bb, {src, bbox:bb, vehicles:parseSiriVm(await r.text())}, ctx);
   });
 }
 // SIRI-VM XML → [{id, line, op, dest, lat, lon, brg, t}] (no XML library in Workers: simple, tolerant scanning)
