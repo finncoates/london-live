@@ -64,6 +64,8 @@
     "What's moving here, as a list":['Ce qui circule ici, en liste', 'Was hier fährt, als Liste', 'Wat hier rijdt, als lijst', 'Lo que circula aquí, en lista', 'Cosa si muove qui, in elenco', 'Co tu jeździ – lista', 'O que circula aqui, em lista'],
     'Your stops':['Vos arrêts', 'Ihre Haltestellen', 'Jouw haltes', 'Tus paradas', 'Le tue fermate', 'Twoje przystanki', 'As suas paragens'],
     'Nothing live here yet':['Rien en direct ici pour l’instant', 'Hier noch nichts live', 'Hier nog niets live', 'Aún no hay nada en directo aquí', 'Ancora niente in tempo reale qui', 'Na razie nic na żywo', 'Ainda nada em tempo real aqui'],
+    'Nothing running here right now':['Rien ne circule ici en ce moment', 'Hier fährt gerade nichts', 'Hier rijdt nu niets', 'Ahora no circula nada aquí', 'Al momento qui non circola nulla', 'Teraz nic tu nie jeździ', 'Nada a circular aqui agora'],
+    'Nothing on the move here right now':['Rien ne circule ici en ce moment', 'Hier fährt gerade nichts', 'Hier rijdt nu niets', 'Ahora no circula nada aquí', 'Al momento qui non circola nulla', 'Teraz nic tu nie jeździ', 'Nada a circular aqui agora'],
     'Loading lines…':['Chargement des lignes…', 'Linien werden geladen…', 'Lijnen laden…', 'Cargando líneas…', 'Caricamento linee…', 'Wczytywanie linii…', 'A carregar linhas…'],
     // stop cards
     'Loading departures…':['Chargement des départs…', 'Abfahrten werden geladen…', 'Vertrektijden laden…', 'Cargando salidas…', 'Caricamento partenze…', 'Wczytywanie odjazdów…', 'A carregar partidas…'],
