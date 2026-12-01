@@ -3529,5 +3529,35 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "athens",
+"name": "Athens",
+"box": [
+37.836,
+23.61,
+38.094,
+23.975
+],
+"url": "cities/gr-athens.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "thessaloniki",
+"name": "Thessaloniki",
+"box": [
+40.548,
+22.899,
+40.664,
+22.999
+],
+"url": "cities/gr-thessaloniki.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]

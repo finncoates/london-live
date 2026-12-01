@@ -179,12 +179,12 @@ elif tmap and has_shapes:
         d['lines'] = [l for l in d['lines'] if l['name'] not in white]
         d['stations'] = [st[:4] + [[x for x in st[4] if x[0] not in white]] for st in d.get('stations', []) if any(x[0] not in white for x in st[4])]
         json.dump(d, open(jf, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False); report['dropped_white'] = sorted(white)
-elif tmap and not has_shapes and (pbf0 := None) is None and any(int(r['route_type']) in (0, 1, 4) or 900 <= int(r['route_type']) < 1000 for r in routes):
+elif tmap and not has_shapes and (pbf0 := None) is None and any(int(r['route_type']) in (0, 1, 4, 12) or 400 <= int(r['route_type']) < 500 or 900 <= int(r['route_type']) < 1000 for r in routes):
     # no shapes (Montpellier, Lille, Le Mans): each stop-to-stop hop routed along OpenStreetMap's tram / metro track
-    tl = {}
+    tl = {}; COLOUR_ARG = dict(x.split('=', 1) for x in (a.colour or '').split(',') if '=' in x)
     for r in routes:
-        t = int(r['route_type']); k = 'tram' if t == 0 or 900 <= t < 1000 else 'metro' if t == 1 else 'ferry' if t == 4 else None
-        c = (r.get('route_color') or '').strip()
+        t = int(r['route_type']); k = 'tram' if t == 0 or 900 <= t < 1000 else 'metro' if t in (1, 12) or 400 <= t < 500 else 'ferry' if t == 4 else None
+        c = (r.get('route_color') or '').strip() or COLOUR_ARG.get(r.get('route_short_name') or '', '').lstrip('#')  # (Athens: --colour, none in the timetable)
         if k and r.get('route_short_name') and c and c.lower() not in ('ffffff', '000000'): tl[r['route_short_name']] = [r['route_short_name'], '#' + c.upper(), k]
         elif k and r.get('route_short_name'): tl[r['route_short_name']] = [r['route_short_name'], {'tram':'#00985F', 'metro':'#FF6319', 'ferry':'#00B9E4'}[k], k]
     pbf0 = region_pbf(); op = (agencies and list(agencies.values())[0]) or a.name
