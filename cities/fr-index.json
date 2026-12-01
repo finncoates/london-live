@@ -4609,5 +4609,365 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "graz",
+"name": "Graz",
+"box": [
+46.98,
+15.33,
+47.13,
+15.55
+],
+"url": "cities/at-graz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "linz",
+"name": "Linz",
+"box": [
+48.22,
+14.2,
+48.38,
+14.4
+],
+"url": "cities/at-linz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "innsbruck",
+"name": "Innsbruck",
+"box": [
+47.22,
+11.2,
+47.32,
+11.55
+],
+"url": "cities/at-innsbruck.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "gmunden",
+"name": "Gmunden",
+"box": [
+47.9,
+13.76,
+47.94,
+13.82
+],
+"url": "cities/at-gmunden.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "liege",
+"name": "Liège",
+"box": [
+50.58,
+5.5,
+50.7,
+5.65
+],
+"url": "cities/be-liege.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "osijek",
+"name": "Osijek",
+"box": [
+45.52,
+18.6,
+45.6,
+18.8
+],
+"url": "cities/hr-osijek.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "murcia",
+"name": "Murcia",
+"box": [
+37.95,
+-1.2,
+38.08,
+-1.08
+],
+"url": "cities/es-murcia.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "palma",
+"name": "Palma",
+"box": [
+39.54,
+2.6,
+39.65,
+2.72
+],
+"url": "cities/es-palma.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "jena",
+"name": "Jena",
+"box": [
+50.87,
+11.55,
+50.97,
+11.65
+],
+"url": "cities/de-jena.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "gera",
+"name": "Gera",
+"box": [
+50.84,
+12.03,
+50.92,
+12.15
+],
+"url": "cities/de-gera.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "gotha",
+"name": "Gotha",
+"box": [
+50.93,
+10.68,
+50.97,
+10.74
+],
+"url": "cities/de-gotha.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "nordhausen",
+"name": "Nordhausen",
+"box": [
+51.48,
+10.76,
+51.53,
+10.83
+],
+"url": "cities/de-nordhausen.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "cottbus",
+"name": "Cottbus",
+"box": [
+51.72,
+14.28,
+51.8,
+14.4
+],
+"url": "cities/de-cottbus.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "brandenburg-havel",
+"name": "Brandenburg an der Havel",
+"box": [
+52.38,
+12.48,
+52.44,
+12.6
+],
+"url": "cities/de-brandenburg-havel.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "frankfurt-oder",
+"name": "Frankfurt (Oder)",
+"box": [
+52.3,
+14.48,
+52.38,
+14.58
+],
+"url": "cities/de-frankfurt-oder.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "schwerin",
+"name": "Schwerin",
+"box": [
+53.58,
+11.36,
+53.67,
+11.46
+],
+"url": "cities/de-schwerin.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "mainz",
+"name": "Mainz",
+"box": [
+49.95,
+8.18,
+50.03,
+8.32
+],
+"url": "cities/de-mainz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "saarbruecken",
+"name": "Saarbrücken",
+"box": [
+49.18,
+6.88,
+49.38,
+7.1
+],
+"url": "cities/de-saarbruecken.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "plauen",
+"name": "Plauen",
+"box": [
+50.47,
+12.08,
+50.52,
+12.17
+],
+"url": "cities/de-plauen.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "goerlitz",
+"name": "Görlitz",
+"box": [
+51.13,
+14.94,
+51.18,
+15.0
+],
+"url": "cities/de-goerlitz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "dessau",
+"name": "Dessau",
+"box": [
+51.8,
+12.18,
+51.87,
+12.3
+],
+"url": "cities/de-dessau.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "halberstadt",
+"name": "Halberstadt",
+"box": [
+51.88,
+11.02,
+51.91,
+11.08
+],
+"url": "cities/de-halberstadt.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "grudziadz",
+"name": "Grudziądz",
+"box": [
+53.45,
+18.72,
+53.51,
+18.79
+],
+"url": "cities/pl-grudziadz.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "tenerife",
+"name": "Santa Cruz & La Laguna",
+"box": [
+28.43,
+-16.35,
+28.52,
+-16.23
+],
+"url": "cities/es-tenerife.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
