@@ -88,6 +88,7 @@ Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM
 | **Romania** | Bucharest (Metrorex M1–M5 and every STB tram on their track, in their own colours), Cluj-Napoca's and Timișoara's trams; the railway from OpenStreetMap, 1,643 stations | Every bus and trolleybus in Bucharest, Cluj-Napoca, Timișoara and Brașov | From the timetable, with CFR's live delays | Transitous |
 | **Serbia** | Belgrade's trams on their track; the railway from OpenStreetMap, 336 stations (Srbijavoz, with the Soko high-speed line) | Every bus and trolleybus in Belgrade, Novi Sad, Niš and Kragujevac | From the timetable, with Srbijavoz's live delays | Transitous |
 | **Slovakia** | Bratislava's trams on their track, in their own colours; the railway and its 979 stations from OpenStreetMap | Every DPB bus and trolleybus in Bratislava, the region's IDS BK buses, and Prešov's trolleybuses and buses | From the timetable, with ZSSK's live delays | Transitous |
+| **Bosnia and Herzegovina** | Sarajevo's trams on their track (one tram colour: none published); the railway from OpenStreetMap, ŽFBiH's 115 stations | Every bus and trolleybus in Sarajevo, and the buses of Banja Luka, Mostar and Tuzla | From the timetable, with live delays in Banja Luka, Mostar and Tuzla | Transitous |
 
 France's departmental and regional intercity buses (Fluo Grand-Est, Auvergne-Rhône-Alpes's départements, BreizhGo, liO
 Occitanie…) and their school-and-public routes are on the bus map; every circular route keeps its loop.

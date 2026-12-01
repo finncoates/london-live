@@ -3724,5 +3724,65 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "sarajevo",
+"name": "Sarajevo",
+"box": [
+43.635,
+18.04,
+44.072,
+18.56
+],
+"url": "cities/ba-sarajevo.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "banja-luka",
+"name": "Banja Luka",
+"box": [
+44.675,
+17.032,
+44.88,
+17.309
+],
+"url": "cities/ba-banja-luka.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "mostar",
+"name": "Mostar",
+"box": [
+43.176,
+17.615,
+43.481,
+17.995
+],
+"url": "cities/ba-mostar.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "tuzla",
+"name": "Tuzla",
+"box": [
+44.39,
+18.132,
+44.747,
+18.92
+],
+"url": "cities/ba-tuzla.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
