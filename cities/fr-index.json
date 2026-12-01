@@ -3784,5 +3784,50 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "chisinau",
+"name": "Chișinău",
+"box": [
+46.87,
+28.674,
+47.162,
+29.129
+],
+"url": "cities/md-chisinau.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "skopje",
+"name": "Skopje",
+"box": [
+41.845,
+21.182,
+42.13,
+21.78
+],
+"url": "cities/mk-skopje.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "tirana",
+"name": "Tirana",
+"box": [
+41.274,
+19.662,
+41.39,
+19.895
+],
+"url": "cities/al-tirana.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]

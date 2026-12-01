@@ -3324,7 +3324,23 @@ const RAILC = [{name:'France', test:p => inFrance(p), url:'cities/fr-gares.json'
   {name:'Serbia', test:p => inRS(p), url:'cities/rs-stations.json', op:'Srbijavoz', list:null, loading:false},
   {name:'Slovakia', test:p => inSK(p), url:'cities/sk-stations.json', op:'ZSSK', list:null, loading:false},
   {name:'Bosnia and Herzegovina', test:p => inBA(p), url:'cities/ba-stations.json', op:'ŽFBiH', list:null, loading:false},
+  {name:'Moldova', test:p => inMD(p), url:'cities/md-stations.json', op:'CFM', list:null, loading:false},
+  {name:'North Macedonia', test:p => inMK(p), url:'cities/mk-stations.json', op:'MŽ Transport', list:null, loading:false},
+  {name:'Albania', test:p => inAL(p), url:'cities/al-stations.json', op:'HSH', list:null, loading:false},
+  {name:'Montenegro', test:p => inME(p), url:'cities/me-stations.json', op:'ŽPCG', list:null, loading:false},
 ];
+// Moldova (Romania across the Prut, Ukraine's Reni, Odesa, Yampil and Mohyliv-Podilskyi outside, roughly)
+const MD_POLY = [[48.27, 26.7], [47.9, 27.15], [47.55, 27.45], [47.2, 27.75], [46.85, 28.05], [46.4, 28.1], [45.95, 28.15], [45.47, 28.2], [45.55, 28.35], [45.8, 28.6], [46.2, 28.95], [46.4, 29.4], [46.4, 30.15], [46.6, 30.1], [46.8, 29.9], [46.85, 29.85], [47.5, 29.5], [47.9, 29.2], [48.15, 28.6], [48.2, 28.3], [48.43, 27.85], [48.44, 27.75], [48.49, 27.4], [48.35, 26.85]];
+const inMD = p => p[0] > 45.4 && p[0] < 48.5 && p[1] > 26.6 && p[1] < 30.2 && inPoly(MD_POLY, p);
+// North Macedonia (Kosovo, Serbia's Preševo, Bulgaria, Greece and Albania's lakeshores outside, roughly)
+const MK_POLY = [[42.3, 22.35], [42.2, 21.9], [42.25, 21.55], [42.12, 21.35], [42.15, 21.2], [42.2, 20.8], [42.05, 20.58], [41.85, 20.55], [41.5, 20.47], [41.35, 20.55], [41.1, 20.67], [40.92, 20.72], [40.87, 20.98], [40.9, 21.05], [41.12, 21.9], [41.1, 22.7], [41.35, 22.95], [41.6, 22.95], [42.0, 22.85]];
+const inMK = p => p[0] > 40.8 && p[0] < 42.4 && p[1] > 20.4 && p[1] < 23.1 && inPoly(MK_POLY, p);
+// Albania (Montenegro's Ulcinj and Plav, Kosovo, Struga and Ioannina outside, roughly)
+const AL_POLY = [[41.86, 19.37], [42.0, 19.38], [42.15, 19.35], [42.3, 19.55], [42.4, 19.6], [42.63, 19.68], [42.57, 19.77], [42.5, 19.85], [42.5, 20.08], [42.3, 20.3], [42.1, 20.55], [42.05, 20.58], [41.85, 20.55], [41.5, 20.47], [41.35, 20.55], [41.1, 20.67], [40.92, 20.72], [40.87, 20.98], [40.45, 21.0], [40.1, 20.65], [39.65, 20.2], [39.82, 19.95], [39.8, 19.3], [40.5, 19.25], [41.5, 19.3]];
+const inAL = p => p[0] > 39.6 && p[0] < 42.7 && p[1] > 19.2 && p[1] < 21.1 && inPoly(AL_POLY, p);
+// Montenegro (Trebinje, Dubrovnik, Shkodër, Peja and Serbia's Prijepolje outside, roughly)
+const ME_POLY = [[42.45, 18.45], [42.55, 18.45], [42.85, 18.5], [43.0, 18.6], [43.3, 18.9], [43.5, 19.25], [43.25, 19.85], [43.05, 19.8], [42.95, 20.1], [42.85, 20.35], [42.6, 20.1], [42.5, 20.08], [42.5, 19.85], [42.57, 19.77], [42.63, 19.68], [42.4, 19.6], [42.3, 19.55], [42.15, 19.35], [42.0, 19.38], [41.86, 19.37], [41.8, 19.3], [42.4, 18.45]];
+const inME = p => p[0] > 41.8 && p[0] < 43.6 && p[1] > 18.4 && p[1] < 20.4 && inPoly(ME_POLY, p);
 // Bosnia and Herzegovina (Croatia's Una and Sava banks, Dubrovnik, Imotski, Sinj and Knin, Serbia across the Drina and Montenegro outside, roughly)
 const BA_POLY = [[45.2, 15.78], [45.2, 16.15], [45.08, 16.3], [45.06, 16.4], [45.215, 16.54], [45.25, 16.85], [45.24, 16.95], [45.14, 17.25], [45.15, 17.6], [45.145, 18.0], [45.05, 18.5], [45.05, 18.7], [44.88, 19.0], [44.9, 19.25], [44.4, 19.15], [44.0, 19.3], [43.8, 19.5], [43.5, 19.25], [43.3, 18.9], [43.0, 18.6], [42.85, 18.5], [42.55, 18.45], [42.62, 18.3], [42.75, 18.05], [42.95, 17.7], [42.9, 17.6], [42.98, 17.55], [43.1, 17.45], [43.25, 17.4], [43.5, 17.25], [43.7, 16.9], [44.0, 16.5], [44.2, 16.35], [44.5, 16.1], [44.75, 15.8]];
 const inBA = p => p[0] > 42.5 && p[0] < 45.3 && p[1] > 15.7 && p[1] < 19.7 && inPoly(BA_POLY, p);
@@ -3383,7 +3399,7 @@ const inBE = p => p[0] > 49.4 && p[0] < 51.6 && p[1] > 2.4 && p[1] < 6.5 && inPo
 // the Netherlands, roughly (~5 km): Belgium, Germany and the sea around it
 const NL_POLY = [[53.62, 7.1], [53.25, 7.23], [52.85, 7.1], [52.63, 6.75], [52.45, 7.08], [52.23, 7.07], [52.03, 6.72], [51.85, 6.85], [51.88, 6.1], [51.65, 6.12], [51.36, 6.24], [51.17, 6.1], [50.9, 6.1], [50.74, 6.03], [50.75, 5.63], [50.98, 5.73], [51.12, 5.86], [51.26, 5.53], [51.3, 5.08], [51.43, 4.78], [51.5, 4.4], [51.36, 4.18], [51.37, 3.95], [51.26, 3.78], [51.21, 3.37], [51.38, 3.35], [51.75, 3.65], [52.0, 4.0], [52.48, 4.55], [52.97, 4.68], [53.25, 4.75], [53.52, 5.6], [53.62, 6.4]];
 const inNL = p => p[0] > 50.7 && p[0] < 53.7 && p[1] > 3.3 && p[1] < 7.3 && inPoly(NL_POLY, p);
-const inCountry = (cc, p) => ({fr:inFrance, nl:inNL, be:inBE, lu:inLU, ie:inIrelandNotUK, dk:inDK, lt:inLT, ee:inEE, lv:inLV, pt:inPT, si:inSI, hr:inHR, cz:inCZ, cy:inCY, is:inIS, hu:inHU, ch:inCH, at:inAT, es:inES, gr:inGR, bg:inBG, ro:inRO, rs:inRS, sk:inSK, ba:inBA}[cc] || (() => true))(p);
+const inCountry = (cc, p) => ({fr:inFrance, nl:inNL, be:inBE, lu:inLU, ie:inIrelandNotUK, dk:inDK, lt:inLT, ee:inEE, lv:inLV, pt:inPT, si:inSI, hr:inHR, cz:inCZ, cy:inCY, is:inIS, hu:inHU, ch:inCH, at:inAT, es:inES, gr:inGR, bg:inBG, ro:inRO, rs:inRS, sk:inSK, ba:inBA, md:inMD, mk:inMK, al:inAL, me:inME}[cc] || (() => true))(p);
 const railC = p => p && RAILC.find(c => c.test(p)) || null;
 function nrPolysets(z){ const polysets = []; // the National Rail map tiles for the view (fetched as needed)
   if(z < 9){ if(!NRNET.all){ if(!NRNET.loading){ NRNET.loading = true; fetch('cities/nr/all.json').then(r => r.json()).then(j => { NRNET.all = j; NRNET.n++; }).catch(() => { NRNET.loading = false; }); } return polysets; } polysets.push(['all', NRNET.all]); }
@@ -4291,6 +4307,12 @@ const CATALOG = [
       {name:"Mostar", at:[43.343, 17.808, 14], live:'now', modes:[['bus',"Buses"], ['train',"Trains"]], note:"Mostar's buses, from the timetable, with live delays."},
       {name:"Tuzla", at:[44.538, 18.676, 14], live:'now', modes:[['bus',"Buses"], ['train',"Trains"]], note:"Tuzla's buses, from the timetable, with live delays."},
       {name:'Whole country (trains)', at:[44.2, 17.8, 8], live:'now', modes:[['train','Trains']], note:'Every ŽFBiH train, placed from the timetable (open data, via Transitous).'}]},
+    {name:'Moldova', flag:'🇲🇩', cities:[{name:"Chișinău", at:[47.011, 28.858, 14], live:'now', modes:[['bus',"Buses and trolleybuses"], ['train',"Trains"]], note:"Every trolleybus and city bus, from the timetable (open data, via Transitous)."},
+      {name:'Whole country (trains)', at:[47.0, 28.6, 8], live:'now', modes:[['train','Trains']], note:'Every CFM train, placed from the timetable (open data, via Transitous).'}]},
+    {name:'North Macedonia', flag:'🇲🇰', cities:[{name:"Skopje", at:[41.996, 21.431, 14], live:'now', modes:[['bus',"Buses"], ['train',"Trains"]], note:"Every JSP bus, from the timetable (open data, via Transitous)."},
+      {name:'Whole country (trains)', at:[41.6, 21.7, 8], live:'now', modes:[['train','Trains']], note:'Every train, placed from the timetable (open data, via Transitous).'}]},
+    {name:'Albania', flag:'🇦🇱', cities:[{name:"Tirana", at:[41.328, 19.819, 14], live:'now', modes:[['bus',"Buses"]], note:"Every city bus, from the timetable (open data, via Transitous). Albania's railway has no open timetable."}]},
+    {name:'Montenegro', flag:'🇲🇪', cities:[{name:'Whole country (trains)', at:[42.7, 19.3, 8], live:'now', modes:[['train','Trains']], note:'Every ŽPCG train, Bar to Belgrade among them, placed from the timetable (open data, via Transitous). Podgorica’s buses publish no open timetable.'}]},
     {name:'Cyprus', flag:'🇨🇾', cities:[{name:"Nicosia", at:[35.170, 33.360, 14], live:'now', modes:[['bus',"Buses"]], note:"Every bus in Nicosia and its district, and the intercity buses, from the timetables (motionbuscard.org.cy)."},
       {name:"Limassol", at:[34.680, 33.040, 14], live:'now', modes:[['bus',"Buses"]], note:"Every EMEL bus, from the timetable."},
       {name:"Larnaca", at:[34.917, 33.630, 14], live:'now', modes:[['bus',"Buses"]], note:"Every Larnaca bus and the airport express, from the timetables."},

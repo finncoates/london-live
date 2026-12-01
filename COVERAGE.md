@@ -89,6 +89,10 @@ Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM
 | **Serbia** | Belgrade's trams on their track; the railway from OpenStreetMap, 336 stations (Srbijavoz, with the Soko high-speed line) | Every bus and trolleybus in Belgrade, Novi Sad, Niš and Kragujevac | From the timetable, with Srbijavoz's live delays | Transitous |
 | **Slovakia** | Bratislava's trams on their track, in their own colours; the railway and its 979 stations from OpenStreetMap | Every DPB bus and trolleybus in Bratislava, the region's IDS BK buses, and Prešov's trolleybuses and buses | From the timetable, with ZSSK's live delays | Transitous |
 | **Bosnia and Herzegovina** | Sarajevo's trams on their track (one tram colour: none published); the railway from OpenStreetMap, ŽFBiH's 115 stations | Every bus and trolleybus in Sarajevo, and the buses of Banja Luka, Mostar and Tuzla | From the timetable, with live delays in Banja Luka, Mostar and Tuzla | Transitous |
+| **Moldova** | CFM's railway from OpenStreetMap, 23 stations | Every trolleybus and city bus in Chișinău | From the timetable | Transitous |
+| **North Macedonia** | The railway from OpenStreetMap, 54 stations | Every JSP bus in Skopje | From the timetable | Transitous |
+| **Albania** | The railway and its 42 stations from OpenStreetMap (no open train timetable) | Every city bus in Tirana | From the timetable | Transitous |
+| **Montenegro** | ŽPCG's railway from OpenStreetMap, 55 stations (Bar to Belgrade) | None: Podgorica's buses publish no open timetable | From the timetable | Transitous |
 
 France's departmental and regional intercity buses (Fluo Grand-Est, Auvergne-Rhône-Alpes's départements, BreizhGo, liO
 Occitanie…) and their school-and-public routes are on the bus map; every circular route keeps its loop.
