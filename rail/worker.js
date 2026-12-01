@@ -182,7 +182,7 @@ async function cached(key, ttl, ctx, fn){
 }
 const fail = (msg, status) => Object.assign(new Error(msg), {status});
 // the cities /vehicles?src= serves live (the page switches each on once it is here)
-const LIVE_CITIES = ['gdansk', 'tallinn', 'vilnius', 'warsaw', 'kaunas', 'klaipeda', 'szczecin', 'tampere', 'porto', 'poznan', 'zagreb', 'turin', 'sofia'];
+const LIVE_CITIES = ['gdansk', 'tallinn', 'vilnius', 'warsaw', 'kaunas', 'klaipeda', 'szczecin', 'tampere', 'porto', 'poznan', 'zagreb', 'turin', 'sofia', 'hellenic'];
 async function vehicles(url, env, ctx){
   const src = url.searchParams.get('src') || 'bods';
   if(src === 'tfe') return cached('tfe', 15, ctx, async () => {
@@ -200,7 +200,8 @@ async function vehicles(url, env, ctx){
     poznan:['https://www.ztm.poznan.pl/pl/dla-deweloperow/getGtfsRtFile?file=vehicle_positions.pb', b => rtCity(b, 'poz', 'Poznań', r => /^\d{1,2}$/.test(r)), 1],
     zagreb:['https://www.zet.hr/gtfs-rt-protobuf', b => rtCity(b, 'zag', 'ZET', r => /^\d{1,2}$/.test(r)), 1],
     turin:['https://percorsieorari.gtt.to.it/das_gtfsrt/vehicle_position.aspx', b => rtCity(b, 'gtt', 'GTT', r => /^(3|4|9|10|15|16|16CS|16CD)$/.test(r)), 1],
-    sofia:['https://gtfs.sofiatraffic.bg/api/v1/vehicle-positions', parseSofia, 1]};
+    sofia:['https://gtfs.sofiatraffic.bg/api/v1/vehicle-positions', parseSofia, 1],
+    hellenic:['https://jbb.ghsq.de/gtfs/railway-gov-gr/VehiclePositions', b => rtVehicles(b).map(v => ({id:'gr:' + (v.trip || v.id), line:'', op:'Hellenic Train', dest:'', lat:v.lat, lon:v.lon, brg:v.brg != null ? Math.round(v.brg) : null, t:v.t, train:true, kind:'train'})), 1]}; // (Greece's trains, live GPS)
   if(OPEN[src]) return cached(src, 15, ctx, async () => {
     const r = await fetch(OPEN[src][0], {signal:AbortSignal.timeout(8000), headers:{'user-agent':'LondonLive/1.0 (+https://github.com/finncoates/london-live)'}}); if(!r.ok) throw fail(src + ': HTTP ' + r.status, 502);
     return {src, vehicles:OPEN[src][1](OPEN[src][2] ? new Uint8Array(await r.arrayBuffer()) : await r.text())};
