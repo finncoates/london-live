@@ -21,6 +21,7 @@ rels = []  # (ref, kind, colour, [way ids], [stop node ids])
 for r in osmium.FileProcessor(a.pbf, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('route')):
     t = r.tags; rt = t.get('route')
     if rt not in ROUTES or t.get('type') != 'route': continue
+    if t.get('state') in ('proposed', 'construction', 'disused', 'abandoned') or any(k.startswith(('proposed', 'construction', 'disused')) for k in dict(t)): continue  # (Florence's T2.2 to Sesto, still being built)
     ref = (t.get('ref') or '').strip()
     if not ref or (a.drop and re.search(a.drop, ref)): continue
     if a.network and not re.search(a.network, ' '.join([t.get('network', ''), t.get('operator', ''), t.get('name', '')]), re.I): continue

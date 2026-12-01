@@ -4399,5 +4399,215 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "bilbao",
+"name": "Bilbao",
+"box": [
+43.18,
+-3.1,
+43.42,
+-2.8
+],
+"url": "cities/es-bilbao.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "vitoria",
+"name": "Vitoria-Gasteiz",
+"box": [
+42.82,
+-2.73,
+42.88,
+-2.62
+],
+"url": "cities/es-vitoria.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "zaragoza",
+"name": "Zaragoza",
+"box": [
+41.6,
+-0.98,
+41.72,
+-0.8
+],
+"url": "cities/es-zaragoza.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "torino",
+"name": "Turin",
+"box": [
+44.95,
+7.55,
+45.15,
+7.8
+],
+"url": "cities/it-torino.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "genova",
+"name": "Genoa",
+"box": [
+44.38,
+8.85,
+44.45,
+9.0
+],
+"url": "cities/it-genova.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "venezia",
+"name": "Venice & Mestre",
+"box": [
+45.4,
+12.15,
+45.52,
+12.4
+],
+"url": "cities/it-venezia.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "padova",
+"name": "Padua",
+"box": [
+45.36,
+11.82,
+45.45,
+11.94
+],
+"url": "cities/it-padova.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "trieste",
+"name": "Trieste",
+"box": [
+45.6,
+13.72,
+45.72,
+13.85
+],
+"url": "cities/it-trieste.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "firenze",
+"name": "Florence",
+"box": [
+43.72,
+11.1,
+43.83,
+11.32
+],
+"url": "cities/it-firenze.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "napoli",
+"name": "Naples",
+"box": [
+40.78,
+14.1,
+40.95,
+14.4
+],
+"url": "cities/it-napoli.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "palermo",
+"name": "Palermo",
+"box": [
+38.05,
+13.25,
+38.2,
+13.42
+],
+"url": "cities/it-palermo.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "catania",
+"name": "Catania",
+"box": [
+37.45,
+15.0,
+37.58,
+15.15
+],
+"url": "cities/it-catania.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "cagliari",
+"name": "Cagliari",
+"box": [
+39.18,
+9.05,
+39.3,
+9.2
+],
+"url": "cities/it-cagliari.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "sassari",
+"name": "Sassari",
+"box": [
+40.68,
+8.5,
+40.76,
+8.62
+],
+"url": "cities/it-sassari.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
