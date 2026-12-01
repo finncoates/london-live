@@ -3038,7 +3038,10 @@ async function refreshGps(){ if(document.hidden) return;
     if(inSpain(p) && z >= 7 && TRAINS_ON && RAIL.relay && RAIL.relay !== 'demo'){ // Spain: Renfe's trains live (Cercanías/Rodalies…)
       try{ const r = await railGet('/vehicles?src=renfe'); gpsMerge(r, 'es:'); TTV.esLive = Date.now(); TTV.esN = (r.vehicles || []).length; }catch(e){} }
     if(inGR(p) && z >= 7 && TRAINS_ON && RAIL.relay && RAIL.relay !== 'demo' && RAIL.liveSrc?.has('hellenic')){ // Greece: Hellenic Train's trains live (GPS)
-      try{ gpsMerge(await railGet('/vehicles?src=hellenic'), 'gr:'); }catch(e){} } if(z < 5){ BUS.note = 'Zoom in to see the trains running here (from the timetable)'; renderBusNote(); } else if(!TTV.world) { BUS.note = z < 7 ? 'Finding high-speed and intercity trains…' : 'Finding trains, trams and ferries…'; renderBusNote(); } return; } // (refreshTT fills these in)
+      try{ const r = await railGet('/vehicles?src=hellenic'), now = Date.now();
+        if(!TTV.grTrips){ TTV.grTrips = {}; fetch('cities/gr-trips.json').then(x => x.json()).then(j => { TTV.grTrips = j; }).catch(() => {}); } // (each trip's train number and where it's going, from Hellenic Train's timetable)
+        r.vehicles = (r.vehicles || []).filter(v => !(v.t > 1e12 && now - v.t > 15*60000)).map(v => { const i = TTV.grTrips[String(v.id).slice(3)]; return i ? {...v, line:i[0], dest:i[1]} : v; }); // (most of the feed's trains are hours old: only those heard from in the last 15 minutes are shown)
+        gpsMerge(r, 'gr:'); }catch(e){} } if(z < 5){ BUS.note = 'Zoom in to see the trains running here (from the timetable)'; renderBusNote(); } else if(!TTV.world) { BUS.note = z < 7 ? 'Finding high-speed and intercity trains…' : 'Finding trains, trams and ferries…'; renderBusNote(); } return; } // (refreshTT fills these in)
   const on = !busOff() && TRAINS_ON && !inTfLArea(p);
   const coachTxt = await refreshCoaches(p, z);
   if(!on || z < 13){ gpsOnly('sch:', 'co:', 'tf:'); if(!inTfLArea(p)){ BUS.note = !RAIL.relay ? 'Live trains and buses here are coming soon: they switch on once the data keys are set up. (Preview with made-up data: add ?rail=demo to the address.)' : on ? 'Zoom in to see local buses' : 'Turn on Buses to see live buses here'; renderBusNote(); } return; }
