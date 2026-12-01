@@ -3634,5 +3634,65 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "belgrade",
+"name": "Belgrade",
+"box": [
+44.471,
+20.127,
+45.024,
+20.736
+],
+"url": "cities/rs-belgrade.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "novi-sad",
+"name": "Novi Sad",
+"box": [
+45.13,
+19.509,
+45.442,
+20.057
+],
+"url": "cities/rs-novi-sad.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "nis",
+"name": "Niš",
+"box": [
+43.273,
+21.761,
+43.37,
+22.035
+],
+"url": "cities/rs-nis.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "kragujevac",
+"name": "Kragujevac",
+"box": [
+43.868,
+20.626,
+44.184,
+21.105
+],
+"url": "cities/rs-kragujevac.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]
