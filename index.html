@@ -1847,7 +1847,12 @@ function frame(ts, sync){
       const togo = (m.carry ? m.carry.path.len - m.carry.s : 0) + sT - m.s;
       off = Math.abs(togo) > CATCH_M || !!m.off && Math.hypot(m.off[0]*111320, m.off[1]*70000) > 15; // (catching up, held back, or gliding across onto its track: not where it really is)
       if(togo > 2500 || togo < -2500) { m.s = sT; m.carry = null; t.fx = wall + 2500; }
-      else if(togo >= 0){ m.hold = 0; /* (never backwards, on a platform's track too: it's handed over the way the train goes) */ let st = Math.sign(togo)*Math.min(Math.abs(togo)*k*1.5, 55*dt) + (togo > 0 ? Math.min(togo, 2*dt) : 0); // (eased; at most 55 m/s)
+      else if(togo >= 0){ m.hold = 0; /* (never backwards, on a platform's track too: it's handed over the way the train goes) */
+        // catching up runs at up to 55 m/s, but not into or out of a station: there it is held to what a train can brake to or
+        // reach (~0.8 m/s² main line, 1.1 the Tube) from the stretch's end (released from behind another train at London Bridge,
+        // a train raced the last 800 m into the platform at 200 km/h)
+        const eM = !m.carry && !P.plat && P.len > 300 ? Math.min(m.s, P.len - m.s) : Infinity, vmax = Math.min(55, Math.max(8, Math.sqrt(2*(t.rail ? 0.8 : 1.1)*eM) + 4));
+        let st = Math.sign(togo)*Math.min(Math.abs(togo)*k*1.5, vmax*dt) + (togo > 0 ? Math.min(togo, 2*dt) : 0); // (eased; at most 55 m/s)
         if(m.carry){ m.carry.s += st; if(m.carry.s >= m.carry.path.len){ st = m.carry.s - m.carry.path.len; m.carry = null; } else st = 0; } m.s = Math.max(0, Math.min(P.len, m.s + st)); }
       else { m.hold ||= wall; if(wall - m.hold > 45000){ m.s = sT; m.carry = null; m.hold = 0; } } // behind: it waits
       PP = m.carry ? m.carry.path : P; on = sAt(PP, m.carry ? m.carry.s : m.s); t.d = on.p.slice();
