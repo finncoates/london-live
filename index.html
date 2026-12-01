@@ -1879,11 +1879,22 @@ function frame(ts, sync){
     const r = [c.x+ux+vx, c.y+uy+vy, c.x+ux-vx, c.y+uy-vy, c.x-ux-vx, c.y-uy-vy, c.x-ux+vx, c.y-uy+vy];
     // bent along the track: the stretch of the path the train covers (life-size length when zoomed in)
     let body = null;
-    if(PP && on.i && hl*mpp < PP.len*0.9 && c.x > -60 && c.y > -60 && c.x < s.x + 60 && c.y < s.y + 60){ const P = PP.pts, C = PP.cum, s0 = C[on.i-1] + (C[on.i]-C[on.i-1])*on.k, half = hl*mpp;
+    // the track it has just run along (its centre's trail, ~500 m): a long train's back half follows it, so a train longer
+    // than the stretch it's on (leaving London Bridge's platforms, over Waterloo's throat) bends with the track instead of
+    // being drawn as a straight bar across the others
+    if(t.d){ const tr = t.trail ||= [], lp = tr[tr.length-1], dd = lp ? dist(lp, t.d) : Infinity;
+      if(dd > 4){ if(lp && dd > 150) tr.length = 0; tr.push(t.d.slice()); if(tr.length > 160) tr.splice(0, tr.length - 120); } }
+    const trailBack = half => { const tr = t.trail; if(!tr || tr.length < 2) return null; const out = []; let rem = half, cur = t.d;
+      for(let j = tr.length - 1; j >= 0 && rem > 0; j--){ const q = tr[j], d = dist(cur, q); if(d < 0.5) continue; if(d >= rem){ const f = rem/d; out.push([cur[0] + (q[0]-cur[0])*f, cur[1] + (q[1]-cur[1])*f]); rem = 0; break; } out.push(q); rem -= d; cur = q; }
+      return rem < half*0.15 ? out.reverse() : null; };
+    if(PP && on.i && c.x > -60 && c.y > -60 && c.x < s.x + 60 && c.y < s.y + 60){ const P = PP.pts, C = PP.cum, s0 = C[on.i-1] + (C[on.i]-C[on.i-1])*on.k, half = hl*mpp;
       const a0 = Math.max(0, s0 - half), a1 = Math.min(PP.len, s0 + half);
       let j0 = on.i; while(j0 > 1 && C[j0-1] > a0) j0--; let j1 = on.i; while(j1 < C.length-1 && C[j1] < a1) j1++; // just the points around the train
       const at = (d0, j) => { const f = (d0 - C[j-1])/((C[j]-C[j-1]) || 1); return [P[j-1][0] + (P[j][0]-P[j-1][0])*f, P[j-1][1] + (P[j][1]-P[j-1][1])*f]; };
-      const pts = [at(a0, j0)]; for(let j = j0; j < j1; j++) if(C[j] > a0 && C[j] < a1) pts.push(P[j]); pts.push(at(a1, j1));
+      const front = []; for(let j = on.i; j < j1; j++) if(C[j] > s0 && C[j] < a1) front.push(P[j]); front.push(at(a1, j1));
+      let back = s0 - half < -2 || !(PP.len > half*2) ? trailBack(half) : null; // (its back beyond this stretch's start: where it came from)
+      if(!back){ back = [at(a0, j0)]; for(let j = j0; j < on.i; j++) if(C[j] > a0 && C[j] < s0) back.push(P[j]); }
+      const pts = [...back, at(s0, on.i), ...front];
       if(pts.length > 2){ const ox = lane ? lane.x : 0, oy = lane ? lane.y : 0; body = pts.map(q => { const w = scr(q); return [w.x + ox, w.y + oy]; }); } }
     if(TK){ const B = bodyAlong(TK.t.pts, TK.i, TK.p, hl*mpp); if(B && B.length > 2){ const w0 = scr(TK.p), sh = c.x - w0.x, sv = c.y - w0.y; body = B.map(q => { const w = scr(q); return [w.x + sh, w.y + sv]; }); } else body = null; }
     const item = [t, c.x, c.y, c.x, c.y, r, cs, sn, hl, hw, body]; drawn.push(item);
