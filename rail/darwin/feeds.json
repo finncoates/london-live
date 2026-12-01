@@ -157,6 +157,50 @@
    "trips": "auto"
   },
   {
+   "id": "brussels",
+   "type": "stib",
+   "name": "STIB (Brussels)",
+   "box": [
+    50.76,
+    4.24,
+    50.92,
+    4.5
+   ],
+   "tt": "be-stib",
+   "ttModes": "BUS|TRAM|SUBWAY",
+   "every": 20,
+   "cc": "be",
+   "metro": [
+    "1",
+    "2",
+    "5",
+    "6"
+   ],
+   "trams": [
+    "3",
+    "4",
+    "7",
+    "8",
+    "9",
+    "10",
+    "18",
+    "19",
+    "25",
+    "35",
+    "39",
+    "44",
+    "51",
+    "55",
+    "62",
+    "81",
+    "82",
+    "92",
+    "93",
+    "97"
+   ],
+   "about": "no positions or ids in STIB's feed: placed along each line's stops and matched poll to poll (rt.mjs StibFeed); open, no key"
+  },
+  {
    "id": "tokyo-odpt",
    "name": "ODPT (Tokyo trains)",
    "box": [

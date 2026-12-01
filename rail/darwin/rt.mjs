@@ -128,3 +128,46 @@ export class Feed {
       if(Date.now() - (this.wanted || 0) > 1800000 && this.trips.size && !this.routesLoading){ this.trips = new Map(); this.tripsOut = true; }
       if(idle && this.at && Date.now() - this.at < 600000) return; this.poll(); }, (this.cfg.every || 30)*1000); }, d); this.loadRoutes().catch(() => {}); setInterval(() => this.loadRoutes(), 24*3600000); }
 }
+
+// Brussels (STIB): its feed gives no positions and no vehicle ids, only each vehicle's line, the stop it last passed,
+// the metres since and its direction (a stop further on). Each is put that far along the line's own stop sequence
+// (stopsByLine, StopDetails: fetched daily), and given the id of the vehicle it most likely was at the last poll (same
+// line and way, a little further on), so it glides along instead of being redrawn as a new one every 20 s.
+const STIB = 'https://api-management-discovery-production.azure-api.net/api/datasets/stibmivb/';
+const stibN = i => String(i || '').replace(/[A-Z]+$/, '').replace(/^0+/, '');
+const stibJ = x => typeof x === 'string' ? JSON.parse(x) : x;
+const metres = (a, b) => { const k = Math.cos((a[0] + b[0])/2*Math.PI/180); return Math.hypot((b[0]-a[0])*111320, (b[1]-a[1])*111320*k); };
+export class StibFeed extends Feed {
+  async _all(u){ const r = await fetch(STIB + u, {headers:UA, signal:AbortSignal.timeout(60000)}); if(!r.ok) throw new Error('HTTP ' + r.status); // (all of it in one answer: paging is ignored)
+    const j = await r.json(); if((j.results || []).length < (j.totalCount || 0)) console.warn(this.cfg.id, u, 'only', j.results.length, 'of', j.totalCount); return j.results || []; }
+  async loadRoutes(){ this.routesLoading = 'now'; return this._loadRoutes(); } // (no timetable zip: two small lists)
+  async _loadRoutes(){
+    try{ const [sd, sbl] = [await this._all('static/StopDetails'), await this._all('static/stopsByLine')];
+      const at = new Map(); for(const s of sd){ const g = stibJ(s.gpscoordinates); if(g?.latitude) at.set(stibN(s.id), [+g.latitude, +g.longitude]); }
+      const seqs = new Map(); for(const r of sbl){ const P = stibJ(r.points).sort((a, b) => a.order - b.order).map(p => stibN(p.id)).filter(i => at.has(i)); if(P.length < 2) continue;
+        const cum = [0]; for(let i = 1; i < P.length; i++) cum.push(cum[i-1] + metres(at.get(P[i-1]), at.get(P[i]))); (seqs.get(r.lineid) || seqs.set(r.lineid, []).get(r.lineid)).push({P, cum, ix:new Map(P.map((p, i) => [p, i]))}); }
+      this.stops = at; this.seqs = seqs; this.routes = new Map([...seqs.keys()].map(l => [l, {}])); this.routesAt = Date.now(); this.routesErr = null; console.log(this.cfg.id, 'stops:', at.size, 'lines:', seqs.size); }
+    catch(e){ console.warn(this.cfg.id, 'routes', e.message); this.routesErr = e.message; } finally{ this.routesLoading = false; } }
+  kind(l){ const n = String(l).replace(/^T/, ''); return (this.cfg.metro || []).includes(n) ? 'metro' : (this.cfg.trams || []).includes(n) ? 'tram' : 'bus'; }
+  async poll(){ if(this.polling || !this.seqs) return; this.polling = true;
+    try{ const rows = await this._all('rt/VehiclePositions'), now = Date.now(), out = [], prev = new Map();
+      for(const v of this.vehicles) (prev.get(v.grp) || prev.set(v.grp, []).get(v.grp)).push(v);
+      const groups = new Map();
+      for(const r of rows) for(const x of stibJ(r.vehiclepositions) || []){ const line = String(r.lineid), p = stibN(x.pointId), d = stibN(x.directionId), S = this.seqs.get(line) || [];
+        let si = S.findIndex(q => q.ix.has(p) && q.ix.has(d) && q.ix.get(d) >= q.ix.get(p)); if(si < 0) si = S.findIndex(q => q.ix.has(p) && q.ix.get(p) < q.P.length - 1); if(si < 0) si = S.findIndex(q => q.ix.has(p));
+        let pos = this.stops.get(p), s = 0, brg = null; if(!pos) continue;
+        if(si >= 0){ const q = S[si], i = q.ix.get(p), nx = q.P[i + 1]; s = q.cum[i];
+          if(nx){ const b = this.stops.get(nx), L = q.cum[i + 1] - q.cum[i], f = L > 0 ? Math.min(1, (+x.distanceFromPoint || 0)/L) : 0; s += f*L;
+            pos = [pos[0] + (b[0]-pos[0])*f, pos[1] + (b[1]-pos[1])*f]; brg = Math.round((Math.atan2((b[1]-this.stops.get(p)[1])*Math.cos(pos[0]*Math.PI/180), b[0]-this.stops.get(p)[0])*180/Math.PI + 360) % 360); } }
+        const grp = line + '|' + si; (groups.get(grp) || groups.set(grp, []).get(grp)).push({grp, s, lat:+pos[0].toFixed(5), lon:+pos[1].toFixed(5), bearing:brg, line, kind:this.kind(line), col:null, op:'STIB', trip:null, route:line, at:now, occ:null}); }
+      // who was who: in each line and way, the pairs (last poll, now) closest to "a little further on", taken in turn
+      for(const [grp, vs] of groups){ const was = prev.get(grp) || [], pairs = [];
+        const off = grp.endsWith('|-1'); // (its way unknown: the nearest within 600 m instead)
+        for(const a of was) for(const b of vs){ if(off){ const m = metres([a.lat, a.lon], [b.lat, b.lon]); if(m < 600) pairs.push([m, a, b]); continue; }
+          const g = b.s - a.s, m = metres([a.lat, a.lon], [b.lat, b.lon]); if(g >= -40 && g <= 1500 && m <= 1500) pairs.push([g < 0 ? 400 - g : Math.abs(g - 150), a, b]); }
+        pairs.sort((x, y) => x[0] - y[0]); const used = new Set();
+        for(const [, a, b] of pairs){ if(used.has(a) || b.id) continue; used.add(a); b.id = a.id; b.at = a.lat === b.lat && a.lon === b.lon ? a.at : now; }
+        for(const b of vs){ if(!b.id) b.id = 'stib' + (this.nid = (this.nid || 0) + 1); out.push(b); } }
+      this.vehicles = out; this.at = now; this.error = null; this.polls++; }
+    catch(e){ this.error = e.message; console.warn(this.cfg.id, e.message); } finally{ this.polling = false; } }
+}
