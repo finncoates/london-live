@@ -1884,15 +1884,21 @@ function frame(ts, sync){
     // being drawn as a straight bar across the others
     if(t.d){ const tr = t.trail ||= [], lp = tr[tr.length-1], dd = lp ? dist(lp, t.d) : Infinity;
       if(dd > 4){ if(lp && dd > 150) tr.length = 0; tr.push(t.d.slice()); if(tr.length > 160) tr.splice(0, tr.length - 120); } }
-    const trailBack = half => { const tr = t.trail; if(!tr || tr.length < 2) return null; const out = []; let rem = half, cur = t.d;
+    const trailBack = (half, fr) => { const tr = t.trail; if(!tr || tr.length < 2) return null; const out = []; let rem = half, cur = t.d;
       for(let j = tr.length - 1; j >= 0 && rem > 0; j--){ const q = tr[j], d = dist(cur, q); if(d < 0.5) continue; if(d >= rem){ const f = rem/d; out.push([cur[0] + (q[0]-cur[0])*f, cur[1] + (q[1]-cur[1])*f]); rem = 0; break; } out.push(q); rem -= d; cur = q; }
-      return rem < half*0.15 ? out.reverse() : null; };
+      if(rem >= half*0.15) return null;
+      // not when it turns back on itself, or leads off the same way as the front (a train that has reversed at a terminus:
+      // where it came in from is now ahead of it; Waterloo's platforms drew a V)
+      const pts = [t.d, ...out], cs = (a, b, c) => { const k = Math.cos(b[0]*rad), x1 = (b[1]-a[1])*k, y1 = b[0]-a[0], x2 = (c[1]-b[1])*k, y2 = c[0]-b[0], L = Math.hypot(x1, y1)*Math.hypot(x2, y2); return L ? (x1*x2 + y1*y2)/L : 1; };
+      for(let i = 2; i < pts.length; i++) if(cs(pts[i-2], pts[i-1], pts[i]) < -0.2) return null;
+      if(fr && cs(fr, t.d, pts[1]) < 0.2) return null;
+      return out.reverse(); };
     if(PP && on.i && c.x > -60 && c.y > -60 && c.x < s.x + 60 && c.y < s.y + 60){ const P = PP.pts, C = PP.cum, s0 = C[on.i-1] + (C[on.i]-C[on.i-1])*on.k, half = hl*mpp;
       const a0 = Math.max(0, s0 - half), a1 = Math.min(PP.len, s0 + half);
       let j0 = on.i; while(j0 > 1 && C[j0-1] > a0) j0--; let j1 = on.i; while(j1 < C.length-1 && C[j1] < a1) j1++; // just the points around the train
       const at = (d0, j) => { const f = (d0 - C[j-1])/((C[j]-C[j-1]) || 1); return [P[j-1][0] + (P[j][0]-P[j-1][0])*f, P[j-1][1] + (P[j][1]-P[j-1][1])*f]; };
       const front = []; for(let j = on.i; j < j1; j++) if(C[j] > s0 && C[j] < a1) front.push(P[j]); front.push(at(a1, j1));
-      let back = s0 - half < -2 || !(PP.len > half*2) ? trailBack(half) : null; // (its back beyond this stretch's start: where it came from)
+      let back = s0 - half < -2 || !(PP.len > half*2) ? trailBack(half, front[0]) : null; // (its back beyond this stretch's start: where it came from)
       if(!back){ back = [at(a0, j0)]; for(let j = j0; j < on.i; j++) if(C[j] > a0 && C[j] < s0) back.push(P[j]); }
       const pts = [...back, at(s0, on.i), ...front];
       if(pts.length > 2){ const ox = lane ? lane.x : 0, oy = lane ? lane.y : 0; body = pts.map(q => { const w = scr(q); return [w.x + ox, w.y + oy]; }); } }
