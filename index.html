@@ -3079,21 +3079,25 @@ function gpsMerge(res, prefix){
     }
     { const n = (res.vehicles || []).filter(v => v.op === 'Edinburgh Trams').length; if(n){ LIVE_TRAMS.n = n; if(n >= (LIVE_TRAMS.sn || 0)*0.6) for(const [k, g] of [...GPS.list]) if(k.startsWith('sch:') && g.v.op === 'Edinburgh Trams') GPS.list.delete(k); } } // live trams covering most of them: drop the timetable ones at once
     for(const v of res.vehicles || []){ if(v.id == null || v.id === '' || !isFinite(v.lat) || !isFinite(v.lon)) continue; v.id = String(v.id); // (a feed's odd vehicle with no id or no position: skipped, not left to break every loop over the list)
+      const raw = [v.lat, v.lon]; // (the fix as reported, before it's put on its line or road: the same report snapped differently, once its road map has loaded, is not a new one)
       const sn = snapGps(v); if(sn){ v.lat = sn.lat; v.lon = sn.lon; v.segAng = sn.ang; if(sn.col) v.col = sn.col; }
+      if(!sn && vkind(v) === 'bus' && !v.coach){ const bs = busSnap([v.lat, v.lon], 45); if(bs){ v.lat = bs.x[0]; v.lon = bs.x[1]; } } // (on its road, not the pavement)
       let g = GPS.list.get(v.id);
       if(vkind(v) === 'bus' && !sn){ const ra = (v.coach ? coachRoadAng(v, g ? g.ang : null) : null) ?? busRoadAng(v, g ? g.ang : null); if(ra != null) v.segAng = ra; } // parallel to its road, moving or at rest
       if(g && vkind(v) === 'bus'){ const tr = g.trail || (g.trail = [[g.to[0], g.to[1]]]); const last = tr[tr.length - 1]; if(dist(last, [v.lat, v.lon]) > 15){ tr.push([v.lat, v.lon]); if(tr.length > 40) tr.shift(); } } // the road it has driven
       if(!g){ g = {from:[v.lat, v.lon], to:[v.lat, v.lon], t0:now}; GPS.list.set(v.id, g);
         // first seen, with where it was before (the server's feeds): it glides on from there at once, rather than standing still a minute till its next report
-        const pv = v.prev, iv0 = pv && v.t > 1e12 ? v.t - pv[2] : 0; if(iv0 > 4000 && iv0 < 150000 && dist([pv[0], pv[1]], g.to) < 3000){ g.from = [pv[0], pv[1]]; g.dur = Math.max(8000, Math.min(90000, iv0*1.05)); g.lin = true; g.chg = now; } }
+        const pv = v.prev, iv0 = pv && v.t > 1e12 ? v.t - pv[2] : 0; if(iv0 > 4000 && iv0 < 150000 && dist([pv[0], pv[1]], g.to) < 3000){ g.from = [pv[0], pv[1]]; g.dur = Math.max(8000, Math.min(90000, iv0*1.05)); g.lin = true; g.chg = now;
+          if(vkind(v) === 'bus' && !v.coach){ const ps = busSnap(g.from, 45); if(ps) g.from = ps.x; g.path = busRoute(g.from, g.to); } } }
+      else if(g.raw && g.raw[0] === raw[0] && g.raw[1] === raw[1]){ if(g.to[0] !== v.lat || g.to[1] !== v.lon){ const k = Math.min(1, (now - g.t0)/(g.dur || 15000)); if(k >= 1){ g.from = g.to = [v.lat, v.lon]; g.path = null; } else g.to = [v.lat, v.lon]; } }
       else if(g.to[0] !== v.lat || g.to[1] !== v.lon){ const f = gpsPos(g, now);
         // the glide to the new fix lasts as long as this vehicle's fixes come (Cardiff's and Bristol's buses: every 30-60 s), at a
         // steady speed: over a fixed 15 s, eased, a bus darted to each fix and then stood still till the next
         const iv = Math.max(v.t > 1e12 && g.v?.t > 1e12 && v.t > g.v.t ? v.t - g.v.t : g.chg ? now - g.chg : 0, g.chg && now - g.chg < 95000 ? now - g.chg : 0); g.chg = now; /* (and at least as long as its new positions take to reach us: Prague reports every 12 s but is fetched every 30 s, the Netherlands' every 90 s; a shorter glide then stood still) */ /* (its fixes' own times when the feed gives them: right from the first update) */ if(iv > 4000){ g.dur = Math.max(8000, Math.min(90000, iv*1.05)); g.lin = true; /* (up to 90 s: Ireland's buses report every 60-80 s) */ }
         g.from = f; g.to = [v.lat, v.lon]; g.t0 = now;
         { const jd = dist(f, g.to), vm = {bus:20, tram:16, metro:25, train:45, ferry:12}[vkind(v)] || 20; if(jd > CATCH_M && jd/((g.dur || 15000)/1000) > vm*1.2) g.cu = now + (g.dur || 15000); } // (faster than such a vehicle goes: catching up, see-through till there)
-        g.path = sn && vkind(v) !== 'bus' ? lineGlide(sn.l.pts, f, g.to) : null; } // (a tram, metro or train glides along its line, round the curves, not across them)
-      g.v = v; g.seen = now; }
+        g.path = sn && vkind(v) !== 'bus' ? lineGlide(sn.l.pts, f, g.to) : vkind(v) === 'bus' && !v.coach ? busRoute(f, g.to) : null; } // (a bus round the streets' corners) // (a tram, metro or train glides along its line, round the curves, not across them)
+      g.v = v; g.seen = now; g.raw = raw; }
     for(const [k, g] of GPS.list) if(now - g.seen > 90000 && (!prefix || k.startsWith(prefix))) GPS.list.delete(k);
 }
 // glide from the last position to the new one over the update interval
@@ -3339,6 +3343,45 @@ function coachRoadAng(v, prev){
   const ref = v.brg != null ? (v.brg - 90)*rad : prev; if(ref != null && Math.cos(best - ref) < 0) best += Math.PI;
   return best;
 }
+// ---- buses on their roads: the bus route map (cities/busnet) as a road network. A bus's GPS fix is put on the nearest bus
+// road (within 30 m: GPS drifts onto pavements and into buildings), and its glide to the next fix follows the roads, by the
+// shortest way, round the corners (a straight glide between fixes 30 s apart cut across blocks: Belfast, 1 Dec 2026)
+const BUSG = {nodes:new Map(), grid:new Map(), segs:new Map(), tiles:new Set()};
+function busgTile(t){
+  if(BUSG.tiles.has(t)) return true; if(!BUSNET.tiles.has(t)){ BUSNET.tiles.set(t, null); fetch('cities/busnet/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { BUSNET.tiles.set(t, j); }).catch(() => BUSNET.tiles.set(t, [])); return false; }
+  const polys = BUSNET.tiles.get(t); if(!polys) return false;
+  if(BUSG.tiles.size > 60){ BUSG.nodes.clear(); BUSG.grid.clear(); BUSG.segs.clear(); BUSG.tiles.clear(); } BUSG.tiles.add(t);
+  const link = (a, b) => { if(a === b || a.e.some(x => x[0] === b)) return; const d = dist(a.p, b.p); a.e.push([b, d]); b.e.push([a, d]); };
+  const node = q => { const k = Math.round(q[0]*1e5) + ',' + Math.round(q[1]*1e5); let n = BUSG.nodes.get(k); if(n) return n;
+    n = {p:[q[0], q[1]], e:[]}; BUSG.nodes.set(k, n); const ci = Math.floor(q[0]*4000), cj = Math.floor(q[1]*2500);
+    for(let di = -1; di <= 1; di++) for(let dj = -1; dj <= 1; dj++) for(const m of BUSG.grid.get((ci+di) + ',' + (cj+dj)) || []) if(dist(m.p, n.p) < 8) link(n, m); // (two routes' copies of one road, and junctions: joined)
+    const gk = ci + ',' + cj; (BUSG.grid.get(gk) || BUSG.grid.set(gk, []).get(gk)).push(n); return n; };
+  for(const poly of polys) for(let i = 1; i < poly.length; i++){ const a = node(poly[i-1]), b = node(poly[i]); link(a, b);
+    const n = Math.max(1, Math.ceil(dist(a.p, b.p)/60)); for(let s = 0; s <= n; s++){ const la = a.p[0] + (b.p[0]-a.p[0])*s/n, lo = a.p[1] + (b.p[1]-a.p[1])*s/n, k = Math.floor(la*2000) + ',' + Math.floor(lo*1200);
+      const L = BUSG.segs.get(k) || BUSG.segs.set(k, []).get(k); if(L.at(-1)?.[0] !== a || L.at(-1)?.[1] !== b) L.push([a, b]); } }
+  return true; }
+// the nearest point of a bus road to p (within lim metres), with the road's two ends
+function busSnap(p, lim){
+  if(!busgTile(Math.floor(p[0]*10) + '_' + Math.floor(p[1]*10))) return null;
+  const ci = Math.floor(p[0]*2000), cj = Math.floor(p[1]*1200), kx = Math.cos(p[0]*rad)*111320; let best = null;
+  for(let di = -1; di <= 1; di++) for(let dj = -1; dj <= 1; dj++) for(const [a, b] of BUSG.segs.get((ci+di) + ',' + (cj+dj)) || []){
+    const ax = (a.p[1]-p[1])*kx, ay = (a.p[0]-p[0])*111320, dx = (b.p[1]-a.p[1])*kx, dy = (b.p[0]-a.p[0])*111320, L2 = dx*dx + dy*dy || 1e-9, u = Math.max(0, Math.min(1, -(ax*dx + ay*dy)/L2)), d = Math.hypot(ax + dx*u, ay + dy*u);
+    if(d < lim && (!best || d < best.d)) best = {d, a, b, x:[a.p[0] + (b.p[0]-a.p[0])*u, a.p[1] + (b.p[1]-a.p[1])*u]}; }
+  return best; }
+// the way along the bus roads from a to b (both near them): shortest path; null when there's none within a sensible detour
+function busRoute(a, b){
+  const D = dist(a, b); if(D < 8 || D > 3000) return null; const A = busSnap(a, 40), B = busSnap(b, 40); if(!A || !B) return null;
+  const mk = pts => { pts.cum = [0]; for(let i = 1; i < pts.length; i++) pts.cum.push(pts.cum[i-1] + dist(pts[i-1], pts[i])); return pts; };
+  if((A.a === B.a && A.b === B.b) || (A.a === B.b && A.b === B.a)) return mk([a, A.x, B.x, b]);
+  const lim = 2.2*D + 250, dd = new Map(), prev = new Map(), H = [];
+  const push = (n, d, p) => { if(d >= (dd.get(n) ?? Infinity) || d > lim) return; dd.set(n, d); prev.set(n, p); H.push([d, n]); let i = H.length - 1; while(i > 0){ const j = (i - 1) >> 1; if(H[j][0] <= H[i][0]) break; [H[i], H[j]] = [H[j], H[i]]; i = j; } };
+  const pop = () => { const top = H[0], last = H.pop(); if(H.length){ H[0] = last; let i = 0; for(;;){ const l = 2*i + 1, r = l + 1; let m = i; if(l < H.length && H[l][0] < H[m][0]) m = l; if(r < H.length && H[r][0] < H[m][0]) m = r; if(m === i) break; [H[i], H[m]] = [H[m], H[i]]; i = m; } } return top; };
+  push(A.a, dist(A.x, A.a.p), null); push(A.b, dist(A.x, A.b.p), null);
+  const endD = n => n === B.a ? dist(B.a.p, B.x) : n === B.b ? dist(B.b.p, B.x) : Infinity; let bestEnd = null, bestD = Infinity, steps = 0;
+  while(H.length && steps++ < 6000){ const [d, n] = pop(); if(d > (dd.get(n) ?? Infinity)) continue; if(d >= bestD) break;
+    const e = d + endD(n); if(e < bestD){ bestD = e; bestEnd = n; } for(const [m, w] of n.e) push(m, d + w, n); }
+  if(!bestEnd || bestD > lim) return null; const ns = []; for(let n = bestEnd; n; n = prev.get(n)) ns.push(n.p); ns.reverse();
+  return mk([a, A.x, ...ns, B.x, b]); }
 function busRoadAng(v, prev){
   const t = Math.floor(v.lat*10) + '_' + Math.floor(v.lon*10), polys = BUSNET.tiles.get(t); if(!polys || !polys.length) return null;
   let G = BUSNET.grid.get(t);
