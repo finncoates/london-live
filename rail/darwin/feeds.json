@@ -117,6 +117,46 @@
    "gtfs": "https://www.transportforireland.ie/transitData/Data/GTFS_Realtime.zip"
   },
   {
+   "id": "prague",
+   "name": "PID (Prague)",
+   "box": [
+    49.4,
+    13.3,
+    50.75,
+    15.6
+   ],
+   "tt": "cz-PID",
+   "ttModes": "BUS|TRAM|SUBWAY|FERRY",
+   "every": 30,
+   "cc": "cz",
+   "url": "https://api.golemio.cz/v2/vehiclepositions/gtfsrt/vehicle_positions.pb",
+   "headers": {
+    "X-Access-Token": "$GOLEMIO_KEY"
+   },
+   "gtfs": "https://data.pid.cz/PID_GTFS.zip",
+   "trips": "auto"
+  },
+  {
+   "id": "budapest",
+   "name": "BKK (Budapest)",
+   "box": [
+    47.3,
+    18.8,
+    47.7,
+    19.4
+   ],
+   "tt": "hu-bkk",
+   "ttModes": "BUS|TRAM|SUBWAY|FERRY",
+   "every": 30,
+   "cc": "hu",
+   "needs": [
+    "BKK_KEY"
+   ],
+   "url": "https://go.bkk.hu/api/query/v1/ws/gtfs-rt/full/VehiclePositions.pb?key=$BKK_KEY",
+   "gtfs": "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip",
+   "trips": "auto"
+  },
+  {
    "id": "tokyo-odpt",
    "name": "ODPT (Tokyo trains)",
    "box": [

@@ -80,7 +80,7 @@ let LOADQ = Promise.resolve();
 export class Feed {
   constructor(cfg, env){ this.cfg = cfg; this.env = env; this.vehicles = []; this.routes = new Map(); this.trips = new Map(); this.at = 0; this.error = null; this.polls = 0; }
   sub(x){ return String(x).replace(/\$([A-Z_]+)/g, (_, n) => encodeURIComponent(this.env[n] || '')); }
-  headers(){ const h = {}; for(const [k, v] of Object.entries(this.cfg.headers || {})) h[k] = String(v).replace(/\$([A-Z_]+)/g, (_, n) => this.env[n] || ''); return h; }
+  headers(){ const h = {}; for(const [k, v] of Object.entries(this.cfg.headers || {})){ const x = String(v).replace(/\$([A-Z_]+)/g, (_, n) => this.env[n] || ''); if(x) h[k] = x; } return h; } // (a key not given: the header left out, for feeds open without one: Prague's)
   get enabled(){ return !this.cfg.needs || this.cfg.needs.every(n => this.env[n]); }
   async loadRoutes(){ if(!this.cfg.gtfs) return; // one feed at a time: a small server can't read many timetables at once
     this.routesLoading = 'queued'; const turn = LOADQ.then(() => { this.routesLoading = 'now'; return this._loadRoutes(); }); LOADQ = turn.catch(() => {}); return turn; }
