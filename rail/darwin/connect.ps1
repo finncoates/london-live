@@ -5,7 +5,7 @@
 
   1. installs (or updates) the London Live server on the machine over SSH
   2. makes a new secret token and gives it to both the server and the Cloudflare relay (it's never shown)
-  3. asks for your keys (Darwin, AISStream, NTA, ODPT) in hidden prompts: press Enter to skip any you don't have yet
+  3. asks for your keys (Darwin, AISStream, NTA, ODPT, Trafiklab, PRIM, Digitransit, Golemio, BKK, STIB, Swiss) in hidden prompts: press Enter to skip any you don't have yet
   4. points the relay at the machine (DARWIN_URL) and checks everything answers
 
   Run it again any time: -KeysOnly just asks for keys; -NoPrompt skips the key questions.
@@ -76,7 +76,13 @@ if(-not $NoPrompt){
       @('NTA_KEY', 'NTA key (Ireland live buses; developer.nationaltransport.ie)', $true),
       @('ODPT_KEY', 'ODPT key (Tokyo live trains; developer.odpt.org)', $true),
       @('TRAFIKLAB_RT_KEY', 'Trafiklab "GTFS Regional Realtime" key (Sweden live buses; trafiklab.se)', $true),
-      @('TRAFIKLAB_STATIC_KEY', 'Trafiklab "GTFS Regional Static data" key (same project)', $true))){
+      @('TRAFIKLAB_STATIC_KEY', 'Trafiklab "GTFS Regional Static data" key (same project)', $true),
+      @('PRIM_KEY', 'IDFM PRIM API token (Paris live; prim.iledefrance-mobilites.fr)', $true),
+      @('DIGITRANSIT_KEY', 'Digitransit subscription key (Finland live; portal-api.digitransit.fi)', $true),
+      @('GOLEMIO_KEY', 'Golemio API key (Prague live; api.golemio.cz)', $true),
+      @('BKK_KEY', 'BKK API key (Budapest live; opendata.bkk.hu)', $true),
+      @('STIB_KEY', 'STIB API key (Brussels live; data.stib-mivb.brussels)', $true),
+      @('OTD_SWISS_KEY', 'opentransportdata.swiss GTFS-RT key (Switzerland live)', $true))){
     $v = if($k[2]){ Read-Secret "  $($k[1])" } else { Read-Host "  $($k[1])" }
     if($v){ $lines += "$($k[0])=$v" } }
   if($lines.Count){ Invoke-Remote 'bash ~/london-live/rail/darwin/setenv.sh' ($lines -join "`n") }
