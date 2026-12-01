@@ -3093,13 +3093,14 @@ function gpsMerge(res, prefix){
     }
     { const n = (res.vehicles || []).filter(v => v.op === 'Edinburgh Trams').length; if(n){ LIVE_TRAMS.n = n; if(n >= (LIVE_TRAMS.sn || 0)*0.6) for(const [k, g] of [...GPS.list]) if(k.startsWith('sch:') && g.v.op === 'Edinburgh Trams') GPS.list.delete(k); } } // live trams covering most of them: drop the timetable ones at once
     for(const v of res.vehicles || []){ if(v.id == null || v.id === '' || !isFinite(v.lat) || !isFinite(v.lon)) continue; v.id = String(v.id); // (a feed's odd vehicle with no id or no position: skipped, not left to break every loop over the list)
+      if(!(v.t > 1e12)) v.t = now; // (a feed with no report times: when it reached us)
       const raw = [v.lat, v.lon]; // (the fix as reported, before it's put on its line or road: the same report snapped differently, once its road map has loaded, is not a new one)
       const sn = snapGps(v); if(sn){ v.lat = sn.lat; v.lon = sn.lon; v.segAng = sn.ang; if(sn.col) v.col = sn.col; }
       if(!sn && vkind(v) === 'bus' && !v.coach){ const bs = busSnap([v.lat, v.lon], 45); if(bs){ v.lat = bs.x[0]; v.lon = bs.x[1]; } } // (on its road, not the pavement)
       let g = GPS.list.get(v.id);
       if(vkind(v) === 'bus' && !sn){ const ra = (v.coach ? coachRoadAng(v, g ? g.ang : null) : null) ?? busRoadAng(v, g ? g.ang : null); if(ra != null) v.segAng = ra; } // parallel to its road, moving or at rest
       if(g && vkind(v) === 'bus'){ const tr = g.trail || (g.trail = [[g.to[0], g.to[1]]]); const last = tr[tr.length - 1]; if(dist(last, [v.lat, v.lon]) > 15){ tr.push([v.lat, v.lon]); if(tr.length > 40) tr.shift(); } } // the road it has driven
-      if(!g){ g = {from:[v.lat, v.lon], to:[v.lat, v.lon], t0:now}; GPS.list.set(v.id, g);
+      if(!g){ g = {from:[v.lat, v.lon], to:[v.lat, v.lon], t0:now, chg:now}; GPS.list.set(v.id, g); // (chg: its first glide timed from when it was first seen, not a quick 15 s dart)
         // first seen, with where it was before (the server's feeds): it glides on from there at once, rather than standing still a minute till its next report
         const pv = v.prev, iv0 = pv && v.t > 1e12 ? v.t - pv[2] : 0; if(iv0 > 4000 && iv0 < 150000 && dist([pv[0], pv[1]], g.to) < 3000){ g.from = [pv[0], pv[1]]; g.dur = Math.max(8000, Math.min(90000, iv0*1.05)); g.lin = true; g.chg = now;
           if(vkind(v) === 'bus' && !v.coach){ const ps = busSnap(g.from, 45); if(ps) g.from = ps.x; g.path = busRoute(g.from, g.to); } } }
