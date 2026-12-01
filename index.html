@@ -3754,13 +3754,14 @@ function ttSnap0(kind, name, p){
     // that name at all, the nearest tram/metro line within 80 m (Porto's 'B' trains on line 'Bx')
     let any = null; const ci = Math.floor(p[0]*1000), cj = Math.floor(p[1]*500), tm = /^(tram|metro)$/.test(kind);
     for(const d of cityData()) for(let di = -3; di <= 3; di++) for(let dj = -3; dj <= 3; dj++){ const g = d.grid.get(CELLK(ci+di, cj+dj)); if(!g) continue;
-      for(const code of g){ const l = d.lines[Math.floor(code/100000)], i = code % 100000; if(L.length ? l.name !== name : !tm) continue; if(!(l.kind === kind || (tm && /^(tram|metro)$/.test(l.kind)))) continue;
+      for(const code of g){ const l = d.lines[Math.floor(code/100000)], i = code % 100000; if(l.name !== name && !tm) continue; if(!(l.kind === kind || (tm && /^(tram|metro)$/.test(l.kind)))) continue;
         const a = l.pts[i-1], b = l.pts[i]; if(!a || typeof a[0] !== 'number') continue;
         if(Math.min(a[0], b[0]) - p[0] > 0.003 || p[0] - Math.max(a[0], b[0]) > 0.003 || Math.min(a[1], b[1]) - p[1] > 0.0045 || p[1] - Math.max(a[1], b[1]) > 0.0045) continue;
         const x = seg(p, a, b), dd = dist(x, p);
         if(l.name === name){ if(dd < 300 && (!best || dd < best.d)) best = {d:dd, p:x, a, b}; }
-        else if(tm && !L.length && dd < 80 && (!any || dd < any.d)) any = {d:dd, p:x, a, b}; } }
-    if(best) return best; if(any) return any;
+        else if(tm && dd < (L.length ? 40 : 80) && (!any || dd < any.d)) any = {d:dd, p:x, a, b}; } }
+    // a tram on another line's track (a diversion: Magdeburg's 9 over the 4's rails, 400 m from its own) stays on that track
+    if(any && (!best || (best.d > 60 && any.d < best.d))) return any; if(best) return best;
     // (lines in several pieces aren't in the grid: looked at whole, as before)
     for(const pts of L.multi || []) look(pts, 300); if(best) return best; }
   if(kind !== 'train' || !railC(p) || typeof NRNET === 'undefined') return null;
