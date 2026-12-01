@@ -109,16 +109,24 @@ export class Feed {
       const m = GTFSRT.FeedMessage.decode(new Uint8Array(await r.arrayBuffer())), now = Date.now(), out = [];
       for(const e of m.entity){ const v = e.vehicle; if(!v?.position) continue;
         const ts = +v.timestamp*1000 || now; if(now - ts > 600000) continue; // silent for 10 minutes: gone
-        const rid = v.trip?.routeId || this.trips.get(v.trip?.tripId), rt = this.routes.get(rid) || {}, p = v.position;
+        const rid = v.trip?.routeId || this.trips.get(v.trip?.tripId), p = v.position; let rt = this.routes.get(rid) || {};
+        if(!rt.name && rid && this.cfg.routeName){ const m = String(rid).match(new RegExp(this.cfg.routeName)); if(m) rt = {name:m[1], op:this.cfg.agencies?.[String(rid).split('_')[0]] || ''}; } // its timetable unreachable from the server (Ireland's refuses cloud machines): the route's number from its id
         out.push({id:String(v.vehicle?.id || e.id), lat:+p.latitude.toFixed(5), lon:+p.longitude.toFixed(5), bearing:p.bearing != null && isFinite(p.bearing) ? Math.round(p.bearing) : null,
           line:rt.name || v.vehicle?.label || '', kind:rt.kind || this.cfg.kind || 'bus', col:rt.col || null, op:rt.op || this.cfg.name, trip:v.trip?.tripId || null, route:rid || null, at:ts, occ:v.occupancyStatus != null && v.occupancyStatus !== 7 ? +v.occupancyStatus : v.occupancyPercentage != null && v.occupancyPercentage >= 0 ? 100 + Math.min(100, +v.occupancyPercentage) : null}); /* (occupancy: GTFS-RT's 0 empty … 6 not accepting passengers; 100+ a percentage) */ }
-      this.vehicles = out; this.at = now; this.error = null; this.polls++;
+      this._prev(out); this.vehicles = out; this.at = now; this.error = null; this.polls++;
       if(!this.cfg.box && out.length >= 3){ // no area given: where its vehicles have been (trimmed of the odd stray, ~2 km around)
         const la = out.map(v => v.lat).sort((a, b) => a - b), lo = out.map(v => v.lon).sort((a, b) => a - b), q = (v, f) => v[Math.min(v.length - 1, Math.floor(v.length*f))];
         const b = [q(la, 0.02) - 0.02, q(lo, 0.02) - 0.03, q(la, 0.98) + 0.02, q(lo, 0.98) + 0.03];
         this.box = this.box ? [Math.min(this.box[0], b[0]), Math.min(this.box[1], b[1]), Math.max(this.box[2], b[2]), Math.max(this.box[3], b[3])].map(x => +x.toFixed(3)) : b.map(x => +x.toFixed(3)); }
       if(this.cfg.trips === 'auto' && !this.trips.size && out.length && out.filter(v => !v.route && v.trip).length > out.length/2){ this.cfg.trips = true; this.loadRoutes(); } } // vehicles give only their trip: its route from the timetable
     catch(e){ this.error = e.message; console.warn(this.cfg.id, e.message); } finally{ this.polling = false; } }
+  // each vehicle's previous position (the last one that differed), sent with it: a map just opened starts it gliding from
+  // there at once, instead of every vehicle standing still until its next report (Dublin's: a minute)
+  _prev(out){ const was = this.lastPos || new Map(), now = new Map();
+    for(const v of out){ const w = was.get(v.id); let pv = w?.prev || null;
+      if(w && (w.lat !== v.lat || w.lon !== v.lon)) pv = [w.lat, w.lon, w.at];
+      if(pv && v.at - pv[2] > 3000 && v.at - pv[2] < 150000) v.prev = pv; now.set(v.id, {lat:v.lat, lon:v.lon, at:v.at, prev:pv}); }
+    this.lastPos = now; }
   list(bbox){ return bbox ? this.vehicles.filter(v => v.lat >= bbox[0] && v.lat <= bbox[2] && v.lon >= bbox[1] && v.lon <= bbox[3]) : this.vehicles; }
   run(){ const d = Math.random()*60000; // first polls spread over a minute (many feeds)
     // polled every 30 s only while someone is looking (asked for in the last 5 minutes); otherwise every 10 minutes, to
@@ -168,6 +176,6 @@ export class StibFeed extends Feed {
         pairs.sort((x, y) => x[0] - y[0]); const used = new Set();
         for(const [, a, b] of pairs){ if(used.has(a) || b.id) continue; used.add(a); b.id = a.id; b.at = a.lat === b.lat && a.lon === b.lon ? a.at : now; }
         for(const b of vs){ if(!b.id) b.id = 'stib' + (this.nid = (this.nid || 0) + 1); out.push(b); } }
-      this.vehicles = out; this.at = now; this.error = null; this.polls++; }
+      this._prev(out); this.vehicles = out; this.at = now; this.error = null; this.polls++; }
     catch(e){ this.error = e.message; console.warn(this.cfg.id, e.message); } finally{ this.polling = false; } }
 }

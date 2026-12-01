@@ -114,7 +114,15 @@
    "headers": {
     "x-api-key": "$NTA_KEY"
    },
-   "gtfs": "https://www.transportforireland.ie/transitData/Data/GTFS_Realtime.zip"
+   "gtfs": "https://www.transportforireland.ie/transitData/Data/GTFS_Realtime.zip",
+   "routeName": "^[0-9A-Za-z]+_(.+?)(?:_[a-z]{1,2})*$",
+   "agencies": {
+    "1": "Dublin Bus",
+    "2": "Bus Éireann",
+    "3": "Go-Ahead Ireland",
+    "03C": "Go-Ahead Ireland",
+    "WFRD": "Bus Éireann"
+   }
   },
   {
    "id": "prague",

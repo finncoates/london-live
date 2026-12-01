@@ -2554,7 +2554,7 @@ async function srvSetup(){
     for(const [id, f] of Object.entries(h.feeds || {})){ if(!f.box || f.error && !f.vehicles) continue;
       if(SRV.feeds[id]){ const x = SRV.feeds[id].entry; x[1] = f.box; x[4] = new RegExp(f.tt || '^$', 'i'); x[5] = new RegExp(f.ttModes || 'BUS'); continue; } // known: just keep its settings current
       SRV.feeds[id] = f; SRV.added = true; LIVE_ABROAD.push(f.entry = [f.name.replace(/ \(.*\)$/, ''), f.box, () => { const b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(); return `${RAIL.relay}/srv/rt?feed=${id}&bbox=${[sw.lat(), sw.lng(), ne.lat(), ne.lng()].map(x => x.toFixed(2)).join(',')}`; },
-        j => (j.vehicles || []).map(v => ({id:'la:' + id + ':' + v.id, line:v.line || '', op:v.op || f.name, dest:'', lat:v.lat, lon:v.lon, brg:v.bearing ? v.bearing : null, t:v.at || null, occ:v.occ ?? null, kind:v.kind, tram:v.kind === 'tram', metro:v.kind === 'metro', train:v.kind === 'train', col:v.kind === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : v.col ? inkA(v.col.toLowerCase()) : cityLineCol(v.kind, v.line)})), // buses in the city's one bus colour, as the timetable's; others their line's
+        j => (j.vehicles || []).map(v => ({id:'la:' + id + ':' + v.id, line:v.line || '', op:v.op || f.name, dest:'', lat:v.lat, lon:v.lon, brg:v.bearing ? v.bearing : null, t:v.at || null, prev:v.prev || null, occ:v.occ ?? null, kind:v.kind, tram:v.kind === 'tram', metro:v.kind === 'metro', train:v.kind === 'train', col:v.kind === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : v.col ? inkA(v.col.toLowerCase()) : cityLineCol(v.kind, v.line)})), // buses in the city's one bus colour, as the timetable's; others their line's
         new RegExp(f.tt || '^$', 'i'), new RegExp(f.ttModes || 'BUS'), f.cc || null]); } }
   catch(e){ console.warn('server', e); health('server', false); }
   try{ const bx = Object.values(SRV.feeds).map(f => f.box).filter(Boolean); if(bx.length) localStorage.setItem('srvBoxes', JSON.stringify(bx)); }catch(e){}
@@ -3045,11 +3045,13 @@ function gpsMerge(res, prefix){
       let g = GPS.list.get(v.id);
       if(vkind(v) === 'bus' && !sn){ const ra = (v.coach ? coachRoadAng(v, g ? g.ang : null) : null) ?? busRoadAng(v, g ? g.ang : null); if(ra != null) v.segAng = ra; } // parallel to its road, moving or at rest
       if(g && vkind(v) === 'bus'){ const tr = g.trail || (g.trail = [[g.to[0], g.to[1]]]); const last = tr[tr.length - 1]; if(dist(last, [v.lat, v.lon]) > 15){ tr.push([v.lat, v.lon]); if(tr.length > 40) tr.shift(); } } // the road it has driven
-      if(!g){ g = {from:[v.lat, v.lon], to:[v.lat, v.lon], t0:now}; GPS.list.set(v.id, g); }
+      if(!g){ g = {from:[v.lat, v.lon], to:[v.lat, v.lon], t0:now}; GPS.list.set(v.id, g);
+        // first seen, with where it was before (the server's feeds): it glides on from there at once, rather than standing still a minute till its next report
+        const pv = v.prev, iv0 = pv && v.t > 1e12 ? v.t - pv[2] : 0; if(iv0 > 4000 && iv0 < 150000 && dist([pv[0], pv[1]], g.to) < 3000){ g.from = [pv[0], pv[1]]; g.dur = Math.max(8000, Math.min(90000, iv0*1.05)); g.lin = true; g.chg = now; } }
       else if(g.to[0] !== v.lat || g.to[1] !== v.lon){ const f = gpsPos(g, now);
         // the glide to the new fix lasts as long as this vehicle's fixes come (Cardiff's and Bristol's buses: every 30-60 s), at a
         // steady speed: over a fixed 15 s, eased, a bus darted to each fix and then stood still till the next
-        const iv = v.t > 1e12 && g.v?.t > 1e12 && v.t > g.v.t ? v.t - g.v.t : g.chg ? now - g.chg : 0; g.chg = now; /* (its fixes' own times when the feed gives them: right from the first update) */ if(iv > 4000){ g.dur = Math.max(8000, Math.min(60000, iv*1.05)); g.lin = true; }
+        const iv = v.t > 1e12 && g.v?.t > 1e12 && v.t > g.v.t ? v.t - g.v.t : g.chg ? now - g.chg : 0; g.chg = now; /* (its fixes' own times when the feed gives them: right from the first update) */ if(iv > 4000){ g.dur = Math.max(8000, Math.min(90000, iv*1.05)); g.lin = true; /* (up to 90 s: Ireland's buses report every 60-80 s) */ }
         g.from = f; g.to = [v.lat, v.lon]; g.t0 = now;
         { const jd = dist(f, g.to), vm = {bus:20, tram:16, metro:25, train:45, ferry:12}[vkind(v)] || 20; if(jd > CATCH_M && jd/((g.dur || 15000)/1000) > vm*1.2) g.cu = now + (g.dur || 15000); } // (faster than such a vehicle goes: catching up, see-through till there)
         g.path = sn && vkind(v) !== 'bus' ? lineGlide(sn.l.pts, f, g.to) : null; } // (a tram, metro or train glides along its line, round the curves, not across them)
