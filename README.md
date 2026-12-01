@@ -15,7 +15,7 @@ no tracking.
 - **Great Britain:** National Rail trains (live from Darwin, the industry's real-time feed), live buses and coaches
   (National Express, Megabus, FlixBus, Scottish Citylink), trams and metros in Manchester, Birmingham, Sheffield,
   Newcastle, Edinburgh and Glasgow, and the ferries.
-- **Europe and beyond:** 200 cities and whole national rail networks in 41 countries (France, the Netherlands,
+- **Europe and beyond:** over 200 cities and whole national rail networks in 41 countries (France, the Netherlands,
   Belgium, Switzerland, Germany, Poland, Czechia, Portugal, Spain, Italy, Austria, the Nordic and Baltic countries,
   Ireland, Greece, Bulgaria, Romania, Serbia, Slovakia, the western Balkans, Moldova, Ukraine and more, plus Toronto and Japan). Lines are drawn along the real track, and vehicles are live where the
   operator publishes positions, otherwise placed from the timetable with live delays where those are shared.
