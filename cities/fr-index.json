@@ -3829,5 +3829,50 @@
 "#7E8BA3",
 "#97A6BF"
 ]
+},
+{
+"id": "kyiv",
+"name": "Kyiv",
+"box": [
+50.317,
+30.283,
+50.572,
+30.73
+],
+"url": "cities/ua-kyiv.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "lviv",
+"name": "Lviv",
+"box": [
+49.76,
+23.836,
+49.975,
+24.19
+],
+"url": "cities/ua-lviv.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
+},
+{
+"id": "odesa",
+"name": "Odesa",
+"box": [
+46.321,
+30.586,
+46.625,
+30.85
+],
+"url": "cities/ua-odesa.json",
+"bus": [
+"#7E8BA3",
+"#97A6BF"
+]
 }
 ]

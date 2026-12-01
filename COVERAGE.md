@@ -93,6 +93,7 @@ Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM
 | **North Macedonia** | The railway from OpenStreetMap, 54 stations | Every JSP bus in Skopje | From the timetable | Transitous |
 | **Albania** | The railway and its 42 stations from OpenStreetMap (no open train timetable) | Every city bus in Tirana | From the timetable | Transitous |
 | **Montenegro** | ŽPCG's railway from OpenStreetMap, 55 stations (Bar to Belgrade) | None: Podgorica's buses publish no open timetable | From the timetable | Transitous |
+| **Ukraine** | Kyiv's, Lviv's and Odesa's trams on their track; Kyiv's metro lines from OpenStreetMap (no open timetable: no metro trains shown); the railway and its 4,457 stations from OpenStreetMap | Every trolleybus and bus in Kyiv, Lviv and Odesa | From the timetable | Transitous |
 
 France's departmental and regional intercity buses (Fluo Grand-Est, Auvergne-Rhône-Alpes's départements, BreizhGo, liO
 Occitanie…) and their school-and-public routes are on the bus map; every circular route keeps its loop.
@@ -101,7 +102,7 @@ BlaBlaCar coaches in their own colours; tapping a timetable vehicle shows where 
 **Gaps**: Zagreb's, Olomouc's, Plzeň's and Miskolc's trams have no line colours in the open data or OpenStreetMap (drawn in one tram colour).
 Kecskemét's city buses (login) and Dombóvár's (server unreachable) in Hungary. Finland's intercity buses (Fintraffic refuses automated downloads), Austria's regional timetables (not openly
 downloadable) are why those countries wait; Slovakia's Košice, Žilina and Banská Bystrica city networks publish no open timetable. Croatia's Pula and Osijek (trams) networks, Jadrolinija's ferries and its intercity buses publish only behind a
-login on the national access point (promet-info.hr), so they're missing. Subotica's buses (its open timetable ran out in 2023). Portugal's regional buses outside Lisbon, Porto, Braga, Coimbra, the Algarve and Madeira publish no open timetable
+login on the national access point (promet-info.hr), so they're missing. Subotica's buses (its open timetable ran out in 2023). Istanbul (only its buses are open, without route shapes), Kyiv's metro timetable. Portugal's regional buses outside Lisbon, Porto, Braga, Coimbra, the Algarve and Madeira publish no open timetable
 (Rede Expressos, Transdev, Rodonorte…), so only FlixBus is shown between cities there. Amsterdam's and Le Havre's tram colours now come from OpenStreetMap (some Amsterdam lines still have none);
 Paris has no open live positions (IDFM's need a free PRIM key); Lille and Strasbourg publish live data only as SIRI.
 
