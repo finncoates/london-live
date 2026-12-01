@@ -156,7 +156,7 @@ export class StibFeed extends Feed {
         const cum = [0]; for(let i = 1; i < P.length; i++) cum.push(cum[i-1] + metres(at.get(P[i-1]), at.get(P[i]))); (seqs.get(r.lineid) || seqs.set(r.lineid, []).get(r.lineid)).push({P, cum, ix:new Map(P.map((p, i) => [p, i]))}); }
       this.stops = at; this.seqs = seqs; this.routes = new Map([...seqs.keys()].map(l => [l, {}])); this.routesAt = Date.now(); this.routesErr = null; console.log(this.cfg.id, 'stops:', at.size, 'lines:', seqs.size); }
     catch(e){ console.warn(this.cfg.id, 'routes', e.message); this.routesErr = e.message; } finally{ this.routesLoading = false; } }
-  kind(l){ const n = String(l).replace(/^T/, ''); return (this.cfg.metro || []).includes(n) ? 'metro' : (this.cfg.trams || []).includes(n) ? 'tram' : 'bus'; }
+  kind(l){ if(/^T\d/.test(l)) return 'bus'; const n = String(l); return /* ('T81': the bus replacing tram 81 during works, out on the roads) */ (this.cfg.metro || []).includes(n) ? 'metro' : (this.cfg.trams || []).includes(n) ? 'tram' : 'bus'; }
   async poll(){ if(this.polling || !this.seqs) return; this.polling = true;
     try{ const rows = await this._all('rt/VehiclePositions'), now = Date.now(), out = [], prev = new Map();
       for(const v of this.vehicles) (prev.get(v.grp) || prev.set(v.grp, []).get(v.grp)).push(v);

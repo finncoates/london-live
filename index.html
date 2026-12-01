@@ -3051,7 +3051,7 @@ function gpsMerge(res, prefix){
       else if(g.to[0] !== v.lat || g.to[1] !== v.lon){ const f = gpsPos(g, now);
         // the glide to the new fix lasts as long as this vehicle's fixes come (Cardiff's and Bristol's buses: every 30-60 s), at a
         // steady speed: over a fixed 15 s, eased, a bus darted to each fix and then stood still till the next
-        const iv = v.t > 1e12 && g.v?.t > 1e12 && v.t > g.v.t ? v.t - g.v.t : g.chg ? now - g.chg : 0; g.chg = now; /* (its fixes' own times when the feed gives them: right from the first update) */ if(iv > 4000){ g.dur = Math.max(8000, Math.min(90000, iv*1.05)); g.lin = true; /* (up to 90 s: Ireland's buses report every 60-80 s) */ }
+        const iv = Math.max(v.t > 1e12 && g.v?.t > 1e12 && v.t > g.v.t ? v.t - g.v.t : g.chg ? now - g.chg : 0, g.seen && now - g.seen < 95000 ? now - g.seen : 0); g.chg = now; /* (and at least till the next fetch: Prague reports every 12 s but is fetched every 30 s, so a 12 s glide then stood 18 s) */ /* (its fixes' own times when the feed gives them: right from the first update) */ if(iv > 4000){ g.dur = Math.max(8000, Math.min(90000, iv*1.05)); g.lin = true; /* (up to 90 s: Ireland's buses report every 60-80 s) */ }
         g.from = f; g.to = [v.lat, v.lon]; g.t0 = now;
         { const jd = dist(f, g.to), vm = {bus:20, tram:16, metro:25, train:45, ferry:12}[vkind(v)] || 20; if(jd > CATCH_M && jd/((g.dur || 15000)/1000) > vm*1.2) g.cu = now + (g.dur || 15000); } // (faster than such a vehicle goes: catching up, see-through till there)
         g.path = sn && vkind(v) !== 'bus' ? lineGlide(sn.l.pts, f, g.to) : null; } // (a tram, metro or train glides along its line, round the curves, not across them)
