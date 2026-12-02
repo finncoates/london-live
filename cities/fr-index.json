@@ -10,7 +10,7 @@
 ],
 "url": "cities/be-gent.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -25,7 +25,7 @@
 ],
 "url": "cities/be-kust.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -40,7 +40,7 @@
 ],
 "url": "cities/be-charleroi.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -55,7 +55,7 @@
 ],
 "url": "cities/dk-odense.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -70,7 +70,7 @@
 ],
 "url": "cities/ee-ferries.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -85,7 +85,7 @@
 ],
 "url": "cities/lv-liepaja.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -100,7 +100,7 @@
 ],
 "url": "cities/fr-n-horaires-des-bacs-de-loire-en-lo-e81cf4.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -115,7 +115,7 @@
 ],
 "url": "cities/lv-daugavpils.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -130,7 +130,7 @@
 ],
 "url": "cities/lv-rezekne.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -145,7 +145,7 @@
 ],
 "url": "cities/lv-jelgava.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -160,7 +160,7 @@
 ],
 "url": "cities/lv-ventspils.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -175,7 +175,7 @@
 ],
 "url": "cities/lv-jekabpils.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -190,7 +190,7 @@
 ],
 "url": "cities/pt-porto-metro.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -205,7 +205,7 @@
 ],
 "url": "cities/lv-jurmala.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -220,7 +220,7 @@
 ],
 "url": "cities/fr-n-bacs-de-ecouflant-cantenay-epina-d2e646.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -235,7 +235,7 @@
 ],
 "url": "cities/fr-n-breizhgo-bateaux-72d947.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -250,7 +250,7 @@
 ],
 "url": "cities/fr-n-funiculaire-des-arcs-c063b1.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -265,7 +265,7 @@
 ],
 "url": "cities/fr-n-arrets-horaires-et-circuit-de-la-4ef77c.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -280,7 +280,7 @@
 ],
 "url": "cities/si-ljubljana.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -295,7 +295,7 @@
 ],
 "url": "cities/si-maribor.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -310,7 +310,7 @@
 ],
 "url": "cities/si-celje.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -325,7 +325,7 @@
 ],
 "url": "cities/si-kranj.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -340,7 +340,7 @@
 ],
 "url": "cities/si-koper.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -355,7 +355,7 @@
 ],
 "url": "cities/si-novomesto.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -370,7 +370,7 @@
 ],
 "url": "cities/si-velenje.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -385,7 +385,7 @@
 ],
 "url": "cities/si-ptuj.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -400,7 +400,7 @@
 ],
 "url": "cities/si-murskasobota.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -415,7 +415,7 @@
 ],
 "url": "cities/si-novagorica.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -430,7 +430,7 @@
 ],
 "url": "cities/si-postojna.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -445,7 +445,7 @@
 ],
 "url": "cities/si-sevnica.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -460,7 +460,7 @@
 ],
 "url": "cities/si-brezice.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -475,7 +475,7 @@
 ],
 "url": "cities/si-jesenice.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -490,7 +490,7 @@
 ],
 "url": "cities/fr-rennes.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -505,7 +505,7 @@
 ],
 "url": "cities/hr-split.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -520,7 +520,7 @@
 ],
 "url": "cities/hr-rijeka.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -535,7 +535,7 @@
 ],
 "url": "cities/hr-zadar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -550,7 +550,7 @@
 ],
 "url": "cities/hr-dubrovnik.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -565,7 +565,7 @@
 ],
 "url": "cities/hr-karlovac.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -580,7 +580,7 @@
 ],
 "url": "cities/hr-sisak.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -595,7 +595,7 @@
 ],
 "url": "cities/hr-slavonskibrod.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -610,7 +610,7 @@
 ],
 "url": "cities/hr-porec.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -625,7 +625,7 @@
 ],
 "url": "cities/hr-opatija.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -640,7 +640,7 @@
 ],
 "url": "cities/hr-crikvenica.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -655,7 +655,7 @@
 ],
 "url": "cities/hr-svetanedelja.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -670,7 +670,7 @@
 ],
 "url": "cities/hr-rab.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -685,7 +685,7 @@
 ],
 "url": "cities/hr-rab-ferries.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -700,7 +700,7 @@
 ],
 "url": "cities/nl-nl-utrecht.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -715,7 +715,7 @@
 ],
 "url": "cities/cy-nicosia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -730,7 +730,7 @@
 ],
 "url": "cities/cy-limassol.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -745,7 +745,7 @@
 ],
 "url": "cities/cy-larnaca.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -760,7 +760,7 @@
 ],
 "url": "cities/cy-paphos.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -775,7 +775,7 @@
 ],
 "url": "cities/cy-famagusta.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -790,7 +790,7 @@
 ],
 "url": "cities/is-reykjavik.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -805,7 +805,7 @@
 ],
 "url": "cities/lu-luxembourg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -820,7 +820,7 @@
 ],
 "url": "cities/hu-debrecen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -835,7 +835,7 @@
 ],
 "url": "cities/hu-miskolc.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -850,7 +850,7 @@
 ],
 "url": "cities/hu-szeged.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -865,7 +865,7 @@
 ],
 "url": "cities/hu-pecs.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -880,7 +880,7 @@
 ],
 "url": "cities/hu-szombathely.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -895,7 +895,7 @@
 ],
 "url": "cities/hu-budaors.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -910,7 +910,7 @@
 ],
 "url": "cities/hu-tatabanya.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -925,7 +925,7 @@
 ],
 "url": "cities/hu-veszprem.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -940,7 +940,7 @@
 ],
 "url": "cities/hu-paks.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -955,7 +955,7 @@
 ],
 "url": "cities/hu-kiskunhalas.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -970,7 +970,7 @@
 ],
 "url": "cities/hu-oroshaza.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -985,7 +985,7 @@
 ],
 "url": "cities/hu-varpalota.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1000,7 +1000,7 @@
 ],
 "url": "cities/hu-urom.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1015,7 +1015,7 @@
 ],
 "url": "cities/hu-balaton-ferries.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1030,7 +1030,7 @@
 ],
 "url": "cities/hu-dunakeszi-ferry.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1045,7 +1045,7 @@
 ],
 "url": "cities/hu-pasztor-ferry.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1060,7 +1060,7 @@
 ],
 "url": "cities/fr-n-horaires-theoriques-du-telepheri-3f9dea.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1075,7 +1075,7 @@
 ],
 "url": "cities/fr-n-start-horaires-du-reseau-de-lagg-f21157.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1090,7 +1090,7 @@
 ],
 "url": "cities/fr-n-horaires-theoriques-du-reseau-iz-e347fb.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1105,7 +1105,7 @@
 ],
 "url": "cities/fr-n-reseau-de-transport-urbain-de-la-0875dc.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1120,7 +1120,7 @@
 ],
 "url": "cities/fr-n-reseau-orizo-grand-avignon-e75221.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1135,7 +1135,7 @@
 ],
 "url": "cities/fr-n-telepherique-du-mont-faron-d9d77b.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1150,7 +1150,7 @@
 ],
 "url": "cities/fr-n-uba-horaires-navettes-maritimes-0129ab.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1165,7 +1165,7 @@
 ],
 "url": "cities/hu-kaposvar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1180,7 +1180,7 @@
 ],
 "url": "cities/hu-hodmezovasarhely.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1195,7 +1195,7 @@
 ],
 "url": "cities/fr-n-horaires-theoriques-et-temps-ree-92d6f3.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1210,7 +1210,7 @@
 ],
 "url": "cities/fr-n-fichiers-gtfs-eurometropole-de-m-f4768c.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1225,7 +1225,7 @@
 ],
 "url": "cities/ad-andorra.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1240,7 +1240,7 @@
 ],
 "url": "cities/fr-n-reseau-rtca-3642e2.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1255,7 +1255,7 @@
 ],
 "url": "cities/fr-n-angers-loire-metropole-reseau-ir-baea57.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1270,7 +1270,7 @@
 ],
 "url": "cities/fr-n-gtfs-diviamobilites-793bb1.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1285,7 +1285,7 @@
 ],
 "url": "cities/fr-n-bacs-de-seine-departement-seine-233704.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1300,7 +1300,7 @@
 ],
 "url": "cities/fr-n-donnees-statiques-et-temps-reel-52d2b9.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1315,7 +1315,7 @@
 ],
 "url": "cities/fr-n-gtfs-et-siri-du-reseau-ginko-bes-8fbfe4.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1330,7 +1330,7 @@
 ],
 "url": "cities/fr-n-caen-la-mer-reseau-twisto-gtfs-s-d2925c.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1345,7 +1345,7 @@
 ],
 "url": "cities/fr-n-telecabine-eau-dolle-express-all-117fed.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1360,7 +1360,7 @@
 ],
 "url": "cities/fr-n-arrets-horaires-et-parcours-theo-ff9006.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1375,7 +1375,7 @@
 ],
 "url": "cities/fr-paris.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1390,7 +1390,7 @@
 ],
 "url": "cities/fr-lyon.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1405,7 +1405,7 @@
 ],
 "url": "cities/fr-nice.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1420,7 +1420,7 @@
 ],
 "url": "cities/fr-nantes.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1435,7 +1435,7 @@
 ],
 "url": "cities/fr-marseille.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1450,7 +1450,7 @@
 ],
 "url": "cities/fr-strasbourg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1465,7 +1465,7 @@
 ],
 "url": "cities/fr-toulouse.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1480,7 +1480,7 @@
 ],
 "url": "cities/cz-prague.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1495,7 +1495,7 @@
 ],
 "url": "cities/lv-riga.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1510,7 +1510,7 @@
 ],
 "url": "cities/fr-corse.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1525,7 +1525,7 @@
 ],
 "url": "cities/dk-copenhagen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1540,7 +1540,7 @@
 ],
 "url": "cities/dk-aarhus.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1555,7 +1555,7 @@
 ],
 "url": "cities/fr-n-fil-bleu-syndicat-des-mobilites-d39dc6.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1570,7 +1570,7 @@
 ],
 "url": "cities/fr-n-fr-200052264-t0014-0000-1-19aa15.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1589,7 +1589,7 @@
 ],
 "url": "cities/fr-n-gtfs-du-reseau-des-transports-bu-10fa4a.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1604,7 +1604,7 @@
 ],
 "url": "cities/fr-n-gtfs-netex-et-gtfs-rt-reseau-tao-c78b88.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1619,7 +1619,7 @@
 ],
 "url": "cities/fr-n-horaires-theoriques-du-reseau-ta-cb5a48.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1634,7 +1634,7 @@
 ],
 "url": "cities/fr-n-horaires-theoriques-et-temps-ree-3362f0.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1649,7 +1649,7 @@
 ],
 "url": "cities/fr-n-offre-de-transport-du-reseau-gra-5b472c.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1664,7 +1664,7 @@
 ],
 "url": "cities/fr-n-simouv-horaires-theoriques-forma-f6e4f9.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1679,7 +1679,7 @@
 ],
 "url": "cities/fr-n-syndicat-mixte-des-transports-en-cd4f63.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1694,7 +1694,7 @@
 ],
 "url": "cities/nl-nl-amsterdam.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1709,7 +1709,7 @@
 ],
 "url": "cities/nl-nl-rotterdam.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1724,7 +1724,7 @@
 ],
 "url": "cities/nl-nl-denhaag.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1739,7 +1739,7 @@
 ],
 "url": "cities/be-antwerp.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1754,7 +1754,7 @@
 ],
 "url": "cities/ie-dublin.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1775,7 +1775,7 @@
 "cities/pt-lisbon-ferries.json"
 ],
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1794,7 +1794,7 @@
 "cities/hr-zagreb-extra.json"
 ],
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1814,7 +1814,7 @@
 "cities/hu-budapest-chairlift.json"
 ],
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1829,7 +1829,7 @@
 ],
 "url": "cities/be-brussels.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1844,7 +1844,7 @@
 ],
 "url": "cities/ch-lucerne.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1864,7 +1864,7 @@
 ],
 "url": "cities/ch-bern.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1884,7 +1884,7 @@
 ],
 "url": "cities/ch-geneva.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1904,7 +1904,7 @@
 ],
 "url": "cities/ch-zurich.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1924,7 +1924,7 @@
 ],
 "url": "cities/ch-lausanne.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1944,7 +1944,7 @@
 ],
 "url": "cities/ch-basel.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -1969,7 +1969,7 @@
 "cities/ch-boats.json"
 ],
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1984,7 +1984,7 @@
 ],
 "url": "cities/fr-n-lignes-arrets-et-horaires-theori-692ae8.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -1999,7 +1999,7 @@
 ],
 "url": "cities/fr-n-fr-200052264-t0017-0000-1-fab834.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2014,7 +2014,7 @@
 ],
 "url": "cities/fr-n-reseau-de-transport-en-commun-li-ff9f5d.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2029,7 +2029,7 @@
 ],
 "url": "cities/fr-lille.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2044,7 +2044,7 @@
 ],
 "url": "cities/fr-montpellier.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2059,7 +2059,7 @@
 ],
 "url": "cities/hr-sibenik.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2074,7 +2074,7 @@
 ],
 "url": "cities/hu-ajka.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2089,7 +2089,7 @@
 ],
 "url": "cities/hu-baja.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2104,7 +2104,7 @@
 ],
 "url": "cities/hu-balassagyarmat.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2119,7 +2119,7 @@
 ],
 "url": "cities/hu-balatonfured.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2134,7 +2134,7 @@
 ],
 "url": "cities/hu-balatonfuzfo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2149,7 +2149,7 @@
 ],
 "url": "cities/hu-balmazujvaros.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2164,7 +2164,7 @@
 ],
 "url": "cities/hu-bataszek.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2179,7 +2179,7 @@
 ],
 "url": "cities/hu-batonyterenye.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2194,7 +2194,7 @@
 ],
 "url": "cities/hu-bekescsaba.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2209,7 +2209,7 @@
 ],
 "url": "cities/hu-bonyhad.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2224,7 +2224,7 @@
 ],
 "url": "cities/hu-csongrad.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2239,7 +2239,7 @@
 ],
 "url": "cities/hu-csurgo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2254,7 +2254,7 @@
 ],
 "url": "cities/hu-dunaujvaros.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2269,7 +2269,7 @@
 ],
 "url": "cities/hu-eger.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2284,7 +2284,7 @@
 ],
 "url": "cities/hu-ercsi.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2299,7 +2299,7 @@
 ],
 "url": "cities/hu-erd.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2314,7 +2314,7 @@
 ],
 "url": "cities/hu-esztergom.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2329,7 +2329,7 @@
 ],
 "url": "cities/hu-fonyod.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2344,7 +2344,7 @@
 ],
 "url": "cities/hu-godollo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2359,7 +2359,7 @@
 ],
 "url": "cities/hu-gyongyos.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2374,7 +2374,7 @@
 ],
 "url": "cities/hu-gyor.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2389,7 +2389,7 @@
 ],
 "url": "cities/hu-gyula.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2404,7 +2404,7 @@
 ],
 "url": "cities/hu-hajduszoboszlo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2419,7 +2419,7 @@
 ],
 "url": "cities/hu-jaszbereny.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2434,7 +2434,7 @@
 ],
 "url": "cities/hu-karcag.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2449,7 +2449,7 @@
 ],
 "url": "cities/hu-kazincbarcika.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2464,7 +2464,7 @@
 ],
 "url": "cities/hu-keszthely.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2479,7 +2479,7 @@
 ],
 "url": "cities/hu-komarom.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2494,7 +2494,7 @@
 ],
 "url": "cities/hu-komlo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2509,7 +2509,7 @@
 ],
 "url": "cities/hu-kormend.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2524,7 +2524,7 @@
 ],
 "url": "cities/hu-lenti.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2539,7 +2539,7 @@
 ],
 "url": "cities/hu-mako.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2554,7 +2554,7 @@
 ],
 "url": "cities/hu-mezokovesd.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2569,7 +2569,7 @@
 ],
 "url": "cities/hu-mezotur.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2584,7 +2584,7 @@
 ],
 "url": "cities/hu-mohacs.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2599,7 +2599,7 @@
 ],
 "url": "cities/hu-morahalom.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2614,7 +2614,7 @@
 ],
 "url": "cities/hu-mosonmagyarovar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2629,7 +2629,7 @@
 ],
 "url": "cities/hu-nagyatad.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2644,7 +2644,7 @@
 ],
 "url": "cities/hu-nagykanizsa.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2659,7 +2659,7 @@
 ],
 "url": "cities/hu-nyiregyhaza.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2674,7 +2674,7 @@
 ],
 "url": "cities/hu-oroszlany.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2689,7 +2689,7 @@
 ],
 "url": "cities/hu-ozd.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2704,7 +2704,7 @@
 ],
 "url": "cities/hu-papa.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2719,7 +2719,7 @@
 ],
 "url": "cities/hu-salgotarjan.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2734,7 +2734,7 @@
 ],
 "url": "cities/hu-siklos.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2749,7 +2749,7 @@
 ],
 "url": "cities/hu-siofok.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2764,7 +2764,7 @@
 ],
 "url": "cities/hu-sopron.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2779,7 +2779,7 @@
 ],
 "url": "cities/hu-szekesfehervar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2794,7 +2794,7 @@
 ],
 "url": "cities/hu-szekszard.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2809,7 +2809,7 @@
 ],
 "url": "cities/hu-szentes.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2824,7 +2824,7 @@
 ],
 "url": "cities/hu-szigetvar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2839,7 +2839,7 @@
 ],
 "url": "cities/hu-szolnok.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2854,7 +2854,7 @@
 ],
 "url": "cities/hu-tata.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2869,7 +2869,7 @@
 ],
 "url": "cities/hu-tiszafured.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2884,7 +2884,7 @@
 ],
 "url": "cities/hu-tiszaujvaros.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2899,7 +2899,7 @@
 ],
 "url": "cities/hu-ujszasz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2914,7 +2914,7 @@
 ],
 "url": "cities/hu-vac.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2929,7 +2929,7 @@
 ],
 "url": "cities/hu-zalaegerszeg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2944,7 +2944,7 @@
 ],
 "url": "cities/cz-brno.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2959,7 +2959,7 @@
 ],
 "url": "cities/cz-plzen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2974,7 +2974,7 @@
 ],
 "url": "cities/cz-olomouc.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -2989,7 +2989,7 @@
 ],
 "url": "cities/cz-ostrava.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3004,7 +3004,7 @@
 ],
 "url": "cities/cz-liberec.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3019,7 +3019,7 @@
 ],
 "url": "cities/cz-most.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3034,7 +3034,7 @@
 ],
 "url": "cities/cz-usti.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3049,7 +3049,7 @@
 ],
 "url": "cities/fr-bordeaux.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3064,7 +3064,7 @@
 ],
 "url": "cities/pl-elblag.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3079,7 +3079,7 @@
 ],
 "url": "cities/pl-radom.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3094,7 +3094,7 @@
 ],
 "url": "cities/pl-opole.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3109,7 +3109,7 @@
 ],
 "url": "cities/de-munich.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3124,7 +3124,7 @@
 ],
 "url": "cities/de-hamburg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3139,7 +3139,7 @@
 ],
 "url": "cities/at-vienna.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3154,7 +3154,7 @@
 ],
 "url": "cities/it-rome.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3169,7 +3169,7 @@
 ],
 "url": "cities/it-milan.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3184,7 +3184,7 @@
 ],
 "url": "cities/es-barcelona.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ],
 "urls": [
@@ -3211,7 +3211,7 @@
 "cities/es-madrid-emt.json"
 ],
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3226,7 +3226,7 @@
 ],
 "url": "cities/fr-n-arrets-horaires-et-circuits-des-289c83.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3241,7 +3241,7 @@
 ],
 "url": "cities/fr-n-arrets-horaires-et-parcours-theo-180fcf.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3256,7 +3256,7 @@
 ],
 "url": "cities/pl-bialystok.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3271,7 +3271,7 @@
 ],
 "url": "cities/pl-bydgoszcz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3286,7 +3286,7 @@
 ],
 "url": "cities/pl-czestochowa.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3301,7 +3301,7 @@
 ],
 "url": "cities/pl-gdansk.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3316,7 +3316,7 @@
 ],
 "url": "cities/pl-gdynia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3331,7 +3331,7 @@
 ],
 "url": "cities/pl-gorzow.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3346,7 +3346,7 @@
 ],
 "url": "cities/pl-gzm.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3361,7 +3361,7 @@
 ],
 "url": "cities/pl-kielce.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3376,7 +3376,7 @@
 ],
 "url": "cities/pl-krakow.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3391,7 +3391,7 @@
 ],
 "url": "cities/pl-lodz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3406,7 +3406,7 @@
 ],
 "url": "cities/pl-lublin.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3421,7 +3421,7 @@
 ],
 "url": "cities/pl-olsztyn.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3436,7 +3436,7 @@
 ],
 "url": "cities/pl-poznan.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3451,7 +3451,7 @@
 ],
 "url": "cities/pl-rzeszow.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3466,7 +3466,7 @@
 ],
 "url": "cities/pl-szczecin.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3481,7 +3481,7 @@
 ],
 "url": "cities/pl-torun.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3496,7 +3496,7 @@
 ],
 "url": "cities/pl-warsaw.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3511,7 +3511,7 @@
 ],
 "url": "cities/pl-wroclaw.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3526,7 +3526,7 @@
 ],
 "url": "cities/pl-zielonagora.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3541,7 +3541,7 @@
 ],
 "url": "cities/gr-athens.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3556,7 +3556,7 @@
 ],
 "url": "cities/gr-thessaloniki.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3571,7 +3571,7 @@
 ],
 "url": "cities/bg-sofia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3586,7 +3586,7 @@
 ],
 "url": "cities/ro-cluj.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3601,7 +3601,7 @@
 ],
 "url": "cities/ro-brasov.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3616,7 +3616,7 @@
 ],
 "url": "cities/ro-timisoara.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3631,7 +3631,7 @@
 ],
 "url": "cities/ro-bucharest.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3646,7 +3646,7 @@
 ],
 "url": "cities/rs-belgrade.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3661,7 +3661,7 @@
 ],
 "url": "cities/rs-novi-sad.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3676,7 +3676,7 @@
 ],
 "url": "cities/rs-nis.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3691,7 +3691,7 @@
 ],
 "url": "cities/rs-kragujevac.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3706,7 +3706,7 @@
 ],
 "url": "cities/sk-bratislava.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3721,7 +3721,7 @@
 ],
 "url": "cities/sk-presov.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3736,7 +3736,7 @@
 ],
 "url": "cities/ba-sarajevo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3751,7 +3751,7 @@
 ],
 "url": "cities/ba-banja-luka.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3766,7 +3766,7 @@
 ],
 "url": "cities/ba-mostar.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3781,7 +3781,7 @@
 ],
 "url": "cities/ba-tuzla.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3796,7 +3796,7 @@
 ],
 "url": "cities/md-chisinau.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3811,7 +3811,7 @@
 ],
 "url": "cities/mk-skopje.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3826,7 +3826,7 @@
 ],
 "url": "cities/al-tirana.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3841,7 +3841,7 @@
 ],
 "url": "cities/ua-kyiv.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3856,7 +3856,7 @@
 ],
 "url": "cities/ua-lviv.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3871,7 +3871,7 @@
 ],
 "url": "cities/ua-odesa.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3886,7 +3886,7 @@
 ],
 "url": "cities/se-stockholm.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3901,7 +3901,7 @@
 ],
 "url": "cities/de-koeln-bonn.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3916,7 +3916,7 @@
 ],
 "url": "cities/de-duesseldorf.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3931,7 +3931,7 @@
 ],
 "url": "cities/de-ruhr.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3946,7 +3946,7 @@
 ],
 "url": "cities/de-bielefeld.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3961,7 +3961,7 @@
 ],
 "url": "cities/se-norrkoping.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3976,7 +3976,7 @@
 ],
 "url": "cities/se-lund.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -3991,7 +3991,7 @@
 ],
 "url": "cities/se-goteborg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4006,7 +4006,7 @@
 ],
 "url": "cities/de-frankfurt.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4021,7 +4021,7 @@
 ],
 "url": "cities/de-darmstadt.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4036,7 +4036,7 @@
 ],
 "url": "cities/de-kassel.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4051,7 +4051,7 @@
 ],
 "url": "cities/de-stuttgart.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4066,7 +4066,7 @@
 ],
 "url": "cities/de-karlsruhe.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4081,7 +4081,7 @@
 ],
 "url": "cities/de-mannheim.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4096,7 +4096,7 @@
 ],
 "url": "cities/de-freiburg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4111,7 +4111,7 @@
 ],
 "url": "cities/de-ulm.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4126,7 +4126,7 @@
 ],
 "url": "cities/de-leipzig.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4141,7 +4141,7 @@
 ],
 "url": "cities/de-dresden.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4156,7 +4156,7 @@
 ],
 "url": "cities/de-chemnitz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4171,7 +4171,7 @@
 ],
 "url": "cities/de-zwickau.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4186,7 +4186,7 @@
 ],
 "url": "cities/de-hannover.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4201,7 +4201,7 @@
 ],
 "url": "cities/de-braunschweig.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4216,7 +4216,7 @@
 ],
 "url": "cities/de-bremen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4231,7 +4231,7 @@
 ],
 "url": "cities/de-nuernberg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4246,7 +4246,7 @@
 ],
 "url": "cities/de-augsburg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4261,7 +4261,7 @@
 ],
 "url": "cities/de-wuerzburg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4276,7 +4276,7 @@
 ],
 "url": "cities/de-erfurt.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4291,7 +4291,7 @@
 ],
 "url": "cities/de-magdeburg.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4306,7 +4306,7 @@
 ],
 "url": "cities/de-halle.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4321,7 +4321,7 @@
 ],
 "url": "cities/de-rostock.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4336,7 +4336,7 @@
 ],
 "url": "cities/es-valencia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4351,7 +4351,7 @@
 ],
 "url": "cities/es-alicante.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4366,7 +4366,7 @@
 ],
 "url": "cities/es-sevilla.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4381,7 +4381,7 @@
 ],
 "url": "cities/es-malaga.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4396,7 +4396,7 @@
 ],
 "url": "cities/es-granada.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4411,7 +4411,7 @@
 ],
 "url": "cities/es-bilbao.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4426,7 +4426,7 @@
 ],
 "url": "cities/es-vitoria.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4441,7 +4441,7 @@
 ],
 "url": "cities/es-zaragoza.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4456,7 +4456,7 @@
 ],
 "url": "cities/it-torino.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4471,7 +4471,7 @@
 ],
 "url": "cities/it-genova.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4486,7 +4486,7 @@
 ],
 "url": "cities/it-venezia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4501,7 +4501,7 @@
 ],
 "url": "cities/it-padova.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4516,7 +4516,7 @@
 ],
 "url": "cities/it-trieste.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4531,7 +4531,7 @@
 ],
 "url": "cities/it-firenze.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4546,7 +4546,7 @@
 ],
 "url": "cities/it-napoli.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4561,7 +4561,7 @@
 ],
 "url": "cities/it-palermo.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4576,7 +4576,7 @@
 ],
 "url": "cities/it-catania.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4591,7 +4591,7 @@
 ],
 "url": "cities/it-cagliari.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4606,7 +4606,7 @@
 ],
 "url": "cities/it-sassari.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4621,7 +4621,7 @@
 ],
 "url": "cities/at-graz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4636,7 +4636,7 @@
 ],
 "url": "cities/at-linz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4651,7 +4651,7 @@
 ],
 "url": "cities/at-innsbruck.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4666,7 +4666,7 @@
 ],
 "url": "cities/at-gmunden.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4681,7 +4681,7 @@
 ],
 "url": "cities/be-liege.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4696,7 +4696,7 @@
 ],
 "url": "cities/hr-osijek.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4711,7 +4711,7 @@
 ],
 "url": "cities/es-murcia.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4726,7 +4726,7 @@
 ],
 "url": "cities/es-palma.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4741,7 +4741,7 @@
 ],
 "url": "cities/de-jena.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4756,7 +4756,7 @@
 ],
 "url": "cities/de-gera.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4771,7 +4771,7 @@
 ],
 "url": "cities/de-gotha.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4786,7 +4786,7 @@
 ],
 "url": "cities/de-nordhausen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4801,7 +4801,7 @@
 ],
 "url": "cities/de-cottbus.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4816,7 +4816,7 @@
 ],
 "url": "cities/de-brandenburg-havel.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4831,7 +4831,7 @@
 ],
 "url": "cities/de-frankfurt-oder.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4846,7 +4846,7 @@
 ],
 "url": "cities/de-schwerin.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4861,7 +4861,7 @@
 ],
 "url": "cities/de-mainz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4876,7 +4876,7 @@
 ],
 "url": "cities/de-saarbruecken.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4891,7 +4891,7 @@
 ],
 "url": "cities/de-plauen.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4906,7 +4906,7 @@
 ],
 "url": "cities/de-goerlitz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4921,7 +4921,7 @@
 ],
 "url": "cities/de-dessau.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4936,7 +4936,7 @@
 ],
 "url": "cities/de-halberstadt.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4951,7 +4951,7 @@
 ],
 "url": "cities/pl-grudziadz.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
 "#97A6BF"
 ]
 },
@@ -4966,7 +4966,22 @@
 ],
 "url": "cities/es-tenerife.json",
 "bus": [
-"#7E8BA3",
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "tbilisi",
+"name": "Tbilisi",
+"box": [
+41.607,
+44.639,
+41.848,
+45.031
+],
+"url": "cities/ge-tbilisi.json",
+"bus": [
+"#4E6E9E",
 "#97A6BF"
 ]
 }

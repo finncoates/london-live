@@ -13,7 +13,7 @@ import sys, os, re, io, csv, json, zipfile, subprocess, collections, math, urlli
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = '6c9aa8ce'  # the last commit before French cities: its bus tiles are the UK's own
 ap = argparse.ArgumentParser(); ap.add_argument('id'); ap.add_argument('name'); ap.add_argument('src')
-ap.add_argument('--agency'); ap.add_argument('--box'); ap.add_argument('--bus', default='#7E8BA3,#97A6BF'); ap.add_argument('--work')
+ap.add_argument('--agency'); ap.add_argument('--box'); ap.add_argument('--bus', default='#4E6E9E,#97A6BF'); ap.add_argument('--work')
 ap.add_argument('--types', help='override the type map, e.g. "0:tram,1:metro"'); ap.add_argument('--nobus', action='store_true')
 ap.add_argument('--drop', help='regex of line names to leave out (e.g. ^TER$: drawn by the national rail map)')
 ap.add_argument('--country', default='fr', help='two-letter prefix of the city file (fr-paris.json, nl-amsterdam.json)')

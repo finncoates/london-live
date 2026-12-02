@@ -77,7 +77,7 @@ for l in lines: l['col'] = first[(l['name'], l['kind'])]
 out = os.path.join(HERE, f'{a.cc}-{a.id}.json')
 json.dump({'lines': lines, 'stations': stations, 'op': a.name}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 ix = os.path.join(HERE, 'fr-index.json'); I = json.load(open(ix, encoding='utf-8'))
-ent = {'id': a.id, 'name': a.name, 'box': [S, W, N, E], 'url': f'cities/{a.cc}-{a.id}.json', 'bus': ['#7E8BA3', '#97A6BF']}
+ent = {'id': a.id, 'name': a.name, 'box': [S, W, N, E], 'url': f'cities/{a.cc}-{a.id}.json', 'bus': ['#4E6E9E', '#97A6BF']}
 I = [e for e in I if e.get('id') != a.id] + [ent]
 json.dump(I, open(ix, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(out, len(lines), 'lines', len(stations), 'stations', sorted({(l['name'], l['kind'], l['col']) for l in lines}))

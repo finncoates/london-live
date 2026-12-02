@@ -12,6 +12,6 @@ for c in idx:
     if c['url'].startswith('cities/ch-'):
         c['urls'] = list(dict.fromkeys((c.get('urls') or [c['url']]) + extra))
 if extra:
-    idx.append({'id': 'switzerland', 'name': 'Switzerland', 'box': [45.8, 5.9, 47.85, 10.55], 'cc': 'ch', 'url': extra[0], 'urls': extra, 'bus': ['#7E8BA3', '#97A6BF']})
+    idx.append({'id': 'switzerland', 'name': 'Switzerland', 'box': [45.8, 5.9, 47.85, 10.55], 'cc': 'ch', 'url': extra[0], 'urls': extra, 'bus': ['#4E6E9E', '#97A6BF']})
 json.dump(idx, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(len(extra), 'country-wide files;', sum(c['url'].startswith('cities/ch-') for c in idx), 'Swiss entries')

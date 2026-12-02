@@ -1,7 +1,7 @@
 # A city's buses from its timetable, for a city whose buses aren't in Transitous (Madrid's EMT): one pattern per route
 # and stop list (its running times from a typical trip), each with its own road shape (the feed's shapes.txt, thinned
 # and polyline-encoded), and every trip's start time per service day. The page moves each bus along its shape.
-#   python -I cities/gtfs_sched_bus.py feed.zip out.json "EMT Madrid" Europe/Madrid "#7E8BA3"
+#   python -I cities/gtfs_sched_bus.py feed.zip out.json "EMT Madrid" Europe/Madrid "#4E6E9E"
 import sys as _s; _s.stdout.reconfigure(encoding='utf-8', errors='replace')
 import sys, zipfile, csv, io, json, collections, datetime, math, os
 zf, outf, OP, TZ, COL = sys.argv[1:6]

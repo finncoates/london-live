@@ -99,8 +99,9 @@ for t, pi, i in cuts:
     p, q = tiles[t][pi][i], tiles[t][pi][i + 1]; d = D(p, q)
     mids = [xy((p[0] + (q[0]-p[0])*f, p[1] + (q[1]-p[1])*f)) for f in (0.25, 0.5, 0.75)]
     if all(x < 18 for x in SAMP.query(mids)[0]): onroad += 1; continue
-    (da, ia), (db, ib) = TREE.query([xy(p), xy(q)])
-    if da > 60 or db > 60 or ia == ib: left += 1; continue
+    if any(x > 60 for x in SAMP.query([xy(p), xy(q)])[0]): left += 1; continue  # (an end not near any road: outside this map, or off it)
+    (da, db), (ia, ib) = TREE.query([xy(p), xy(q)])  # (the nearest junction or bend: on a long straight road it can be a few hundred metres on)
+    if da > 400 or db > 400 or ia == ib: left += 1; continue
     r = route(int(ia), int(ib), 1.8*d + 400)
     if not r or r[1] > 1.8*d + 400 or len(r[0]) < 2: left += 1; continue
     rep.setdefault((t, pi), {})[i] = [[round(x[0], 5), round(x[1], 5)] for x in rdp(r[0])]; fixed += 1; km += d/1000
