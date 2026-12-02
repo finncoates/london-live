@@ -61,6 +61,9 @@
       this.ml.setStyle(this.styleName === 'sat' ? SAT : TILES + this.styleName, {diff:false}); }
     _styleTweaks(){ const m = this.ml; let st; try{ st = m.getStyle(); }catch(e){ return; } if(!st) return;
       for(const L of st.layers || []){
+        // the base map's own railways (white with dashes) are hidden: the page draws every track itself, in one grey,
+        // and the two never quite lined up (a second, offset set of rails beside Glasgow's)
+        if(L.type === 'line' && /_(major|transit)_rail|^railway/.test(L.id)){ try{ m.setLayoutProperty(L.id, 'visibility', 'none'); }catch(e){} continue; }
         if(L.type === 'symbol' || /label|name/.test(L.id)){ const quiet = this.quiet && (QUIET_LAYERS.test(L.id) || QUIET_SOURCE.has(L['source-layer']));
           try{ m.setLayoutProperty(L.id, 'visibility', quiet ? 'none' : 'visible'); }catch(e){} }
         if(this.base === 'dark' && this.styleName === 'dark'){ // the app's dark colours
