@@ -5014,5 +5014,20 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "monaco",
+"name": "Monaco",
+"box": [
+43.707,
+7.381,
+43.772,
+7.469
+],
+"url": "cities/mc-monaco.json",
+"bus": [
+"#C4362C",
+"#E0675F"
+]
 }
 ]
