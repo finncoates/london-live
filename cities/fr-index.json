@@ -5029,5 +5029,215 @@
 "#C4362C",
 "#E0675F"
 ]
+},
+{
+"id": "konya",
+"name": "Konya",
+"box": [
+37.636,
+32.308,
+38.086,
+32.815
+],
+"url": "cities/tr-konya.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "kocaeli",
+"name": "Kocaeli",
+"box": [
+40.585,
+29.321,
+41.187,
+30.322
+],
+"url": "cities/tr-kocaeli.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-subway",
+"name": "New York",
+"box": [
+40.5,
+-74.259,
+40.913,
+-73.738
+],
+"url": "cities/us-nyc-subway.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-path",
+"name": "PATH",
+"box": [
+40.692,
+-74.194,
+40.769,
+-73.959
+],
+"url": "cities/us-nyc-path.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-ferry",
+"name": "NYC Ferry",
+"box": [
+40.546,
+-74.104,
+40.825,
+-73.739
+],
+"url": "cities/us-nyc-ferry.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-sif",
+"name": "Staten Island Ferry",
+"box": [
+40.624,
+-74.102,
+40.721,
+-73.983
+],
+"url": "cities/us-nyc-sif.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "antalya",
+"name": "Antalya",
+"box": [
+36.75,
+30.4,
+37.1,
+31.1
+],
+"url": "cities/tr-antalya.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "chicago",
+"name": "Chicago",
+"box": [
+41.639,
+-87.863,
+42.082,
+-87.507
+],
+"url": "cities/us-chicago.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "la-rail",
+"name": "Los Angeles",
+"box": [
+33.748,
+-118.521,
+34.189,
+-117.722
+],
+"url": "cities/us-la-rail.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "ankara",
+"name": "Ankara",
+"box": [
+39.75,
+32.45,
+40.1,
+33.1
+],
+"url": "cities/tr-ankara.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "istanbul",
+"name": "Istanbul",
+"box": [
+40.75,
+28.45,
+41.32,
+29.86
+],
+"url": "cities/tr-istanbul.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "izmir",
+"name": "İzmir",
+"box": [
+37.96,
+26.35,
+39.29,
+28.23
+],
+"url": "cities/tr-izmir.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "sf-muni",
+"name": "San Francisco",
+"box": [
+37.688,
+-122.538,
+37.828,
+-122.343
+],
+"url": "cities/us-sf-muni.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "adana",
+"name": "Adana",
+"box": [
+36.75,
+35.09,
+37.11,
+35.54
+],
+"url": "cities/tr-adana.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]

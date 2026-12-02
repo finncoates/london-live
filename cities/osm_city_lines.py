@@ -25,7 +25,7 @@ for r in osmium.FileProcessor(a.pbf, osmium.osm.RELATION).with_filter(osmium.fil
     ref = (t.get('ref') or '').strip()
     if not ref or (a.drop and re.search(a.drop, ref)): continue
     if a.network and not re.search(a.network, ' '.join([t.get('network', ''), t.get('operator', ''), t.get('name', '')]), re.I): continue
-    ways = [m.ref for m in r.members if m.type == 'w' and m.role in ('', 'forward', 'backward', 'main')]
+    ways = [m.ref for m in r.members if m.type == 'w' and m.role in ('', 'forward', 'backward', 'main', 'route')]  # ('route': Ankara's Ankaray)
     stops = [m.ref for m in r.members if m.type == 'n' and m.role.startswith('stop')]
     if ways: rels.append((ref, KINDS.get(ref, KIND[rt]), COLS.get(ref) or (t.get('colour') or '').strip(), ways, stops))
 need_w = {w for x in rels for w in x[3]}; wn = {}
