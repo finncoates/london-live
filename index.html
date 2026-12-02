@@ -3067,7 +3067,7 @@ async function refreshGps(){ if(document.hidden) return;
     }
     else if(!RAIL.relay) throw new Error('Live buses here are coming soon: they switch on once the data keys are set up.');
     else { const b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast();
-      const w = Math.max(0.01, Math.min(0.5, ne.lng() - sw.lng())/2), h = Math.max(0.007, Math.min(0.34, ne.lat() - sw.lat())/2), /* very close up: still at least ~1 km around */ bb = `${(p[1]-w).toFixed(3)},${(p[0]-h).toFixed(3)},${(p[1]+w).toFixed(3)},${(p[0]+h).toFixed(3)}`;
+      const w = Math.max(0.01, Math.min(0.5, ne.lng() - sw.lng())/2), h = Math.max(0.007, Math.min(0.34, ne.lat() - sw.lat())/2), /* very close up: still at least ~1 km around */ gq = (x, up) => ((up ? Math.ceil : Math.floor)(x*50)/50).toFixed(2), /* (edges on a 0.02-degree grid: the same area is asked for again and again, so the relay has its last snapshot and buses glide from the first second) */ bb = `${gq(p[1]-w)},${gq(p[0]-h)},${gq(p[1]+w, 1)},${gq(p[0]+h, 1)}`;
       // every UK operator that shares positions (bustimes.org: incl. Cardiff Bus, Lothian, Translink); the government feed if that's unavailable
       try{ res = await railGet('/vehicles?src=bustimes&bbox=' + bb); if(!res.vehicles || !res.vehicles.length) throw new Error('empty'); }
       catch(e){ res = await railGet('/vehicles?src=bods&bbox=' + bb); } }
