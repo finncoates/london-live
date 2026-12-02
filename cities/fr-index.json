@@ -4984,5 +4984,35 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "yerevan",
+"name": "Yerevan",
+"box": [
+40.1,
+44.4,
+40.25,
+44.6
+],
+"url": "cities/am-yerevan.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "baku",
+"name": "Baku",
+"box": [
+40.047,
+49.394,
+40.611,
+50.361
+],
+"url": "cities/az-baku.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]
