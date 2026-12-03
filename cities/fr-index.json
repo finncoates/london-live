@@ -5764,5 +5764,20 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "philly-bus",
+"name": "Philadelphia",
+"box": [
+39.811,
+-75.738,
+40.313,
+-74.799
+],
+"url": "cities/us-philly-bus.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]
