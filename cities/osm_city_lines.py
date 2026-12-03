@@ -11,7 +11,7 @@ import os, re, json, math, argparse, osmium
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument('pbf'); ap.add_argument('id'); ap.add_argument('name'); ap.add_argument('box')
 ap.add_argument('--routes', default='tram,light_rail,subway'); ap.add_argument('--network'); ap.add_argument('--colour'); ap.add_argument('--kind')
-ap.add_argument('--drop'); ap.add_argument('--cc', default='xx'); ap.add_argument('--default', default='#00985F', help='colour for a line OSM gives none')
+ap.add_argument('--drop'); ap.add_argument('--nameref', action='store_true', help='a train line with no ref takes its name (Japan: JR lines often have none); a non-ASCII ref (a named service: 踊り子, はやて) is left out'); ap.add_argument('--cc', default='xx'); ap.add_argument('--default', default='#00985F', help='colour for a line OSM gives none')
 a = ap.parse_args()
 S, W, N, E = [float(x) for x in a.box.split(',')]; ROUTES = set(a.routes.split(','))
 pair = lambda s: dict(x.split('=', 1) for x in s.split(',')) if s else {}
@@ -23,6 +23,9 @@ for r in osmium.FileProcessor(a.pbf, osmium.osm.RELATION).with_filter(osmium.fil
     if rt not in ROUTES or t.get('type') != 'route': continue
     if t.get('state') in ('proposed', 'construction', 'disused', 'abandoned') or any(k.startswith(('proposed', 'construction', 'disused')) for k in dict(t)): continue  # (Florence's T2.2 to Sesto, still being built)
     ref = (t.get('ref') or '').strip()
+    if a.nameref:
+        if ref and not ref.isascii() and rt == 'train': continue  # (a named express service: it only runs over lines drawn already)
+        if not ref and rt in ('train', 'light_rail', 'monorail'): ref = re.split(r'\s*[(（:：]', t.get('name', ''))[0].strip()
     if not ref or (a.drop and re.search(a.drop, ref)): continue
     if a.network and not re.search(a.network, ' '.join([t.get('network', ''), t.get('operator', ''), t.get('name', '')]), re.I): continue
     ways = [m.ref for m in r.members if m.type == 'w' and m.role in ('', 'forward', 'backward', 'main', 'route')]  # ('route': Ankara's Ankaray)

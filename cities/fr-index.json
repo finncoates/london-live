@@ -5689,5 +5689,20 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "tokyo",
+"name": "Tokyo",
+"box": [
+35.2,
+139.1,
+36.1,
+140.4
+],
+"url": "cities/jp-tokyo.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]
