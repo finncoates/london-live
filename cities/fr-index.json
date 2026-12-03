@@ -5077,7 +5077,7 @@
 },
 {
 "id": "nyc-path",
-"name": "PATH",
+"name": "New York",
 "box": [
 40.692,
 -74.194,
@@ -5092,7 +5092,7 @@
 },
 {
 "id": "nyc-ferry",
-"name": "NYC Ferry",
+"name": "New York",
 "box": [
 40.546,
 -74.104,
@@ -5107,7 +5107,7 @@
 },
 {
 "id": "nyc-sif",
-"name": "Staten Island Ferry",
+"name": "New York",
 "box": [
 40.624,
 -74.102,
@@ -5235,6 +5235,456 @@
 35.54
 ],
 "url": "cities/tr-adana.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bart",
+"name": "San Francisco Bay Area",
+"box": [
+37.348,
+-122.499,
+38.039,
+-121.75
+],
+"url": "cities/us-bart.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "caltrain",
+"name": "San Francisco Bay Area",
+"box": [
+36.983,
+-122.442,
+37.796,
+-121.536
+],
+"url": "cities/us-caltrain.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "vta",
+"name": "San José",
+"box": [
+36.981,
+-122.189,
+37.467,
+-121.536
+],
+"url": "cities/us-vta.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "dc-rail",
+"name": "Washington",
+"box": [
+38.747,
+-77.521,
+39.14,
+-76.815
+],
+"url": "cities/us-dc-rail.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "philly-rail",
+"name": "Philadelphia",
+"box": [
+39.65,
+-75.794,
+40.326,
+-74.724
+],
+"url": "cities/us-philly-rail.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "seattle",
+"name": "Seattle",
+"box": [
+47.193,
+-122.443,
+47.795,
+-121.811
+],
+"url": "cities/us-seattle.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "portland",
+"name": "Portland",
+"box": [
+45.302,
+-123.085,
+45.639,
+-122.316
+],
+"url": "cities/us-portland.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "atlanta",
+"name": "Atlanta",
+"box": [
+33.472,
+-84.637,
+34.106,
+-84.08
+],
+"url": "cities/us-atlanta.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "denver",
+"name": "Denver",
+"box": [
+39.507,
+-105.362,
+40.215,
+-104.708
+],
+"url": "cities/us-denver.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "minneapolis",
+"name": "Minneapolis",
+"box": [
+44.792,
+-93.558,
+45.224,
+-92.803
+],
+"url": "cities/us-minneapolis.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "miami",
+"name": "Miami",
+"box": [
+25.428,
+-80.523,
+25.992,
+-80.091
+],
+"url": "cities/us-miami.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "baltimore-lr",
+"name": "Baltimore",
+"box": [
+39.152,
+-76.704,
+39.516,
+-76.586
+],
+"url": "cities/us-baltimore-lr.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "baltimore-metro",
+"name": "Baltimore",
+"box": [
+39.269,
+-76.81,
+39.427,
+-76.564
+],
+"url": "cities/us-baltimore-metro.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "pittsburgh",
+"name": "Pittsburgh",
+"box": [
+40.273,
+-80.242,
+40.641,
+-79.683
+],
+"url": "cities/us-pittsburgh.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "dallas",
+"name": "Dallas",
+"box": [
+32.627,
+-97.037,
+33.093,
+-96.576
+],
+"url": "cities/us-dallas.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "houston",
+"name": "Houston",
+"box": [
+29.578,
+-95.673,
+30.038,
+-95.175
+],
+"url": "cities/us-houston.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "honolulu",
+"name": "Honolulu",
+"box": [
+21.24,
+-158.243,
+21.707,
+-157.643
+],
+"url": "cities/us-honolulu.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "toronto-ttc",
+"name": "Toronto",
+"box": [
+43.581,
+-79.653,
+43.908,
+-79.117
+],
+"url": "cities/ca-toronto-ttc.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "montreal",
+"name": "Montréal",
+"box": [
+45.396,
+-73.958,
+45.71,
+-73.461
+],
+"url": "cities/ca-montreal.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "vancouver",
+"name": "Vancouver",
+"box": [
+48.993,
+-123.307,
+49.39,
+-122.438
+],
+"url": "cities/ca-vancouver.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "ottawa",
+"name": "Ottawa",
+"box": [
+45.143,
+-75.976,
+45.522,
+-75.329
+],
+"url": "cities/ca-ottawa.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "calgary",
+"name": "Calgary",
+"box": [
+50.847,
+-114.282,
+51.2,
+-113.885
+],
+"url": "cities/ca-calgary.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "auckland",
+"name": "Auckland",
+"box": [
+-37.229,
+174.465,
+-36.405,
+175.1
+],
+"url": "cities/nz-auckland.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "wellington",
+"name": "Wellington",
+"box": [
+-41.364,
+174.696,
+-40.733,
+175.702
+],
+"url": "cities/nz-wellington.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "adelaide",
+"name": "Adelaide",
+"box": [
+-35.25,
+138.4,
+-34.6,
+138.9
+],
+"url": "cities/au-adelaide.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "brisbane",
+"name": "Brisbane",
+"box": [
+-27.75,
+152.8,
+-27.15,
+153.3
+],
+"url": "cities/au-brisbane.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "sydney",
+"name": "Sydney",
+"box": [
+-34.1,
+150.6,
+-33.55,
+151.35
+],
+"url": "cities/au-sydney.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "go",
+"name": "Toronto",
+"box": [
+43.2,
+-80.3,
+44.1,
+-78.8
+],
+"url": "cities/ca-go.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-lirr",
+"name": "New York",
+"box": [
+40.55,
+-74.05,
+41.1,
+-72.0
+],
+"url": "cities/us-nyc-lirr.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nyc-mnr",
+"name": "New York",
+"box": [
+40.73,
+-74.1,
+41.85,
+-72.9
+],
+"url": "cities/us-nyc-mnr.json",
 "bus": [
 "#4E6E9E",
 "#97A6BF"
