@@ -5,7 +5,9 @@ import puppeteer from 'puppeteer-core';
 import {spawn} from 'child_process';
 import {fileURLToPath} from 'url';
 import path from 'path';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), PORT = 8799;
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// a spare port, asked of the system each run (a fixed one, 8799, was once in use by another program: every place "failed")
+const PORT = await new Promise(async ok => { const srv = (await import('net')).createServer(); srv.listen(0, '127.0.0.1', () => { const p = srv.address().port; srv.close(() => ok(p)); }); });
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'];
 const exe = (await import('fs')).default; const browserPath = process.env.BROWSER || EDGE.find(p => exe.existsSync(p));
 // code swallowed by a comment: '// note) x = 1; y()' on one line runs nothing after the '//' (it hid a vehicle card's
