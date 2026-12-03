@@ -5704,5 +5704,65 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "osaka",
+"name": "Kansai",
+"box": [
+34.3,
+135.05,
+35.1,
+135.9
+],
+"url": "cities/jp-osaka.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "nagoya",
+"name": "Nagoya",
+"box": [
+34.85,
+136.6,
+35.4,
+137.2
+],
+"url": "cities/jp-nagoya.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "fukuoka",
+"name": "Fukuoka",
+"box": [
+33.4,
+130.2,
+33.95,
+130.65
+],
+"url": "cities/jp-fukuoka.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "sapporo",
+"name": "Sapporo",
+"box": [
+42.85,
+141.1,
+43.25,
+141.6
+],
+"url": "cities/jp-sapporo.json",
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]
