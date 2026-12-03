@@ -209,23 +209,57 @@
    "about": "no positions or ids in STIB's feed: placed along each line's stops and matched poll to poll (rt.mjs StibFeed); open, no key"
   },
   {
-   "id": "tokyo-odpt",
-   "name": "ODPT (Tokyo trains)",
+   "id": "tokyo-toei",
+   "name": "Toei (Tokyo)",
+   "type": "odpt",
    "box": [
     35.4,
     139.3,
     36.0,
     140.1
    ],
-   "tt": "TokyoMetro|tokyo-metro",
-   "ttModes": "SUBWAY",
+   "base": "https://api-public.odpt.org/api/v4/",
+   "tt": "jp-Toei-Train|jp-tokyo-rail_Toei\\.(Asakusa|Mita|Shinjuku|Oedo|Arakawa)\\.",
+   "ttModes": "SUBWAY|TRAM|REGIONAL_RAIL",
    "every": 30,
-   "needs": [
-    "ODPT_KEY"
+   "kind": "metro",
+   "about": "Toei's subway, tram and Nippori-Toneri Liner: each train's station, or the two it is between (odpt:Train, open, no key), placed along the drawn line (rt.mjs OdptFeed); the Nippori-Toneri Liner isn't in it (its trains stay on the timetable)"
+  },
+  {
+   "id": "tokyo-metro",
+   "name": "Tokyo Metro",
+   "type": "odpt",
+   "box": [
+    35.4,
+    139.3,
+    36.0,
+    140.1
    ],
+   "base": "https://api.odpt.org/api/v4/",
+   "key": "ODPT_KEY",
+   "query": "odpt:operator=odpt.Operator:TokyoMetro",
+   "every": 30,
+   "kind": "metro",
+   "about": "Tokyo Metro's nine lines, as Toei's (needs a free developer key: developer.odpt.org)",
+   "tt": "jp-tokyo-rail_TokyoMetro\\.",
+   "ttModes": "SUBWAY|REGIONAL_RAIL"
+  },
+  {
+   "id": "tokyo-challenge",
+   "name": "JR East & private railways (Tokyo)",
+   "type": "odpt",
+   "box": [
+    35.4,
+    139.3,
+    36.0,
+    140.1
+   ],
+   "base": "https://api-challenge.odpt.org/api/v4/",
+   "key": "ODPT_CHALLENGE_KEY",
+   "skip": "Toei|TokyoMetro",
+   "every": 30,
    "kind": "train",
-   "check": "endpoint name to confirm once the key arrives",
-   "url": "https://api.odpt.org/api/v4/gtfs/realtime/odpt_TokyoMetro_AllLines_vehicle?acl:consumerKey=$ODPT_KEY"
+   "about": "JR East, Tokyu, Odakyu, Keio, Seibu, Tobu, Keikyu, Keisei, Sotetsu, TWR, Yurikamome and others, where they share their trains (the Open Data Challenge's key: challenge.odpt.org)"
   },
   {
    "id": "fr-europ-en-ave-renfe-731f",

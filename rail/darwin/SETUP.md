@@ -4,18 +4,20 @@ One small always-on machine runs three things the Cloudflare relay can't. Each o
 
 | Part | What you get on the map | Needs |
 |---|---|---|
-| **Live city feeds** (`feeds.json`) | Every bus, tram and metro live in **the Netherlands** (~2,000: Amsterdam, Rotterdam, The Hague, Utrecht…), **Rome** (~1,400), **Kraków**, **Brisbane** and **Tokyo's Toei buses** | Nothing: they start straight away |
+| **Live city feeds** (`feeds.json`) | Every bus, tram and metro live in **the Netherlands** (~2,000: Amsterdam, Rotterdam, The Hague, Utrecht…), **Rome** (~1,400), **Kraków**, **Brisbane**, **Tokyo's Toei buses** and **Toei's subway and tram trains** (ODPT's open feed, placed along the drawn lines as in Mini Tokyo 3D) | Nothing: they start straight away |
 | **Darwin** | Every National Rail train from its real running, not just the ones on station boards | Darwin Kafka details (Rail Data Marketplace) |
 | **Live ferries** (AIS) | Real ship positions for every ferry and fast boat around the UK, Ireland, the Channel, North Sea, Baltic and Mediterranean (CalMac, Red Funnel, Wightlink, Stena, Irish Ferries…) | A free AISStream key |
 | Ireland's live buses | Every Dublin Bus, Bus Éireann and Go-Ahead Ireland bus live | A free NTA key |
-| Tokyo live trains | Tokyo Metro live | A free ODPT key (endpoint to confirm when it arrives) |
+| Tokyo live trains | Tokyo Metro's nine lines live | A free ODPT developer key (`ODPT_KEY`) |
+| Tokyo live trains | JR East and the private railways (Tokyu, Odakyu, Keio, Seibu, Tobu, Keikyu…) live | The ODPT Challenge key (`ODPT_CHALLENGE_KEY`) |
 
 Until the machine exists the map works as before: it falls back to station boards, the timetable and the relay.
 
 ## 1. Before you start (optional, 5 minutes each, can be done any time)
 - **AISStream** (live ferries): https://aisstream.io → *Sign in with GitHub* → *API Keys* → create one.
 - **NTA** (Ireland's live buses): https://developer.nationaltransport.ie → sign up → subscribe to *GTFS-R* → copy the primary key.
-- **ODPT** (Tokyo live trains): https://developer.odpt.org → register (approval takes a few days).
+- **ODPT** (Tokyo Metro live trains): https://developer.odpt.org → register (approval takes a few days).
+- **ODPT Challenge** (JR East and private railways live): https://challenge.odpt.org → register for the Open Data Challenge; its key works on api-challenge.odpt.org.
 - **Darwin**: Rail Data Marketplace → subscribe to *Darwin Real Time Train Information* (the Kafka / pub-sub one) → its
   connection details: bootstrap server, username, password, topic, consumer group.
 

@@ -10,6 +10,7 @@ import path from 'node:path';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
 const require = createRequire(import.meta.url);
 const GTFSRT = require('gtfs-realtime-bindings').transit_realtime;
 const UA = {'user-agent':'LondonLive/1.0 (+https://github.com/finncoates/london-live)'};
@@ -136,6 +137,70 @@ export class Feed {
       if(Date.now() - (this.wanted || 0) > 1800000 && this.trips.size && !this.routesLoading){ this.trips = new Map(); this.tripsOut = true; }
       if(idle && this.at && Date.now() - this.at < 600000) return; this.poll(); }, (this.cfg.every || 30)*1000); }, d); this.loadRoutes().catch(() => {}); setInterval(() => this.loadRoutes(), 24*3600000); }
 }
+
+// Tokyo (ODPT, as Mini Tokyo 3D): each train's odpt:Train says only the station it is at, or the two it is between
+// (updated once a minute). A train between two is put along the line as drawn on the map (cities/jp-tokyo.json, this
+// repository's copy on the server), the fraction of the way it should have come since it set off, at a steady ~33 km/h,
+// never reaching the next station before it is reported there. Stations, lines, colours: odpt:Station, odpt:Railway.
+// cfg.base: the API ('https://api-public.odpt.org/api/v4/', open, Toei; api.odpt.org with ODPT_KEY: Tokyo Metro and
+// more; api-challenge.odpt.org with ODPT_CHALLENGE_KEY: JR East and the private railways); cfg.key: that key's name.
+const ODPT_SPEED = 9.2; // m/s, start to stop (Toei's Asakusa line: about 1.2 km in 2 min 10 s)
+export class OdptFeed extends Feed {
+  url(what){ const k = this.cfg.key ? this.env[this.cfg.key] : ''; return this.cfg.base + what + (this.cfg.query ? '?' + this.sub(this.cfg.query) : '') + (k ? (this.cfg.query ? '&' : '?') + 'acl:consumerKey=' + encodeURIComponent(k) : ''); }
+  get enabled(){ return !this.cfg.key || !!this.env[this.cfg.key]; }
+  // (cfg.skip: operators another feed already gives, e.g. Toei from the open API: left out, so no train is drawn twice)
+  async _get(what){ const r = await fetch(this.url(what), {headers:UA, signal:AbortSignal.timeout(60000)}); if(!r.ok) throw new Error(what + ' HTTP ' + r.status);
+    const j = await r.json(), sk = this.cfg.skip && new RegExp(this.cfg.skip); return sk ? j.filter(x => !sk.test(x['odpt:operator'] || '')) : j; }
+  async loadRoutes(){ this.routesLoading = 'now'; return this._loadRoutes(); } // (no timetable zip: three lists)
+  async _loadRoutes(){
+    try{ const [st, rw] = [await this._get('odpt:Station'), await this._get('odpt:Railway')];
+      const at = new Map(); for(const s of st) if(s['geo:lat'] != null) at.set(s['owl:sameAs'], [+s['geo:lat'], +s['geo:long']]);
+      // the map's own drawing of the lines (by their line code: A, I, S, E…), every piece of each
+      let city = []; try{ city = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'cities', this.cfg.city || 'jp-tokyo.json'), 'utf8')).lines || []; }catch(e){ console.warn(this.cfg.id, 'no city lines', e.message); }
+      const byCode = new Map(); for(const l of city) if(Array.isArray(l.pts) && typeof l.pts[0]?.[0] === 'number') for(const c of String(l.name || '').split(/[;-]/)) (byCode.get(c) || byCode.set(c, []).get(c)).push(l.pts);
+      city = null;
+      const rails = new Map(), segs = new Map(); let drawn = 0, straight = 0;
+      for(const r of rw){ const code = r['odpt:lineCode'] || '', op = String(r['odpt:operator'] || '').replace(/^odpt\.Operator:/, ''), title = r['odpt:railwayTitle']?.en || r['dc:title'] || '';
+        const kind = /Arakawa|Setagaya/.test(r['owl:sameAs']) ? 'tram' : /^(Toei|TokyoMetro)$/.test(op) ? 'metro' : 'train'; // (as the timetable has them: the Nippori-Toneri Liner a metro)
+        rails.set(r['owl:sameAs'], {code:code || title, col:r['odpt:color'] || null, kind, op:op === 'TokyoMetro' ? 'Tokyo Metro' : op, title});
+        const order = (r['odpt:stationOrder'] || []).sort((a, b) => a['odpt:index'] - b['odpt:index']).map(o => o['odpt:station']).filter(s => at.has(s)), pieces = byCode.get(code) || [];
+        for(let i = 1; i < order.length; i++){ const A = at.get(order[i-1]), B = at.get(order[i]), sh = odptShape(pieces, A, B) || (straight++, [A, B]); if(sh.length > 2) drawn++;
+          const cum = [0]; for(let k = 1; k < sh.length; k++) cum.push(cum[k-1] + metres(sh[k-1], sh[k]));
+          segs.set(order[i-1] + '>' + order[i], {sh, cum}); segs.set(order[i] + '>' + order[i-1], {sh:sh.slice().reverse(), cum:cum.map(c => cum.at(-1) - c).reverse()}); }
+        if(order.length > 2 && order.at(-1) !== order[0]){ const A = at.get(order.at(-1)), B = at.get(order[0]); if(A && B && metres(A, B) < 4000){ const sh = odptShape(pieces, A, B) || [A, B], cum = [0]; for(let k = 1; k < sh.length; k++) cum.push(cum[k-1] + metres(sh[k-1], sh[k])); segs.set(order.at(-1) + '>' + order[0], {sh, cum}); segs.set(order[0] + '>' + order.at(-1), {sh:sh.slice().reverse(), cum:cum.map(c => cum.at(-1) - c).reverse()}); } } } // (a loop's last station back to its first)
+      this.stops = at; this.rails = rails; this.segs = segs; this.routes = new Map([...rails].map(([k, v]) => [k, v])); this.routesAt = Date.now(); this.routesErr = null;
+      console.log(this.cfg.id, 'stations:', at.size, 'lines:', rails.size, 'between stations:', segs.size/2, '(drawn', drawn, 'straight', straight + ')'); }
+    catch(e){ console.warn(this.cfg.id, 'routes', e.message); this.routesErr = e.message; } finally{ this.routesLoading = false; } }
+  async poll(){ if(this.polling || !this.segs) return; this.polling = true;
+    try{ const rows = await this._get('odpt:Train'), now = Date.now(), out = [], was = this.runs || new Map(), runs = new Map();
+      for(const x of rows){ const id = x['owl:sameAs'], from = x['odpt:fromStation'], to = x['odpt:toStation'], R = this.rails.get(x['odpt:railway']) || {}, A = this.stops.get(from); if(!id || !A) continue;
+        const issued = Date.parse(x['dc:date']) || now; if(now - issued > 600000) continue; // (not reported for 10 minutes: gone)
+        let p = A, brg = null; const k = to ? from + '>' + to : from, w = was.get(id);
+        // when it set off: when it was first seen between these two (half the minute between reports before, on average)
+        const t0 = w && w.k === k ? w.t0 : w ? Math.max(w.seen, issued - 30000) : issued - 30000; runs.set(id, {k, t0, seen:issued});
+        if(to){ const S = this.segs.get(k); if(S){ const L = S.cum.at(-1), f = Math.min(0.95, Math.max(0, (now - t0)/1000*ODPT_SPEED/Math.max(L, 1)));
+            const s = f*L; let i = 1; while(i < S.cum.length - 1 && S.cum[i] < s) i++; const a = S.sh[i-1], b = S.sh[i], g = S.cum[i] > S.cum[i-1] ? (s - S.cum[i-1])/(S.cum[i] - S.cum[i-1]) : 0;
+            p = [a[0] + (b[0]-a[0])*g, a[1] + (b[1]-a[1])*g]; brg = Math.round((Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180), b[0]-a[0])*180/Math.PI + 360) % 360); } }
+        const dl = +x['odpt:delay'] || 0, dest = (x['odpt:destinationStation'] || [])[0] || '';
+        out.push({id:id.replace(/^odpt\.Train:/, ''), lat:+p[0].toFixed(5), lon:+p[1].toFixed(5), bearing:brg, line:R.code || '', kind:R.kind || 'train', col:R.col || null,
+          op:(R.op || this.cfg.name) + (dl >= 60 ? ' · ' + Math.round(dl/60) + ' min late' : ''), dest:dest.replace(/^odpt\.Station:/, '').split('.').pop().replace(/([a-z])([A-Z])/g, '$1 $2'),
+          trip:null, route:x['odpt:railway'] || null, at:now, occ:null}); }
+      this.runs = runs; this._prev(out); this.vehicles = out; this.at = now; this.error = null; this.polls++; }
+    catch(e){ this.error = e.message; console.warn(this.cfg.id, e.message); } finally{ this.polling = false; } }
+}
+// the part of a drawn line between two stations: the piece both lie on (within 200 m), cut at the points nearest them
+// (no piece fits, or the cut is far longer than the stations are apart, as round the wrong side of a loop: none)
+function odptShape(pieces, A, B){ let best = null;
+  const near = (P, q) => { let bd = 1e18, bi = 0, bp = null;
+    for(let i = 1; i < P.length; i++){ const a = P[i-1], b = P[i], c = Math.cos(a[0]*Math.PI/180), dx = (b[1]-a[1])*c, dy = b[0]-a[0], LL = dx*dx + dy*dy;
+      const t = LL ? Math.max(0, Math.min(1, (((q[1]-a[1])*c)*dx + (q[0]-a[0])*dy)/LL)) : 0, pt = [a[0] + dy*t, a[1] + (b[1]-a[1])*t], d = metres(pt, q);
+      if(d < bd){ bd = d; bi = i - 1 + t; bp = pt; } }
+    return {d:bd, i:bi, p:bp}; };
+  for(const P of pieces){ if(P.length < 2) continue; const a = near(P, A), b = near(P, B); if(a.d > 200 || b.d > 200 || Math.abs(a.i - b.i) < 1e-9) continue;
+    const lo = Math.min(a.i, b.i), hi = Math.max(a.i, b.i), sh = [lo === a.i ? a.p : b.p]; for(let k = Math.floor(lo) + 1; k <= Math.ceil(hi) - (Number.isInteger(hi) ? 0 : 1); k++) if(k > lo && k < hi) sh.push(P[k]); sh.push(lo === a.i ? b.p : a.p);
+    if(lo !== a.i) sh.reverse(); let L = 0; for(let k = 1; k < sh.length; k++) L += metres(sh[k-1], sh[k]);
+    const sc = a.d + b.d + Math.max(0, L - 1.6*metres(A, B) - 300)*3; if(L > 3*metres(A, B) + 500) continue; if(!best || sc < best.sc) best = {sc, sh}; }
+  return best && best.sh.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); }
 
 // Brussels (STIB): its feed gives no positions and no vehicle ids, only each vehicle's line, the stop it last passed,
 // the metres since and its direction (a stop further on). Each is put that far along the line's own stop sequence

@@ -58,6 +58,7 @@ AISSTREAM_KEY=
 NTA_KEY=
 # Tokyo's live trains: a free key from https://developer.odpt.org
 ODPT_KEY=
+ODPT_CHALLENGE_KEY=
 EOF
   sudo chmod 600 /etc/london-live-darwin.env
 fi
