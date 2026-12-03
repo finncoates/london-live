@@ -9,6 +9,14 @@
 import sys as _s; _s.stdout.reconfigure(encoding='utf-8', errors='replace')
 import sys, os, json, math, osmium
 pbf, out = sys.argv[1], sys.argv[2]; box = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sys.argv[3] != '-' else None; LINES = len(sys.argv) > 4 and sys.argv[4] == 'lines'
+# codes (Japan): each track's lines by their line code (JY, G, OH: a route relation's ref, as the timetable names the
+# line), with the line's colour. corridor.json (from the timetable: {seg: {"JY|a>b": [[lat, lon], ...]}, segcol: {...}})
+# keeps a code only where that line really runs (a through service's relation runs on over other lines' tracks) and
+# gives the colour the timetable's trains have there (two lines can share a code: Tokyo's and Yokohama's G)
+#   python -I cities/osm_tracks.py kanto.osm.pbf cities/tracks/ box codes corridor.json
+#   -> [[dir, pts, kind, [code, ...], [colour, ...]], ...]
+CODES = len(sys.argv) > 4 and sys.argv[4] == 'codes'; CORR = json.load(open(sys.argv[5], encoding='utf-8')) if CODES and len(sys.argv) > 5 else None
+if CODES: LINES = True
 os.makedirs(out, exist_ok=True)
 KIND = {'rail':'r', 'light_rail':'l', 'subway':'s'} # trains (with the Overground and Elizabeth line), the DLR, the Underground
 def keep_way(t):
@@ -18,7 +26,13 @@ def keep_way(t):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from osm2pass import read
 # London's lines: which TfL line(s) each way carries (route relations: London Underground, DLR, Elizabeth line, Overground, trams)
 OVER = ('liberty', 'lioness', 'mildmay', 'suffragette', 'weaver', 'windrush')
+import re
+CODE_RE = re.compile(r'^[A-Z][A-Za-z]{0,2}$')
 def line_of(t):
+    if CODES: # a line's own relation: one line code; not a through service ('直通') or a named train (S-Train, a liner)
+        ref, name = (t.get('ref') or '').strip(), t.get('name', '')
+        if not CODE_RE.match(ref) or '直通' in name or 'S-Train' in name or ref == 'Al' or ';' in t.get('network', '') and t.get('passenger') == 'suburban': return None
+        return ref
     nw, ref, name = t.get('network', ''), t.get('ref', ''), t.get('name', '').lower()
     if 'Underground' in nw and ref: return ref.lower().replace(' & ', '-').replace(' ', '-')
     if 'Docklands' in nw or name.startswith('dlr'): return 'dlr'
@@ -36,7 +50,8 @@ if LINES:
         ln = line_of(r.tags)
         # nr: a main-line service's track (Southern, Southeastern, GWR, Eurostar…; not TfL's own lines), so a track a
         # line shares with main-line trains is shown as shared, and main-line trains keep off TfL's own
-        if not ln and r.tags.get('route') == 'train' and 'Transport for London' not in r.tags.get('operator', '') and r.tags.get('network', '') not in ('London Overground', '') or not ln and r.tags.get('route') == 'train' and r.tags.get('network') == 'Eurostar': ln = 'nr'
+        if CODES and r.tags.get('route') not in ('subway', 'train', 'light_rail'): continue
+        if not CODES and not ln and r.tags.get('route') == 'train' and 'Transport for London' not in r.tags.get('operator', '') and r.tags.get('network', '') not in ('London Overground', '') or not ln and r.tags.get('route') == 'train' and r.tags.get('network') == 'Eurostar': ln = 'nr'
         if ln: [WL.setdefault(m.ref, set()).add(ln) for m in r.members if m.type == 'w']
     print(len(WL), 'ways on', len({x for v in WL.values() for x in v}), 'lines')
 class H: ways = []
@@ -81,7 +96,7 @@ if LINES:
         return out
     n1 = 0
     for P in PCS:
-        if P[3] or P[2][0] not in 'sl': continue
+        if P[3] or P[2][0] not in 'sl' or CODES: continue # (codes: each direction has its own relation; side by side is another line: Ginza beside Marunouchi)
         S = dens_ll(P[5]); hits = {}
         for a, b in S:
             c0 = cell(a, b); best, near = 35, () # (the nearest tagged track's lines: the District's twin, not the Piccadilly beside it)
@@ -107,8 +122,41 @@ if LINES:
         n2 += ch
         if not ch: break
     print(n1, 'tracks given their line by the one beside them,', n2, 'by both ends')
+COLS = {} # id(piece) -> colours, one per line
+if CODES and CORR:
+    CG = {} # ~200 m cells: each line's corridor segments
+    def cc(a, b): return (int(a*500), int(b*400))
+    for k, P in CORR['seg'].items():
+        code = k.split('|')[0]; col = CORR.get('segcol', {}).get(k) or ''
+        for (a, b), (c, e) in zip(P, P[1:]):
+            n = max(1, int(math.hypot((c-a)*111320, (e-b)*91000)/100))
+            for i in range(n + 1):
+                la, lo = a + (c-a)*i/n, b + (e-b)*i/n; CG.setdefault(cc(la, lo), {}).setdefault(code, []).append((la, lo, col))
+    known = {k.split('|')[0] for k in CORR['seg']}; dropped = 0
+    def near(code, la, lo, lim):
+        best = None; c0 = cc(la, lo)
+        for x in (-1, 0, 1):
+            for y in (-1, 0, 1):
+                for (a, b, col) in CG.get((c0[0]+x, c0[1]+y), {}).get(code, ()):
+                    dd = math.hypot((a-la)*111320, (b-lo)*91000)
+                    if dd < lim and (best is None or dd < best[0]): best = (dd, col)
+        return best
+    for P in PCS:
+        if not P[3]: continue
+        m = P[5][len(P[5])//2]; keep, cols = [], []
+        for code in P[3]:
+            if code not in known: keep.append(code); cols.append(''); continue # (a line the timetable sample has none of: kept as mapped)
+            n = near(code, m[0], m[1], 180) or near(code, P[5][0][0], P[5][0][1], 180) or near(code, P[5][-1][0], P[5][-1][1], 180)
+            if n: keep.append(code); cols.append('#' + n[1] if n[1] else '')
+            else: dropped += 1
+        P[3] = keep; COLS[id(P)] = cols
+    print(dropped, "line tags dropped outside their line's corridor")
 tiles = {}
-for d, q, kd, ln, _, seg in PCS:
+for P_ in PCS:
+    d, q, kd, ln, _, seg = P_
+    if CODES:
+        for key in {(math.floor(a*10), math.floor(b*10)) for a, b in seg}: tiles.setdefault(key, []).append([d, q, kd] + ([ln, COLS.get(id(P_)) or [''] * len(ln)] if ln else []))
+        continue
     for key in {(math.floor(a*10), math.floor(b*10)) for a, b in seg}: tiles.setdefault(key, []).append([d, q, kd] + ([ln] if ln else []))
 # merged with what a square already has (a square on a border gets both countries' tracks; a rebuild adds nothing twice)
 for (i, j), v in tiles.items():
