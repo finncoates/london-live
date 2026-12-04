@@ -155,6 +155,20 @@ if CITY:
             else: dropped += 1
         P[3] = keep; COLS[id(P)] = cols
     print(dropped, 'line tags dropped where the city file does not draw that line')
+    # a running track no relation names (a line mapped only as infrastructure: the Keihan main line) takes the city
+    # file's line drawn along it: the one name found beside its middle and both ends
+    geo = 0
+    for P in PCS:
+        if P[3] or P[2][0] not in 'rs' or len(P[5]) < 2: continue
+        sub = P[2][0] == 's'; at = []
+        for (la, lo) in (P[5][len(P[5])//2], P[5][0], P[5][-1]):
+            c0 = (int(la*2000), int(lo*1650)); here = {}
+            for x in (-1, 0, 1):
+                for y in (-1, 0, 1): here.update({k: v for k, v in CG.get((c0[0]+x, c0[1]+y), {}).items() if k[1] == sub or not any(q[1] == sub for q in CG.get((c0[0]+x, c0[1]+y), {}))})
+            at.append(here)
+        both = set(at[0]) & set(at[1]) & set(at[2])
+        if len({k[0] for k in both}) == 1: k = next(iter(both)); P[3] = [k[0]]; COLS[id(P)] = [at[0][k]]; geo += 1
+    print(geo, 'tracks given the line drawn along them')
 if CODES and CORR:
     CG = {} # ~200 m cells: each line's corridor segments
     def cc(a, b): return (int(a*500), int(b*400))
