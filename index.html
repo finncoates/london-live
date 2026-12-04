@@ -4124,8 +4124,9 @@ function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().l
   // one train in two timetables under two names (Tokyo's Yamanote line is 'JY' in the city's and a train number in the
   // national one; Toei's lines are in three): the same kind, the same stretch at the same times (to 90 s), within 300 m,
   // from another feed, drawn once: the one with live delays, else the one named as a line drawn here
-  const dupT = new Map(), lineName = v => v.s[2] && (TRK.lines.has(v.s[2]) || cityLineCol(kind0(v.s[0]), v.s[2])) ? 1 : 0;
-  for(const [trip, {s, p, A, B, plat, real}] of [...best].sort((a, b) => (b[1].s[7] || 0) - (a[1].s[7] || 0) || lineName(b[1]) - lineName(a[1]))){ const [, col, name, from, to, dep, arr] = s;
+  /* (worked out once per line name, not at every comparison of the sort: with 3,000 vehicles, Paris fell to 15 frames a second) */
+  const dupT = new Map(), lnC = new Map(), lineName = v => { const k = v.s[0] + '|' + v.s[2]; let r = lnC.get(k); if(r === undefined){ r = v.s[2] && (TRK.lines.has(v.s[2]) || cityLineCol(kind0(v.s[0]), v.s[2])) ? 1 : 0; lnC.set(k, r); } return r; };
+  for(const [trip, {s, p, A, B, plat, real}] of [...best].map(x => [x[0], x[1], (x[1].s[7] || 0)*2 + lineName(x[1])]).sort((a, b) => b[2] - a[2])){ const [, col, name, from, to, dep, arr] = s;
     { const fd = trip.split('_')[2] || '', kd = kind0(s[0]), m = Math.round(arr/120000); let dup = false;
       for(const mm of [m - 1, m, m + 1]){ const L = dupT.get(kd + mm); if(L && L.some(x => x[0] !== fd && Math.abs(x[1] - dep) < 90000 && Math.abs(x[2] - arr) < 90000 && Math.abs(x[3][0] - p[0]) < 0.004 && dist(x[3], p) < 300)){ dup = true; break; } }
       if(dup) continue; (dupT.get(kd + m) || dupT.set(kd + m, []).get(kd + m)).push([fd, dep, arr, p]); }
