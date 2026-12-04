@@ -3953,16 +3953,16 @@ function ttPlace(now){ TTV.railBudget = 1;
         if(cur) m.push(cur); }
       // a whole stretch (its path reaching both stops): the city's own line where there is one; a path far longer
       // than the hop (a timetable shape that wanders through sidings) becomes the straight hop
-      for(const e of m){ if(e.s[10]){ e.real = e.s[10] === 'plat'; continue; } const A = e.s[3].slice(2), B = e.s[4].slice(2); if(dist(e.pts[0], A) > 150 || dist(e.pts.at(-1), B) > 150) continue;
+      for(const e of m){ if(e.s[10]){ e.real = e.s[10] === 'plat'; continue; } const A = e.s[3].slice(2), B = e.s[4].slice(2), clipA = dist(e.pts[0], A) > 150, clipB = dist(e.pts.at(-1), B) > 150, clip = clipA || clipB; /* (clip: only part of the stretch came, cut at the edge of the area fetched) */
         const kind = /TRAM/.test(e.s[0]) ? 'tram' : /SUBWAY|METRO/.test(e.s[0]) ? 'metro' : /RAIL|LONG_DISTANCE/.test(e.s[0]) ? 'train' : 'other';
         if(kind === 'train' && e.real){ continue; } // (already on its tracks)
         /* (ln: its line, where the tracks in view carry line codes, Tokyo: it keeps to its own line's tracks, a metro too) */
         const ln = trkCoded(e.s[2], A) ? e.s[2] : null, tkind = kind === 'train' ? 'r' : kind === 'metro' && ln ? 's' : null;
-        if(tkind && PV && PV.z >= TRK.Z - 1){ const mc = map.getCenter(); if(mc && inViewM(A, B)){
-          const sa = STD.plOf.get(trip + '|' + e.s[3][0]), sb = STD.plOf.get(trip + '|' + e.s[4][0]), rk = trip + '|' + A + '|' + B + '|' + (e.s[4][4] || '') + (sa ? '|a' : '') + (sb ? '|b' : '') + (ln ? '|' + ln : ''), R = TTV.rt || (TTV.rt = new Map()); let r = R.get(rk); /* (sa, sb: the platform it stands at there, from the station's own list) */
+        if(tkind && (!clip || ln) && PV && PV.z >= TRK.Z - 1){ const mc = map.getCenter(); if(mc && (clip ? inViewM(e.pts[0], e.pts.at(-1)) : inViewM(A, B))){
+          const sa = STD.plOf.get(trip + '|' + e.s[3][0]), sb = STD.plOf.get(trip + '|' + e.s[4][0]), rk = trip + '|' + A + '|' + B + '|' + (e.s[4][4] || '') + (sa ? '|a' : '') + (sb ? '|b' : '') + (ln ? '|' + ln : '') + (clip ? '|c' : ''), R = TTV.rt || (TTV.rt = new Map()); let r = R.get(rk); /* (sa, sb: the platform it stands at there, from the station's own list) */
           if(r === undefined){ const pa = platAbroad(e.s[3]) || sa, pb = platAbroad(e.s[4]) || sb, cc = (e.s[8].split('_')[2] || '').slice(0, 2);
             let L = 0; for(let i = 1; i < e.pts.length; i++) L += dist(e.pts[i-1], e.pts[i]);
-            const hand = /^(fr|be|ch|it|se|pt|gb|lu|jp)$/.test(cc) ? 1 : -1, cor = {pts:e.pts.length > 1 ? e.pts : [A, B], len:L || dist(A, B)};
+            const hand = /^(fr|be|ch|it|se|pt|gb|lu|jp)$/.test(cc) ? 1 : -1, cor = clip ? (() => { const q = [...(clipA ? [A] : []), ...e.pts, ...(clipB ? [B] : [])]; let l = 0; for(let i = 1; i < q.length; i++) l += dist(q[i-1], q[i]); return {pts:q, len:l}; })() : {pts:e.pts.length > 1 ? e.pts : [A, B], len:L || dist(A, B)}; /* (clipped: the way on to its stops, straight) */
             // from the very point its run to A ended on the tracks, to where its run on from B starts, where those are
             // known: else each stretch chose its track afresh, and a train at a station lay kinked across two
             const EA = TTV.endAt || (TTV.endAt = new Map()), SA = TTV.startAt || (TTV.startAt = new Map()), a0 = !pa && EA.get(trip + '|' + e.s[3][0]), b0 = !pb && SA.get(trip + '|' + e.s[4][0]);
@@ -3971,7 +3971,13 @@ function ttPlace(now){ TTV.railBudget = 1;
             if(r === null && pb) r = trkRoute(pa ? along(pa, platStand(pa)).p : A, B, cor, null, tkind, [], hand, ln);
             if(r){ EA.set(trip + '|' + e.s[4][0], r.pts.at(-1)); SA.set(trip + '|' + e.s[3][0], r.pts[0]); if(EA.size > 6000) EA.clear(); if(SA.size > 6000) SA.clear(); } // (no way to that platform: a neighbouring station's, or not joined up in the map: the best track there)
             if(r !== undefined){ R.set(rk, r); if(R.size > 3000) R.clear(); } }
+          // only part of the stretch came (the rest is beyond the area fetched): that part of its whole run on the
+          // tracks, between the points nearest the part's ends (left on the timetable's rough shape, it ran 60 m off them)
+          if(r && clip){ const at = q => { let bi = 1, bt = 0, bd = Infinity; for(let i = 1; i < r.pts.length; i++){ const a = r.pts[i-1], b = r.pts[i], kx = Math.cos(a[0]*rad), dx = (b[1]-a[1])*kx, dy = b[0]-a[0], L2 = dx*dx + dy*dy, t = L2 ? Math.max(0, Math.min(1, ((q[1]-a[1])*kx*dx + (q[0]-a[0])*dy)/L2)) : 0, d = dist([a[0] + dy*t, a[1] + (b[1]-a[1])*t], q); if(d < bd){ bd = d; bi = i; bt = t; } } return {i:bi, t:bt, d:bd}; };
+            const x0 = clipA ? at(e.pts[0]) : {i:1, t:0, d:0}, x1 = clipB ? at(e.pts.at(-1)) : {i:r.pts.length - 1, t:1, d:0}, pt = x => [r.pts[x.i-1][0] + (r.pts[x.i][0] - r.pts[x.i-1][0])*x.t, r.pts[x.i-1][1] + (r.pts[x.i][1] - r.pts[x.i-1][1])*x.t];
+            if(x0.d < 300 && x1.d < 300 && (x0.i < x1.i || x0.i === x1.i && x0.t < x1.t)){ e.pts = [pt(x0), ...r.pts.slice(x0.i, x1.i), pt(x1)]; e.real = true; } continue; }
           if(r){ e.pts = r.pts.slice(); e.real = true; continue; } } } // its own tracks, through the points to its platform
+        if(clip) continue;
         const cp = cityPath(kind, e.s[2], A, B); if(cp){ e.pts = cp; continue; }
         if(kind === 'train' && e.pts.length <= 3){ const rp = ttRail(A, B); if(rp){ e.pts = rp; continue; } } // a train whose timetable has no shape: along the real track
         let L = 0; for(let i = 1; i < e.pts.length; i++) L += dist(e.pts[i-1], e.pts[i]); const D = dist(A, B); if(kind !== 'other' && L > Math.max(1.8*D, D + 1500)) e.pts = [A, B]; } // (rail only: a boat's crossing or a bus's loop is meant to be longer than the hop — Bordeaux's river shuttles were cut across the bank)
@@ -4064,6 +4070,7 @@ window.__trkCheck = () => { /* (tests: trains and metros in view: how many are o
       if(d < Infinity){ out.coded++; if(d < 3) out.onOwn++; else out.offOwn.push([g.v.line, kind, Math.round(d), k.slice(-34), g.v.rpts ? 'r' : g.v.plat ? 'p' : '-']); } }
     if(!g.v.rpts && !g.v.plat) out.noBody.push([g.v.line, kind, k.slice(-34)]); }
   out.piles = [...at.values()].filter(n => n > 1).length; out.nOff = out.offOwn.length; out.nNoBody = out.noBody.length; out.offOwn = out.offOwn.slice(0, 30); out.noBody = out.noBody.slice(0, 30); return out; };
+window.__trkDbg = (A, B, line, kind) => { const L = dist(A, B), cor = {pts:[A, B], len:L}, r = trkRoute(A, B, cor, null, kind, [], 1, line), N = (trkNear(A, 300) || []).filter(e => e.lines && e.lines.includes(line)).map(e => ({d:Math.round(trkOn(e, A).d), kind:e.kind, len:Math.round(e.len), dir:e.d})); return {r:r === undefined ? 'loading' : r ? Math.round(r.len) : null, L:Math.round(L), nearOwn:N.slice(0, 12)}; }; /* (tests: a route between two points on a line's tracks) */
 window.__gpsMerge = (r, pre) => gpsMerge(r, pre); window.__vcol = (k, l, c) => c ? inkA(c.toLowerCase()) : cityLineCol(k, l); /* (tests: put vehicles on the map as a feed would) */
 window.__testVeh = kind => { for(const pass of [0, 1]) for(const g of GPS.list.values()) if((!kind || vkind(g.v) === kind) && (pass || String(g.v.id).startsWith('tf:')) && g.v.trip){ openGFollow(g); GF.on = true; renderGFollow(); return g.v.id; } return null; }; // (a timetable one first; else a live one: Bordeaux's trams are all live now)
 window.__frames = () => MOVING.frames || 0; window.__drawnAt = g => g.drawP; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
@@ -4202,12 +4209,16 @@ async function stdRefresh(){
         const a = P.arrival ? Date.parse(P.arrival) : null, d = P.departure ? Date.parse(P.departure) : null;
         const t0 = a ?? (d != null ? d - 10*60000 : null), t1 = d ?? (a != null ? a + 8*60000 : null); if(t0 == null || t1 - t0 < 40000 || t1 < now - 60000 || t0 > now + 5*60000) continue;
         const tk = P.track || P.scheduledTrack, stop = [P.name || st.name, null, +P.lat, +P.lon]; if(tk) stop.push(String(tk).trim());
-        const nm0 = x.displayName || x.routeShortName || '', sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = /^\d+[A-Z]?$/.test(nm0) && sc && tid.includes('_jp-') ? sc[1] : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
+        const nm0 = x.displayName || x.routeShortName || '', sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
         raw.push({x, tid, a, d, t0, t1, tk, stop, nm}); }
+      // one train in two timetables (Tokyo's and the national one, there under its train number): once, as the line's
+      for(const r of raw) if(/^\d+[A-Z]?$/.test(r.nm) && raw.some(q => q !== r && !/^\d+[A-Z]?$/.test(q.nm) && q.tid.split('_')[2] !== r.tid.split('_')[2] && q.a === r.a && q.d === r.d)) r.gone = true;
       // no platforms in the timetable (Tokyo): a train that ends here and the next of its line to start from here (1 to
       // 25 min later) are one train turning back: drawn once, as the one leaving, standing here since it got in
       { const ends = raw.filter(r => r.d == null && !r.tk).sort((p, q) => p.a - q.a), starts = raw.filter(r => r.a == null && !r.tk).sort((p, q) => p.d - q.d), took = new Set();
-        for(const e of ends){ const f = starts.find(f => !took.has(f) && f.nm === e.nm && f.d > e.a + 60000 && f.d < e.a + 25*60000 && dist(f.stop.slice(2), e.stop.slice(2)) < 300); if(!f) continue; took.add(f); e.gone = true; f.t0 = Math.min(f.t0, e.a); } }
+        for(const e of ends){ const f = starts.find(f => !took.has(f) && f.nm === e.nm && f.d > e.a + 60000 && f.d < e.a + 25*60000 && dist(f.stop.slice(2), e.stop.slice(2)) < 300); if(!f) continue; took.add(f); e.gone = true; f.t0 = Math.min(f.t0, e.a); }
+        /* (one that ends here with no train to become: gone to the sidings 2½ minutes after it got in, not standing 8 at a platform the next train needs) */
+        for(const e of ends) if(!e.gone && e.tid.includes('_jp-')){ e.t1 = Math.min(e.t1, e.a + 150000); if(e.t1 < now - 60000) e.gone = true; } }
       for(const {x, tid, a, d, t0, t1, stop, nm, gone} of raw){ if(gone) continue;
         const p0 = platAbroad(stop) || stdGuess(stop, tid, usedPl), ls = p0 ? null : lineStand(stop, nm, tid, usedPl); if(ls === undefined) pend = true;
         const pa = p0 || ls || null, f = pa ? platStand(pa) : 0.5, pts = pa ? [along(pa, Math.max(0, f - 0.08)).p, along(pa, Math.min(1, f + 0.08)).p] : [[stop[2], stop[3]], [stop[2] + 1e-6, stop[3]]];
@@ -4697,7 +4708,7 @@ const CATALOG = [
       {name:"Auckland", at:[-36.848, 174.763, 12], live:'now', modes:[['train',"Trains"], ['bus',"Buses"], ['ferry',"Ferries"]], note:"Trains, buses and ferries, from the timetable (open data, via Transitous; live delays where the operator shares them)."},
       {name:"Wellington", at:[-41.286, 174.776, 12], live:'now', modes:[['train',"Trains"], ['bus',"Buses"], ['tram',"Cable car"], ['ferry',"Ferries"]], note:"Metlink trains, buses, the cable car and ferries, from the timetable (open data, via Transitous; live delays where the operator shares them)."}]}]},
   {name:'Asia', countries:[
-    {name:'Japan', flag:'🇯🇵', cities:[{name:'Tokyo', at:[35.681, 139.767, 13], live:'now', modes:[['train','JR, private railways & Shinkansen'], ['metro','Tokyo Metro & Toei'], ['bus','Buses (zoom in)']], note:'Every JR, private railway, Tokyo Metro, Toei, monorail, Yurikamome and tram line drawn on its track in its official colour, with every station (OpenStreetMap); Toei’s subway and Sakura Tram trains live (ODPT open data: each train between the two stations it is reported between, along the drawn line, as Mini Tokyo 3D does); the rest from the timetable (Transitous open data) until their live keys are added. Trains stop overnight (about 1–5 am Japan time).'},
+    {name:'Japan', flag:'🇯🇵', cities:[{name:'Tokyo', at:[35.681, 139.767, 13], live:'now', modes:[['train','JR, private railways & Shinkansen'], ['metro','Tokyo Metro & Toei'], ['bus','Buses (zoom in)']], note:'Every JR, private railway, Tokyo Metro, Toei, monorail, Yurikamome and tram line drawn on its track in its official colour, with every station (OpenStreetMap); zoomed in, every track is drawn as London’s are, each train on its own line’s track and standing at the platforms; Toei’s subway and Sakura Tram trains live (ODPT open data: each train between the two stations it is reported between, along the drawn line, as Mini Tokyo 3D does); the rest from the timetable (Transitous open data) until their live keys are added. Trains stop overnight (about 1–5 am Japan time).'},
       {name:'Whole country (trains)', at:[36.8, 138.5, 6], live:'now', modes:[['train','Trains']], note:'Every Shinkansen zoomed out and JR and private railways closer in, from the timetable (Transitous open data). Trains stop overnight (about 1–5 am Japan time).'},
       {name:'Osaka', at:[34.702, 135.496, 12], live:'now', modes:[['train','JR & Shinkansen'], ['metro','Osaka Metro lines']], note:'Every JR, private railway and Osaka Metro line drawn on its track in its colour, with every station; JR and private railway trains from the timetable (Transitous open data). Osaka Metro publishes no open timetable, so no trains run on it here yet.'},
       {name:'Kyoto', at:[34.985, 135.759, 12], live:'now', modes:[['train','JR & Shinkansen'], ['metro','Subway lines']], note:'Every railway and subway line drawn on its track, with every station; JR and private railway trains from the timetable (Transitous open data). The Kyoto subway publishes no open timetable yet.'},
