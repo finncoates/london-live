@@ -99,7 +99,9 @@ else # Ubuntu: iptables
 fi
 # keep the code current: pull and restart every night at 04:10
 # keep the code current: a systemd timer reruns this script every night at 04:10 (it updates and restarts)
-cp -f "$HOME/london-live/rail/darwin/install.sh" "$HOME/london-live-update.sh"
+# (as a new file moved into place: copied over the very script that is running, the shell lost its place whenever the
+# script had changed length, failed on its last lines and never restarted the service: 4 Dec 2026)
+cp -f "$HOME/london-live/rail/darwin/install.sh" "$HOME/london-live-update.sh.new" && mv -f "$HOME/london-live-update.sh.new" "$HOME/london-live-update.sh"
 sudo tee /etc/systemd/system/london-live-update.service >/dev/null <<UNIT
 [Service]
 Type=oneshot
