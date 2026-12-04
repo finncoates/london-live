@@ -4088,6 +4088,7 @@ window.__trkCheck = () => { /* (tests: trains and metros in view: how many are o
     if(!g.v.rpts && !g.v.plat) out.noBody.push([g.v.line, kind, k.slice(-34)]); }
   out.piles = [...at.values()].filter(n => n > 1).length; out.nOff = out.offOwn.length; out.nNoBody = out.noBody.length; out.offOwn = out.offOwn.slice(0, 30); out.noBody = out.noBody.slice(0, 30); return out; };
 window.__trkDbg = (A, B, line, kind) => { const L = dist(A, B), cor = {pts:[A, B], len:L}, r = trkRoute(A, B, cor, null, kind, [], 1, line), N = (trkNear(A, 300) || []).filter(e => e.lines && e.lines.includes(line)).map(e => ({d:Math.round(trkOn(e, A).d), kind:e.kind, len:Math.round(e.len), dir:e.d})); return {r:r === undefined ? 'loading' : r ? Math.round(r.len) : null, L:Math.round(L), nearOwn:N.slice(0, 12)}; }; /* (tests: a route between two points on a line's tracks) */
+window.__STD = () => STD; window.__lineStand = (p, name, col, n = 1) => { const used = new Map(), out = []; try{ for(let i = 0; i < n; i++){ const r = lineStand(['', null, p[0], p[1]], name, 'trip' + i, used, col); out.push(r === undefined ? 'loading' : r ? Math.round(r.len) + ' m, ' + Math.round(dist(r.pts[0], p)) + ' m off' : null); } }catch(e){ out.push('ERR ' + e.message); } return out; }; /* (tests: tracks found for n trains waiting at a point) */
 window.__gpsMerge = (r, pre) => gpsMerge(r, pre); window.__vcol = (k, l, c) => c ? inkA(c.toLowerCase()) : cityLineCol(k, l); /* (tests: put vehicles on the map as a feed would) */
 window.__testVeh = kind => { for(const pass of [0, 1]) for(const g of GPS.list.values()) if((!kind || vkind(g.v) === kind) && (pass || String(g.v.id).startsWith('tf:')) && g.v.trip){ openGFollow(g); GF.on = true; renderGFollow(); return g.v.id; } return null; }; // (a timetable one first; else a live one: Bordeaux's trams are all live now)
 window.__frames = () => MOVING.frames || 0; window.__drawnAt = g => g.drawP; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
@@ -4199,7 +4200,7 @@ function stdGuess(stop, tid, used){ const L = platSquare(stop[2], stop[3]); if(!
 // is this line's code on the tracks around p (Tokyo's)? (remembered per ~1 km; undefined while they load)
 function trkCoded(name, p){ if(!name || !PV || PV.z < TRK.Z - 1) return false; const k = name + '|' + Math.round(p[0]*100) + ',' + Math.round(p[1]*100); TRK.codedC ||= new Map(); let v = TRK.codedC.get(k); if(v !== undefined) return v;
   if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return false; v = TRK.lines.has(name) && (trkNear(p, 250) || []).some(e => e.cols && e.lines.includes(name)); TRK.codedC.set(k, v); if(TRK.codedC.size > 5000) TRK.codedC.clear(); return v; }
-function lineStand(stop, name, tid, used, col){ const p = [stop[2], stop[3]]; if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return undefined; /* (still loading) */
+function lineStand(stop, name, tid, used, col, t0 = 0, t1 = 1){ /* (used: track → the times trains stand on it; a track is free again once a train has left) */ const p = [stop[2], stop[3]]; if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return undefined; /* (still loading) */
   // its line's tracks by name (within 280 m; Tokyo's deep Sobu platforms are 160 m from the station's point), else those
   // in its colour (Kansai's trains have no line names), up to 600 m off where the timetable has one point for several
   // termini (Osaka-Umeda: Hankyu's is 450 m from Hanshin's); a train with neither, where tracks carry lines at all:
@@ -4212,8 +4213,9 @@ function lineStand(stop, name, tid, used, col){ const p = [stop[2], stop[3]]; if
   if(!c.length) c = pick(e => e.kind === 'r' && e.len > 60, 150);
   if(!c.length) return null; { const lim = Math.max(150, c[0].o.d + 40); while(c.at(-1).o.d > lim) c.pop(); } /* (further off only when nothing is nearer) */
   let h = 0; for(const ch of tid) h = (h*31 + ch.charCodeAt(0)) >>> 0;
-  for(let i = 0; i < c.length; i++){ const {e, o} = c[(h + i) % c.length], ch = trkChain(e, o, 110); if(ch.len < 50 || ch.ids.some(id => used.has(id))) continue; for(const id of ch.ids) used.add(id); return ch; }
-  return null; }
+  const busy = ch => ch.ids.some(id => (used.get(id) || []).some(([a, b]) => a < t1 + 45000 && b > t0 - 45000)), take = ch => { for(const id of ch.ids) (used.get(id) || used.set(id, []).get(id)).push([t0, t1]); return ch; }; let spare = null;
+  for(let i = 0; i < c.length; i++){ const {e, o} = c[(h + i) % c.length], ch = trkChain(e, o, 110); if(ch.len < 50) continue; if(busy(ch)){ spare ||= ch; continue; } return take(ch); }
+  return spare ? take(spare) : null; } /* (every track taken at that time: on one of them all the same, not in a pile beside the tracks) */
 // a track around a point on it, up to r metres each way, on through the junctions where it runs straight on (a
 // station's tracks are cut at every set of points: a platform's is several short pieces)
 function trkChain(e, o, r){ const ids = ['ls|' + e.k0 + e.k1], at = e.cum[o.i-1] + dist(e.pts[o.i-1], o.p);
@@ -4234,7 +4236,7 @@ async function stdRefresh(){
     if(box !== STD.box){ const L = await j(`/api/v1/map/stops?min=${sw.lat().toFixed(4)},${sw.lng().toFixed(4)}&max=${ne.lat().toFixed(4)},${ne.lng().toFixed(4)}`) || [];
       const seen = new Set(); STD.stops = L.filter(x => (x.modes || []).some(m => /RAIL|SUBURBAN|LONG_DISTANCE/.test(m)) && !seen.has(x.name) && seen.add(x.name))
         .sort((x, y) => (y.importance || 0) - (x.importance || 0)).slice(0, 3); STD.box = box; }
-    const now = Date.now(), min = t => new Date(Math.floor(t/60000)*60000).toISOString(), es = new Map(), usedPl = new Set(); let pend = false;
+    const now = Date.now(), min = t => new Date(Math.floor(t/60000)*60000).toISOString(), es = new Map(), usedPl = new Set(), usedT = new Map(); let pend = false;
     for(const st of STD.stops){ const q = `/api/v5/stoptimes?stopId=${encodeURIComponent(st.stopId)}&mode=${STD_MODES}`;
       const [dep, arr] = await Promise.all([j(q + `&time=${min(now - 15*60000)}&n=50`), j(q + `&time=${min(now)}&arriveBy=true&n=25`)]);
       const raw = [];
@@ -4255,7 +4257,7 @@ async function stdRefresh(){
         /* (and one that starts here from nowhere: at the platform 4 minutes before it leaves, not 10: Japan's termini turn a train round in five, and showed twice the trains they hold) */
         for(const f of starts) if(!took.has(f) && f.tid.includes('_jp-')){ f.t0 = Math.max(f.t0, f.d - 240000); if(f.t0 > now + 120000) f.gone = true; } }
       for(const {x, tid, a, d, t0, t1, stop, nm, gone} of raw){ if(gone) continue;
-        const p0 = platAbroad(stop) || stdGuess(stop, tid, usedPl), ls = p0 ? null : lineStand(stop, nm, tid, usedPl, x.routeColor || null); if(ls === undefined) pend = true;
+        const p0 = platAbroad(stop) || stdGuess(stop, tid, usedPl), ls = p0 ? null : lineStand(stop, nm, tid, usedT, x.routeColor || null, t0, t1); if(ls === undefined) pend = true;
         const pa = p0 || ls || null, f = pa ? platStand(pa) : 0.5, pts = pa ? [along(pa, Math.max(0, f - 0.08)).p, along(pa, Math.min(1, f + 0.08)).p] : [[stop[2], stop[3]], [stop[2] + 1e-6, stop[3]]];
         if(pa){ STD.plOf.set(tid + '|' + stop[0], pa); if(STD.plOf.size > 3000) STD.plOf.clear(); }
         es.set(tid + '|' + st.stopId, {end:d == null, start:a == null, s:[x.mode, x.routeColor || null, nm, stop, stop, t0, t1, x.realTime ? 1 : 0, tid, null, pa ? 'plat' : 'stop'], pts, body:pa ? pa.pts : null}); } } /* (body: the platform's whole track, for the train to lie along) */
