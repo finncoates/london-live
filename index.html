@@ -3985,6 +3985,7 @@ function ttPlace(now){ TTV.railBudget = 1;
       // starts, or its run to there ended, on the tracks (at the station's point, every waiting train was one pile)
       for(const e of m) if(e.s[10] === 'stop'){ let q = null;
         for(const f of m){ if(f.s[10] || !f.real) continue; if(f.s[5] >= e.s[5] && dist(f.pts[0], e.pts[0]) < 400){ q = f.pts[0]; break; } if(f.s[6] <= e.s[6] + 60000 && dist(f.pts.at(-1), e.pts[0]) < 400) q = f.pts.at(-1); }
+        if(!q) q = TTV.endAt?.get(trip + '|' + e.s[3][0]) || TTV.startAt?.get(trip + '|' + e.s[3][0]) || null; /* (its run in is over and gone from the timetable's window: where that ended, remembered) */
         if(q) e.pts = [q, [q[0] + 1e-6, q[1]]]; }
       es.length = 0; es.push(...m); }
     es.sort((a, b) => a.s[5] - b.s[5] || a.s[6] - b.s[6]);
