@@ -38,6 +38,13 @@ def line_of(t):
     if CITY:
         ref = (t.get('ref') or '').strip()
         if not ref and t.get('route') in ('train', 'light_rail', 'monorail'): ref = re.split(r'\s*[(（:：]', t.get('name', ''))[0].strip()
+        # (New York: OSM's 'Babylon' is the timetable's 'Babylon Branch'; PATH's services by their ends, as their colours)
+        ref = {'HOB–33':'BLU', 'JSQ–33':'YEL', 'JSQ–33 via HOB':'ATW', 'HOB–WTC':'GRE', 'NWK–WTC':'RED'}.get(ref, ref) if t.get('network') == 'PATH' else ref
+        if ref not in CITYN and ref + ' Branch' in CITYN: ref += ' Branch'
+        # (the subway: an express '<6>' is the timetable's 6X; a late-night variant runs local on another line's tracks)
+        if t.get('network') == 'NYC Subway':
+            if 'late night' in t.get('name', ''): return None
+            m = re.match(r'^<(\w)>$', ref); ref = m.group(1) + 'X' if m else ref
         return ref if ref in CITYN else None
     if CODES: # a line's own relation: one line code; not a through service ('直通') or a named train (S-Train, a liner)
         ref, name = (t.get('ref') or '').strip(), t.get('name', '')

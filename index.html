@@ -3848,10 +3848,12 @@ const cityLineCol = (kind, name) => { const c = CITYL.cur; if(!c || !name) retur
 // Japan: a train the timetable names by its train number ('1624M', '512251') takes its line's code from its stops'
 // codes (JT01 → JT: as the line is drawn and its other trains are named), else the railway's name from its journey id
 // ('JR-East.Uchibo.321M' → Uchibo); its number is kept (s[11])
-function jpLine(s, pts){ if(!s[8] || !s[8].includes('_jp-') || s[11] != null) return; const rw = /_jp-[^_]+_[^.]+\.([A-Za-z]+)\./.exec(s[8]);
+/* (and New York's Long Island Rail Road and Metro-North, named by train number in the timetable too: their branch) */
+const NUMF = /_jp-|_us-ny-LIRR_|_us-ny-MetroNorth_/;
+function jpLine(s, pts){ if(!s[8] || !NUMF.test(s[8]) || s[11] != null) return; const rw = /_jp-[^_]+_[^.]+\.([A-Za-z]+)\./.exec(s[8]);
   /* (and 'N’EX' given to Yokosuka and Shonan-Shinjuku line trains that are not the Narita Express) */
   if(!/^\d+[A-Z]?$/.test(s[2] || '') && !(s[2] === 'N’EX' && rw && rw[1] !== 'NaritaExpress')) return;
-  const a = /^([A-Z]{1,3})-?\d/.exec(s[3]?.[1] || ''), b = /^([A-Z]{1,3})-?\d/.exec(s[4]?.[1] || '');
+  const jp = s[8].includes('_jp-'), a = jp && /^([A-Z]{1,3})-?\d/.exec(s[3]?.[1] || ''), b = jp && /^([A-Z]{1,3})-?\d/.exec(s[4]?.[1] || '');
   let nm = a && (!b || a[1] === b[1]) ? a[1] : b && !a ? b[1] : rw ? rw[1].replace(/([a-z])([A-Z])/g, '$1 $2') : null;
   // neither (Osaka, Kyoto, Kobe: the national timetable has only train numbers): the line drawn in its colour at its
   // stops (the city file's lines are coloured as the timetable colours their trains), once that file is in
@@ -3859,6 +3861,7 @@ function jpLine(s, pts){ if(!s[8] || !s[8].includes('_jp-') || s[11] != null) re
   if(nm){ s[11] = s[2]; s[2] = nm; } }
 // a train the timetable gives no colour (a quarter of Kansai's): the line its run's shape follows, where one line of its
 // kind lies within 40 m of nearly all of it (stretches of a few points say little: not used)
+window.__lineBy = (kind, pts, col, A, B) => ({shape:lineByShape0(kind, pts, col), col:lineByCol(kind, col, A, B), files:cityData().map(d => d.url), lines:cityData().flatMap(d => d.lines.map(l => d.url.slice(7) + ' ' + l.name + ' ' + l.pts.length + ' ' + l.pts[0]))}); // (tests)
 function lineByShape(kind, pts, col){ if(!pts || pts.length < 6 || !cityData().length) return null; TTV.lbs ||= new WeakMap(); if(TTV.lbs.has(pts)) return TTV.lbs.get(pts); const r0 = lineByShape0(kind, pts, col); TTV.lbs.set(pts, r0); return r0; }
 function lineByShape0(kind, pts, col){ let n = 0; const hit = new Map(), step = Math.max(1, Math.floor(pts.length/24));
   for(let k = 0; k < pts.length; k += step){ const P = pts[k], ci = Math.floor(P[0]*1000), cj = Math.floor(P[1]*500), here = new Set(); n++;
@@ -3964,7 +3967,7 @@ function platAbroad(stop){ // stop: [name, code, lat, lon, platform] → {pts, c
   let q = null, bd = 450; for(const st of L){ const d = dist(st.p, [stop[2], stop[3]]); if(d < bd){ const h = has(st); if(h){ bd = d; q = h; } } }
   let r = null; if(q && q.length > 1){ const cum = [0]; for(let i = 1; i < q.length; i++) cum.push(cum[i-1] + dist(q[i-1], q[i])); if(cum.at(-1) >= 30) r = {pts:q, cum, len:cum.at(-1)}; }
   PLATEU.path.set(key, r); if(PLATEU.path.size > 4000) PLATEU.path.clear(); return r; }
-function ttPlace(now){ TTV.railBudget = 1; if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && e.s[8].includes('_jp-')) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
+function ttPlace(now){ TTV.railBudget = 1; if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
   const byTrip = new Map(); for(const e of TTV.ferries.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push(e); }
   for(const e of STD.es.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push({s:e.s, pts:e.pts, body:e.body}); } /* (trains standing at a station: from its departures and arrivals) */
   const out = new Map();
@@ -3986,7 +3989,7 @@ function ttPlace(now){ TTV.railBudget = 1; if(TTV.world) for(const e of TTV.ferr
         if(kind === 'train' && e.real){ continue; } // (already on its tracks)
         /* (ln: its line, where the tracks in view carry line codes, Tokyo: it keeps to its own line's tracks, a metro too) */
         const ln = trkCoded(e.s[2], A) ? e.s[2] : null, tkind = kind === 'train' ? 'r' : kind === 'metro' && ln ? 's' : null;
-        if(tkind && (!clip || ln || trip.includes('_jp-')) && PV && PV.z >= TRK.Z - 1){ const mc = map.getCenter(); if(mc && (clip ? inViewM(e.pts[0], e.pts.at(-1)) : inViewM(A, B))){
+        if(tkind && (!clip || ln || NUMF.test(trip)) && PV && PV.z >= TRK.Z - 1){ const mc = map.getCenter(); if(mc && (clip ? inViewM(e.pts[0], e.pts.at(-1)) : inViewM(A, B))){
           const sa = STD.plOf.get(trip + '|' + e.s[3][0]), sb = STD.plOf.get(trip + '|' + e.s[4][0]), rk = trip + '|' + A + '|' + B + '|' + (e.s[4][4] || '') + (sa ? '|a' : '') + (sb ? '|b' : '') + (ln ? '|' + ln : '') + (clip ? '|c' : ''), R = TTV.rt || (TTV.rt = new Map()); let r = R.get(rk); /* (sa, sb: the platform it stands at there, from the station's own list) */
           if(r === undefined){ const pa = platAbroad(e.s[3]) || sa, pb = platAbroad(e.s[4]) || sb, cc = (e.s[8].split('_')[2] || '').slice(0, 2);
             let L = 0; for(let i = 1; i < e.pts.length; i++) L += dist(e.pts[i-1], e.pts[i]);
@@ -4100,7 +4103,7 @@ window.__trkCheck = () => { /* (tests: trains and metros in view: how many are o
     if(!g.v.rpts && !g.v.plat) out.noBody.push([g.v.line, kind, k.slice(-34)]); }
   out.piles = [...at.values()].filter(n => n > 1).length; out.nOff = out.offOwn.length; out.nNoBody = out.noBody.length; out.offOwn = out.offOwn.slice(0, 30); out.noBody = out.noBody.slice(0, 30); return out; };
 window.__trkDbg = (A, B, line, kind) => { const L = dist(A, B), cor = {pts:[A, B], len:L}, r = trkRoute(A, B, cor, null, kind, [], 1, line), N = (trkNear(A, 300) || []).filter(e => e.lines && e.lines.includes(line)).map(e => ({d:Math.round(trkOn(e, A).d), kind:e.kind, len:Math.round(e.len), dir:e.d})); return {r:r === undefined ? 'loading' : r ? Math.round(r.len) : null, L:Math.round(L), nearOwn:N.slice(0, 12)}; }; /* (tests: a route between two points on a line's tracks) */
-window.__STD = () => STD; window.__cityLines = () => cityData().flatMap(d => d.lines); window.__lineStand = (p, name, col, n = 1) => { const used = new Map(), out = []; try{ for(let i = 0; i < n; i++){ const r = lineStand(['', null, p[0], p[1]], name, 'trip' + i, used, col); out.push(r === undefined ? 'loading' : r ? Math.round(r.len) + ' m, ' + Math.round(dist(r.pts[0], p)) + ' m off' : null); } }catch(e){ out.push('ERR ' + e.message); } return out; }; /* (tests: tracks found for n trains waiting at a point) */
+window.__STD = () => STD; window.__trkNearAt = (q, r = 40, n = 4) => (trkNear(q, r + 20) || []).map(e => ({o:trkOn(e, q)?.d, lines:e.lines, kind:e.kind, len:Math.round(e.len)})).filter(x => x.o != null && x.o < r).sort((a, b) => a.o - b.o).slice(0, n).map(x => [Math.round(x.o), x.kind, (x.lines || []).join('/'), x.len]); window.__cityLines = () => cityData().flatMap(d => d.lines); window.__lineStand = (p, name, col, n = 1) => { const used = new Map(), out = []; try{ for(let i = 0; i < n; i++){ const r = lineStand(['', null, p[0], p[1]], name, 'trip' + i, used, col); out.push(r === undefined ? 'loading' : r ? Math.round(r.len) + ' m, ' + Math.round(dist(r.pts[0], p)) + ' m off' : null); } }catch(e){ out.push('ERR ' + e.message); } return out; }; /* (tests: tracks found for n trains waiting at a point) */
 window.__gpsMerge = (r, pre) => gpsMerge(r, pre); window.__vcol = (k, l, c) => c ? inkA(c.toLowerCase()) : cityLineCol(k, l); /* (tests: put vehicles on the map as a feed would) */
 window.__testVeh = kind => { for(const pass of [0, 1]) for(const g of GPS.list.values()) if((!kind || vkind(g.v) === kind) && (pass || String(g.v.id).startsWith('tf:')) && g.v.trip){ openGFollow(g); GF.on = true; renderGFollow(); return g.v.id; } return null; }; // (a timetable one first; else a live one: Bordeaux's trams are all live now)
 window.__frames = () => MOVING.frames || 0; window.__drawnAt = g => g.drawP; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
@@ -4220,7 +4223,10 @@ function lineStand(stop, name, tid, used, col, t0 = 0, t1 = 1){ /* (used: track 
   const near = trkNear(p, 600); if(!near.some(e => e.cols)) return null; const C = col ? '#' + col.toUpperCase() : null, on = e => ({e, o:trkOn(e, p)});
   const pick = (f, r) => near.filter(f).map(on).filter(x => x.o && x.o.d <= r).sort((a, b) => a.o.d - b.o.d);
   let c = name && TRK.lines.has(name) ? pick(e => e.lines && e.lines.includes(name) && (!C || !e.cols || e.cols[e.lines.indexOf(name)] === C || !e.cols.includes(C)), 280) : [];
+  /* (its line's tracks only well away, and nothing at the station carries a line: platforms several railways share, New
+     York Penn's, where OSM names the line only on the tracks out: the station's own tracks, not those out at 7th Avenue) */
   if(!c.length && C) c = pick(e => e.cols && e.cols.includes(C), 600);
+  if(c.length && c[0].o.d > 60){ const loc = pick(e => e.kind === 'r' && e.len > 60, 60); if(loc.length && loc.every(x => !x.e.lines)) c = pick(e => e.kind === 'r' && !e.lines && e.len > 60, 100); }
   if(!c.length && !(name && TRK.lines.has(name))) c = pick(e => e.kind === 'r' && !e.lines && e.len > 60, 150);
   if(!c.length) c = pick(e => e.kind === 'r' && e.len > 60, 150);
   if(!c.length) return null; { const lim = Math.max(150, c[0].o.d + 40); while(c.at(-1).o.d > lim) c.pop(); } /* (further off only when nothing is nearer) */
@@ -4248,7 +4254,7 @@ async function stdRefresh(){
     if(box !== STD.box){ const L = await j(`/api/v1/map/stops?min=${sw.lat().toFixed(4)},${sw.lng().toFixed(4)}&max=${ne.lat().toFixed(4)},${ne.lng().toFixed(4)}`) || [];
       const seen = new Set(); STD.stops = L.filter(x => (x.modes || []).some(m => /RAIL|SUBURBAN|LONG_DISTANCE/.test(m)) && !seen.has(x.name) && seen.add(x.name))
         .sort((x, y) => (y.importance || 0) - (x.importance || 0)).slice(0, 3); STD.box = box; }
-    const now = Date.now(), min = t => new Date(Math.floor(t/60000)*60000).toISOString(), es = new Map(), usedPl = new Set(), usedT = new Map(); let pend = false;
+    const now = Date.now(), min = t => new Date(Math.floor(t/60000)*60000).toISOString(), es = new Map(), usedPl = new Set(), usedT = new Map(), seenT = new Map(); let pend = false;
     for(const st of STD.stops){ const q = `/api/v5/stoptimes?stopId=${encodeURIComponent(st.stopId)}&mode=${STD_MODES}`;
       const [dep, arr] = await Promise.all([j(q + `&time=${min(now - 15*60000)}&n=50`), j(q + `&time=${min(now)}&arriveBy=true&n=25`)]);
       const raw = [];
@@ -4256,7 +4262,7 @@ async function stdRefresh(){
         const a = P.arrival ? Date.parse(P.arrival) : null, d = P.departure ? Date.parse(P.departure) : null;
         const t0 = a ?? (d != null ? d - 10*60000 : null), t1 = d ?? (a != null ? a + 8*60000 : null); if(t0 == null || t1 - t0 < 40000 || t1 < now - 60000 || t0 > now + 5*60000) continue;
         const tk = P.track || P.scheduledTrack, stop = [P.name || st.name, null, +P.lat, +P.lon]; if(tk) stop.push(String(tk).trim());
-        const nm0 = x.displayName || x.routeShortName || '', sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && tid.includes('_jp-') && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
+        const nm0 = x.displayName || x.routeShortName || '', sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && NUMF.test(tid) && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
         raw.push({x, tid, a, d, t0, t1, tk, stop, nm}); }
       // one train in two timetables (Tokyo's and the national one, there under its train number): once, as the line's
       for(const r of raw) if(/^\d+[A-Z]?$/.test(r.nm) && raw.some(q => q !== r && !/^\d+[A-Z]?$/.test(q.nm) && q.tid.split('_')[2] !== r.tid.split('_')[2] && q.a === r.a && q.d === r.d)) r.gone = true;
@@ -4268,7 +4274,7 @@ async function stdRefresh(){
         for(const e of ends) if(!e.gone && e.tid.includes('_jp-')){ e.t1 = Math.min(e.t1, e.a + 150000); if(e.t1 < now - 60000) e.gone = true; }
         /* (and one that starts here from nowhere: at the platform 4 minutes before it leaves, not 10: Japan's termini turn a train round in five, and showed twice the trains they hold) */
         for(const f of starts) if(!took.has(f) && f.tid.includes('_jp-')){ f.t0 = Math.max(f.t0, f.d - 240000); if(f.t0 > now + 120000) f.gone = true; } }
-      for(const {x, tid, a, d, t0, t1, stop, nm, gone} of raw){ if(gone) continue;
+      for(const {x, tid, a, d, t0, t1, stop, nm, gone} of raw){ if(gone || (seenT.get(tid) || []).some(q => dist(q, stop.slice(2)) < 600)) continue; (seenT.get(tid) || seenT.set(tid, []).get(tid)).push(stop.slice(2)); /* (once: New York Penn's three stops, LIRR's, NJ Transit's and Amtrak's, each list every train there) */
         const p0 = platAbroad(stop) || stdGuess(stop, tid, usedPl), ls = p0 ? null : lineStand(stop, nm, tid, usedT, x.routeColor || null, t0, t1); if(ls === undefined) pend = true;
         const pa = p0 || ls || null, f = pa ? platStand(pa) : 0.5, pts = pa ? [along(pa, Math.max(0, f - 0.08)).p, along(pa, Math.min(1, f + 0.08)).p] : [[stop[2], stop[3]], [stop[2] + 1e-6, stop[3]]];
         if(pa){ STD.plOf.set(tid + '|' + stop[0], pa); if(STD.plOf.size > 3000) STD.plOf.clear(); }
