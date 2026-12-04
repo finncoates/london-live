@@ -16,6 +16,12 @@ pbf, out = sys.argv[1], sys.argv[2]; box = [float(x) for x in sys.argv[3].split(
 #   python -I cities/osm_tracks.py kanto.osm.pbf cities/tracks/ box codes corridor.json
 #   -> [[dir, pts, kind, [code, ...], [colour, ...]], ...]
 CODES = len(sys.argv) > 4 and sys.argv[4] == 'codes'; CORR = json.load(open(sys.argv[5], encoding='utf-8')) if CODES and len(sys.argv) > 5 else None
+# city (Kansai: the timetable has no line codes): each track's lines by the names the city file draws them under
+# (a relation's ref, else its name, as osm_city_lines --nameref), kept where the city file draws that line within
+# 40 m, in the colour it has there
+#   python -I cities/osm_tracks.py kansai.osm.pbf cities/tracks/ box city cities/jp-osaka.json
+CITY = json.load(open(sys.argv[5], encoding='utf-8')) if len(sys.argv) > 5 and sys.argv[4] == 'city' else None
+if CITY: CODES = True; CITYN = {l['name'] for l in CITY['lines']}
 if CODES: LINES = True
 os.makedirs(out, exist_ok=True)
 KIND = {'rail':'r', 'light_rail':'l', 'subway':'s'} # trains (with the Overground and Elizabeth line), the DLR, the Underground
@@ -29,6 +35,10 @@ OVER = ('liberty', 'lioness', 'mildmay', 'suffragette', 'weaver', 'windrush')
 import re
 CODE_RE = re.compile(r'^[A-Z][A-Za-z]{0,2}$')
 def line_of(t):
+    if CITY:
+        ref = (t.get('ref') or '').strip()
+        if not ref and t.get('route') in ('train', 'light_rail', 'monorail'): ref = re.split(r'\s*[(（:：]', t.get('name', ''))[0].strip()
+        return ref if ref in CITYN else None
     if CODES: # a line's own relation: one line code; not a through service ('直通') or a named train (S-Train, a liner)
         ref, name = (t.get('ref') or '').strip(), t.get('name', '')
         if not CODE_RE.match(ref) or '直通' in name or 'S-Train' in name or ref == 'Al' or ';' in t.get('network', '') and t.get('passenger') == 'suburban': return None
@@ -123,6 +133,28 @@ if LINES:
         if not ch: break
     print(n1, 'tracks given their line by the one beside them,', n2, 'by both ends')
 COLS = {} # id(piece) -> colours, one per line
+if CITY:
+    CG = {} # ~55 m cells: (name, kind) -> colour, where the city file draws it
+    for l in CITY['lines']:
+        for (a, b), (c, e) in zip(l['pts'], l['pts'][1:]):
+            n = max(1, int(math.hypot((c-a)*111320, (e-b)*91000)/25))
+            for i in range(n + 1): CG.setdefault((int((a + (c-a)*i/n)*2000), int((b + (e-b)*i/n)*1650)), {})[(l['name'], l['kind'] == 'metro')] = l['col']
+    dropped = 0
+    for P in PCS:
+        if not P[3]: continue
+        keep, cols = [], []; sub = P[2][0] == 's'
+        for name in P[3]:
+            col = None
+            for (la, lo) in (P[5][len(P[5])//2], P[5][0], P[5][-1]):
+                c0 = (int(la*2000), int(lo*1650))
+                for x in (-1, 0, 1):
+                    for y in (-1, 0, 1):
+                        g = CG.get((c0[0]+x, c0[1]+y), {}); col = col or g.get((name, sub)) or g.get((name, not sub))
+                if col: break
+            if col: keep.append(name); cols.append(col)
+            else: dropped += 1
+        P[3] = keep; COLS[id(P)] = cols
+    print(dropped, 'line tags dropped where the city file does not draw that line')
 if CODES and CORR:
     CG = {} # ~200 m cells: each line's corridor segments
     def cc(a, b): return (int(a*500), int(b*400))
