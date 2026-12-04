@@ -1462,7 +1462,7 @@ function trkRoute(...a){ let r = trkRoute0(false, ...a); if(r === null) r = trkR
   // leaves the way round to the tracks: the DLR's loop out of Stratford International, Lewisham to Hither Green)
   if(r === null && a[2] && a[2].pts.length > 3){ const [A, B] = [a[0], a[1]], L = dist(a[2].pts[0], a[2].pts.at(-1)); r = trkRoute0(true, A, B, {pts:[a[2].pts[0], a[2].pts.at(-1)], cum:[0, L], len:Math.max(L, a[2].len)}, ...a.slice(3)); }
   return r; }
-function trkRoute0(loose, A, B, corridor, goalPl, kind = 'r', avoid = [], hand = 1, line = null, stopping = false){ /* (stopping: a main-line train calling at both ends: it keeps to the slow lines, the ones with platforms that TfL's trains share: Brockley's outer pair) */ // avoid: platforms of stations it runs through without calling (it takes the line without platforms: the fast line)
+function trkRoute0(loose, A, B, corridor, goalPl, kind = 'r', avoid = [], hand = 1, line = null, stopping = false, pin = null){ /* (pin.a / pin.b: A / B is an exact point on a track, where its last run ended or its next begins: that track only) */ /* (stopping: a main-line train calling at both ends: it keeps to the slow lines, the ones with platforms that TfL's trains share: Brockley's outer pair) */ // avoid: platforms of stations it runs through without calling (it takes the line without platforms: the fast line)
   const R0 = kind === 's' || line === 'elizabeth' ? 120 : kind === 'l' ? 60 : 40; // (deep Tube and Elizabeth line platforms lie well off the station's point)
   const P = corridor.pts; let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180; for(const q of P){ la0 = Math.min(la0, q[0]); la1 = Math.max(la1, q[0]); lo0 = Math.min(lo0, q[1]); lo1 = Math.max(lo1, q[1]); }
   if(la1 - la0 > 0.25 || lo1 - lo0 > 0.4) return null; // long hops: the map's own line
@@ -1478,15 +1478,15 @@ function trkRoute0(loose, A, B, corridor, goalPl, kind = 'r', avoid = [], hand =
   const near = (q, r) => trkNear(q, r).filter(kOK).map(e => ({e, o:trkOn(e, q)})).filter(x => x.o && x.o.d <= r);
   // where it sets off: a track at A going the train's way
   const mine = e => !line || !e.lines || e.lines.includes(line);
-  const ownL = e => line && line !== 'nr' && e.lines && e.lines.includes(line), wider = (q, r) => { const n = near(q, r); return n.some(x => ownL(x.e)) || !line || line === 'nr' ? n : n.concat(near(q, 150).filter(x => ownL(x.e))); }; // (none of its own line close by: its line's tracks a little further off, Willesden Junction's high level)
-  const st0 = wider(A, R0).map(({e, o}) => ({e, o, f:o.se*dir0[0] + o.sn*dir0[1], at:e.cum[o.i-1] + dist(e.pts[o.i-1], o.p)}));
+  const ownL = e => line && line !== 'nr' && e.lines && e.lines.includes(line), wider = (q, r) => { const n = near(q, r); if(n.some(x => ownL(x.e)) || !line || line === 'nr') return n; const o = near(q, 150).filter(x => ownL(x.e)); return n.concat(o.length ? o : near(q, 280).filter(x => ownL(x.e) && x.e.cols)); }; /* (Tokyo's deep Sobu line platforms: 160 m from the station's point) */ // (none of its own line close by: its line's tracks a little further off, Willesden Junction's high level)
+  const st0 = (pin && pin.a ? near(A, 2) : wider(A, R0)).map(({e, o}) => ({e, o, f:o.se*dir0[0] + o.sn*dir0[1], at:e.cum[o.i-1] + dist(e.pts[o.i-1], o.p)}));
   // (none of its own tracks pointing its way: a track turning across it, Baker Street's Jubilee, either way, the cheaper wins)
   const across = loose, straight = P.length <= 3; // (a straight hop between stations: which way a track sets off says nothing, so either, the shorter real way wins)
   const start = st0.flatMap(({e, o, f, at}) => straight && mine(e) ? [{e, fw:true, at, o}, {e, fw:false, at, o}] : Math.abs(f) >= 0.5 ? [{e, fw:f > 0, at, o}] : across && mine(e) ? [{e, fw:true, at, o}, {e, fw:false, at, o}] : []);
   // where it is going: its platform's track, else the tracks along that station's platforms, else tracks at B
   const GP = goalPl && (Array.isArray(goalPl[0][0]) ? goalPl : [goalPl]); // (one platform, or any of several)
   const goalOK = e => { if(GP){ const m = along({pts:e.pts, cum:e.cum, len:e.len}, 0.5).p; return GP.some(g => { for(let i = 1; i < g.length; i++) if(segDist(m, g[i-1], g[i]) < 4) return true; return false; }); } return true; };
-  const gl0 = wider(B, goalPl ? 260 : R0 === 120 ? 240 : R0 + 20).filter(({e}) => goalOK(e)).map(({e, o}) => ({e, f:o.se*dir1[0] + o.sn*dir1[1], at:e.cum[o.i-1] + dist(e.pts[o.i-1], o.p)})); // (deep lines: Baker Street's Jubilee platforms are 200 m from the station's point)
+  const gl0 = (pin && pin.b ? near(B, 2) : wider(B, goalPl ? 260 : R0 === 120 ? 240 : R0 + 20)).filter(({e}) => goalOK(e)).map(({e, o}) => ({e, f:o.se*dir1[0] + o.sn*dir1[1], at:e.cum[o.i-1] + dist(e.pts[o.i-1], o.p)})); // (deep lines: Baker Street's Jubilee platforms are 200 m from the station's point)
   const acrossB = loose, goals = new Map();
   for(const {e, f, at} of gl0) if(straight && mine(e)) goals.set(e, {fw:null, at}); else if(Math.abs(f) >= 0.5) goals.set(e, {fw:f > 0, at}); else if(acrossB && mine(e)) goals.set(e, {fw:null, at}); // (a track turning across its way in: either way)
   if(!start.length || !goals.size) return null;
@@ -1537,7 +1537,7 @@ function passedPlats(path, prev, next){ const out = [], P = path.pts; let la0 = 
 const segDist = (p, a, b) => { const kx = Math.cos(p[0]*rad), dx = (b[1]-a[1])*kx, dy = b[0]-a[0], L2 = dx*dx + dy*dy, u = L2 ? Math.max(0, Math.min(1, ((p[1]-a[1])*kx*dx + (p[0]-a[0])*dy)/L2)) : 0;
   return Math.hypot((p[1] - a[1] - (b[1]-a[1])*u)*kx, p[0] - a[0] - dy*u)*111320; };
 function drawTracks(ctx, s){
-  if(PV.z < TRK.Z || (document.body.classList.contains('abroad') ? LINES_OFF.has('train') : !trkHere())) return; const b = map.getBounds(); if(!b) return; const sw = b.getSouthWest(), ne = b.getNorthEast(), dark = document.body.classList.contains('dark');
+  if(PV.z < TRK.Z || (document.body.classList.contains('abroad') ? LINES_OFF.has('train') : !trkHere())){ TRK.viewCodes = null; return; } const b = map.getBounds(); if(!b) return; const sw = b.getSouthWest(), ne = b.getNorthEast(), dark = document.body.classList.contains('dark');
   ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.6, lineW()*0.42); ctx.strokeStyle = dark ? '#7c848e' : '#8f969f'; ctx.globalAlpha = window.DIM_TRAINS ? 0.15 : 1;
   const seen = new Set(), open = new Path2D(), tun = new Path2D(), on = {r:!MODES_OFF.has('rail') || !MODES_OFF.has('overground') || !MODES_OFF.has('elizabeth'), l:!MODES_OFF.has('dlr'), s:!MODES_OFF.has('tube')};
   for(let i = Math.floor(sw.lat()*10); i <= Math.floor(ne.lat()*10); i++) for(let j = Math.floor(sw.lng()*10); j <= Math.floor(ne.lng()*10); j++){ const L = trkSquare(i, j); if(!L) continue;
@@ -3747,7 +3747,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; jpLine(s); const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; jpLine(s); const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
@@ -3847,8 +3847,10 @@ const cityLineCol = (kind, name) => { const c = CITYL.cur; if(!c || !name) retur
 // Japan: a train the timetable names by its train number ('1624M', '512251') takes its line's code from its stops'
 // codes (JT01 → JT: as the line is drawn and its other trains are named), else the railway's name from its journey id
 // ('JR-East.Uchibo.321M' → Uchibo); its number is kept (s[11])
-function jpLine(s){ if(!s[8] || !s[8].includes('_jp-') || !/^\d+[A-Z]?$/.test(s[2] || '')) return;
-  const a = /^([A-Z]{1,3})-?\d/.exec(s[3]?.[1] || ''), b = /^([A-Z]{1,3})-?\d/.exec(s[4]?.[1] || ''), rw = /_jp-[^_]+_[^.]+\.([A-Za-z]+)\./.exec(s[8]);
+function jpLine(s){ if(!s[8] || !s[8].includes('_jp-')) return; const rw = /_jp-[^_]+_[^.]+\.([A-Za-z]+)\./.exec(s[8]);
+  /* (and 'N’EX' given to Yokosuka and Shonan-Shinjuku line trains that are not the Narita Express) */
+  if(!/^\d+[A-Z]?$/.test(s[2] || '') && !(s[2] === 'N’EX' && rw && rw[1] !== 'NaritaExpress')) return;
+  const a = /^([A-Z]{1,3})-?\d/.exec(s[3]?.[1] || ''), b = /^([A-Z]{1,3})-?\d/.exec(s[4]?.[1] || '');
   const nm = a && (!b || a[1] === b[1]) ? a[1] : b && !a ? b[1] : rw ? rw[1].replace(/([a-z])([A-Z])/g, '$1 $2') : null; if(nm){ s[11] = s[2]; s[2] = nm; } }
 const kind0 = m => /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TRAM|FUNICULAR|AERIAL|CABLE|GONDOLA/.test(m) ? 'tram' : /SUBWAY|METRO/.test(m) ? 'metro' : 'train';
 // where each timetable journey is now. Its stretches (stop to stop) are chained into one path and the vehicle moves
@@ -3955,14 +3957,19 @@ function ttPlace(now){ TTV.railBudget = 1;
         const kind = /TRAM/.test(e.s[0]) ? 'tram' : /SUBWAY|METRO/.test(e.s[0]) ? 'metro' : /RAIL|LONG_DISTANCE/.test(e.s[0]) ? 'train' : 'other';
         if(kind === 'train' && e.real){ continue; } // (already on its tracks)
         /* (ln: its line, where the tracks in view carry line codes, Tokyo: it keeps to its own line's tracks, a metro too) */
-        const ln = TRK.viewCodes && TRK.viewCodes.has(e.s[2]) ? e.s[2] : null, tkind = kind === 'train' ? 'r' : kind === 'metro' && ln ? 's' : null;
+        const ln = trkCoded(e.s[2], A) ? e.s[2] : null, tkind = kind === 'train' ? 'r' : kind === 'metro' && ln ? 's' : null;
         if(tkind && PV && PV.z >= TRK.Z - 1){ const mc = map.getCenter(); if(mc && inViewM(A, B)){
           const sa = STD.plOf.get(trip + '|' + e.s[3][0]), sb = STD.plOf.get(trip + '|' + e.s[4][0]), rk = trip + '|' + A + '|' + B + '|' + (e.s[4][4] || '') + (sa ? '|a' : '') + (sb ? '|b' : '') + (ln ? '|' + ln : ''), R = TTV.rt || (TTV.rt = new Map()); let r = R.get(rk); /* (sa, sb: the platform it stands at there, from the station's own list) */
           if(r === undefined){ const pa = platAbroad(e.s[3]) || sa, pb = platAbroad(e.s[4]) || sb, cc = (e.s[8].split('_')[2] || '').slice(0, 2);
             let L = 0; for(let i = 1; i < e.pts.length; i++) L += dist(e.pts[i-1], e.pts[i]);
             const hand = /^(fr|be|ch|it|se|pt|gb|lu|jp)$/.test(cc) ? 1 : -1, cor = {pts:e.pts.length > 1 ? e.pts : [A, B], len:L || dist(A, B)};
-            r = trkRoute(pa ? along(pa, platStand(pa)).p : A, pb ? along(pb, platStand(pb)).p : B, cor, pb ? pb.pts : null, tkind, [], hand, ln);
-            if(r === null && pb) r = trkRoute(pa ? along(pa, platStand(pa)).p : A, B, cor, null, tkind, [], hand, ln); // (no way to that platform: a neighbouring station's, or not joined up in the map: the best track there)
+            // from the very point its run to A ended on the tracks, to where its run on from B starts, where those are
+            // known: else each stretch chose its track afresh, and a train at a station lay kinked across two
+            const EA = TTV.endAt || (TTV.endAt = new Map()), SA = TTV.startAt || (TTV.startAt = new Map()), a0 = !pa && EA.get(trip + '|' + e.s[3][0]), b0 = !pb && SA.get(trip + '|' + e.s[4][0]);
+            if(a0 || b0){ r = trkRoute(a0 || (pa ? along(pa, platStand(pa)).p : A), b0 || (pb ? along(pb, platStand(pb)).p : B), cor, b0 ? null : pb ? pb.pts : null, tkind, [], hand, ln, false, {a:!!a0, b:!!b0}); if(r === null && a0 && b0) r = trkRoute(a0, pb ? along(pb, platStand(pb)).p : B, cor, pb ? pb.pts : null, tkind, [], hand, ln, false, {a:true}); }
+            if(!r && r !== undefined || !(a0 || b0)) r = trkRoute(pa ? along(pa, platStand(pa)).p : A, pb ? along(pb, platStand(pb)).p : B, cor, pb ? pb.pts : null, tkind, [], hand, ln);
+            if(r === null && pb) r = trkRoute(pa ? along(pa, platStand(pa)).p : A, B, cor, null, tkind, [], hand, ln);
+            if(r){ EA.set(trip + '|' + e.s[4][0], r.pts.at(-1)); SA.set(trip + '|' + e.s[3][0], r.pts[0]); if(EA.size > 6000) EA.clear(); if(SA.size > 6000) SA.clear(); } // (no way to that platform: a neighbouring station's, or not joined up in the map: the best track there)
             if(r !== undefined){ R.set(rk, r); if(R.size > 3000) R.clear(); } }
           if(r){ e.pts = r.pts.slice(); e.real = true; continue; } } } // its own tracks, through the points to its platform
         const cp = cityPath(kind, e.s[2], A, B); if(cp){ e.pts = cp; continue; }
@@ -3994,7 +4001,11 @@ function ttPlace(now){ TTV.railBudget = 1;
     if(an[0][3] > an[0][2]){ const a = an[0]; an.unshift([a[0] - (a[3] - a[2])/2/v*1000, a[2]]); }
     { const a = an.at(-1); if(a[3] > a[2]) an.push([a[0] + (a[3] - a[2])/2/v*1000, a[3]]); }
     let L; if(now <= an[0][0]) L = an[0][1]; else if(now >= an.at(-1)[0]) L = an.at(-1)[1];
-    else { let k = 1; while(k < an.length - 1 && an[k][0] < now) k++; const [t0, d0] = an[k-1], [t1, d1] = an[k]; L = d0 + (d1 - d0)*Math.max(0, Math.min(1, (now - t0)/((t1 - t0) || 1))); }
+    else { let k = 1; while(k < an.length - 1 && an[k][0] < now) k++; const [t0, d0] = an[k-1], [t1, d1] = an[k]; let u = Math.max(0, Math.min(1, (now - t0)/((t1 - t0) || 1)));
+      // between two stops a train pulls away and brakes (up to 25 s each, a metro or tram 15 s), running a little faster
+      // in between: at a steady speed it left and reached each platform at full speed (as Mini Tokyo 3D's trains ease)
+      { const kd = kind0(ch[0].s[0]), T = (t1 - t0)/1000; if(/^(train|metro|tram)$/.test(kd) && T > 20 && d1 > d0){ const a = Math.min(0.3, (kd === 'train' ? 25 : 15)/T), vm = 1/(1 - a); u = u < a ? vm*u*u/(2*a) : u < 1 - a ? vm*(u - a/2) : 1 - vm*(1 - u)*(1 - u)/(2*a); } }
+      L = d0 + (d1 - d0)*u; }
     // the stretch L falls in, and the point on it
     let base = 0, e = ch[0]; for(const x of ch){ e = x; if(L <= base + x.pts.cum.at(-1) || x === ch.at(-1)) break; base += x.pts.cum.at(-1); }
     const pts = e.pts, l = Math.max(0, Math.min(pts.cum.at(-1), L - base)); let i = 1; while(i < pts.length - 1 && pts.cum[i] < l) i++;
@@ -4024,7 +4035,7 @@ function ttPlace(now){ TTV.railBudget = 1;
     let rp = null; { const isMove = x => x && !x.s[10] && x.real, j = ch.indexOf(e), mv = isMove(e);
       if(mv || e.s[10]){ let prev = null, next = null; for(let k = j - 1; k >= Math.max(0, j - 2) && !prev; k--) if(isMove(ch[k])) prev = ch[k]; for(let k = j + 1; k <= Math.min(ch.length - 1, j + 2) && !next; k++) if(isMove(ch[k])) next = ch[k];
         let R = mv ? e.pts.slice() : e.body ? e.body.slice() : e.real ? e.pts.slice() : [];
-        if(prev && dist(prev.pts.at(-1), R.length ? R[0] : P) < 15) R = prev.pts.concat(R); if(next && dist(next.pts[0], R.length ? R.at(-1) : P) < 15) R = R.concat(next.pts);
+        if(prev && dist(prev.pts.at(-1), R.length ? R[0] : P) < 2.5) R = prev.pts.concat(R); if(next && dist(next.pts[0], R.length ? R.at(-1) : P) < 2.5) R = R.concat(next.pts); /* (only where they really meet: a few metres apart is the next track, and the train lay kinked across both) */
         if(R.length > 1) rp = R; } }
     out.set(trip, {s:e.s, p:P, A:sA, B:sB, plat, real:rp}); }
   TTV.lastP = new Map([...out].map(([t, v]) => [t, v.p]));
@@ -4049,7 +4060,7 @@ window.__trkCheck = () => { /* (tests: trains and metros in view: how many are o
   const out = {n:0, coded:0, onOwn:0, offOwn:[], noBody:[], piles:0}, at = new Map(), b = map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), now = Date.now();
   for(const [k, g] of GPS.list){ const kind = vkind(g.v); if(kind !== 'train' && kind !== 'metro') continue; const q = g.drawP || gpsPos(g, now); if(!q || q[0] < sw.lat() || q[0] > ne.lat() || q[1] < sw.lng() || q[1] > ne.lng()) continue; out.n++;
     const pk = q[0].toFixed(5) + ',' + q[1].toFixed(5); at.set(pk, (at.get(pk) || 0) + 1);
-    if(TRK.lines.has(g.v.line)){ let d = Infinity; for(const e of trkNear(q, 200) || []){ if(!e.lines || !e.lines.includes(g.v.line)) continue; const o = trkOn(e, q); if(o && o.d < d) d = o.d; }
+    if(TRK.lines.has(g.v.line)){ let d = Infinity; for(const e of trkNear(q, 300) || []){ if(!e.lines || !e.lines.includes(g.v.line)) continue; const o = trkOn(e, q); if(o && o.d < d) d = o.d; }
       if(d < Infinity){ out.coded++; if(d < 3) out.onOwn++; else out.offOwn.push([g.v.line, kind, Math.round(d), k.slice(-34), g.v.rpts ? 'r' : g.v.plat ? 'p' : '-']); } }
     if(!g.v.rpts && !g.v.plat) out.noBody.push([g.v.line, kind, k.slice(-34)]); }
   out.piles = [...at.values()].filter(n => n > 1).length; out.nOff = out.offOwn.length; out.nNoBody = out.noBody.length; out.offOwn = out.offOwn.slice(0, 30); out.noBody = out.noBody.slice(0, 30); return out; };
@@ -4160,8 +4171,12 @@ function stdGuess(stop, tid, used){ const L = platSquare(stop[2], stop[3]); if(!
   return null; }
 // its platform unknown, but the tracks carry line codes (Tokyo): a free track of its own line at the station (within
 // 150 m), the same one for a train each time; ~120 m of it around the station's point
-function lineStand(stop, name, tid, used){ if(!name) return null; const p = [stop[2], stop[3]]; if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return undefined; /* (still loading) */ if(!TRK.lines.has(name)) return null; const near = trkNear(p, 150);
-  const c = near.filter(e => e.lines && e.lines.includes(name)).map(e => ({e, o:trkOn(e, p)})).filter(x => x.o && x.o.d <= 150).sort((a, b) => a.o.d - b.o.d); if(!c.length) return null;
+// is this line's code on the tracks around p (Tokyo's)? (remembered per ~1 km; undefined while they load)
+function trkCoded(name, p){ if(!name || !PV || PV.z < TRK.Z - 1) return false; const k = name + '|' + Math.round(p[0]*100) + ',' + Math.round(p[1]*100); TRK.codedC ||= new Map(); let v = TRK.codedC.get(k); if(v !== undefined) return v;
+  if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return false; v = TRK.lines.has(name) && (trkNear(p, 250) || []).some(e => e.cols && e.lines.includes(name)); TRK.codedC.set(k, v); if(TRK.codedC.size > 5000) TRK.codedC.clear(); return v; }
+function lineStand(stop, name, tid, used){ if(!name) return null; const p = [stop[2], stop[3]]; if(trkSquare(Math.floor(p[0]*10), Math.floor(p[1]*10)) === null) return undefined; /* (still loading) */ const coded = TRK.lines.has(name), near = trkNear(p, 280); if(!coded && !near.some(e => e.cols)) return null; /* (only where the tracks carry line codes) */
+  /* (a train of no coded line, the Shinkansen: a main-line track there that no coded line uses) */
+  const c = near.filter(e => coded ? e.lines && e.lines.includes(name) : e.kind === 'r' && !e.lines && e.len > 60).map(e => ({e, o:trkOn(e, p)})).filter(x => x.o && x.o.d <= 280).sort((a, b) => a.o.d - b.o.d); if(!c.length) return null; { const lim = Math.max(150, c[0].o.d + 40); while(c.at(-1).o.d > lim) c.pop(); } /* (beyond 150 m only when its line has nothing nearer) */
   let h = 0; for(const ch of tid) h = (h*31 + ch.charCodeAt(0)) >>> 0;
   for(let i = 0; i < c.length; i++){ const {e, o} = c[(h + i) % c.length], id = 'ls|' + e.k0 + e.k1; if(used.has(id)) continue; used.add(id);
     const at = e.cum[o.i-1] + dist(e.pts[o.i-1], o.p), a = Math.max(0, at - 110), b = Math.min(e.len, at + 110); if(b - a < 30) continue;
@@ -4183,7 +4198,7 @@ async function stdRefresh(){
     for(const st of STD.stops){ const q = `/api/v5/stoptimes?stopId=${encodeURIComponent(st.stopId)}&mode=${STD_MODES}`;
       const [dep, arr] = await Promise.all([j(q + `&time=${min(now - 15*60000)}&n=50`), j(q + `&time=${min(now)}&arriveBy=true&n=25`)]);
       const raw = [];
-      for(const x of [...(dep?.stopTimes || []), ...(arr?.stopTimes || [])]){ const P = x.place || {}, tid = x.tripId; if(!tid || P.cancelled) continue;
+      for(const x of [...(dep?.stopTimes || []), ...(arr?.stopTimes || [])]){ const P = x.place || {}, tid = x.tripId; if(!tid || P.cancelled || tid.includes('_jp-Toei-Train_')) continue;
         const a = P.arrival ? Date.parse(P.arrival) : null, d = P.departure ? Date.parse(P.departure) : null;
         const t0 = a ?? (d != null ? d - 10*60000 : null), t1 = d ?? (a != null ? a + 8*60000 : null); if(t0 == null || t1 - t0 < 40000 || t1 < now - 60000 || t0 > now + 5*60000) continue;
         const tk = P.track || P.scheduledTrack, stop = [P.name || st.name, null, +P.lat, +P.lon]; if(tk) stop.push(String(tk).trim());
