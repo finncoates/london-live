@@ -149,3 +149,8 @@ browser read them and work straight away (Tulsa, Akron, Grand Rapids, Durham and
 (Calgary, Atlanta's MARTA buses, St. Louis, Sacramento, Pittsburgh's light rail, Sound Transit and others) wait for
 the relay to be deployed again. Feeds whose address carries a key, even a published one (Phoenix, Rochester NY), are
 left out: no keys are kept in this repository.
+
+Estimates also run on a few suburban railways as busy as a metro that publish no open timetable: Mumbai's Western,
+Central, Harbour and Trans-Harbour lines, Buenos Aires's Mitre, Roca and Belgrano Sur lines, Santiago's Tren Nos, and
+Madrid's metro line 3 (missing from Metro de Madrid's last open timetable). Their frequencies are set by hand in
+`cities/world_estimate.py` (TRAINS, FORCE).
