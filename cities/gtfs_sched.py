@@ -35,7 +35,7 @@ for tid, rows in seq.items():
 # which services run on each of the next 21 days
 cal = {c['service_id']: c for c in rd('calendar.txt')} if 'calendar.txt' in z.namelist() else {}
 exc = collections.defaultdict(dict)
-for c in rd('calendar_dates.txt'): exc[c['date']][c['service_id']] = c['exception_type']
+for c in (rd('calendar_dates.txt') if 'calendar_dates.txt' in z.namelist() else []): exc[c['date']][c['service_id']] = c['exception_type']
 days = {}; today = datetime.date.today()
 for k in range(21):
     dt = today + datetime.timedelta(days=k); ds = dt.strftime('%Y%m%d'); wd = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'][dt.weekday()]

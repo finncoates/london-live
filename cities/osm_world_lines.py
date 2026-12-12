@@ -167,7 +167,8 @@ for (cla, clo, name), L in sorted(C.items(), key=lambda a: str(a[0])):
     base = slug; k = 2
     while slug in used: slug = f'{base}-{k}'; k += 1
     used.add(slug); Q = [q for l in lines for q in l['pts']]; f = f'xw-{slug}.json'; nl += len(cols)
-    json.dump({'lines': lines, 'stations': stations, 'op': name}, open(os.path.join(HERE, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    sc = os.path.join(B, 'sched', f); extra = {'sched': load(sc)} if os.path.exists(sc) else {} # (its baked timetable: world_sched.py)
+    json.dump({'lines': lines, 'stations': stations, 'op': name, **extra}, open(os.path.join(HERE, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     ENT.append({'id': 'xw-' + slug, 'name': name, 'box': [round(min(q[0] for q in Q) - 0.04, 3), round(min(q[1] for q in Q) - 0.05, 3), round(max(q[0] for q in Q) + 0.04, 3), round(max(q[1] for q in Q) + 0.05, 3)], 'url': 'cities/' + f, 'ctr': [cla, clo]})
     print(name, f, {k: sum(1 for x in cols if x[1] == k) for k in ('metro', 'tram', 'train')}, len(stations), 'stations', os.path.getsize(os.path.join(HERE, f))//1024, 'KB')
 json.dump(INDEX + ENT, open(IX, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

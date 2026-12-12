@@ -63,6 +63,21 @@ Live already (own feeds): Finland/Helsinki, Norway, Berlin, Boston, Tallinn, Gda
 **New live feeds**: **Spain** — Renfe's trains live (~430: Cercanías/Rodalies in Madrid, Barcelona, Seville…; AVE/long distance from the timetable); **Rennes** — every STAR bus live; **Toronto** — TTC streetcars and buses live (~1,150; subway from the timetable).
 Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM key), Ireland's buses (NTA: free key), Netherlands (live positions open, but no route names without a 200 MB timetable), Brussels, Switzerland, Prague, Budapest (keys). Sweden's live feeds are set up and wait for Trafiklab keys.
 
+## The whole world (12 December 2026)
+
+| What | Where | Source |
+|---|---|---|
+| Every metro, tram, light rail, monorail, funicular and suburban line | 706 more cities, 2,540 lines, with stations and colours | OpenStreetMap (`cities/osm_world_lines.py`) |
+| Every passenger railway | 657,000 km of track, 78,000 stations, in every country not drawn before | OpenStreetMap (`cities/world_rail.py`, `world_stations.py`) |
+| Vehicles | Wherever a timetable is open (about 100 countries); buses with no route shape follow the streets | Transitous |
+| Live GPS | 92 more networks: 28 read straight from the network, 64 once the relay's `/gtfsrt` is deployed | The Mobility Database's open feeds (`cities/world_live.py`) |
+| Tokyo | some 2,200 trains of 13 railways with their live delay (needs the relay's `/gtfsrt`) | Mikołaj Kuranowski's feed, CC BY 4.0 |
+| Baked timetables | Jakarta (MRT, LRT), Bengaluru, Palembang, Casablanca | The operators' GTFS (`cities/world_sched.py`) |
+
+**Lines but no trains**: about 75 metro cities publish no open timetable we know of: nearly all of mainland China, Delhi, Mumbai,
+Kolkata, Chennai, Mexico City, Moscow, Saint Petersburg, Tehran, Buenos Aires, Lima, Dubai, Riyadh, Hanoi, Ho Chi Minh City…
+(`cities/world_gaps.py` measures this.)
+
 ## Whole countries drawn like London (overnight 23–24 November)
 
 | Country | Lines and stations | Buses | Live | Departures |
