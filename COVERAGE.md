@@ -156,4 +156,10 @@ Madrid's metro line 3 (missing from Metro de Madrid's last open timetable). Thei
 `cities/world_estimate.py` (TRAINS, FORCE). Moscow's Central Circle and Diameters run the same way, and Moscow's and
 St Petersburg's metros at their own, much higher, frequencies (FAST). The Gautrain (Johannesburg, Sandton, Pretoria) runs as an
 estimate too, at its published frequency and until its last train at about 8.30 pm; South Africa's Metrorail is left
-as lines only, being too irregular to estimate honestly.
+as lines only, being too irregular to estimate honestly. Istanbul's Marmaray (Halkalı to Gebze, 43 stations, from
+OpenStreetMap's route) is drawn in `tr-istanbul.json` and estimated at its published train every 15 minutes.
+
+**Stand-in timetables.** Toronto's subway is baked into `ca-toronto-ttc.json` from the TTC's own open timetable
+(`cities/world_sched.py`, FB): the shared timetable drops the TTC for about a week whenever a new one is published
+before its start date. The page runs these trains, and lists them on boards, only while the shared timetable has
+none of that line.

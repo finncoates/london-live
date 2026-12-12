@@ -23,6 +23,7 @@ TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (1
           'xw-buenos-aires': {'LM': (12, 15, 20), 'LGR': (15, 20, 30), 'LGR6': (12, 15, 20), 'LGR9': (15, 20, 30), 'LBS': (20, 20, 30)}, # Mitre, Roca and its branches, Belgrano Sur
           'xw-santiago': {'MTN': (6, 10, 15)},
           'xw-sandton': {'North-South Commuter Line': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Airport Line': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
+          'istanbul': {'Marmaray': (15, 15, 20)}, # Halkalı to Gebze every 15 minutes, as TCDD publishes (the Ataköy to Pendik short runs in between left out)
           'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters
 # Metros known to run far more often than a city of their size usually does (a Moscow train is 90 seconds behind the last at the peak)
 VFAST = {'xw-sandton': 26, 'xw-johannesburg': 24} # express railways: metres a second between stations (the Gautrain: Hatfield to Park in 42 minutes)
