@@ -138,3 +138,14 @@ timetable for the metro or trams. There the map runs a train each way at the usu
 These are estimates, not real trains: they are drawn hollow, their card says "estimated", and a stop's board says
 "every N min" instead of made-up minutes. A line's estimates disappear as soon as a timetable or live feed for it
 shows up. Built by `cities/world_estimate.py` (830 lines); the rules and what is left out are at the top of that file.
+
+Later the same day the same was done for cities built with Europe's files where no timetable is shared: Istanbul
+(10 metro lines and 3 tram lines), Kyiv's, Baku's, Yerevan's and Adana's metros (21 lines).
+
+## More live buses in North America (12 December 2026)
+
+A second look at the open live feeds, once North America was awake, added 123 networks (213 in all). 62 of them let a
+browser read them and work straight away (Tulsa, Akron, Grand Rapids, Durham and many small towns); the other 61
+(Calgary, Atlanta's MARTA buses, St. Louis, Sacramento, Pittsburgh's light rail, Sound Transit and others) wait for
+the relay to be deployed again. Feeds whose address carries a key, even a published one (Phoenix, Rochester NY), are
+left out: no keys are kept in this repository.

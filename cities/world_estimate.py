@@ -9,13 +9,14 @@
 # Not estimated: countries whose networks are in the shared timetable or have their own published ones to bake (SKIP),
 # lines under 4 stations or a few km (people movers, funiculars), trams in towns under 300,000, cities at war (OFF).
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, json, math, datetime, collections, zlib
+import os, json, math, datetime, collections, zlib, time, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); S = os.path.join(B, 'sched'); os.makedirs(S, exist_ok=True)
 SKIP = set('jp us ca de fr it es at pt nl ie dk no fi si pl cz sg tw th kr au nz gb ch be se hk hu gr ro bg hr rs sk lt lv ee lu is'.split())
 OFF = {'Mariupol', 'Kramatorsk', 'Horlivka', 'Avdiivka', 'Kostiantynivka', 'Druzhkivka', # at war: trams gone or unknown
        'Mecca', # (its metro runs for the week of the Hajj only)
        'Yangon', 'Natal', 'João Pessoa', 'Maceió', 'La Plata', 'Ulaanbaatar', 'Hamhung', # drawn as trams, really a few diesel trains a day
-       'Ciudad Juárez', 'Istanbul', 'New Cairo'} # El Paso's streetcar, a minibus route, a monorail not yet open
+       'Ciudad Juárez', 'xw-istanbul', 'New Cairo'} # El Paso's streetcar, a minibus route (Istanbul's own file, tr-istanbul, has its metro), a monorail not yet open
+SMALL = {'sarajevo'} # a tram network proper in a town under 300,000
 NOT = {'ESFECO', 'Dois Irmãos', 'Paula Mattos', 'Aeromovel', 'T1', 'T14'} # Rio's rack railway and heritage trams, a theme park's ride, Hanoi's lines not yet open (the names only where they are: see NOTC; Delhi's 4 is the Vaishali branch, which its real timetable runs as line 3)
 NOTC = {'4': 'Delhi', 'ESFECO': 'Rio de Janeiro', 'Dois Irmãos': 'Rio de Janeiro', 'Paula Mattos': 'Rio de Janeiro', 'Aeromovel': 'Jakarta', 'T1': 'Hanoi', 'T14': 'Hanoi'}
 import re; RIDE = re.compile(r'sightseeing|expo|tourist|heritage|观光|旅游', re.I) # rides, not transport
@@ -52,11 +53,26 @@ def starts(hw, phase): # start times through the day: peak, daytime, evening hea
         out.append(int(t)); h = t/3600; t += 60*(hw[0] if 7 <= h < 9.5 or 17 <= h < 19.5 else hw[2] if h >= 21 else hw[1])
     return out
 only = set(sys.argv[1:]); tot = collections.Counter(); today = datetime.date.today()
-for e in sorted(IX, key=lambda e: -min(W['cities'], key=lambda c: (c[1]-(e.get('ctr') or [0, 0])[0])**2 + (c[2]-(e.get('ctr') or [0, 0])[1])**2)[3] if e['id'].startswith('xw-') else 0): # the biggest cities first: a line shared with a suburb's file is the city's
-    city = e['id']
-    if not city.startswith('xw-') or only and city not in only: continue
-    ctr = e.get('ctr') or [(e['box'][0] + e['box'][2])/2, (e['box'][1] + e['box'][3])/2]; c = min(W['cities'], key=lambda c: (c[1]-ctr[0])**2 + (c[2]-ctr[1])**2); g = G.get(f'{c[0]}|{c[4]}'); cc, pop = c[4], c[3]
-    f = os.path.join(H, city + '.json'); d = json.load(open(f, encoding='utf-8')); S0 = d.get('sched'); had = bool(S0 and any('e' in p for p in S0['patterns']))
+def probe(la, lo): # what the shared timetable has around a point at Monday noon there (as world_gaps.py)
+    f = lambda t: t.strftime('%Y-%m-%dT%H:%M:%SZ'); t = datetime.datetime(2026, 12, 14, 12, tzinfo=datetime.timezone.utc) - datetime.timedelta(hours=round(lo/15))
+    u = f'https://api.transitous.org/api/v1/map/trips?min={la-.06:.3f},{lo-.07:.3f}&max={la+.06:.3f},{lo+.07:.3f}&startTime={f(t)}&endTime={f(t + datetime.timedelta(minutes=1))}&zoom=14'
+    d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'london-live-map/1.0'}), timeout=60)); time.sleep(0.5); return dict(collections.Counter(x['mode'] for x in d))
+def centre(e): return e.get('ctr') or [(e['box'][0] + e['box'][2])/2, (e['box'][1] + e['box'][3])/2]
+def near(e): c = centre(e); return min(W['cities'], key=lambda w: (w[1]-c[0])**2 + (w[2]-c[1])**2)
+# (and the cities built with Europe's, <cc>-<city>.json, in countries with no shared timetable for them: Istanbul's and Baku's metros, Lviv's trams)
+OWN = {e['id'] for e in IX if not e['id'].startswith('xw-') and os.path.basename(e['url'])[2:3] == '-' and os.path.basename(e['url'])[:2] not in SKIP | {'uk', 'cy', 'ad', 'mc', 'md', 'mk', 'al'}}
+for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e['id'] in OWN else 0): # the biggest cities first: a line shared with a suburb's file is the city's
+    city = e['id']; own = city in OWN
+    if not (city.startswith('xw-') or own) or only and city not in only: continue
+    f = os.path.join(H, os.path.basename(e['url'])); d = json.load(open(f, encoding='utf-8')); S0 = d.get('sched'); had = bool(S0 and any('e' in p for p in S0['patterns']))
+    if own: # (its place: the middle of its metro and tram stations, not of its box, and the country its file is named for)
+        if S0 and not had or not any(l['kind'] in ('metro', 'tram') for l in d['lines']): continue # (a timetable baked in already by Europe's build: left alone)
+        P0 = sorted((s[2], s[3]) for s in d.get('stations', []) if any(r[2] in ('metro', 'tram') for r in s[4])) or [tuple(centre(e))]; ctr = [P0[len(P0)//2][0], sorted(p[1] for p in P0)[len(P0)//2]]
+        c = min(W['cities'], key=lambda w: (w[1]-ctr[0])**2 + (w[2]-ctr[1])**2); cc, pop = os.path.basename(f)[:2], c[3]; k = f'{city}|{cc}|own'; g = G.get(k)
+        if g is None:
+            try: g = G[k] = [cc, '', pop, probe(*ctr)]; json.dump(G, open(os.path.join(B, 'gaps.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            except Exception as x: print(city, 'probe failed', str(x)[:60]); continue
+    else: ctr = centre(e); c = near(e); g = G.get(f'{c[0]}|{c[4]}'); cc, pop = c[4], c[3]
     if S0 and had: # (run again: last time's estimates out first)
         keep = [i for i, p in enumerate(S0['patterns']) if 'e' not in p]; m = {o: n for n, o in enumerate(keep)}
         if 'listsD' in S0: S0 = None
@@ -64,7 +80,7 @@ for e in sorted(IX, key=lambda e: -min(W['cities'], key=lambda c: (c[1]-(e.get('
             S0['patterns'] = [S0['patterns'][i] for i in keep]; S0['lists'] = [[[m[pi], t] for pi, t in L if pi in m] for L in S0['lists']]
             if not S0['patterns']: S0 = None
     real = {(p['line'], p['kind']) for p in S0['patterns']} if S0 else set(); P = []
-    if g is not None and cc not in SKIP and e['name'] not in OFF and c[0] not in OFF:
+    if g is not None and cc not in SKIP and e['name'] not in OFF and city not in OFF and (own or c[0] not in OFF):
         m = g[3]; sub = m.get('SUBWAY', 0) + m.get('METRO', 0); trm = m.get('TRAM', 0) + sub
         names = collections.defaultdict(list)
         for l in d['lines']: # a line with a real timetable: nothing estimated along the same track (Delhi's line 4 shares most of line 3's)
@@ -74,7 +90,7 @@ for e in sorted(IX, key=lambda e: -min(W['cities'], key=lambda c: (c[1]-(e.get('
         nm = len({k for k in names if k[1] == 'metro'})
         for (name, kind), V in sorted(names.items()):
             if kind == 'metro' and not (sub < 2 or sub < 2*nm): continue
-            if kind == 'tram' and not (trm < 2 and pop >= 300000): continue
+            if kind == 'tram' and not (trm < 2 and (pop >= 300000 or city in SMALL)): continue
             hw = ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
             v, dwell, minL = (11.5, 25, 4000) if kind == 'metro' else (6.5, 20, 3000)
             if SLOW.search(name): hw, v = (10, 12, 15), 16

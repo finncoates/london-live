@@ -9,6 +9,7 @@ B = os.path.join(H, '.build', 'world'); L = os.path.join(H, 'live'); os.makedirs
 R = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encoding='utf-8'))}; P = json.load(open(os.path.join(B, 'probe.json')))
 # already live on the map: through the London Live server, the relay, or the page itself
 HAVE = re.compile(r'OVapi|Roma Servizi|Prazska|Helsingin|TransLink South East|Gruppo Torinese|Miejskiego Pozna|Massachusetts Bay|Toronto Transit|Krak|w Warszawie|Vilnia|Sofia|BKK|Nysse|Tampere|Vy |Entur|STIB|Szczecin|Porto|Zagreb|GTT|Irish|Transport for Ireland|Carris Metropolitana|Renfe|Finland|Susisiekimo|ZDiTM|Dróg i Transportu Miejskiego|Occitanie|Port Authority of Allegheny Co.*light', re.I)
+KEYED = re.compile(r'[?&](api[_-]?key|key|token|access_token|app_id|subscription-key)=', re.I) # an address with a key in it, even one the network publishes for all: left out (no keys in this repository)
 FIX = {'tokyo-rail': 'https://mkuran.pl/gtfs/tokyo/rail_positions.pb'} # (Tokyo's trains: delays, read by the page's tokyoLive)
 def get(u, rng=None, t=60):
     h = dict(UA); h.update({'Range': f'bytes={rng}'} if rng else {}); r = urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=t); return r.read(), r
@@ -46,6 +47,7 @@ def nice(n): # 'Autolinee Toscane - BusOne' -> 'Autolinee Toscane'; 'Regional Tr
 def one(i):
     r, p = R.get(i), P[i]
     if r and re.match(r'https?://\d+\.\d+\.\d+\.\d+', r['urls.direct_download']): return None # (a bare IP address: the relay's host can't fetch those; Kyiv, Cyprus)
+    if r and KEYED.search(r['urls.direct_download']): return None
     if not r or not p.get('n') or p.get('age') is None or p['age'] > 900 or HAVE.search(r['provider'] + ' ' + r['name']): return None
     try:
         t, v = vehicles(get(r['urls.direct_download'], t=30)[0]); now = time.time(); v = [x for x in v if abs(now - (x['t'] or t)) < 1200]
@@ -76,7 +78,7 @@ with F.ThreadPoolExecutor(5) as ex:
 # one network in two feeds (Carris, ACTV): the first (the one with more vehicles) only
 P2 = sorted(I.values(), key=lambda x: -P.get(x[0], {}).get('n', 0)); keep = []
 for x in P2:
-    if R.get(x[0]) and HAVE.search(R[x[0]]['provider'] + ' ' + R[x[0]]['name']): continue
+    if R.get(x[0]) and HAVE.search(R[x[0]]['provider'] + ' ' + R[x[0]]['name']) or KEYED.search(U.get(x[0], '')): continue
     if any(y[3] and y[3] == x[3] and abs(y[2][0] - x[2][0]) < .12 and abs(y[2][1] - x[2][1]) < .12 and set(x[4]) <= set(y[4]) or y[2] == x[2] for y in keep): continue
     keep.append(x)
 ids = {x[0] for x in keep}; U = {**{k: v for k, v in U.items() if k in ids}, **FIX}

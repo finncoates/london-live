@@ -2041,7 +2041,7 @@ function showTip(e){
   if(e.type === 'click' && document.body.classList.contains('away') && cityStationAt(e.clientX-r.left, e.clientY-r.top, matchMedia('(pointer:coarse)').matches ? 12 : 8)){ $('tip').style.display = 'none'; hover = null; return; } // a city station tap
   if(e.type === 'click' && map.getZoom() >= 13 && stationAt(e.clientX-r.left, e.clientY-r.top, matchMedia('(pointer:coarse)').matches ? 12 : 8)){ $('tip').style.display = 'none'; hover = null; return; } // a station tap
   const t = nearest(e.clientX-r.left, e.clientY-r.top); hover = t;
-  const tip = $('tip');
+  const tip = $('tip'); tip._g = null;
   if(!t){ if(typeof gpsTip === 'function' && gpsTip(e, r, tip)) return; if(e.type === 'click' && typeof BROUTE !== 'undefined'){ BROUTE.polys = null; BROUTE.key = ''; } if(typeof bikeTip === 'function' && bikeTip(e, r, tip)) return; if(typeof roadTip === 'function' && roadTip(e, r, tip)) return; if(e.type === 'click' && typeof busStopAt === 'function' && busStopAt(e.clientX - r.left, e.clientY - r.top)) return; if(typeof shareTip === 'function' && shareTip(e, r, tip)) return; tip.style.display='none'; return; }
   const l = BY[t.line], secs = Math.max(0, Math.round(((t.curArr??t.arr)-now())/1000));
   // TfL has no train names; tube trains have a set number and buses a registration (rail ids are trip codes)
@@ -3995,7 +3995,7 @@ function worldLines(){ if(!TTV.ferries || !cityData().some(d => /\/xw-/.test(d.u
   for(const [g, L] of G){ const bar = g.indexOf('|'), k = g.slice(0, bar), nm = g.slice(bar + 1), T = new Map(), core = lineCore(nm); let n = 0;
     for(const s of L.slice(0, 60)){ const a = linesAt(s[3].slice(2), 220), b = linesAt(s[4].slice(2), 220); n++; for(const [x, d] of a) if(b.has(x)){ const t = T.get(x) || [0, 0]; t[0]++; t[1] += d + b.get(x); T.set(x, t); } }
     const C = [...T].filter(([x, t]) => t[0] >= 0.6*n && (k !== 'train' || x.startsWith('train|') || t[1]/t[0] < 120)).map(([x, t]) => { const b = x.indexOf('|'), lk = x.slice(0, b), ln = x.slice(b + 1); return {lk, ln, sc:t[0]/n*100 - t[1]/t[0]*0.2 + (ln === nm ? 200 : core && lineCore(ln) === core ? 120 : 0) + (lk === k ? 25 : 0)}; }).sort((a, b) => b.sc - a.sc);
-    const w = C[0]; for(const s of L){ s[13] = 1; if(!w) continue; if(k === 'train' && w.ln !== nm && lineCore(w.ln) !== core) continue; /* (a train only over a line of its own name: expresses run over many) */ s[2] = w.ln; if(w.lk !== k) s[0] = {metro:'SUBWAY', tram:'TRAM', train:'SUBURBAN'}[w.lk]; const c = cityLineCol(w.lk, w.ln); if(c) s[1] = null; } } }
+    const w = C[0]; for(const s of L){ s[13] = 1; if(!w) continue; if(k === 'train' && w.ln !== nm && lineCore(w.ln) !== core) continue; /* (a train only over a line of its own name: expresses run over many) */ s[2] = w.ln; if(w.lk !== k) s[0] = {metro:'SUBWAY', tram:'TRAM', train:'SUBURBAN'}[w.lk]; const c = cityLineCol(w.lk, w.ln); if(c) s[1] = null; (TTV.wn ||= new Map()).set(g, [w.ln, w.lk !== k ? s[0] : null, !!c]); } } }
 window.__lineNames = () => { const n = {}; for(const e of (TTV.ferries || new Map()).values()){ const k = kind0(e.s[0]); if(k === 'bus' || k === 'ferry') continue; const on = cityPath(k, e.s[2], e.s[3].slice(2), e.s[4].slice(2)) ? 'on' : 'off', x = k + ' ' + e.s[2]; (n[x] ||= {on:0, off:0})[on]++; } return n; }; // (tests)
 function cityPath(kind, name, A, B){
   if(!name || !/^(train|metro|tram)$/.test(kind)) return null; const key = kind + '|' + name + '|' + A + '|' + B; TTV.pathC ||= new Map();
@@ -4076,7 +4076,7 @@ function platAbroad(stop){ // stop: [name, code, lat, lon, platform] → {pts, c
   PLATEU.path.set(key, r); if(PLATEU.path.size > 4000) PLATEU.path.clear(); return r; }
 function ttPlace(now){ TTV.railBudget = 1; worldLines(); tokyoDelays(); if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
   const byTrip = new Map(); for(const e of TTV.ferries.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push(e); }
-  for(const e of STD.es.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push({s:e.s, pts:e.pts, body:e.body}); } /* (trains standing at a station: from its departures and arrivals) */
+  for(const e of STD.es.values()){ const t = e.s[8], w = !e.s[13] && TTV.wn && TTV.wn.get(kind0(e.s[0]) + '|' + e.s[2]); if(w){ e.s[13] = 1; e.s[2] = w[0]; if(w[1]) e.s[0] = w[1]; if(w[2]) e.s[1] = null; } /* (named as its moving stretches are: the city's '3', not the timetable's 'METRÔ L3') */ (byTrip.get(t) || byTrip.set(t, []).get(t)).push({s:e.s, pts:e.pts, body:e.body}); } /* (trains standing at a station: from its departures and arrivals) */
   const out = new Map();
   for(const [trip, es] of byTrip){
     // a stretch crossing tiles comes as overlapping pieces (the relay clips each to its tile, its times rescaled by
@@ -4381,7 +4381,9 @@ async function stdRefresh(){
         /* (one that ends here with no train to become: gone to the sidings 2½ minutes after it got in, not standing 8 at a platform the next train needs) */
         for(const e of ends) if(!e.gone && e.tid.includes('_jp-')){ e.t1 = Math.min(e.t1, e.a + 150000); if(e.t1 < now - 60000) e.gone = true; }
         /* (and one that starts here from nowhere: at the platform 4 minutes before it leaves, not 10: Japan's termini turn a train round in five, and showed twice the trains they hold) */
-        for(const f of starts) if(!took.has(f) && f.tid.includes('_jp-')){ f.t0 = Math.max(f.t0, f.d - 240000); if(f.t0 > now + 120000) f.gone = true; } }
+        for(const f of starts) if(!took.has(f) && f.tid.includes('_jp-')){ f.t0 = Math.max(f.t0, f.d - 240000); if(f.t0 > now + 120000) f.gone = true; }
+        /* (a line's trains that start here one after another for the same place: one at the platform at a time, the next once it has left. São Paulo's metro leaves Barra Funda every 3 minutes: three stood on one spot, 12 Dec 2026) */
+        { const last = new Map(); for(const f of starts){ if(f.gone || f.tid.includes('_jp-')) continue; const k = f.nm + '|' + (f.x.headsign || '') + '|' + Math.round(f.stop[2]*300) + ',' + Math.round(f.stop[3]*300), pd = last.get(k); if(pd != null) f.t0 = Math.max(f.t0, pd); last.set(k, f.d); if(f.t0 > now + 5000) f.gone = true; } } }
       for(const {x, tid, a, d, t0, t1, stop, nm, gone} of raw){ if(gone || (seenT.get(tid) || []).some(q => dist(q, stop.slice(2)) < 600)) continue; (seenT.get(tid) || seenT.set(tid, []).get(tid)).push(stop.slice(2)); /* (once: New York Penn's three stops, LIRR's, NJ Transit's and Amtrak's, each list every train there) */
         const p0 = platAbroad(stop) || stdGuess(stop, tid, usedPl), ls = p0 ? null : lineStand(stop, nm, tid, usedT, x.routeColor || null, t0, t1); if(ls === undefined) pend = true;
         const pa = p0 || ls || null, f = pa ? platStand(pa) : 0.5, pts = pa ? [along(pa, Math.max(0, f - 0.08)).p, along(pa, Math.min(1, f + 0.08)).p] : [[stop[2], stop[3]], [stop[2] + 1e-6, stop[3]]];
@@ -4547,14 +4549,14 @@ $('gfollow').addEventListener('click', e => { if(e.target.closest('#gfX')) close
   else if(e.target.closest('#gfShare')){ const g = gfVehicle(); if(g){ const p = gpsPos(g, Date.now()); doShare(shareLink({follow:GF.id, view:[p[0].toFixed(5), p[1].toFixed(5), 15].join(',')}), `${g.v.line || ''} ${GF.dest ? 'to ' + GF.dest : ''}`.trim() || 'Live vehicle'); } }
   else if(e.target.closest('#gfOn')){ GF.on = !GF.on; const g = gfVehicle(); if(GF.on && g){ if(map.getZoom() < 15) map.setZoom(15); map.panTo(LL(gpsPos(g, Date.now()))); } renderGFollow(); } });
 setTimeout(() => { try{ map.addListener('dragstart', () => { if(GF.on){ GF.on = false; renderGFollow(); } }); }catch(e){} }, 0); // moving the map yourself stops following
-function gpsTip(e, r, tip){
-  const x = e.clientX - r.left, y = e.clientY - r.top, rad0 = matchMedia('(pointer:coarse)').matches ? 24 : 14;
-  let best = null, bd = rad0; for(const [g, gx, gy] of draw.ghit || []){ const d = Math.hypot(gx - x, gy - y); if(d < bd){ bd = d; best = g; } }
-  if(!best) return false;
+function gpsTip(e, r, tip, keep){ /* (keep: the card of that vehicle again, with more now known of it; not whichever is nearest the tap by then: a bus tapped in Seoul had moved on, and the card turned into the next bus's, 12 Dec 2026) */
+  const x = e.clientX - r.left, y = e.clientY - r.top, rad0 = matchMedia('(pointer:coarse)').matches ? 24 : 14, click = e.type === 'click' && !keep;
+  let best = keep || null, bd = rad0; if(!keep) for(const [g, gx, gy] of draw.ghit || []){ const d = Math.hypot(gx - x, gy - y); if(d < bd){ bd = d; best = g; } }
+  tip._g = best; if(!best) return false;
   const v = best.v, age = v.t ? Math.max(0, Math.round((Date.now() - v.t)/1000)) : null;
-  if(e.type === 'click') openGFollow(best);
-  if(e.type === 'click' && (vkind(v) === 'bus' || String(v.id).startsWith('tf:'))) showBusRoute(best); else if(e.type === 'click'){ BROUTE.polys = null; BROUTE.key = ''; }
-  if((v.sched || (v.est && v.id?.startsWith("tf:"))) && v.trip && !TRIPI.get(v.trip)) tripInfo(v.trip).then(() => { const t = TRIPI.get(v.trip); if(t && t.dest){ v.dest = tidyDest(t.dest); v.from = null; if(tip.style.display === 'block') gpsTip(e, r, tip); } }); // where it's really going
+  if(click) openGFollow(best);
+  if(click && (vkind(v) === 'bus' || String(v.id).startsWith('tf:'))) showBusRoute(best); else if(click){ BROUTE.polys = null; BROUTE.key = ''; }
+  if((v.sched || (v.est && v.id?.startsWith("tf:"))) && v.trip && !TRIPI.get(v.trip)) tripInfo(v.trip).then(() => { const t = TRIPI.get(v.trip); if(t && t.dest){ v.dest = tidyDest(t.dest); v.from = null; if(tip.style.display === 'block' && tip._g === best) gpsTip(e, r, tip, best); } }); // where it's really going
   const kind = v.train ? (v.freight ? 'freight train' : 'train') : v.kind || (v.tram ? 'tram' : 'bus'), col = v.col || (v.tram ? '#7A1F3D' : opCol(v.op));
   const coach = coachOf(v);
   const ico = coach ? 'busg' : v.train ? 'rail' : v.metro ? 'metrog' : vkind(v) === 'tram' ? 'tramg' : vkind(v) === 'ferry' ? 'ferryg' : vkind(v) === 'bus' ? 'busg' : 'tube';
@@ -5009,6 +5011,8 @@ function applyRegion(){
   if(away && map.getZoom() >= 5){ const h = cityHere(), z = map.getZoom(); if(h){ const co = CATALOG[h[0]].countries[h[1]], ci = co.cities[h[2]], p0 = [c.lat(), c.lng()];
       if(z < 9) $('ttl').textContent = co.name + ' live';
       else if(ci.at[2] > 7 && dist(p0, ci.at) < 8000){ const nm = ci.name.replace(/\s*\(.*\)$/, ''), cur = $('ttl').textContent.toLowerCase(); if(!cur.includes(nm.toLowerCase().slice(0, 5)) || cur.startsWith(nm.toLowerCase() + '-')) $('ttl').textContent = nm + ' live'; } /* ('Liège-Carré', a station: Liège) */ } }
+  /* (a town with only buses, in no list above: named all the same. Tulsa, not 'United States of America', 12 Dec 2026) */
+  if(away && map.getZoom() >= 10 && WORLD.cities.length){ const p0 = [c.lat(), c.lng()], cur = $('ttl').textContent.replace(/ live$/, ''); if(cur === 'Map' || cur === 'Live map' || Object.values(WORLD.countries).some(x => x[0] === cur)){ let nb = null, nd = 15000; for(const x of WORLD.cities){ if(Math.abs(x.at[0] - p0[0]) > 0.2) continue; const d = dist(p0, x.at); if(d < nd){ nd = d; nb = x; } } if(nb) $('ttl').textContent = nb.name + ' live'; } }
   document.title = !away ? 'London Live Trains' : $('ttl').textContent.replace(/(^|[\s\-'’])(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase()); // the browser tab says where too (words start after a space or hyphen: \b split 'Zürich' into 'ZüRich')
   { const t = $('ttl'), fit = m => { t.style.fontSize = ''; for(let f = 17; f >= m && t.scrollWidth > t.clientWidth + 1; f--) t.style.fontSize = f + 'px'; return t.scrollWidth <= t.clientWidth + 1; };
     if(!fit(14) && / map$/.test(t.textContent)){ t.textContent = t.textContent.replace(/ map$/, ''); fit(13); } } // long names shrink a little rather than being cut off
