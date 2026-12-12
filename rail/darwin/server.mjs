@@ -48,6 +48,7 @@ const BOXF = path.join(here, 'feed-boxes.json');
 try{ const bx = JSON.parse(fs.readFileSync(BOXF, 'utf8')); for(const [id, F] of FEEDS) if(!F.cfg.box && bx[id]) F.box = bx[id]; }catch(e){}
 setInterval(() => { try{ fs.writeFileSync(BOXF, JSON.stringify(Object.fromEntries([...FEEDS].filter(([, F]) => F.box).map(([id, F]) => [id, F.box])))); }catch(e){} }, 300000);
 console.log('feeds on:', [...FEEDS.keys()].join(', ') || 'none', '· ferries:', env.AISSTREAM_KEY ? 'on' : 'off (no AISSTREAM_KEY)');
+const STREAM = {state:'starting', error:null, at:null, tries:0}, streamErr = e => { STREAM.error = String(e && (e.type || e.name) || 'error').slice(0, 60); STREAM.at = new Date().toISOString(); }; // (for /health: the kind of error only, no addresses or names)
 async function consume(){
   if(!env.DARWIN_BOOTSTRAP){ console.warn('DARWIN_BOOTSTRAP not set: Darwin off (serving saved state only)'); return; }
   const {Kafka, logLevel} = await import('kafkajs');
@@ -56,8 +57,8 @@ async function consume(){
     connectionTimeout:15000, authenticationTimeout:15000, requestTimeout:60000, retry:{retries:10, initialRetryTime:1000},
     sasl:{mechanism:(env.DARWIN_SASL || 'plain').toLowerCase(), username:env.DARWIN_USERNAME, password:env.DARWIN_PASSWORD}});
   const consumer = kafka.consumer({groupId:env.DARWIN_GROUP || 'london-live', sessionTimeout:45000});
-  consumer.on(consumer.events.GROUP_JOIN, e => console.log('darwin: joined the group,', Object.values(e.payload.memberAssignment || {}).flat().length, 'partitions'));
-  consumer.on(consumer.events.CRASH, e => console.warn('darwin: consumer crashed:', e.payload.error && e.payload.error.message, e.payload.restart ? '(restarting)' : ''));
+  consumer.on(consumer.events.GROUP_JOIN, e => { STREAM.state = 'joined'; STREAM.partitions = Object.values(e.payload.memberAssignment || {}).flat().length; }); consumer.on(consumer.events.GROUP_JOIN, e => console.log('darwin: joined the group,', Object.values(e.payload.memberAssignment || {}).flat().length, 'partitions'));
+  consumer.on(consumer.events.CRASH, e => { STREAM.state = 'crashed'; streamErr(e.payload.error); }); consumer.on(consumer.events.CRASH, e => console.warn('darwin: consumer crashed:', e.payload.error && e.payload.error.message, e.payload.restart ? '(restarting)' : ''));
   await consumer.connect();
   await consumer.subscribe({topic:env.DARWIN_TOPIC, fromBeginning:false});
   await consumer.run({eachMessage:async ({message}) => { D.raw = (D.raw || 0) + 1;
@@ -67,11 +68,11 @@ async function consume(){
   // watchdog: Darwin sends several messages a second, so 3 minutes of silence means a stuck connection: start again
   const since = D.raw || 0, started = Date.now(); let seen = since, seenAt = started;
   const dog = setInterval(async () => { if((D.raw || 0) !== seen){ seen = D.raw || 0; seenAt = Date.now(); } const quiet = Date.now() - seenAt;
-    if(quiet < 180000) return; clearInterval(dog); console.warn('darwin: nothing for 3 minutes, reconnecting');
+    if(quiet < 180000) return; clearInterval(dog); STREAM.state = 'silent'; console.warn('darwin: nothing for 3 minutes, reconnecting');
     try{ await consumer.disconnect(); }catch(e){} loop(); }, 30000);
 }
 // the stream can drop (it does now and then): reconnect with a back-off
-async function loop(delay = 5000){ try{ await consume(); }catch(e){ console.warn('kafka', e.message, '- retrying in', delay/1000, 's'); setTimeout(() => loop(Math.min(delay*2, 300000)), delay); } }
+async function loop(delay = 5000){ STREAM.tries++; try{ await consume(); }catch(e){ STREAM.state = 'retrying'; streamErr(e); console.warn('kafka', e.message, '- retrying in', delay/1000, 's'); setTimeout(() => loop(Math.min(delay*2, 300000)), delay); } }
 loop();
 
 const REPORTS = new Map(); // pages' anonymous error reports (message @ line → count, where, which browsers)
@@ -83,7 +84,7 @@ http.createServer((req, res) => {
         if(REPORTS.size > 300) REPORTS.delete(REPORTS.keys().next().value); }catch(x){} send(204, {}); }); return; }
   if(u.pathname === '/reports'){ const day = Date.now() - 86400000; return send(200, [...REPORTS].filter(([, e]) => e.last > day).sort((a, b) => b[1].n - a[1].n).map(([k, e]) => ({error:k, ...e}))); }
   const bbox = (b => b.length === 4 && b.every(isFinite) ? b : null)((u.searchParams.get('bbox') || '').split(',').map(Number));
-  if(u.pathname === '/health') return send(200, {ok:true, pageErrors24h:[...REPORTS.values()].filter(e => e.last > Date.now() - 86400000).reduce((t, e) => t + e.n, 0), trains:D.trains.size, messages:D.msgs, lastMessage:D.last ? new Date(D.last).toISOString() : null, received:D.raw || 0, darwin:!!env.DARWIN_BOOTSTRAP,
+  if(u.pathname === '/health') return send(200, {ok:true, pageErrors24h:[...REPORTS.values()].filter(e => e.last > Date.now() - 86400000).reduce((t, e) => t + e.n, 0), trains:D.trains.size, messages:D.msgs, lastMessage:D.last ? new Date(D.last).toISOString() : null, received:D.raw || 0, darwin:!!env.DARWIN_BOOTSTRAP, stream:STREAM,
     ferries:{on:!!env.AISSTREAM_KEY, status:AIS.status, ships:AIS.list(null).length, messages:AIS.msgs},
     feeds:Object.fromEntries([...FEEDS].map(([id, F]) => [id, {name:F.cfg.name, cc:F.cfg.cc || null, box:F.cfg.box || F.box || null, tt:F.cfg.tt || null, ttModes:F.cfg.ttModes || null, vehicles:F.vehicles.length, routes:F.routes.size, trips:F.trips.size, timetable:F.routesAt ? new Date(F.routesAt).toISOString() : F.routesLoading || null, timetableError:F.routesErr || null, at:F.at ? new Date(F.at).toISOString() : null, error:F.error}]))});
   if(u.pathname === '/ferries') return send(200, {at:Date.now(), ships:AIS.list(bbox)});

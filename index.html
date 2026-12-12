@@ -2145,6 +2145,10 @@ function railLine(code, name){
   }
   return l;
 }
+// Darwin's stream has gone quiet: the server says when its last message came; failing that, trains that should have been
+// running for 15 minutes and not one of them reported (Dec 2026: 203 trains in all Britain, none live, shown as the truth)
+function railQuiet(res){ if(typeof SRV !== 'undefined' && SRV.at && SRV.railAt !== undefined) return !SRV.railAt || Date.now() - SRV.railAt > 10*60000 + (Date.now() - SRV.at);
+  const n = Date.now(), on = ((res && res.trains) || []).filter(t => t.calls && t.calls.length > 1 && t.calls[0][1] < n - 15*60000 && t.calls.at(-1)[1] > n); return on.length >= 4 && !on.some(t => t.live); }
 async function refreshRail(){
   const onRailLeg = typeof J !== 'undefined' && J.active && J.plan && J.plan.legs.some(L => L.kind === 'rail');
   if(!railOn() || (MODES_OFF.has('rail') && !onRailLeg)) return; // switched off — unless you're on a train
@@ -2154,7 +2158,7 @@ async function refreshRail(){
     if(!hubs.list.length){ RAIL.msg = 'no stations near'; return; }
     RAIL.busy = true; let res; try{
       // Darwin (every train's real running) when the relay has it; otherwise the departure boards of the stations around
-      if(RAIL.darwin){ res = await railGet('/darwin/trains?bbox=' + railBox()).catch(() => null); RAIL.src = res && (res.trains || []).length ? 'darwin' : 'boards'; health('darwin', !!(res && !res.error && (res.trains || []).length)); }
+      if(RAIL.darwin){ res = await railGet('/darwin/trains?bbox=' + railBox()).catch(() => null); if(railQuiet(res)) res = null; /* (its stream has stopped: what it still holds is yesterday's plan, a few trains and none live) */ RAIL.src = res && (res.trains || []).length ? 'darwin' : 'boards'; health('darwin', !!(res && !res.error && (res.trains || []).length)); }
       if(!res || !(res.trains || []).length) res = await railGet('/trains?crs=' + hubs.list.join(','));
     } finally { RAIL.busy = false; }
     const t0 = Date.now(), seen = new Set(); let newStops = false;
@@ -2604,7 +2608,7 @@ const LIVE_ABROAD = [ // (Rennes: STAR's own API has a daily limit shared by eve
 const SRV = {feeds:{}, ferries:false, at:0};
 async function srvSetup(){
   if(!RAIL.relay || RAIL.relay === 'demo' || !RAIL.darwin) return;
-  try{ const h = await (await fetch(RAIL.relay + '/srv/health', {signal:AbortSignal.timeout(10000)})).json(); if(h.error || !h.feeds) throw new Error(h.error || 'no feeds'); health('server', true); SRV.at = Date.now(); SRV.ferries = !!(h.ferries && h.ferries.on && h.ferries.ships);
+  try{ const h = await (await fetch(RAIL.relay + '/srv/health', {signal:AbortSignal.timeout(10000)})).json(); if(h.error || !h.feeds) throw new Error(h.error || 'no feeds'); health('server', true); SRV.at = Date.now(); SRV.railAt = h.lastMessage ? Date.parse(h.lastMessage) : 0; SRV.ferries = !!(h.ferries && h.ferries.on && h.ferries.ships);
     for(const [id, f] of Object.entries(h.feeds || {})){ if(!f.box || f.error && !f.vehicles) continue;
       if(SRV.feeds[id]){ const x = SRV.feeds[id].entry; x[1] = f.box; x[4] = new RegExp(f.tt || '^$', 'i'); x[5] = new RegExp(f.ttModes || 'BUS'); continue; } // known: just keep its settings current
       SRV.feeds[id] = f; SRV.added = true; LIVE_ABROAD.push(f.entry = [f.name.replace(/ \(.*\)$/, ''), f.box, () => { const b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(); return `${RAIL.relay}/srv/rt?feed=${id}&bbox=${[sw.lat(), sw.lng(), ne.lat(), ne.lng()].map(x => x.toFixed(2)).join(',')}`; },
@@ -4103,7 +4107,7 @@ window.__trkCheck = () => { /* (tests: trains and metros in view: how many are o
     if(!g.v.rpts && !g.v.plat) out.noBody.push([g.v.line, kind, k.slice(-34)]); }
   out.piles = [...at.values()].filter(n => n > 1).length; out.nOff = out.offOwn.length; out.nNoBody = out.noBody.length; out.offOwn = out.offOwn.slice(0, 30); out.noBody = out.noBody.slice(0, 30); return out; };
 window.__trkDbg = (A, B, line, kind) => { const L = dist(A, B), cor = {pts:[A, B], len:L}, r = trkRoute(A, B, cor, null, kind, [], 1, line), N = (trkNear(A, 300) || []).filter(e => e.lines && e.lines.includes(line)).map(e => ({d:Math.round(trkOn(e, A).d), kind:e.kind, len:Math.round(e.len), dir:e.d})); return {r:r === undefined ? 'loading' : r ? Math.round(r.len) : null, L:Math.round(L), nearOwn:N.slice(0, 12)}; }; /* (tests: a route between two points on a line's tracks) */
-window.__STD = () => STD; window.__trkNearAt = (q, r = 40, n = 4) => (trkNear(q, r + 20) || []).map(e => ({o:trkOn(e, q)?.d, lines:e.lines, kind:e.kind, len:Math.round(e.len)})).filter(x => x.o != null && x.o < r).sort((a, b) => a.o - b.o).slice(0, n).map(x => [Math.round(x.o), x.kind, (x.lines || []).join('/'), x.len]); window.__cityLines = () => cityData().flatMap(d => d.lines); window.__lineStand = (p, name, col, n = 1) => { const used = new Map(), out = []; try{ for(let i = 0; i < n; i++){ const r = lineStand(['', null, p[0], p[1]], name, 'trip' + i, used, col); out.push(r === undefined ? 'loading' : r ? Math.round(r.len) + ' m, ' + Math.round(dist(r.pts[0], p)) + ' m off' : null); } }catch(e){ out.push('ERR ' + e.message); } return out; }; /* (tests: tracks found for n trains waiting at a point) */
+window.__STD = () => STD; window.__map = map; window.__trkNearAt = (q, r = 40, n = 4) => (trkNear(q, r + 20) || []).map(e => ({o:trkOn(e, q)?.d, lines:e.lines, kind:e.kind, len:Math.round(e.len)})).filter(x => x.o != null && x.o < r).sort((a, b) => a.o - b.o).slice(0, n).map(x => [Math.round(x.o), x.kind, (x.lines || []).join('/'), x.len]); window.__cityLines = () => cityData().flatMap(d => d.lines); window.__lineStand = (p, name, col, n = 1) => { const used = new Map(), out = []; try{ for(let i = 0; i < n; i++){ const r = lineStand(['', null, p[0], p[1]], name, 'trip' + i, used, col); out.push(r === undefined ? 'loading' : r ? Math.round(r.len) + ' m, ' + Math.round(dist(r.pts[0], p)) + ' m off' : null); } }catch(e){ out.push('ERR ' + e.message); } return out; }; /* (tests: tracks found for n trains waiting at a point) */
 window.__gpsMerge = (r, pre) => gpsMerge(r, pre); window.__vcol = (k, l, c) => c ? inkA(c.toLowerCase()) : cityLineCol(k, l); /* (tests: put vehicles on the map as a feed would) */
 window.__testVeh = kind => { for(const pass of [0, 1]) for(const g of GPS.list.values()) if((!kind || vkind(g.v) === kind) && (pass || String(g.v.id).startsWith('tf:')) && g.v.trip){ openGFollow(g); GF.on = true; renderGFollow(); return g.v.id; } return null; }; // (a timetable one first; else a live one: Bordeaux's trams are all live now)
 window.__frames = () => MOVING.frames || 0; window.__drawnAt = g => g.drawP; window.__sched = () => { schedVehicles(); return cityData().map(d => [d.url, !!d.sched]); };
