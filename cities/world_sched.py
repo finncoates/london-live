@@ -1,28 +1,100 @@
-# Timetables for lines that the world's shared one (Transitous) lacks, baked into the city files that draw them (xw-*.json)
-#   python -I cities/world_sched.py   -> .build/world/sched/<city>.json, which osm_world_lines.py's build puts back in each time
-# SRC: city file, feed zip (.build/world/zips), zone, route type, {the feed's route name: [drawn line, kind]}
+# Timetables for rail lines that the world's shared one (Transitous) lacks, baked into the city files that draw them
+#   python cities/world_sched.py [city …]  -> .build/world/sched/<city>.json, and each city file's "sched" (osm_world_lines.py's
+#   build puts them back into xw files). A feed past its dates keeps its last full week's pattern. Each trip's line is the
+#   drawn one its stops lie along, so the feed's own names don't matter. SRC: city file, zone, feeds (a catalogue id of the
+#   Mobility Database). Left out as too old to be true: Buenos Aires' trains and Hyderabad's (2020), Manila's (2014)
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, json, subprocess, shutil
-H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); S = os.path.join(B, 'sched'); os.makedirs(S, exist_ok=True)
-SRC = [('xw-jakarta', 'mrtj', 'Asia/Jakarta', '1', {'M1': ['M', 'metro']}), ('xw-jakarta', 'lrtj', 'Asia/Jakarta', '0', {'LRT Jakarta': ['S', 'tram']}), ('xw-jakarta', 'jabo', 'Asia/Jakarta', '0', {'Lini Bekasi': ['BK', 'tram'], 'Lini Cibubur': ['CB', 'tram']}),
-       ('xw-palembang', 'plb', 'Asia/Jakarta', '0', {'1': ['1', 'tram']}), ('xw-bengaluru', 'blr', 'Asia/Kolkata', '1', {k: [k, 'metro'] for k in ('Pink', 'Green', 'Yellow', 'Purple')}),
-       ('xw-casablanca', 'casa', 'Africa/Casablanca', '0', {k: [k, 'tram'] for k in ('T1', 'T2', 'T3', 'T4')})]
-OUT = {}
-for city, z, tz, typ, names in SRC:
-    f = os.path.join(H, city + '.json'); d = json.load(open(f, encoding='utf-8')); col = {l['name']: l['col'] for l in d['lines']}; tmp = os.path.join(S, '_tmp.json'); d.pop('sched', None); json.dump(d, open(tmp, 'w', encoding='utf-8'))
-    r = subprocess.run([sys.executable, '-I', os.path.join(H, 'gtfs_sched.py'), os.path.join(B, 'zips', z + '.zip'), tmp, typ + ':x'], env={**os.environ, 'WEEKLY': '1', 'TZ_NAME': tz, 'NAMES': json.dumps({k: [v[0], col.get(v[0], '#2F7EC2'), v[1]] for k, v in names.items()})}, capture_output=True, text=True, encoding='utf-8')
-    if r.returncode: print(city, z, r.stderr[-400:]); continue
-    n = json.load(open(tmp, encoding='utf-8'))['sched']
-    if city in OUT: # two systems in one city: their patterns and days together
-        o = OUT[city]; k0 = len(o['patterns']); o['patterns'] += n['patterns']; L, D = [], {}
-        for day in o['days']: D[day] = len(L); L.append(sorted(o['lists'][o['days'][day]] + [[p + k0, t] for p, t in n['lists'][n['days'][day]]]))
-        ix = {}; o['lists'] = []
-        for day, i in D.items():
-            k = json.dumps(L[i])
-            if k not in ix: ix[k] = len(o['lists']); o['lists'].append(L[i])
-            o['days'][day] = ix[k]
-    else: OUT[city] = n
-    print(city, z, r.stdout.strip())
-for city, n in OUT.items():
-    json.dump(n, open(os.path.join(S, city + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); f = os.path.join(H, city + '.json'); d = json.load(open(f, encoding='utf-8')); d['sched'] = n; json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(city, len(n['patterns']), 'patterns', [len(x) for x in n['lists']], os.path.getsize(f)//1024, 'KB')
+import os, io, csv, json, math, zipfile, datetime, collections, urllib.request
+H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); S = os.path.join(B, 'sched'); Z = os.path.join(B, 'zips'); os.makedirs(S, exist_ok=True); os.makedirs(Z, exist_ok=True)
+MH = 'https://modahub.petakpeta.com/gtfs/'
+SRC = {'xw-jakarta': ('Asia/Jakarta', ['mdb-3723', 'mdb-3724', 'mdb-3693']), 'xw-palembang': ('Asia/Jakarta', ['mdb-3642']), 'xw-bengaluru': ('Asia/Kolkata', ['mdb-3634']), 'xw-casablanca': ('Africa/Casablanca', ['mdb-3462']),
+       'xw-delhi': ('Asia/Kolkata', ['mdb-3668']), 'xw-noida': ('Asia/Kolkata', ['mdb-3668']), 'xw-gurgaon': ('Asia/Kolkata', ['mdb-3668']), 'xw-ghaziabad': ('Asia/Kolkata', ['mdb-3668']), 'xw-mexico-city': ('America/Mexico_City', ['mdb-1830']), 'xw-dubai': ('Asia/Dubai', ['mdb-3359']), 'xw-chennai': ('Asia/Kolkata', ['mdb-3360']),
+       'xw-kochi-2': ('Asia/Kolkata', ['tld-1031']), 'xw-guadalajara': ('America/Mexico_City', ['mdb-3632']), 'xw-recife': ('America/Recife', ['mdb-3704']), 'xw-fortaleza': ('America/Fortaleza', ['mdb-2367']),
+       'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398'])}
+DAILY = {'xw-delhi', 'xw-gurgaon', 'xw-noida', 'xw-ghaziabad'}
+RAIL = {'0', '1', '2', '5', '7', '12', '100', '106', '109', '400', '401', '402', '403', '405', '900'}
+MDB = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encoding='utf-8'))}
+def feed(i):
+    f = os.path.join(Z, i + '.zip')
+    if not os.path.exists(f): # (the catalogue's own copy: it outlives a dead address)
+        b = urllib.request.urlopen(urllib.request.Request(MDB[i]['urls.latest'], headers={'User-Agent': 'london-live-map/1.0'}), timeout=300).read(); open(f, 'wb').write(b)
+    return zipfile.ZipFile(f)
+km = lambda a, b: math.hypot((a[0]-b[0])*111.32, (a[1]-b[1])*111.32*math.cos(math.radians(a[0])))
+def seg(p, a, b):
+    k = math.cos(math.radians(p[0])); dx, dy = (b[1]-a[1])*k, b[0]-a[0]; L = dx*dx + dy*dy; t = max(0, min(1, ((p[1]-a[1])*k*dx + (p[0]-a[0])*dy)/L)) if L else 0; return math.hypot((p[1]-a[1])*k - dx*t, p[0]-a[0]-dy*t)*111320
+def tos(t):
+    try: h, m, s = t.strip().split(':'); return int(h)*3600 + int(m)*60 + int(s)
+    except ValueError: return None
+def bake(i, lines, P, W): # this feed's patterns into P, its trips into W[weekday]
+    z = feed(i); nm = {n.split('/')[-1]: n for n in z.namelist()}; rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(nm[n]), 'utf-8-sig', errors='replace')) if n in nm else []
+    R = {r['route_id'] for r in rd('routes.txt') if (r.get('route_type') or '').strip() in RAIL}; T = {t['trip_id']: (t['service_id'], t.get('trip_headsign') or '') for t in rd('trips.txt') if t['route_id'] in R}
+    stops = {s['stop_id']: (float(s['stop_lat']), float(s['stop_lon']), s['stop_name']) for s in rd('stops.txt') if s.get('stop_lat', '').strip()}
+    seq = collections.defaultdict(list)
+    for s in rd('stop_times.txt'):
+        if s['trip_id'] in T and s['stop_id'] in stops: seq[s['trip_id']].append((int(s['stop_sequence']), s['stop_id'], tos(s.get('arrival_time') or '') if (s.get('arrival_time') or '').strip() else tos(s.get('departure_time') or '')))
+    F = collections.defaultdict(list)
+    for f in rd('frequencies.txt'):
+        if f['trip_id'] in T: F[f['trip_id']].append((tos(f['start_time']), tos(f['end_time']), max(60, int(f['headway_secs']))))
+    cal = list(rd('calendar.txt')); ex = list(rd('calendar_dates.txt')); ends = [c['end_date'] for c in cal] + [c['date'] for c in ex if c['exception_type'] == '1']; D = lambda s: datetime.date(int(s[:4]), int(s[4:6]), int(s[6:8])); last = D(max(ends)); today = datetime.date.today()
+    wd = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']; use = collections.Counter(v[0] for v in T.values()); best = None
+    def week(ref):
+        run = {}
+        for k in range(7):
+            d = ref + datetime.timedelta(days=k); ds = d.strftime('%Y%m%d'); s = {c['service_id'] for c in cal if c['start_date'] <= ds <= c['end_date'] and c[wd[d.weekday()]].strip() == '1'}
+            for c in ex:
+                if c['date'] == ds: (s.add if c['exception_type'] == '1' else s.discard)(c['service_id'])
+            run[d.weekday()] = {x for x in s if x in use}
+        return run
+    for w in range(0, 60): # this week's pattern; else the latest one with trains on the most days (a feed past its dates, a holiday week)
+        ref = min(today, last - datetime.timedelta(days=6)) - datetime.timedelta(days=7*w); r = week(ref); n = sum(1 for v in r.values() if v)
+        if best is None or n > best[0]: best = (n, r)
+        if n == 7: break
+    run = best[1]
+    near = {} # stop -> the drawn lines within 350 m
+    def at(sid):
+        if sid not in near: p = stops[sid]; near[sid] = {(l['name'], l['kind']): m for l in lines for m in [min((seg(p, a, b) for a, b in zip(l['pts'], l['pts'][1:]) if abs(a[0]-p[0]) < .05 or abs(b[0]-p[0]) < .05), default=9e9)] if m < 350}
+        return near[sid]
+    ix = {}; n = miss = 0
+    for tid, rows in seq.items():
+        rows.sort(); got = [r for r in rows if r[2] is not None]
+        if len(got) < 2: continue
+        if len(got) < len(rows): # (times at some stops only: the others in between, evenly)
+            tm = [r[2] for r in rows]; kn = [j for j, t in enumerate(tm) if t is not None]; rows = rows[kn[0]:kn[-1]+1]; tm = tm[kn[0]:kn[-1]+1]; kn = [j - kn[0] for j in kn]
+            for a, b in zip(kn, kn[1:]):
+                for j in range(a+1, b): tm[j] = tm[a] + (tm[b]-tm[a])*(j-a)//(b-a)
+            rows = [(r[0], r[1], t) for r, t in zip(rows, tm)]
+        t0 = rows[0][2]; key = (tuple(r[1] for r in rows), tuple(r[2] - t0 for r in rows), T[tid][1])
+        if key not in ix:
+            V = collections.Counter(); far = collections.Counter()
+            for s in key[0]:
+                for l, m in at(s).items(): V[l] += 1; far[l] += m
+            best = max(V, key=lambda l: (V[l] - far[l]/V[l]/350*0.5), default=None); ix[key] = None
+            if best and V[best] >= 0.7*len(key[0]):
+                c = next(l['col'] for l in lines if (l['name'], l['kind']) == best); ix[key] = len(P); P.append({'line': best[0], 'col': c, 'kind': best[1], 'stops': [[round(stops[s][0], 5), round(stops[s][1], 5)] for s in key[0]], 'off': list(key[1]), 'dest': stops[key[0][-1]][2]})
+        if ix[key] is None: miss += 1; continue
+        n += 1; st = [t for a, b, h in F[tid] for t in range(a, b, h)] if tid in F else [t0]
+        for k, s in run.items():
+            if T[tid][0] in s: W[k] += [[ix[key], t] for t in st]
+    print('  ', i, MDB[i]['provider'][:40], 'until', last, '|', n, 'trips on a line,', miss, 'on none;', len([v for v in ix.values() if v is not None]), 'patterns')
+only = set(sys.argv[1:])
+for city, (tz, feeds) in SRC.items():
+    f = os.path.join(H, city + '.json')
+    if only and city not in only: continue
+    if not os.path.exists(f): print(city, 'no file'); continue
+    d = json.load(open(f, encoding='utf-8')); P, W = [], collections.defaultdict(list)
+    for i in feeds:
+        try: bake(i, [l for l in d['lines'] if l['kind'] in ('metro', 'tram', 'train')], P, W)
+        except Exception as e: print('  ', i, 'failed:', repr(e)[:140])
+    if not P: print(city, 'nothing'); continue
+    if city in DAILY: # (runs every day, its feed gives weekdays: the others take the fullest day's)
+        m = max(range(7), key=lambda k: len(W[k]))
+        for k in range(7):
+            if len(W[k]) < 0.1*len(W[m]): W[k] = W[m]
+    today = datetime.date.today(); days, L = {}, []; seen = {}
+    for k in range(7):
+        dt = today + datetime.timedelta(days=k); v = sorted(W[dt.weekday()]); key = json.dumps(v)
+        if key not in seen: seen[key] = len(L); L.append(v)
+        days[dt.strftime('%Y%m%d')] = seen[key]
+    n = {'patterns': P, 'days': days, 'lists': L, 'tz': tz}; d['sched'] = n
+    for g, x in ((os.path.join(S, city + '.json'), n), (f, d)): json.dump(x, open(g, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(city, len(P), 'patterns', [len(x) for x in L], sorted({p['line'] for p in P}), os.path.getsize(f)//1024, 'KB')

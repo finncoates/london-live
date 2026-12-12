@@ -1,7 +1,7 @@
 # The world's cities for the map's search and its Explore menu: cities/world.json
 #   {"countries": {cc: [name, continent, lat, lon]}, "cities": [[name, lat, lon, population, cc, kinds, own name?], ...]}
 # every place=city over 100,000 people (OpenStreetMap, .build/world/places.json) and every city drawn from OpenStreetMap
-# (xw-*: kinds m metro, t tram, r suburban trains). Countries: Natural Earth (.build/world/ne.geojson, public domain).
+# (xw-*: kinds m metro, t tram, r suburban trains, x no open timetable). Countries: Natural Earth (.build/world/ne.geojson, public domain).
 #   python -I cities/world_places.py
 import sys; sys.stdout.reconfigure(encoding='utf-8')
 import json, os, re, math
@@ -40,6 +40,11 @@ for x in load(os.path.join(B, 'places.json'))['elements']:
 for e in load(os.path.join(H, 'fr-index.json')):
     if not e['id'].startswith('xw-'): continue
     K = {l['kind'][0].replace('t', 't') if l['kind'] != 'train' else 'r' for l in load(os.path.join(H, os.path.basename(e['url'])))['lines']}; add(e['name'], *e['ctr'], 0, ''.join(sorted(K)))
+# x: no open timetable (world_gaps.py found nothing but coaches at a weekday noon, and none is baked in)
+gf = os.path.join(B, 'gaps.json'); GAP = load(gf) if os.path.exists(gf) else {}
+for c in OUT.values():
+    g = GAP.get(f'{c[0]}|{c[4]}')
+    if c[5] and g and not set(g[3]) - {'COACH'} and not os.path.exists(os.path.join(B, 'sched', 'xw-' + re.sub(r'[^a-z0-9]+', '-', c[0].lower()) + '.json')): c[5] += 'x'
 C = sorted(OUT.values(), key=lambda c: -c[3])
 json.dump({'countries': CO, 'cities': C}, open(os.path.join(H, 'world.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(CO), 'countries', len(C), 'cities', sum(1 for c in C if c[5]), 'with lines', os.path.getsize(os.path.join(H, 'world.json'))//1024, 'KB'); print(C[:4], [c for c in C if c[0] in ('Singapore', 'Seoul', 'Bergen')])

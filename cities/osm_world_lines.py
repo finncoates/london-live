@@ -97,7 +97,7 @@ def ref_of(t):
 P = []
 for x in load(os.path.join(B, 'places.json'))['elements']:
     t = x['tags']; pop = re.sub(r'\D', '', t.get('population', '') or '')[:9]; en = t.get('name:en', '').split(';')[0]
-    if en != 'New Taipei': P.append((x['lat'], x['lon'], int(pop or 0)*(4 if t.get('capital') in ('yes', '2') else 1), en or name_of(t)))
+    if en not in ('New Taipei', 'New Delhi'): P.append((x['lat'], x['lon'], int(pop or 0)*(4 if t.get('capital') in ('yes', '2') else 1), en or name_of(t)))
 def km(a, b, c, d): return math.hypot((a-c)*111.3, (b-d)*111.3*math.cos(math.radians(a)))
 def city(la, lo):
     n = [(p, km(la, lo, p[0], p[1])) for p in P if abs(p[0]-la) < 1 and abs(p[1]-lo) < 1.6]

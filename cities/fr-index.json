@@ -8526,18 +8526,18 @@
 ]
 },
 {
-"id": "xw-new-delhi",
-"name": "New Delhi",
+"id": "xw-noida",
+"name": "Noida",
 "box": [
 28.3,
 77.162,
 28.709,
 77.367
 ],
-"url": "cities/xw-new-delhi.json",
+"url": "cities/xw-noida.json",
 "ctr": [
-28.614,
-77.209
+28.571,
+77.327
 ]
 },
 {

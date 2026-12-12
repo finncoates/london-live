@@ -72,10 +72,10 @@ Other cities checked and not possible without a key: Paris (RATP/IDFM: free PRIM
 | Vehicles | Wherever a timetable is open (about 100 countries); buses with no route shape follow the streets | Transitous |
 | Live GPS | 92 more networks: 28 read straight from the network, 64 once the relay's `/gtfsrt` is deployed | The Mobility Database's open feeds (`cities/world_live.py`) |
 | Tokyo | some 2,200 trains of 13 railways with their live delay (needs the relay's `/gtfsrt`) | Mikołaj Kuranowski's feed, CC BY 4.0 |
-| Baked timetables | Jakarta (MRT, LRT), Bengaluru, Palembang, Casablanca | The operators' GTFS (`cities/world_sched.py`) |
+| Baked timetables | Delhi (with Noida, Gurgaon, Ghaziabad), Mexico City, Dubai, Jakarta, Bengaluru, Guadalajara, Chennai, Kochi, Recife, Fortaleza, Addis Ababa, Casablanca, Palembang; İzmir, Gaziantep, Antalya, Kocaeli. Delhi's, Dubai's, Kochi's and Fortaleza's feeds ended in December 2025: their weekly pattern is kept | The operators' GTFS, as archived by the Mobility Database (`cities/world_sched.py`) |
 
-**Lines but no trains**: about 75 metro cities publish no open timetable we know of: nearly all of mainland China, Delhi, Mumbai,
-Kolkata, Chennai, Mexico City, Moscow, Saint Petersburg, Tehran, Buenos Aires, Lima, Dubai, Riyadh, Hanoi, Ho Chi Minh City…
+**Lines but no trains** (the map says so): about 65 metro cities publish no open timetable we know of: nearly all of mainland China, Mumbai,
+Kolkata, Moscow, Saint Petersburg, Tehran, Buenos Aires, Lima, Riyadh, Hanoi, Ho Chi Minh City…
 (`cities/world_gaps.py` measures this.)
 
 ## Whole countries drawn like London (overnight 23–24 November)
