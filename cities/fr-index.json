@@ -5779,5 +5779,10595 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "xw-quito",
+"name": "Quito",
+"box": [
+-0.334,
+-78.606,
+-0.115,
+-78.433
+],
+"url": "cities/xw-quito.json",
+"ctr": [
+-0.22,
+-78.512
+]
+},
+{
+"id": "xw-nairobi",
+"name": "Nairobi",
+"box": [
+-1.564,
+36.593,
+-1.075,
+37.046
+],
+"url": "cities/xw-nairobi.json",
+"ctr": [
+-1.289,
+36.817
+]
+},
+{
+"id": "xw-lima",
+"name": "Lima",
+"box": [
+-12.255,
+-77.064,
+-11.916,
+-76.879
+],
+"url": "cities/xw-lima.json",
+"ctr": [
+-12.046,
+-77.031
+]
+},
+{
+"id": "xw-salvador",
+"name": "Salvador",
+"box": [
+-13.025,
+-38.562,
+-12.855,
+-38.29
+],
+"url": "cities/xw-salvador.json",
+"ctr": [
+-12.982,
+-38.481
+]
+},
+{
+"id": "xw-brasilia",
+"name": "Brasília",
+"box": [
+-15.914,
+-48.172,
+-15.749,
+-47.833
+],
+"url": "cities/xw-brasilia.json",
+"ctr": [
+-15.794,
+-47.883
+]
+},
+{
+"id": "xw-cochabamba",
+"name": "Cochabamba",
+"box": [
+-17.513,
+-66.382,
+-17.358,
+-66.068
+],
+"url": "cities/xw-cochabamba.json",
+"ctr": [
+-17.394,
+-66.157
+]
+},
+{
+"id": "xw-oruro",
+"name": "Oruro",
+"box": [
+-18.027,
+-67.171,
+-17.886,
+-67.054
+],
+"url": "cities/xw-oruro.json",
+"ctr": [
+-17.97,
+-67.115
+]
+},
+{
+"id": "xw-belo-horizonte",
+"name": "Belo Horizonte",
+"box": [
+-19.986,
+-44.092,
+-19.782,
+-43.859
+],
+"url": "cities/xw-belo-horizonte.json",
+"ctr": [
+-19.923,
+-43.945
+]
+},
+{
+"id": "xw-cuenca",
+"name": "Cuenca",
+"box": [
+-2.961,
+-79.089,
+-2.842,
+-78.925
+],
+"url": "cities/xw-cuenca.json",
+"ctr": [
+-2.897,
+-79.004
+]
+},
+{
+"id": "xw-palembang",
+"name": "Palembang",
+"box": [
+-3.073,
+104.655,
+-2.854,
+104.841
+],
+"url": "cities/xw-palembang.json",
+"ctr": [
+-2.989,
+104.757
+]
+},
+{
+"id": "xw-port-louis",
+"name": "Port Louis",
+"box": [
+-20.357,
+57.404,
+-20.121,
+57.576
+],
+"url": "cities/xw-port-louis.json",
+"ctr": [
+-20.162,
+57.503
+]
+},
+{
+"id": "xw-petropolis",
+"name": "Petrópolis",
+"box": [
+-22.718,
+-43.297,
+-22.479,
+-42.927
+],
+"url": "cities/xw-petropolis.json",
+"ctr": [
+-22.508,
+-43.179
+]
+},
+{
+"id": "xw-queimados",
+"name": "Queimados",
+"box": [
+-22.685,
+-43.763,
+-22.571,
+-43.604
+],
+"url": "cities/xw-queimados.json",
+"ctr": [
+-22.716,
+-43.556
+]
+},
+{
+"id": "xw-duque-de-caxias",
+"name": "Duque de Caxias",
+"box": [
+-22.959,
+-43.735,
+-22.603,
+-43.142
+],
+"url": "cities/xw-duque-de-caxias.json",
+"ctr": [
+-22.79,
+-43.31
+]
+},
+{
+"id": "xw-rio-de-janeiro",
+"name": "Rio de Janeiro",
+"box": [
+-23.047,
+-43.45,
+-22.706,
+-43.118
+],
+"url": "cities/xw-rio-de-janeiro.json",
+"ctr": [
+-22.911,
+-43.209
+]
+},
+{
+"id": "xw-francisco-morato",
+"name": "Francisco Morato",
+"box": [
+-23.565,
+-46.922,
+-23.155,
+-46.617
+],
+"url": "cities/xw-francisco-morato.json",
+"ctr": [
+-23.282,
+-46.745
+]
+},
+{
+"id": "xw-guarulhos",
+"name": "Guarulhos",
+"box": [
+-23.595,
+-46.717,
+-23.383,
+-46.135
+],
+"url": "cities/xw-guarulhos.json",
+"ctr": [
+-23.468,
+-46.528
+]
+},
+{
+"id": "xw-sao-paulo",
+"name": "São Paulo",
+"box": [
+-23.783,
+-46.818,
+-23.393,
+-46.283
+],
+"url": "cities/xw-sao-paulo.json",
+"ctr": [
+-23.551,
+-46.633
+]
+},
+{
+"id": "xw-santos",
+"name": "Santos",
+"box": [
+-24.01,
+-46.459,
+-23.891,
+-46.264
+],
+"url": "cities/xw-santos.json",
+"ctr": [
+-23.961,
+-46.317
+]
+},
+{
+"id": "xw-salta",
+"name": "Salta",
+"box": [
+-25.02,
+-65.698,
+-24.612,
+-64.994
+],
+"url": "cities/xw-salta.json",
+"ctr": [
+-24.789,
+-65.41
+]
+},
+{
+"id": "xw-pretoria",
+"name": "Pretoria",
+"box": [
+-25.81,
+27.891,
+-25.455,
+28.493
+],
+"url": "cities/xw-pretoria.json",
+"ctr": [
+-25.746,
+28.188
+]
+},
+{
+"id": "xw-sandton",
+"name": "Sandton",
+"box": [
+-26.254,
+27.992,
+-25.707,
+28.306
+],
+"url": "cities/xw-sandton.json",
+"ctr": [
+-26.105,
+28.055
+]
+},
+{
+"id": "xw-johannesburg",
+"name": "Johannesburg",
+"box": [
+-26.717,
+27.772,
+-25.963,
+28.524
+],
+"url": "cities/xw-johannesburg.json",
+"ctr": [
+-26.205,
+28.05
+]
+},
+{
+"id": "xw-soweto",
+"name": "Soweto",
+"box": [
+-26.383,
+27.343,
+-26.069,
+28.093
+],
+"url": "cities/xw-soweto.json",
+"ctr": [
+-26.223,
+27.89
+]
+},
+{
+"id": "xw-sunshine-coast",
+"name": "Sunshine Coast",
+"box": [
+-26.667,
+152.908,
+-26.586,
+153.015
+],
+"url": "cities/xw-sunshine-coast.json",
+"ctr": [
+-26.654,
+153.093
+]
+},
+{
+"id": "xw-resistencia",
+"name": "Resistencia",
+"box": [
+-27.504,
+-59.144,
+-27.334,
+-58.931
+],
+"url": "cities/xw-resistencia.json",
+"ctr": [
+-27.451,
+-58.987
+]
+},
+{
+"id": "xw-santiago-del-estero",
+"name": "Santiago del Estero",
+"box": [
+-27.819,
+-64.32,
+-27.69,
+-64.19
+],
+"url": "cities/xw-santiago-del-estero.json",
+"ctr": [
+-27.788,
+-64.26
+]
+},
+{
+"id": "xw-durban",
+"name": "Durban",
+"box": [
+-30.403,
+30.538,
+-29.69,
+31.104
+],
+"url": "cities/xw-durban.json",
+"ctr": [
+-29.862,
+31.01
+]
+},
+{
+"id": "xw-canoas",
+"name": "Canoas",
+"box": [
+-30.066,
+-51.278,
+-29.647,
+-51.082
+],
+"url": "cities/xw-canoas.json",
+"ctr": [
+-29.922,
+-51.18
+]
+},
+{
+"id": "xw-sobral",
+"name": "Sobral",
+"box": [
+-3.739,
+-40.424,
+-3.623,
+-40.283
+],
+"url": "cities/xw-sobral.json",
+"ctr": [
+-3.684,
+-40.356
+]
+},
+{
+"id": "xw-fortaleza",
+"name": "Fortaleza",
+"box": [
+-3.935,
+-38.711,
+-3.678,
+-38.427
+],
+"url": "cities/xw-fortaleza.json",
+"ctr": [
+-3.73,
+-38.522
+]
+},
+{
+"id": "xw-porto-alegre",
+"name": "Porto Alegre",
+"box": [
+-30.066,
+-51.278,
+-29.783,
+-51.099
+],
+"url": "cities/xw-porto-alegre.json",
+"ctr": [
+-30.032,
+-51.23
+]
+},
+{
+"id": "xw-cordoba",
+"name": "Cordoba",
+"box": [
+-31.461,
+-64.389,
+-31.277,
+-64.123
+],
+"url": "cities/xw-cordoba.json",
+"ctr": [
+-31.417,
+-64.183
+]
+},
+{
+"id": "xw-perth",
+"name": "Perth",
+"box": [
+-32.568,
+115.594,
+-31.492,
+116.065
+],
+"url": "cities/xw-perth.json",
+"ctr": [
+-31.956,
+115.861
+]
+},
+{
+"id": "xw-mendoza",
+"name": "Mendoza",
+"box": [
+-33.0,
+-68.903,
+-32.8,
+-68.733
+],
+"url": "cities/xw-mendoza.json",
+"ctr": [
+-32.889,
+-68.845
+]
+},
+{
+"id": "xw-rosario",
+"name": "Rosario",
+"box": [
+-32.976,
+-60.699,
+-32.892,
+-60.593
+],
+"url": "cities/xw-rosario.json",
+"ctr": [
+-32.959,
+-60.662
+]
+},
+{
+"id": "xw-kugompo-city",
+"name": "KuGompo City",
+"box": [
+-33.057,
+27.533,
+-32.843,
+27.958
+],
+"url": "cities/xw-kugompo-city.json",
+"ctr": [
+-33.019,
+27.9
+]
+},
+{
+"id": "xw-vina-del-mar",
+"name": "Viña del Mar",
+"box": [
+-33.099,
+-71.676,
+-32.941,
+-71.228
+],
+"url": "cities/xw-vina-del-mar.json",
+"ctr": [
+-33.024,
+-71.552
+]
+},
+{
+"id": "xw-santiago",
+"name": "Santiago",
+"box": [
+-33.908,
+-70.807,
+-33.325,
+-70.495
+],
+"url": "cities/xw-santiago.json",
+"ctr": [
+-33.438,
+-70.651
+]
+},
+{
+"id": "xw-cape-town",
+"name": "Cape Town",
+"box": [
+-34.227,
+18.375,
+-33.428,
+19.042
+],
+"url": "cities/xw-cape-town.json",
+"ctr": [
+-33.929,
+18.417
+]
+},
+{
+"id": "xw-gqeberha",
+"name": "Gqeberha",
+"box": [
+-34.001,
+25.356,
+-33.732,
+25.675
+],
+"url": "cities/xw-gqeberha.json",
+"ctr": [
+-33.962,
+25.619
+]
+},
+{
+"id": "xw-rancagua",
+"name": "Rancagua",
+"box": [
+-34.631,
+-71.033,
+-33.412,
+-70.629
+],
+"url": "cities/xw-rancagua.json",
+"ctr": [
+-34.17,
+-70.741
+]
+},
+{
+"id": "xw-tortuguitas",
+"name": "Tortuguitas",
+"box": [
+-34.591,
+-59.089,
+-34.058,
+-58.506
+],
+"url": "cities/xw-tortuguitas.json",
+"ctr": [
+-34.471,
+-58.759
+]
+},
+{
+"id": "xw-jose-c-paz",
+"name": "José C. Paz",
+"box": [
+-34.7,
+-59.482,
+-34.291,
+-58.324
+],
+"url": "cities/xw-jose-c-paz.json",
+"ctr": [
+-34.512,
+-58.778
+]
+},
+{
+"id": "xw-caseros",
+"name": "Caseros",
+"box": [
+-34.553,
+-58.627,
+-34.379,
+-58.431
+],
+"url": "cities/xw-caseros.json",
+"ctr": [
+-34.607,
+-58.566
+]
+},
+{
+"id": "xw-buenos-aires",
+"name": "Buenos Aires",
+"box": [
+-34.894,
+-58.697,
+-34.384,
+-58.145
+],
+"url": "cities/xw-buenos-aires.json",
+"ctr": [
+-34.61,
+-58.389
+]
+},
+{
+"id": "xw-avellaneda",
+"name": "Avellaneda",
+"box": [
+-35.021,
+-58.448,
+-34.589,
+-58.324
+],
+"url": "cities/xw-avellaneda.json",
+"ctr": [
+-34.665,
+-58.363
+]
+},
+{
+"id": "xw-isidro-casanova",
+"name": "Isidro Casanova",
+"box": [
+-34.637,
+-58.751,
+-34.493,
+-58.406
+],
+"url": "cities/xw-isidro-casanova.json",
+"ctr": [
+-34.704,
+-58.586
+]
+},
+{
+"id": "xw-gregorio-de-laferrere",
+"name": "Gregorio de Laferrere",
+"box": [
+-35.477,
+-59.143,
+-34.569,
+-58.358
+],
+"url": "cities/xw-gregorio-de-laferrere.json",
+"ctr": [
+-34.75,
+-58.585
+]
+},
+{
+"id": "xw-berazategui",
+"name": "Berazategui",
+"box": [
+-34.944,
+-58.431,
+-34.589,
+-57.9
+],
+"url": "cities/xw-berazategui.json",
+"ctr": [
+-34.763,
+-58.212
+]
+},
+{
+"id": "xw-gonzalez-catan",
+"name": "González Catán",
+"box": [
+-34.869,
+-58.988,
+-34.732,
+-58.597
+],
+"url": "cities/xw-gonzalez-catan.json",
+"ctr": [
+-34.769,
+-58.648
+]
+},
+{
+"id": "xw-virrey-del-pino",
+"name": "Virrey del Pino",
+"box": [
+-35.099,
+-59.104,
+-34.732,
+-58.473
+],
+"url": "cities/xw-virrey-del-pino.json",
+"ctr": [
+-34.859,
+-58.664
+]
+},
+{
+"id": "xw-la-plata",
+"name": "La Plata",
+"box": [
+-34.988,
+-58.0,
+-34.863,
+-57.869
+],
+"url": "cities/xw-la-plata.json",
+"ctr": [
+-34.921,
+-57.954
+]
+},
+{
+"id": "xw-canberra",
+"name": "Canberra",
+"box": [
+-35.318,
+149.079,
+-35.146,
+149.201
+],
+"url": "cities/xw-canberra.json",
+"ctr": [
+-35.298,
+149.101
+]
+},
+{
+"id": "xw-bendigo",
+"name": "Bendigo",
+"box": [
+-36.805,
+144.219,
+-36.701,
+144.341
+],
+"url": "cities/xw-bendigo.json",
+"ctr": [
+-36.759,
+144.283
+]
+},
+{
+"id": "xw-concepcion",
+"name": "Concepción",
+"box": [
+-37.322,
+-73.213,
+-36.672,
+-72.667
+],
+"url": "cities/xw-concepcion.json",
+"ctr": [
+-36.827,
+-73.05
+]
+},
+{
+"id": "xw-auckland",
+"name": "Auckland",
+"box": [
+-37.243,
+174.48,
+-36.801,
+175.008
+],
+"url": "cities/xw-auckland.json",
+"ctr": [
+-36.852,
+174.763
+]
+},
+{
+"id": "xw-melbourne",
+"name": "Melbourne",
+"box": [
+-38.414,
+144.61,
+-37.539,
+145.558
+],
+"url": "cities/xw-melbourne.json",
+"ctr": [
+-37.814,
+144.963
+]
+},
+{
+"id": "xw-portland-cable-tram",
+"name": "Portland Cable Tram",
+"box": [
+-38.395,
+141.553,
+-38.294,
+141.661
+],
+"url": "cities/xw-portland-cable-tram.json",
+"ctr": [
+-38,
+142
+]
+},
+{
+"id": "xw-temuco",
+"name": "Temuco",
+"box": [
+-39.024,
+-72.692,
+-38.197,
+-72.283
+],
+"url": "cities/xw-temuco.json",
+"ctr": [
+-38.736,
+-72.591
+]
+},
+{
+"id": "xw-neuquen",
+"name": "Neuquén",
+"box": [
+-38.996,
+-68.283,
+-38.9,
+-67.946
+],
+"url": "cities/xw-neuquen.json",
+"ctr": [
+-38.952,
+-68.059
+]
+},
+{
+"id": "xw-christchurch",
+"name": "Christchurch",
+"box": [
+-43.61,
+172.578,
+-43.489,
+172.759
+],
+"url": "cities/xw-christchurch.json",
+"ctr": [
+-43.531,
+172.636
+]
+},
+{
+"id": "xw-altos",
+"name": "Altos",
+"box": [
+-5.151,
+-42.874,
+-4.307,
+-41.809
+],
+"url": "cities/xw-altos.json",
+"ctr": [
+-5.039,
+-42.461
+]
+},
+{
+"id": "xw-natal",
+"name": "Natal",
+"box": [
+-6.111,
+-35.473,
+-5.592,
+-35.156
+],
+"url": "cities/xw-natal.json",
+"ctr": [
+-5.805,
+-35.208
+]
+},
+{
+"id": "xw-jakarta",
+"name": "Jakarta",
+"box": [
+-6.414,
+106.717,
+-6.115,
+107.072
+],
+"url": "cities/xw-jakarta.json",
+"ctr": [
+-6.175,
+106.827
+]
+},
+{
+"id": "xw-tangerang",
+"name": "Tangerang",
+"box": [
+-6.171,
+106.602,
+-6.079,
+106.717
+],
+"url": "cities/xw-tangerang.json",
+"ctr": [
+-6.176,
+106.638
+]
+},
+{
+"id": "xw-joao-pessoa",
+"name": "João Pessoa",
+"box": [
+-7.171,
+-35.031,
+-6.933,
+-34.782
+],
+"url": "cities/xw-joao-pessoa.json",
+"ctr": [
+-7.122,
+-34.882
+]
+},
+{
+"id": "xw-juazeiro-do-norte",
+"name": "Juazeiro do Norte",
+"box": [
+-7.272,
+-39.457,
+-7.166,
+-39.255
+],
+"url": "cities/xw-juazeiro-do-norte.json",
+"ctr": [
+-7.215,
+-39.315
+]
+},
+{
+"id": "xw-recife",
+"name": "Recife",
+"box": [
+-8.217,
+-35.066,
+-7.984,
+-34.835
+],
+"url": "cities/xw-recife.json",
+"ctr": [
+-8.058,
+-34.885
+]
+},
+{
+"id": "xw-jaboatao-dos-guararapes",
+"name": "Jaboatão dos Guararapes",
+"box": [
+-8.327,
+-35.087,
+-8.128,
+-34.884
+],
+"url": "cities/xw-jaboatao-dos-guararapes.json",
+"ctr": [
+-8.175,
+-34.947
+]
+},
+{
+"id": "xw-maceio",
+"name": "Maceió",
+"box": [
+-9.712,
+-35.91,
+-9.438,
+-35.67
+],
+"url": "cities/xw-maceio.json",
+"ctr": [
+-9.648,
+-35.734
+]
+},
+{
+"id": "xw-singapore",
+"name": "Singapore",
+"box": [
+1.211,
+103.585,
+1.49,
+104.042
+],
+"url": "cities/xw-singapore.json",
+"ctr": [
+1.29,
+103.852
+]
+},
+{
+"id": "xw-valencia",
+"name": "Valencia",
+"box": [
+10.106,
+-68.057,
+10.241,
+-67.947
+],
+"url": "cities/xw-valencia.json",
+"ctr": [
+10.17,
+-68.0
+]
+},
+{
+"id": "xw-dindigul",
+"name": "Dindigul",
+"box": [
+10.398,
+77.467,
+10.479,
+77.569
+],
+"url": "cities/xw-dindigul.json",
+"ctr": [
+10.366,
+77.969
+]
+},
+{
+"id": "xw-san-antonio-de-los-altos",
+"name": "San Antonio de Los Altos",
+"box": [
+10.301,
+-67.093,
+10.466,
+-66.961
+],
+"url": "cities/xw-san-antonio-de-los-altos.json",
+"ctr": [
+10.375,
+-66.967
+]
+},
+{
+"id": "xw-caracas",
+"name": "Caracas",
+"box": [
+10.385,
+-67.063,
+10.558,
+-66.744
+],
+"url": "cities/xw-caracas.json",
+"ctr": [
+10.506,
+-66.915
+]
+},
+{
+"id": "xw-maracaibo",
+"name": "Maracaibo",
+"box": [
+10.576,
+-71.718,
+10.679,
+-71.571
+],
+"url": "cities/xw-maracaibo.json",
+"ctr": [
+10.65,
+-71.644
+]
+},
+{
+"id": "xw-ho-chi-minh-city",
+"name": "Ho Chi Minh City",
+"box": [
+10.731,
+106.647,
+10.92,
+106.864
+],
+"url": "cities/xw-ho-chi-minh-city.json",
+"ctr": [
+10.774,
+106.717
+]
+},
+{
+"id": "xw-kanchipuram",
+"name": "Kanchipuram",
+"box": [
+12.653,
+79.586,
+13.122,
+80.031
+],
+"url": "cities/xw-kanchipuram.json",
+"ctr": [
+12.836,
+79.705
+]
+},
+{
+"id": "xw-tambaram",
+"name": "Tambaram",
+"box": [
+12.653,
+79.927,
+12.972,
+80.177
+],
+"url": "cities/xw-tambaram.json",
+"ctr": [
+12.925,
+80.115
+]
+},
+{
+"id": "xw-bengaluru",
+"name": "Bengaluru",
+"box": [
+12.779,
+77.411,
+13.098,
+77.808
+],
+"url": "cities/xw-bengaluru.json",
+"ctr": [
+12.977,
+77.59
+]
+},
+{
+"id": "xw-downtown-trolley",
+"name": "Downtown Trolley",
+"box": [
+12.479,
+-70.092,
+12.561,
+-69.981
+],
+"url": "cities/xw-downtown-trolley.json",
+"ctr": [
+13,
+-70
+]
+},
+{
+"id": "xw-chennai",
+"name": "Chennai",
+"box": [
+12.884,
+80.031,
+13.224,
+80.359
+],
+"url": "cities/xw-chennai.json",
+"ctr": [
+13.08,
+80.281
+]
+},
+{
+"id": "xw-avadi",
+"name": "Avadi",
+"box": [
+13.04,
+79.559,
+13.223,
+80.345
+],
+"url": "cities/xw-avadi.json",
+"ctr": [
+13.119,
+80.094
+]
+},
+{
+"id": "xw-ligao",
+"name": "Ligao",
+"box": [
+13.09,
+123.135,
+13.662,
+123.802
+],
+"url": "cities/xw-ligao.json",
+"ctr": [
+13.24,
+123.537
+]
+},
+{
+"id": "xw-iriga",
+"name": "Iriga",
+"box": [
+13.203,
+123.135,
+13.662,
+123.592
+],
+"url": "cities/xw-iriga.json",
+"ctr": [
+13.421,
+123.412
+]
+},
+{
+"id": "xw-naga",
+"name": "Naga",
+"box": [
+13.548,
+122.927,
+13.811,
+123.236
+],
+"url": "cities/xw-naga.json",
+"ctr": [
+13.624,
+123.185
+]
+},
+{
+"id": "xw-tirupati",
+"name": "Tirupati",
+"box": [
+13.04,
+79.362,
+13.683,
+79.724
+],
+"url": "cities/xw-tirupati.json",
+"ctr": [
+13.632,
+79.423
+]
+},
+{
+"id": "xw-bangkok",
+"name": "Bangkok",
+"box": [
+13.518,
+100.358,
+13.973,
+100.801
+],
+"url": "cities/xw-bangkok.json",
+"ctr": [
+13.752,
+100.494
+]
+},
+{
+"id": "xw-nonthaburi",
+"name": "Nonthaburi",
+"box": [
+13.858,
+100.494,
+13.958,
+100.598
+],
+"url": "cities/xw-nonthaburi.json",
+"ctr": [
+13.843,
+100.494
+]
+},
+{
+"id": "xw-san-pablo",
+"name": "San Pablo",
+"box": [
+13.868,
+121.27,
+14.11,
+121.664
+],
+"url": "cities/xw-san-pablo.json",
+"ctr": [
+14.07,
+121.326
+]
+},
+{
+"id": "xw-manila",
+"name": "Manila",
+"box": [
+14.445,
+120.923,
+14.71,
+121.171
+],
+"url": "cities/xw-manila.json",
+"ctr": [
+14.59,
+120.98
+]
+},
+{
+"id": "xw-yangon",
+"name": "Yangon",
+"box": [
+16.624,
+96.024,
+17.049,
+96.342
+],
+"url": "cities/xw-yangon.json",
+"ctr": [
+16.797,
+96.161
+]
+},
+{
+"id": "xw-hyderabad",
+"name": "Hyderabad",
+"box": [
+17.223,
+78.231,
+17.681,
+78.729
+],
+"url": "cities/xw-hyderabad.json",
+"ctr": [
+17.361,
+78.474
+]
+},
+{
+"id": "xw-secunderabad",
+"name": "Secunderabad",
+"box": [
+17.391,
+78.267,
+17.681,
+78.583
+],
+"url": "cities/xw-secunderabad.json",
+"ctr": [
+17.434,
+78.501
+]
+},
+{
+"id": "xw-sanya",
+"name": "Sanya",
+"box": [
+18.197,
+109.433,
+18.338,
+109.552
+],
+"url": "cities/xw-sanya.json",
+"ctr": [
+18.255,
+109.508
+]
+},
+{
+"id": "xw-san-juan",
+"name": "San Juan",
+"box": [
+18.35,
+-66.204,
+18.476,
+-66.002
+],
+"url": "cities/xw-san-juan.json",
+"ctr": [
+18.465,
+-66.117
+]
+},
+{
+"id": "xw-santo-domingo",
+"name": "Santo Domingo",
+"box": [
+18.409,
+-70.06,
+18.587,
+-69.808
+],
+"url": "cities/xw-santo-domingo.json",
+"ctr": [
+18.471,
+-69.892
+]
+},
+{
+"id": "xw-pune",
+"name": "Pune",
+"box": [
+18.46,
+73.638,
+18.669,
+73.959
+],
+"url": "cities/xw-pune.json",
+"ctr": [
+18.521,
+73.855
+]
+},
+{
+"id": "xw-navi-mumbai",
+"name": "Navi Mumbai",
+"box": [
+18.749,
+72.783,
+19.277,
+73.396
+],
+"url": "cities/xw-navi-mumbai.json",
+"ctr": [
+19.031,
+73.02
+]
+},
+{
+"id": "xw-mumbai",
+"name": "Mumbai",
+"box": [
+18.838,
+72.762,
+19.495,
+73.18
+],
+"url": "cities/xw-mumbai.json",
+"ctr": [
+19.055,
+72.869
+]
+},
+{
+"id": "xw-thane",
+"name": "Thane",
+"box": [
+18.95,
+72.782,
+19.424,
+73.172
+],
+"url": "cities/xw-thane.json",
+"ctr": [
+19.194,
+72.97
+]
+},
+{
+"id": "xw-kalyan-dombivli",
+"name": "Kalyan-Dombivli",
+"box": [
+18.901,
+72.783,
+19.688,
+73.523
+],
+"url": "cities/xw-kalyan-dombivli.json",
+"ctr": [
+19.239,
+73.129
+]
+},
+{
+"id": "xw-mexico-city",
+"name": "Mexico City",
+"box": [
+19.219,
+-99.266,
+19.575,
+-98.911
+],
+"url": "cities/xw-mexico-city.json",
+"ctr": [
+19.433,
+-99.133
+]
+},
+{
+"id": "xw-sepang",
+"name": "Sepang",
+"box": [
+2.706,
+101.655,
+2.793,
+101.763
+],
+"url": "cities/xw-sepang.json",
+"ctr": [
+2.801,
+101.709
+]
+},
+{
+"id": "xw-palma-soriano",
+"name": "Palma Soriano",
+"box": [
+19.991,
+-76.293,
+20.352,
+-75.696
+],
+"url": "cities/xw-palma-soriano.json",
+"ctr": [
+20.213,
+-75.997
+]
+},
+{
+"id": "xw-bayamo",
+"name": "Bayamo",
+"box": [
+20.236,
+-77.165,
+20.428,
+-76.594
+],
+"url": "cities/xw-bayamo.json",
+"ctr": [
+20.373,
+-76.649
+]
+},
+{
+"id": "xw-guadalajara",
+"name": "Guadalajara",
+"box": [
+20.425,
+-103.487,
+20.782,
+-103.226
+],
+"url": "cities/xw-guadalajara.json",
+"ctr": [
+20.672,
+-103.338
+]
+},
+{
+"id": "xw-las-tunas",
+"name": "Las Tunas",
+"box": [
+20.906,
+-77.05,
+21.018,
+-76.882
+],
+"url": "cities/xw-las-tunas.json",
+"ctr": [
+20.957,
+-76.954
+]
+},
+{
+"id": "xw-kahului-airport-rent-a-car-center-tram",
+"name": "Kahului Airport Rent-A-Car Center Tram",
+"box": [
+20.851,
+-156.491,
+20.935,
+-156.387
+],
+"url": "cities/xw-kahului-airport-rent-a-car-center-tram.json",
+"ctr": [
+21,
+-156
+]
+},
+{
+"id": "xw-hanoi",
+"name": "Hanoi",
+"box": [
+20.806,
+105.685,
+21.256,
+106.014
+],
+"url": "cities/xw-hanoi.json",
+"ctr": [
+21.028,
+105.854
+]
+},
+{
+"id": "xw-nagpur",
+"name": "Nagpur",
+"box": [
+21.009,
+78.952,
+21.226,
+79.199
+],
+"url": "cities/xw-nagpur.json",
+"ctr": [
+21.15,
+79.082
+]
+},
+{
+"id": "xw-mecca",
+"name": "Mecca",
+"box": [
+21.292,
+39.815,
+21.462,
+40.033
+],
+"url": "cities/xw-mecca.json",
+"ctr": [
+21.421,
+39.827
+]
+},
+{
+"id": "xw-ciego-de-avila",
+"name": "Ciego de Ávila",
+"box": [
+21.582,
+-78.902,
+22.145,
+-78.576
+],
+"url": "cities/xw-ciego-de-avila.json",
+"ctr": [
+21.842,
+-78.76
+]
+},
+{
+"id": "xw-sancti-spiritus",
+"name": "Sancti Spiritus",
+"box": [
+21.595,
+-79.601,
+22.039,
+-79.312
+],
+"url": "cities/xw-sancti-spiritus.json",
+"ctr": [
+21.928,
+-79.443
+]
+},
+{
+"id": "xw-cienfuegos",
+"name": "Cienfuegos",
+"box": [
+22.106,
+-80.898,
+22.426,
+-80.327
+],
+"url": "cities/xw-cienfuegos.json",
+"ctr": [
+22.146,
+-80.453
+]
+},
+{
+"id": "xw-zhuhai",
+"name": "Zhuhai",
+"box": [
+22.091,
+113.479,
+22.224,
+113.625
+],
+"url": "cities/xw-zhuhai.json",
+"ctr": [
+22.274,
+113.572
+]
+},
+{
+"id": "xw-hong-kong",
+"name": "Hong Kong",
+"box": [
+22.195,
+113.886,
+22.555,
+114.325
+],
+"url": "cities/xw-hong-kong.json",
+"ctr": [
+22.282,
+114.158
+]
+},
+{
+"id": "xw-futian",
+"name": "Futian",
+"box": [
+22.332,
+113.91,
+22.452,
+114.03
+],
+"url": "cities/xw-futian.json",
+"ctr": [
+22.524,
+114.05
+]
+},
+{
+"id": "xw-shenzhen",
+"name": "Shenzhen",
+"box": [
+22.27,
+113.741,
+22.83,
+114.405
+],
+"url": "cities/xw-shenzhen.json",
+"ctr": [
+22.545,
+114.055
+]
+},
+{
+"id": "xw-yantian",
+"name": "Yantian",
+"box": [
+22.503,
+114.013,
+22.799,
+114.459
+],
+"url": "cities/xw-yantian.json",
+"ctr": [
+22.559,
+114.232
+]
+},
+{
+"id": "xw-bao-an",
+"name": "Bao'an",
+"box": [
+22.433,
+113.715,
+22.847,
+113.999
+],
+"url": "cities/xw-bao-an.json",
+"ctr": [
+22.56,
+113.879
+]
+},
+{
+"id": "xw-kolkata",
+"name": "Kolkata",
+"box": [
+22.412,
+88.251,
+22.695,
+88.487
+],
+"url": "cities/xw-kolkata.json",
+"ctr": [
+22.573,
+88.364
+]
+},
+{
+"id": "xw-kaohsiung",
+"name": "Kaohsiung",
+"box": [
+22.522,
+120.223,
+22.833,
+120.441
+],
+"url": "cities/xw-kaohsiung.json",
+"ctr": [
+22.62,
+120.312
+]
+},
+{
+"id": "xw-longhua",
+"name": "Longhua",
+"box": [
+22.693,
+113.889,
+22.851,
+114.015
+],
+"url": "cities/xw-longhua.json",
+"ctr": [
+22.699,
+114.04
+]
+},
+{
+"id": "xw-indore",
+"name": "Indore",
+"box": [
+22.699,
+75.747,
+22.83,
+75.953
+],
+"url": "cities/xw-indore.json",
+"ctr": [
+22.72,
+75.868
+]
+},
+{
+"id": "xw-longgang",
+"name": "Longgang",
+"box": [
+22.643,
+114.272,
+22.754,
+114.408
+],
+"url": "cities/xw-longgang.json",
+"ctr": [
+22.723,
+114.243
+]
+},
+{
+"id": "xw-guangming",
+"name": "Guangming",
+"box": [
+22.838,
+113.81,
+22.926,
+113.934
+],
+"url": "cities/xw-guangming.json",
+"ctr": [
+22.752,
+113.93
+]
+},
+{
+"id": "xw-nansha",
+"name": "Nansha",
+"box": [
+22.578,
+113.313,
+23.143,
+113.859
+],
+"url": "cities/xw-nansha.json",
+"ctr": [
+22.805,
+113.52
+]
+},
+{
+"id": "xw-artemisa",
+"name": "Artemisa",
+"box": [
+22.544,
+-83.299,
+23.042,
+-82.338
+],
+"url": "cities/xw-artemisa.json",
+"ctr": [
+22.813,
+-82.763
+]
+},
+{
+"id": "xw-nanning",
+"name": "Nanning",
+"box": [
+22.68,
+108.123,
+22.933,
+108.512
+],
+"url": "cities/xw-nanning.json",
+"ctr": [
+22.816,
+108.318
+]
+},
+{
+"id": "xw-guines",
+"name": "Güines",
+"box": [
+22.744,
+-82.41,
+23.167,
+-81.692
+],
+"url": "cities/xw-guines.json",
+"ctr": [
+22.837,
+-82.028
+]
+},
+{
+"id": "xw-gaoming",
+"name": "Gaoming",
+"box": [
+22.857,
+112.798,
+22.993,
+112.919
+],
+"url": "cities/xw-gaoming.json",
+"ctr": [
+22.903,
+112.887
+]
+},
+{
+"id": "xw-panyu",
+"name": "Panyu",
+"box": [
+22.661,
+113.273,
+23.174,
+113.655
+],
+"url": "cities/xw-panyu.json",
+"ctr": [
+22.939,
+113.379
+]
+},
+{
+"id": "xw-dongguan",
+"name": "Dongguan",
+"box": [
+22.578,
+113.22,
+23.42,
+114.466
+],
+"url": "cities/xw-dongguan.json",
+"ctr": [
+23.018,
+113.745
+]
+},
+{
+"id": "xw-ahmedabad",
+"name": "Ahmedabad",
+"box": [
+22.957,
+72.457,
+23.28,
+72.736
+],
+"url": "cities/xw-ahmedabad.json",
+"ctr": [
+23.022,
+72.58
+]
+},
+{
+"id": "xw-foshan",
+"name": "Foshan",
+"box": [
+22.78,
+112.951,
+23.188,
+113.363
+],
+"url": "cities/xw-foshan.json",
+"ctr": [
+23.024,
+113.116
+]
+},
+{
+"id": "xw-matanzas",
+"name": "Matanzas",
+"box": [
+23.012,
+-82.397,
+23.193,
+-81.524
+],
+"url": "cities/xw-matanzas.json",
+"ctr": [
+23.047,
+-81.578
+]
+},
+{
+"id": "xw-tianhe",
+"name": "Tianhe",
+"box": [
+23.045,
+113.308,
+23.26,
+113.695
+],
+"url": "cities/xw-tianhe.json",
+"ctr": [
+23.127,
+113.356
+]
+},
+{
+"id": "xw-guangzhou",
+"name": "Guangzhou",
+"box": [
+22.578,
+112.396,
+23.61,
+114.466
+],
+"url": "cities/xw-guangzhou.json",
+"ctr": [
+23.129,
+113.259
+]
+},
+{
+"id": "xw-havana",
+"name": "Havana",
+"box": [
+22.643,
+-82.847,
+23.208,
+-81.888
+],
+"url": "cities/xw-havana.json",
+"ctr": [
+23.135,
+-82.359
+]
+},
+{
+"id": "xw-huangpu",
+"name": "Huangpu",
+"box": [
+23.088,
+113.307,
+23.329,
+113.859
+],
+"url": "cities/xw-huangpu.json",
+"ctr": [
+23.183,
+113.475
+]
+},
+{
+"id": "xw-bhopal",
+"name": "Bhopal",
+"box": [
+23.17,
+77.38,
+23.288,
+77.506
+],
+"url": "cities/xw-bhopal.json",
+"ctr": [
+23.258,
+77.402
+]
+},
+{
+"id": "xw-mengzi",
+"name": "Mengzi",
+"box": [
+23.34,
+103.25,
+23.509,
+103.417
+],
+"url": "cities/xw-mengzi.json",
+"ctr": [
+23.397,
+103.362
+]
+},
+{
+"id": "xw-huadu",
+"name": "Huadu",
+"box": [
+23.154,
+113.01,
+23.785,
+113.341
+],
+"url": "cities/xw-huadu.json",
+"ctr": [
+23.407,
+113.215
+]
+},
+{
+"id": "xw-chiayi",
+"name": "Chiayi",
+"box": [
+23.298,
+120.312,
+23.381,
+120.424
+],
+"url": "cities/xw-chiayi.json",
+"ctr": [
+23.481,
+120.454
+]
+},
+{
+"id": "xw-qingyuan",
+"name": "Qingyuan",
+"box": [
+23.512,
+113.065,
+23.632,
+113.209
+],
+"url": "cities/xw-qingyuan.json",
+"ctr": [
+23.683,
+113.051
+]
+},
+{
+"id": "xw-dhaka",
+"name": "Dhaka",
+"box": [
+23.688,
+90.228,
+23.909,
+90.495
+],
+"url": "cities/xw-dhaka.json",
+"ctr": [
+23.764,
+90.389
+]
+},
+{
+"id": "xw-qiubei",
+"name": "Qiubei",
+"box": [
+23.932,
+104.104,
+24.107,
+104.226
+],
+"url": "cities/xw-qiubei.json",
+"ctr": [
+24.049,
+104.175
+]
+},
+{
+"id": "xw-taichung",
+"name": "Taichung",
+"box": [
+24.069,
+120.563,
+24.229,
+120.76
+],
+"url": "cities/xw-taichung.json",
+"ctr": [
+24.163,
+120.648
+]
+},
+{
+"id": "xw-liuzhou",
+"name": "Liuzhou",
+"box": [
+24.176,
+109.38,
+24.309,
+109.489
+],
+"url": "cities/xw-liuzhou.json",
+"ctr": [
+24.328,
+109.424
+]
+},
+{
+"id": "xw-xiamen",
+"name": "Xiamen",
+"box": [
+24.411,
+117.837,
+24.697,
+118.325
+],
+"url": "cities/xw-xiamen.json",
+"ctr": [
+24.48,
+118.085
+]
+},
+{
+"id": "xw-riyadh",
+"name": "Riyadh",
+"box": [
+24.52,
+46.491,
+25.001,
+46.911
+],
+"url": "cities/xw-riyadh.json",
+"ctr": [
+24.639,
+46.716
+]
+},
+{
+"id": "xw-new-taipei",
+"name": "New Taipei",
+"box": [
+24.896,
+121.152,
+25.131,
+121.564
+],
+"url": "cities/xw-new-taipei.json",
+"ctr": [
+25.012,
+121.466
+]
+},
+{
+"id": "xw-taipei",
+"name": "Taipei",
+"box": [
+24.903,
+121.357,
+25.241,
+121.669
+],
+"url": "cities/xw-taipei.json",
+"ctr": [
+25.038,
+121.564
+]
+},
+{
+"id": "xw-kunming",
+"name": "Kunming",
+"box": [
+24.785,
+102.564,
+25.157,
+102.976
+],
+"url": "cities/xw-kunming.json",
+"ctr": [
+25.04,
+102.717
+]
+},
+{
+"id": "xw-dubai",
+"name": "Dubai",
+"box": [
+24.923,
+55.041,
+25.32,
+55.452
+],
+"url": "cities/xw-dubai.json",
+"ctr": [
+25.265,
+55.292
+]
+},
+{
+"id": "xw-guilin",
+"name": "Guilin",
+"box": [
+25.206,
+110.094,
+25.292,
+110.221
+],
+"url": "cities/xw-guilin.json",
+"ctr": [
+25.278,
+110.291
+]
+},
+{
+"id": "xw-doha",
+"name": "Doha",
+"box": [
+25.153,
+51.298,
+25.473,
+51.665
+],
+"url": "cities/xw-doha.json",
+"ctr": [
+25.286,
+51.526
+]
+},
+{
+"id": "xw-patna",
+"name": "Patna",
+"box": [
+25.536,
+85.107,
+25.634,
+85.241
+],
+"url": "cities/xw-patna.json",
+"ctr": [
+25.609,
+85.124
+]
+},
+{
+"id": "xw-guadalupe",
+"name": "Guadalupe",
+"box": [
+25.626,
+-100.419,
+25.809,
+-100.193
+],
+"url": "cities/xw-guadalupe.json",
+"ctr": [
+25.675,
+-100.215
+]
+},
+{
+"id": "xw-miami",
+"name": "Miami",
+"box": [
+25.737,
+-80.31,
+25.886,
+-80.138
+],
+"url": "cities/xw-miami.json",
+"ctr": [
+25.774,
+-80.194
+]
+},
+{
+"id": "xw-mawei",
+"name": "Mawei",
+"box": [
+25.845,
+119.261,
+26.152,
+119.741
+],
+"url": "cities/xw-mawei.json",
+"ctr": [
+26.002,
+119.434
+]
+},
+{
+"id": "xw-fuzhou",
+"name": "Fuzhou",
+"box": [
+25.942,
+119.098,
+26.186,
+119.471
+],
+"url": "cities/xw-fuzhou.json",
+"ctr": [
+26.077,
+119.292
+]
+},
+{
+"id": "xw-fort-lauderdale",
+"name": "Fort Lauderdale",
+"box": [
+25.756,
+-80.311,
+26.799,
+-80.012
+],
+"url": "cities/xw-fort-lauderdale.json",
+"ctr": [
+26.122,
+-80.143
+]
+},
+{
+"id": "xw-naha",
+"name": "Naha",
+"box": [
+26.153,
+127.602,
+26.284,
+127.793
+],
+"url": "cities/xw-naha.json",
+"ctr": [
+26.212,
+127.679
+]
+},
+{
+"id": "xw-kanpur",
+"name": "Kanpur",
+"box": [
+26.414,
+80.198,
+26.55,
+80.41
+],
+"url": "cities/xw-kanpur.json",
+"ctr": [
+26.461,
+80.322
+]
+},
+{
+"id": "xw-jalpaiguri",
+"name": "Jalpaiguri",
+"box": [
+26.295,
+88.364,
+26.764,
+88.832
+],
+"url": "cities/xw-jalpaiguri.json",
+"ctr": [
+26.524,
+88.72
+]
+},
+{
+"id": "xw-guiyang",
+"name": "Guiyang",
+"box": [
+26.343,
+106.412,
+26.736,
+106.872
+],
+"url": "cities/xw-guiyang.json",
+"ctr": [
+26.588,
+106.709
+]
+},
+{
+"id": "xw-lucknow",
+"name": "Lucknow",
+"box": [
+26.726,
+80.827,
+26.928,
+81.046
+],
+"url": "cities/xw-lucknow.json",
+"ctr": [
+26.838,
+80.935
+]
+},
+{
+"id": "xw-gucheng",
+"name": "Gucheng",
+"box": [
+26.9,
+100.181,
+27.144,
+100.318
+],
+"url": "cities/xw-gucheng.json",
+"ctr": [
+26.881,
+100.225
+]
+},
+{
+"id": "xw-jaipur",
+"name": "Jaipur",
+"box": [
+26.839,
+75.7,
+26.967,
+75.877
+],
+"url": "cities/xw-jaipur.json",
+"ctr": [
+26.915,
+75.819
+]
+},
+{
+"id": "xw-agra",
+"name": "Agra",
+"box": [
+27.118,
+77.967,
+27.218,
+78.108
+],
+"url": "cities/xw-agra.json",
+"ctr": [
+27.175,
+78.01
+]
+},
+{
+"id": "xw-nanping",
+"name": "Nanping",
+"box": [
+27.435,
+117.917,
+27.67,
+118.137
+],
+"url": "cities/xw-nanping.json",
+"ctr": [
+27.386,
+118.075
+]
+},
+{
+"id": "xw-tampa",
+"name": "Tampa",
+"box": [
+27.901,
+-82.589,
+28.023,
+-82.387
+],
+"url": "cities/xw-tampa.json",
+"ctr": [
+27.95,
+-82.458
+]
+},
+{
+"id": "xw-fenghuang",
+"name": "Fenghuang",
+"box": [
+27.918,
+109.538,
+28.059,
+109.661
+],
+"url": "cities/xw-fenghuang.json",
+"ctr": [
+27.951,
+109.594
+]
+},
+{
+"id": "xw-wenzhou",
+"name": "Wenzhou",
+"box": [
+27.716,
+120.515,
+28.173,
+121.049
+],
+"url": "cities/xw-wenzhou.json",
+"ctr": [
+27.996,
+120.695
+]
+},
+{
+"id": "xw-tianxin",
+"name": "Tianxin",
+"box": [
+27.927,
+112.85,
+28.142,
+112.994
+],
+"url": "cities/xw-tianxin.json",
+"ctr": [
+28.117,
+112.984
+]
+},
+{
+"id": "xw-changsha",
+"name": "Changsha",
+"box": [
+27.927,
+112.769,
+28.382,
+113.263
+],
+"url": "cities/xw-changsha.json",
+"ctr": [
+28.2,
+112.972
+]
+},
+{
+"id": "xw-xishui",
+"name": "Xishui",
+"box": [
+28.272,
+106.128,
+28.389,
+106.282
+],
+"url": "cities/xw-xishui.json",
+"ctr": [
+28.316,
+106.216
+]
+},
+{
+"id": "xw-wenling",
+"name": "Wenling",
+"box": [
+28.278,
+121.27,
+28.696,
+121.461
+],
+"url": "cities/xw-wenling.json",
+"ctr": [
+28.376,
+121.381
+]
+},
+{
+"id": "xw-gurgaon",
+"name": "Gurgaon",
+"box": [
+28.38,
+76.929,
+28.661,
+77.155
+],
+"url": "cities/xw-gurgaon.json",
+"ctr": [
+28.465,
+77.03
+]
+},
+{
+"id": "xw-orlando",
+"name": "Orlando",
+"box": [
+28.218,
+-81.639,
+29.058,
+-81.155
+],
+"url": "cities/xw-orlando.json",
+"ctr": [
+28.542,
+-81.379
+]
+},
+{
+"id": "xw-new-delhi",
+"name": "New Delhi",
+"box": [
+28.3,
+77.162,
+28.709,
+77.367
+],
+"url": "cities/xw-new-delhi.json",
+"ctr": [
+28.614,
+77.209
+]
+},
+{
+"id": "xw-delhi",
+"name": "Delhi",
+"box": [
+28.419,
+76.869,
+29.112,
+77.759
+],
+"url": "cities/xw-delhi.json",
+"ctr": [
+28.666,
+77.217
+]
+},
+{
+"id": "xw-ghaziabad",
+"name": "Ghaziabad",
+"box": [
+28.405,
+77.325,
+28.626,
+77.594
+],
+"url": "cities/xw-ghaziabad.json",
+"ctr": [
+28.671,
+77.412
+]
+},
+{
+"id": "xw-nanchang",
+"name": "Nanchang",
+"box": [
+28.484,
+115.667,
+28.899,
+116.123
+],
+"url": "cities/xw-nanchang.json",
+"ctr": [
+28.677,
+115.9
+]
+},
+{
+"id": "xw-meerut",
+"name": "Meerut",
+"box": [
+28.865,
+77.583,
+29.112,
+77.759
+],
+"url": "cities/xw-meerut.json",
+"ctr": [
+28.996,
+77.706
+]
+},
+{
+"id": "xw-jinhua",
+"name": "Jinhua",
+"box": [
+29.044,
+119.581,
+29.372,
+120.134
+],
+"url": "cities/xw-jinhua.json",
+"ctr": [
+29.108,
+119.649
+]
+},
+{
+"id": "xw-galveston",
+"name": "Galveston",
+"box": [
+29.248,
+-94.847,
+29.348,
+-94.737
+],
+"url": "cities/xw-galveston.json",
+"ctr": [
+29.306,
+-94.793
+]
+},
+{
+"id": "xw-yiwu",
+"name": "Yiwu",
+"box": [
+29.138,
+119.989,
+29.414,
+120.352
+],
+"url": "cities/xw-yiwu.json",
+"ctr": [
+29.309,
+120.07
+]
+},
+{
+"id": "xw-jiangjin",
+"name": "Jiangjin",
+"box": [
+29.27,
+106.201,
+29.451,
+106.484
+],
+"url": "cities/xw-jiangjin.json",
+"ctr": [
+29.323,
+106.261
+]
+},
+{
+"id": "xw-kuwait-city",
+"name": "Kuwait City",
+"box": [
+29.211,
+47.922,
+29.296,
+48.025
+],
+"url": "cities/xw-kuwait-city.json",
+"ctr": [
+29.38,
+47.973
+]
+},
+{
+"id": "xw-xiangshan",
+"name": "Xiangshan",
+"box": [
+29.378,
+121.536,
+29.836,
+121.97
+],
+"url": "cities/xw-xiangshan.json",
+"ctr": [
+29.48,
+121.865
+]
+},
+{
+"id": "xw-chongqing",
+"name": "Chongqing",
+"box": [
+29.338,
+106.179,
+29.868,
+106.887
+],
+"url": "cities/xw-chongqing.json",
+"ctr": [
+29.566,
+106.548
+]
+},
+{
+"id": "xw-bishan",
+"name": "Bishan",
+"box": [
+29.463,
+106.146,
+29.656,
+106.279
+],
+"url": "cities/xw-bishan.json",
+"ctr": [
+29.579,
+106.202
+]
+},
+{
+"id": "xw-shiraz",
+"name": "Shiraz",
+"box": [
+29.512,
+52.403,
+29.727,
+52.649
+],
+"url": "cities/xw-shiraz.json",
+"ctr": [
+29.606,
+52.538
+]
+},
+{
+"id": "xw-liangjiang",
+"name": "Liangjiang",
+"box": [
+29.674,
+106.578,
+29.834,
+106.714
+],
+"url": "cities/xw-liangjiang.json",
+"ctr": [
+29.645,
+106.562
+]
+},
+{
+"id": "xw-houston",
+"name": "Houston",
+"box": [
+29.947,
+-95.4,
+30.027,
+-95.283
+],
+"url": "cities/xw-houston.json",
+"ctr": [
+29.759,
+-95.368
+]
+},
+{
+"id": "xw-beibei",
+"name": "Beibei",
+"box": [
+29.628,
+106.435,
+29.888,
+106.606
+],
+"url": "cities/xw-beibei.json",
+"ctr": [
+29.807,
+106.392
+]
+},
+{
+"id": "xw-tongliang",
+"name": "Tongliang",
+"box": [
+29.575,
+105.992,
+29.874,
+106.279
+],
+"url": "cities/xw-tongliang.json",
+"ctr": [
+29.847,
+106.052
+]
+},
+{
+"id": "xw-changshou",
+"name": "Changshou",
+"box": [
+29.787,
+107.018,
+29.87,
+107.118
+],
+"url": "cities/xw-changshou.json",
+"ctr": [
+29.861,
+107.078
+]
+},
+{
+"id": "xw-ningbo",
+"name": "Ningbo",
+"box": [
+29.614,
+121.382,
+30.027,
+121.903
+],
+"url": "cities/xw-ningbo.json",
+"ctr": [
+29.872,
+121.55
+]
+},
+{
+"id": "xw-new-orleans",
+"name": "New Orleans",
+"box": [
+29.886,
+-90.184,
+30.024,
+-90.007
+],
+"url": "cities/xw-new-orleans.json",
+"ctr": [
+29.957,
+-90.063
+]
+},
+{
+"id": "xw-shaoxing",
+"name": "Shaoxing",
+"box": [
+29.881,
+120.276,
+30.218,
+120.709
+],
+"url": "cities/xw-shaoxing.json",
+"ctr": [
+29.999,
+120.577
+]
+},
+{
+"id": "xw-subang-jaya",
+"name": "Subang Jaya",
+"box": [
+2.936,
+101.39,
+3.185,
+101.669
+],
+"url": "cities/xw-subang-jaya.json",
+"ctr": [
+3.051,
+101.582
+]
+},
+{
+"id": "xw-kuala-lumpur",
+"name": "Kuala Lumpur",
+"box": [
+2.891,
+101.514,
+3.271,
+101.84
+],
+"url": "cities/xw-kuala-lumpur.json",
+"ctr": [
+3.152,
+101.694
+]
+},
+{
+"id": "xw-new-cairo",
+"name": "New Cairo",
+"box": [
+29.954,
+31.268,
+30.112,
+31.82
+],
+"url": "cities/xw-new-cairo.json",
+"ctr": [
+30.028,
+31.476
+]
+},
+{
+"id": "xw-cairo",
+"name": "Cairo",
+"box": [
+29.809,
+31.134,
+30.204,
+31.472
+],
+"url": "cities/xw-cairo.json",
+"ctr": [
+30.044,
+31.236
+]
+},
+{
+"id": "xw-ziyang",
+"name": "Ziyang",
+"box": [
+30.07,
+104.335,
+30.321,
+104.731
+],
+"url": "cities/xw-ziyang.json",
+"ctr": [
+30.124,
+104.648
+]
+},
+{
+"id": "xw-pengshan",
+"name": "Pengshan",
+"box": [
+30.025,
+103.771,
+30.477,
+104.109
+],
+"url": "cities/xw-pengshan.json",
+"ctr": [
+30.198,
+103.872
+]
+},
+{
+"id": "xw-huangshi",
+"name": "Huangshi",
+"box": [
+30.073,
+114.95,
+30.271,
+115.118
+],
+"url": "cities/xw-huangshi.json",
+"ctr": [
+30.202,
+115.033
+]
+},
+{
+"id": "xw-lin-an",
+"name": "Lin'an",
+"box": [
+30.165,
+119.642,
+30.307,
+120.038
+],
+"url": "cities/xw-lin-an.json",
+"ctr": [
+30.237,
+119.719
+]
+},
+{
+"id": "xw-hangzhou",
+"name": "Hangzhou",
+"box": [
+30.007,
+119.875,
+30.498,
+120.541
+],
+"url": "cities/xw-hangzhou.json",
+"ctr": [
+30.249,
+120.205
+]
+},
+{
+"id": "xw-austin",
+"name": "Austin",
+"box": [
+30.219,
+-97.906,
+30.627,
+-97.65
+],
+"url": "cities/xw-austin.json",
+"ctr": [
+30.265,
+-97.747
+]
+},
+{
+"id": "xw-qiantang",
+"name": "Qiantang",
+"box": [
+30.256,
+120.242,
+30.555,
+120.762
+],
+"url": "cities/xw-qiantang.json",
+"ctr": [
+30.325,
+120.49
+]
+},
+{
+"id": "xw-jianyang",
+"name": "Jianyang",
+"box": [
+30.273,
+104.389,
+30.354,
+104.495
+],
+"url": "cities/xw-jianyang.json",
+"ctr": [
+30.392,
+104.553
+]
+},
+{
+"id": "xw-xinjin",
+"name": "Xinjin",
+"box": [
+30.371,
+103.729,
+30.688,
+104.099
+],
+"url": "cities/xw-xinjin.json",
+"ctr": [
+30.416,
+103.807
+]
+},
+{
+"id": "xw-hongshan",
+"name": "Hongshan",
+"box": [
+30.378,
+114.433,
+30.544,
+114.551
+],
+"url": "cities/xw-hongshan.json",
+"ctr": [
+30.503,
+114.338
+]
+},
+{
+"id": "xw-caidian",
+"name": "Caidian",
+"box": [
+30.232,
+113.975,
+30.55,
+114.282
+],
+"url": "cities/xw-caidian.json",
+"ctr": [
+30.537,
+114.081
+]
+},
+{
+"id": "xw-hanyang",
+"name": "Hanyang",
+"box": [
+30.363,
+114.009,
+30.537,
+114.201
+],
+"url": "cities/xw-hanyang.json",
+"ctr": [
+30.557,
+114.213
+]
+},
+{
+"id": "xw-wuchang",
+"name": "Wuchang",
+"box": [
+30.405,
+114.232,
+30.576,
+114.705
+],
+"url": "cities/xw-wuchang.json",
+"ctr": [
+30.557,
+114.311
+]
+},
+{
+"id": "xw-longquanyi",
+"name": "Longquanyi",
+"box": [
+30.23,
+103.902,
+30.645,
+104.503
+],
+"url": "cities/xw-longquanyi.json",
+"ctr": [
+30.563,
+104.266
+]
+},
+{
+"id": "xw-wuhan",
+"name": "Wuhan",
+"box": [
+30.281,
+113.939,
+30.927,
+114.56
+],
+"url": "cities/xw-wuhan.json",
+"ctr": [
+30.579,
+114.292
+]
+},
+{
+"id": "xw-qingshan",
+"name": "Qingshan",
+"box": [
+30.6,
+114.225,
+30.756,
+114.664
+],
+"url": "cities/xw-qingshan.json",
+"ctr": [
+30.642,
+114.38
+]
+},
+{
+"id": "xw-chengdu",
+"name": "Chengdu",
+"box": [
+30.23,
+103.742,
+30.871,
+104.503
+],
+"url": "cities/xw-chengdu.json",
+"ctr": [
+30.66,
+104.063
+]
+},
+{
+"id": "xw-jiaxing",
+"name": "Jiaxing",
+"box": [
+30.654,
+120.689,
+30.809,
+120.848
+],
+"url": "cities/xw-jiaxing.json",
+"ctr": [
+30.747,
+120.751
+]
+},
+{
+"id": "xw-dujiangyan",
+"name": "Dujiangyan",
+"box": [
+30.856,
+103.549,
+31.035,
+103.688
+],
+"url": "cities/xw-dujiangyan.json",
+"ctr": [
+30.997,
+103.614
+]
+},
+{
+"id": "xw-songjiang",
+"name": "Songjiang",
+"box": [
+30.69,
+121.253,
+31.196,
+121.476
+],
+"url": "cities/xw-songjiang.json",
+"ctr": [
+31.034,
+121.223
+]
+},
+{
+"id": "xw-minhang",
+"name": "Minhang",
+"box": [
+30.873,
+121.328,
+31.155,
+121.579
+],
+"url": "cities/xw-minhang.json",
+"ctr": [
+31.115,
+121.377
+]
+},
+{
+"id": "xw-qingpu",
+"name": "Qingpu",
+"box": [
+30.978,
+120.909,
+31.237,
+121.369
+],
+"url": "cities/xw-qingpu.json",
+"ctr": [
+31.152,
+121.119
+]
+},
+{
+"id": "xw-alexandria",
+"name": "Alexandria",
+"box": [
+31.112,
+29.798,
+31.358,
+30.112
+],
+"url": "cities/xw-alexandria.json",
+"ctr": [
+31.199,
+29.895
+]
+},
+{
+"id": "xw-pudong",
+"name": "Pudong",
+"box": [
+31.107,
+121.502,
+31.245,
+121.854
+],
+"url": "cities/xw-pudong.json",
+"ctr": [
+31.223,
+121.54
+]
+},
+{
+"id": "xw-shanghai",
+"name": "Shanghai",
+"box": [
+30.869,
+121.045,
+31.451,
+121.976
+],
+"url": "cities/xw-shanghai.json",
+"ctr": [
+31.232,
+121.469
+]
+},
+{
+"id": "xw-suzhou",
+"name": "Suzhou",
+"box": [
+31.093,
+120.281,
+31.479,
+120.828
+],
+"url": "cities/xw-suzhou.json",
+"ctr": [
+31.311,
+120.621
+]
+},
+{
+"id": "xw-ahwaz",
+"name": "Ahwaz",
+"box": [
+31.25,
+48.533,
+31.375,
+48.748
+],
+"url": "cities/xw-ahwaz.json",
+"ctr": [
+31.323,
+48.679
+]
+},
+{
+"id": "xw-wuhu",
+"name": "Wuhu",
+"box": [
+31.207,
+118.313,
+31.522,
+118.543
+],
+"url": "cities/xw-wuhu.json",
+"ctr": [
+31.354,
+118.428
+]
+},
+{
+"id": "xw-kunshan",
+"name": "Kunshan",
+"box": [
+31.221,
+120.521,
+31.426,
+121.152
+],
+"url": "cities/xw-kunshan.json",
+"ctr": [
+31.387,
+120.976
+]
+},
+{
+"id": "xw-bowang",
+"name": "Bowang",
+"box": [
+31.303,
+118.771,
+31.799,
+118.955
+],
+"url": "cities/xw-bowang.json",
+"ctr": [
+31.553,
+118.813
+]
+},
+{
+"id": "xw-lahore",
+"name": "Lahore",
+"box": [
+31.424,
+74.191,
+31.63,
+74.482
+],
+"url": "cities/xw-lahore.json",
+"ctr": [
+31.566,
+74.314
+]
+},
+{
+"id": "xw-wuxi",
+"name": "Wuxi",
+"box": [
+31.399,
+120.161,
+31.718,
+120.514
+],
+"url": "cities/xw-wuxi.json",
+"ctr": [
+31.578,
+120.295
+]
+},
+{
+"id": "xw-kagoshima",
+"name": "Kagoshima",
+"box": [
+31.49,
+130.473,
+31.641,
+130.613
+],
+"url": "cities/xw-kagoshima.json",
+"ctr": [
+31.597,
+130.557
+]
+},
+{
+"id": "xw-lishui",
+"name": "Lishui",
+"box": [
+31.57,
+118.833,
+31.803,
+119.091
+],
+"url": "cities/xw-lishui.json",
+"ctr": [
+31.651,
+119.026
+]
+},
+{
+"id": "xw-ma-anshan",
+"name": "Ma'anshan",
+"box": [
+31.487,
+118.46,
+31.989,
+118.736
+],
+"url": "cities/xw-ma-anshan.json",
+"ctr": [
+31.687,
+118.505
+]
+},
+{
+"id": "xw-ciudad-juarez",
+"name": "Ciudad Juárez",
+"box": [
+31.712,
+-106.555,
+31.818,
+-106.433
+],
+"url": "cities/xw-ciudad-juarez.json",
+"ctr": [
+31.739,
+-106.483
+]
+},
+{
+"id": "xw-jerusalem",
+"name": "Jerusalem",
+"box": [
+31.709,
+35.098,
+31.881,
+35.291
+],
+"url": "cities/xw-jerusalem.json",
+"ctr": [
+31.779,
+35.226
+]
+},
+{
+"id": "xw-changzhou",
+"name": "Changzhou",
+"box": [
+31.592,
+119.845,
+31.945,
+120.109
+],
+"url": "cities/xw-changzhou.json",
+"ctr": [
+31.812,
+119.969
+]
+},
+{
+"id": "xw-hefei",
+"name": "Hefei",
+"box": [
+31.649,
+116.917,
+32.107,
+117.537
+],
+"url": "cities/xw-hefei.json",
+"ctr": [
+31.867,
+117.281
+]
+},
+{
+"id": "xw-jiangyin",
+"name": "Jiangyin",
+"box": [
+31.638,
+120.204,
+31.968,
+120.362
+],
+"url": "cities/xw-jiangyin.json",
+"ctr": [
+31.922,
+120.281
+]
+},
+{
+"id": "xw-ouargla",
+"name": "Ouargla",
+"box": [
+31.898,
+5.215,
+32.001,
+5.383
+],
+"url": "cities/xw-ouargla.json",
+"ctr": [
+31.944,
+5.322
+]
+},
+{
+"id": "xw-jurong",
+"name": "Jurong",
+"box": [
+31.882,
+118.836,
+32.104,
+119.227
+],
+"url": "cities/xw-jurong.json",
+"ctr": [
+31.948,
+119.163
+]
+},
+{
+"id": "xw-jiangning",
+"name": "Jiangning",
+"box": [
+31.679,
+118.725,
+32.013,
+118.933
+],
+"url": "cities/xw-jiangning.json",
+"ctr": [
+31.955,
+118.835
+]
+},
+{
+"id": "xw-nantong",
+"name": "Nantong",
+"box": [
+31.873,
+120.704,
+32.148,
+121.022
+],
+"url": "cities/xw-nantong.json",
+"ctr": [
+31.983,
+120.89
+]
+},
+{
+"id": "xw-nanjing",
+"name": "Nanjing",
+"box": [
+31.57,
+118.462,
+32.206,
+119.091
+],
+"url": "cities/xw-nanjing.json",
+"ctr": [
+32.044,
+118.779
+]
+},
+{
+"id": "xw-savannah",
+"name": "Savannah",
+"box": [
+32.04,
+-81.145,
+32.123,
+-81.034
+],
+"url": "cities/xw-savannah.json",
+"ctr": [
+32.079,
+-81.092
+]
+},
+{
+"id": "xw-tel-aviv",
+"name": "Tel Aviv",
+"box": [
+31.962,
+34.693,
+32.146,
+34.937
+],
+"url": "cities/xw-tel-aviv.json",
+"ctr": [
+32.085,
+34.782
+]
+},
+{
+"id": "xw-tucson",
+"name": "Tucson",
+"box": [
+32.177,
+-111.035,
+32.277,
+-110.896
+],
+"url": "cities/xw-tucson.json",
+"ctr": [
+32.223,
+-110.975
+]
+},
+{
+"id": "xw-chuzhou",
+"name": "Chuzhou",
+"box": [
+32.162,
+118.245,
+32.355,
+118.641
+],
+"url": "cities/xw-chuzhou.json",
+"ctr": [
+32.303,
+118.314
+]
+},
+{
+"id": "xw-luhe",
+"name": "Luhe",
+"box": [
+32.089,
+118.66,
+32.508,
+119.01
+],
+"url": "cities/xw-luhe.json",
+"ctr": [
+32.325,
+118.816
+]
+},
+{
+"id": "xw-isfahan",
+"name": "Isfahan",
+"box": [
+32.548,
+51.553,
+32.756,
+51.724
+],
+"url": "cities/xw-isfahan.json",
+"ctr": [
+32.671,
+51.665
+]
+},
+{
+"id": "xw-san-diego",
+"name": "San Diego",
+"box": [
+32.504,
+-117.286,
+32.922,
+-116.926
+],
+"url": "cities/xw-san-diego.json",
+"ctr": [
+32.716,
+-117.164
+]
+},
+{
+"id": "xw-arlington",
+"name": "Arlington",
+"box": [
+32.705,
+-97.379,
+32.857,
+-96.758
+],
+"url": "cities/xw-arlington.json",
+"ctr": [
+32.736,
+-97.107
+]
+},
+{
+"id": "xw-nagasaki",
+"name": "Nagasaki",
+"box": [
+32.694,
+129.807,
+32.834,
+129.944
+],
+"url": "cities/xw-nagasaki.json",
+"ctr": [
+32.75,
+129.878
+]
+},
+{
+"id": "xw-fort-worth",
+"name": "Fort Worth",
+"box": [
+32.705,
+-97.389,
+32.976,
+-96.991
+],
+"url": "cities/xw-fort-worth.json",
+"ctr": [
+32.753,
+-97.333
+]
+},
+{
+"id": "xw-el-cajon",
+"name": "El Cajon",
+"box": [
+32.752,
+-117.034,
+32.882,
+-116.926
+],
+"url": "cities/xw-el-cajon.json",
+"ctr": [
+32.795,
+-116.963
+]
+},
+{
+"id": "xw-kumamoto",
+"name": "Kumamoto",
+"box": [
+32.738,
+130.638,
+32.857,
+130.811
+],
+"url": "cities/xw-kumamoto.json",
+"ctr": [
+32.803,
+130.708
+]
+},
+{
+"id": "xw-haifa",
+"name": "Haifa",
+"box": [
+32.765,
+34.938,
+32.901,
+35.137
+],
+"url": "cities/xw-haifa.json",
+"ctr": [
+32.819,
+34.998
+]
+},
+{
+"id": "xw-irving",
+"name": "Irving",
+"box": [
+32.848,
+-97.095,
+32.947,
+-96.985
+],
+"url": "cities/xw-irving.json",
+"ctr": [
+32.83,
+-96.944
+]
+},
+{
+"id": "xw-sakhnin",
+"name": "Sakhnin",
+"box": [
+32.654,
+34.985,
+32.863,
+35.387
+],
+"url": "cities/xw-sakhnin.json",
+"ctr": [
+32.864,
+35.302
+]
+},
+{
+"id": "xw-encinitas",
+"name": "Encinitas",
+"box": [
+32.677,
+-117.431,
+33.233,
+-117.12
+],
+"url": "cities/xw-encinitas.json",
+"ctr": [
+33.043,
+-117.285
+]
+},
+{
+"id": "xw-lewisville",
+"name": "Lewisville",
+"box": [
+32.94,
+-97.176,
+33.254,
+-96.876
+],
+"url": "cities/xw-lewisville.json",
+"ctr": [
+33.046,
+-96.994
+]
+},
+{
+"id": "xw-oceanside",
+"name": "Oceanside",
+"box": [
+33.078,
+-117.429,
+33.26,
+-117.042
+],
+"url": "cities/xw-oceanside.json",
+"ctr": [
+33.196,
+-117.379
+]
+},
+{
+"id": "xw-phoenix",
+"name": "Phoenix",
+"box": [
+33.338,
+-112.169,
+33.615,
+-111.74
+],
+"url": "cities/xw-phoenix.json",
+"ctr": [
+33.448,
+-112.074
+]
+},
+{
+"id": "xw-kochi",
+"name": "Kochi",
+"box": [
+33.5,
+133.378,
+33.617,
+133.701
+],
+"url": "cities/xw-kochi.json",
+"ctr": [
+33.559,
+133.531
+]
+},
+{
+"id": "xw-casablanca",
+"name": "Casablanca",
+"box": [
+33.494,
+-7.732,
+33.65,
+-7.45
+],
+"url": "cities/xw-casablanca.json",
+"ctr": [
+33.595,
+-7.62
+]
+},
+{
+"id": "xw-mission-viejo",
+"name": "Mission Viejo",
+"box": [
+33.151,
+-117.908,
+34.145,
+-117.245
+],
+"url": "cities/xw-mission-viejo.json",
+"ctr": [
+33.597,
+-117.659
+]
+},
+{
+"id": "xw-huai-an",
+"name": "Huai'an",
+"box": [
+33.451,
+118.969,
+33.642,
+119.201
+],
+"url": "cities/xw-huai-an.json",
+"ctr": [
+33.598,
+119.02
+]
+},
+{
+"id": "xw-menifee",
+"name": "Menifee",
+"box": [
+33.717,
+-117.284,
+33.82,
+-117.18
+],
+"url": "cities/xw-menifee.json",
+"ctr": [
+33.686,
+-117.178
+]
+},
+{
+"id": "xw-santa-ana",
+"name": "Santa Ana",
+"box": [
+33.151,
+-118.285,
+34.102,
+-117.329
+],
+"url": "cities/xw-santa-ana.json",
+"ctr": [
+33.749,
+-117.873
+]
+},
+{
+"id": "xw-atlanta",
+"name": "Atlanta",
+"box": [
+33.6,
+-84.516,
+33.685,
+-84.371
+],
+"url": "cities/xw-atlanta.json",
+"ctr": [
+33.754,
+-84.39
+]
+},
+{
+"id": "xw-long-beach",
+"name": "Long Beach",
+"box": [
+33.687,
+-118.33,
+33.789,
+-118.228
+],
+"url": "cities/xw-long-beach.json",
+"ctr": [
+33.769,
+-118.192
+]
+},
+{
+"id": "xw-anaheim",
+"name": "Anaheim",
+"box": [
+33.513,
+-118.285,
+34.102,
+-117.319
+],
+"url": "cities/xw-anaheim.json",
+"ctr": [
+33.835,
+-117.912
+]
+},
+{
+"id": "xw-matsuyama",
+"name": "Matsuyama",
+"box": [
+33.796,
+132.702,
+33.894,
+132.835
+],
+"url": "cities/xw-matsuyama.json",
+"ctr": [
+33.84,
+132.765
+]
+},
+{
+"id": "xw-corona",
+"name": "Corona",
+"box": [
+33.513,
+-117.908,
+34.145,
+-117.245
+],
+"url": "cities/xw-corona.json",
+"ctr": [
+33.875,
+-117.566
+]
+},
+{
+"id": "xw-kitakyushu",
+"name": "Kitakyushu",
+"box": [
+33.714,
+130.661,
+33.927,
+130.932
+],
+"url": "cities/xw-kitakyushu.json",
+"ctr": [
+33.883,
+130.875
+]
+},
+{
+"id": "xw-riverside",
+"name": "Riverside",
+"box": [
+34.019,
+-117.347,
+34.14,
+-117.115
+],
+"url": "cities/xw-riverside.json",
+"ctr": [
+33.973,
+-117.373
+]
+},
+{
+"id": "xw-rabat",
+"name": "Rabat",
+"box": [
+33.942,
+-6.922,
+34.094,
+-6.702
+],
+"url": "cities/xw-rabat.json",
+"ctr": [
+34.022,
+-6.841
+]
+},
+{
+"id": "xw-ontario",
+"name": "Ontario",
+"box": [
+33.617,
+-118.285,
+34.145,
+-117.133
+],
+"url": "cities/xw-ontario.json",
+"ctr": [
+34.031,
+-117.611
+]
+},
+{
+"id": "xw-los-angeles",
+"name": "Los Angeles",
+"box": [
+34.014,
+-118.928,
+34.738,
+-118.04
+],
+"url": "cities/xw-los-angeles.json",
+"ctr": [
+34.054,
+-118.243
+]
+},
+{
+"id": "xw-tokushima",
+"name": "Tokushima",
+"box": [
+34.148,
+134.56,
+34.229,
+134.661
+],
+"url": "cities/xw-tokushima.json",
+"ctr": [
+34.07,
+134.555
+]
+},
+{
+"id": "xw-glendale",
+"name": "Glendale",
+"box": [
+34.014,
+-118.65,
+34.294,
+-118.175
+],
+"url": "cities/xw-glendale.json",
+"ctr": [
+34.147,
+-118.248
+]
+},
+{
+"id": "xw-thousand-oaks",
+"name": "Thousand Oaks",
+"box": [
+34.014,
+-119.254,
+34.333,
+-118.175
+],
+"url": "cities/xw-thousand-oaks.json",
+"ctr": [
+34.171,
+-118.838
+]
+},
+{
+"id": "xw-xi-an",
+"name": "Xi'an",
+"box": [
+34.072,
+108.6,
+34.499,
+109.124
+],
+"url": "cities/xw-xi-an.json",
+"ctr": [
+34.261,
+108.942
+]
+},
+{
+"id": "xw-xuzhou",
+"name": "Xuzhou",
+"box": [
+34.101,
+117.045,
+34.373,
+117.361
+],
+"url": "cities/xw-xuzhou.json",
+"ctr": [
+34.267,
+117.181
+]
+},
+{
+"id": "xw-baqiao",
+"name": "Baqiao",
+"box": [
+34.234,
+109.015,
+34.439,
+109.283
+],
+"url": "cities/xw-baqiao.json",
+"ctr": [
+34.275,
+109.06
+]
+},
+{
+"id": "xw-weiyang",
+"name": "Weiyang",
+"box": [
+34.279,
+108.926,
+34.564,
+109.155
+],
+"url": "cities/xw-weiyang.json",
+"ctr": [
+34.295,
+108.942
+]
+},
+{
+"id": "xw-hashimoto",
+"name": "Hashimoto",
+"box": [
+34.188,
+135.527,
+34.274,
+135.632
+],
+"url": "cities/xw-hashimoto.json",
+"ctr": [
+34.326,
+135.619
+]
+},
+{
+"id": "xw-hiroshima",
+"name": "Hiroshima",
+"box": [
+34.272,
+132.255,
+34.516,
+132.647
+],
+"url": "cities/xw-hiroshima.json",
+"ctr": [
+34.392,
+132.452
+]
+},
+{
+"id": "xw-xinzheng",
+"name": "Xinzheng",
+"box": [
+34.01,
+113.763,
+34.638,
+113.93
+],
+"url": "cities/xw-xinzheng.json",
+"ctr": [
+34.397,
+113.734
+]
+},
+{
+"id": "xw-zhengzhou-airport-economy-zone",
+"name": "Zhengzhou Airport Economy Zone",
+"box": [
+34.449,
+113.625,
+34.704,
+113.981
+],
+"url": "cities/xw-zhengzhou-airport-economy-zone.json",
+"ctr": [
+34.563,
+113.85
+]
+},
+{
+"id": "xw-tianshui",
+"name": "Tianshui",
+"box": [
+34.502,
+105.599,
+34.624,
+105.962
+],
+"url": "cities/xw-tianshui.json",
+"ctr": [
+34.582,
+105.721
+]
+},
+{
+"id": "xw-lianyungang",
+"name": "Lianyungang",
+"box": [
+34.57,
+119.107,
+34.786,
+119.503
+],
+"url": "cities/xw-lianyungang.json",
+"ctr": [
+34.593,
+119.217
+]
+},
+{
+"id": "xw-luoyang",
+"name": "Luoyang",
+"box": [
+34.555,
+112.267,
+34.748,
+112.6
+],
+"url": "cities/xw-luoyang.json",
+"ctr": [
+34.62,
+112.448
+]
+},
+{
+"id": "xw-qom",
+"name": "Qom",
+"box": [
+34.595,
+50.814,
+34.718,
+50.966
+],
+"url": "cities/xw-qom.json",
+"ctr": [
+34.642,
+50.88
+]
+},
+{
+"id": "xw-okayama",
+"name": "Okayama",
+"box": [
+34.612,
+133.87,
+34.706,
+133.993
+],
+"url": "cities/xw-okayama.json",
+"ctr": [
+34.655,
+133.919
+]
+},
+{
+"id": "xw-kobe",
+"name": "Kobe",
+"box": [
+34.68,
+135.162,
+34.792,
+135.288
+],
+"url": "cities/xw-kobe.json",
+"ctr": [
+34.693,
+135.194
+]
+},
+{
+"id": "xw-osaka",
+"name": "Osaka",
+"box": [
+34.574,
+135.593,
+34.66,
+135.704
+],
+"url": "cities/xw-osaka.json",
+"ctr": [
+34.694,
+135.501
+]
+},
+{
+"id": "xw-little-rock",
+"name": "Little Rock",
+"box": [
+34.704,
+-92.324,
+34.8,
+-92.209
+],
+"url": "cities/xw-little-rock.json",
+"ctr": [
+34.747,
+-92.29
+]
+},
+{
+"id": "xw-zhengzhou",
+"name": "Zhengzhou",
+"box": [
+34.617,
+113.371,
+34.922,
+113.992
+],
+"url": "cities/xw-zhengzhou.json",
+"ctr": [
+34.747,
+113.619
+]
+},
+{
+"id": "xw-toyohashi",
+"name": "Toyohashi",
+"box": [
+34.723,
+137.333,
+34.808,
+137.479
+],
+"url": "cities/xw-toyohashi.json",
+"ctr": [
+34.769,
+137.391
+]
+},
+{
+"id": "xw-kyoto",
+"name": "Kyoto",
+"box": [
+35.024,
+135.723,
+35.156,
+135.914
+],
+"url": "cities/xw-kyoto.json",
+"ctr": [
+35.012,
+135.768
+]
+},
+{
+"id": "xw-chattanooga",
+"name": "Chattanooga",
+"box": [
+34.966,
+-85.393,
+35.05,
+-85.279
+],
+"url": "cities/xw-chattanooga.json",
+"ctr": [
+35.046,
+-85.309
+]
+},
+{
+"id": "xw-albuquerque",
+"name": "Albuquerque",
+"box": [
+34.622,
+-106.817,
+35.725,
+-105.896
+],
+"url": "cities/xw-albuquerque.json",
+"ctr": [
+35.084,
+-106.651
+]
+},
+{
+"id": "xw-memphis",
+"name": "Memphis",
+"box": [
+35.092,
+-90.113,
+35.198,
+-89.967
+],
+"url": "cities/xw-memphis.json",
+"ctr": [
+35.146,
+-90.052
+]
+},
+{
+"id": "xw-gwangju",
+"name": "Gwangju",
+"box": [
+35.067,
+126.719,
+35.197,
+126.985
+],
+"url": "cities/xw-gwangju.json",
+"ctr": [
+35.159,
+126.852
+]
+},
+{
+"id": "xw-busan",
+"name": "Busan",
+"box": [
+35.008,
+128.814,
+35.382,
+129.226
+],
+"url": "cities/xw-busan.json",
+"ctr": [
+35.18,
+129.075
+]
+},
+{
+"id": "xw-nagoya",
+"name": "Nagoya",
+"box": [
+35.13,
+137.043,
+35.21,
+137.144
+],
+"url": "cities/xw-nagoya.json",
+"ctr": [
+35.185,
+136.9
+]
+},
+{
+"id": "xw-sidi-bel-abbes",
+"name": "Sidi Bel Abbes",
+"box": [
+35.145,
+-0.701,
+35.268,
+-0.564
+],
+"url": "cities/xw-sidi-bel-abbes.json",
+"ctr": [
+35.191,
+-0.634
+]
+},
+{
+"id": "xw-charlotte",
+"name": "Charlotte",
+"box": [
+35.067,
+-80.934,
+35.355,
+-80.683
+],
+"url": "cities/xw-charlotte.json",
+"ctr": [
+35.227,
+-80.843
+]
+},
+{
+"id": "xw-odawara",
+"name": "Odawara",
+"box": [
+35.206,
+138.986,
+35.291,
+139.098
+],
+"url": "cities/xw-odawara.json",
+"ctr": [
+35.265,
+139.152
+]
+},
+{
+"id": "xw-pishva",
+"name": "Pishva",
+"box": [
+35.122,
+51.348,
+35.79,
+52.825
+],
+"url": "cities/xw-pishva.json",
+"ctr": [
+35.308,
+51.719
+]
+},
+{
+"id": "xw-varamin",
+"name": "Varamin",
+"box": [
+35.246,
+51.348,
+35.698,
+51.782
+],
+"url": "cities/xw-varamin.json",
+"ctr": [
+35.328,
+51.646
+]
+},
+{
+"id": "xw-yangsan",
+"name": "Yangsan",
+"box": [
+35.124,
+129.009,
+35.578,
+129.404
+],
+"url": "cities/xw-yangsan.json",
+"ctr": [
+35.335,
+129.037
+]
+},
+{
+"id": "xw-zoucheng",
+"name": "Zoucheng",
+"box": [
+35.35,
+116.922,
+35.596,
+117.111
+],
+"url": "cities/xw-zoucheng.json",
+"ctr": [
+35.403,
+117.002
+]
+},
+{
+"id": "xw-gifu",
+"name": "Gifu",
+"box": [
+35.474,
+136.859,
+35.581,
+136.964
+],
+"url": "cities/xw-gifu.json",
+"ctr": [
+35.423,
+136.763
+]
+},
+{
+"id": "xw-oklahoma-city",
+"name": "Oklahoma City",
+"box": [
+35.422,
+-98.009,
+35.574,
+-97.456
+],
+"url": "cities/xw-oklahoma-city.json",
+"ctr": [
+35.473,
+-97.517
+]
+},
+{
+"id": "xw-eslamshahr",
+"name": "Eslamshahr",
+"box": [
+35.359,
+50.92,
+35.699,
+51.448
+],
+"url": "cities/xw-eslamshahr.json",
+"ctr": [
+35.548,
+51.232
+]
+},
+{
+"id": "xw-tehran",
+"name": "Tehran",
+"box": [
+34.608,
+50.78,
+35.845,
+51.597
+],
+"url": "cities/xw-tehran.json",
+"ctr": [
+35.689,
+51.39
+]
+},
+{
+"id": "xw-oran",
+"name": "Oran",
+"box": [
+35.602,
+-0.702,
+35.746,
+-0.519
+],
+"url": "cities/xw-oran.json",
+"ctr": [
+35.704,
+-0.65
+]
+},
+{
+"id": "xw-ome",
+"name": "Ome",
+"box": [
+35.75,
+139.104,
+35.836,
+139.211
+],
+"url": "cities/xw-ome.json",
+"ctr": [
+35.788,
+139.275
+]
+},
+{
+"id": "xw-karaj",
+"name": "Karaj",
+"box": [
+35.618,
+50.619,
+35.999,
+51.451
+],
+"url": "cities/xw-karaj.json",
+"ctr": [
+35.822,
+50.99
+]
+},
+{
+"id": "xw-daegu",
+"name": "Daegu",
+"box": [
+35.759,
+128.281,
+36.169,
+128.868
+],
+"url": "cities/xw-daegu.json",
+"ctr": [
+35.871,
+128.602
+]
+},
+{
+"id": "xw-mostaganem",
+"name": "Mostaganem",
+"box": [
+35.875,
+0.01,
+36.024,
+0.16
+],
+"url": "cities/xw-mostaganem.json",
+"ctr": [
+35.929,
+0.09
+]
+},
+{
+"id": "xw-huangdao",
+"name": "Huangdao",
+"box": [
+35.629,
+119.659,
+36.107,
+120.237
+],
+"url": "cities/xw-huangdao.json",
+"ctr": [
+35.959,
+120.193
+]
+},
+{
+"id": "xw-lanzhou",
+"name": "Lanzhou",
+"box": [
+35.994,
+103.607,
+36.14,
+103.968
+],
+"url": "cities/xw-lanzhou.json",
+"ctr": [
+36.053,
+103.839
+]
+},
+{
+"id": "xw-fukui",
+"name": "Fukui",
+"box": [
+35.866,
+136.116,
+36.115,
+136.272
+],
+"url": "cities/xw-fukui.json",
+"ctr": [
+36.062,
+136.226
+]
+},
+{
+"id": "xw-qingdao",
+"name": "Qingdao",
+"box": [
+35.902,
+120.105,
+36.52,
+120.807
+],
+"url": "cities/xw-qingdao.json",
+"ctr": [
+36.066,
+120.378
+]
+},
+{
+"id": "xw-nashville",
+"name": "Nashville",
+"box": [
+36.116,
+-86.824,
+36.281,
+-86.247
+],
+"url": "cities/xw-nashville.json",
+"ctr": [
+36.162,
+-86.774
+]
+},
+{
+"id": "xw-las-vegas",
+"name": "Las Vegas",
+"box": [
+35.57,
+-115.442,
+36.182,
+-115.087
+],
+"url": "cities/xw-las-vegas.json",
+"ctr": [
+36.167,
+-115.148
+]
+},
+{
+"id": "xw-setif",
+"name": "Setif",
+"box": [
+36.144,
+5.307,
+36.244,
+5.498
+],
+"url": "cities/xw-setif.json",
+"ctr": [
+36.189,
+5.405
+]
+},
+{
+"id": "xw-mashhad",
+"name": "Mashhad",
+"box": [
+36.188,
+59.391,
+36.387,
+59.725
+],
+"url": "cities/xw-mashhad.json",
+"ctr": [
+36.297,
+59.606
+]
+},
+{
+"id": "xw-chengyang",
+"name": "Chengyang",
+"box": [
+36.024,
+120.0,
+36.435,
+120.508
+],
+"url": "cities/xw-chengyang.json",
+"ctr": [
+36.304,
+120.391
+]
+},
+{
+"id": "xw-daejeon",
+"name": "Daejeon",
+"box": [
+36.277,
+127.264,
+36.433,
+127.509
+],
+"url": "cities/xw-daejeon.json",
+"ctr": [
+36.35,
+127.385
+]
+},
+{
+"id": "xw-constantine",
+"name": "Constantine",
+"box": [
+36.208,
+6.519,
+36.398,
+6.671
+],
+"url": "cities/xw-constantine.json",
+"ctr": [
+36.364,
+6.608
+]
+},
+{
+"id": "xw-cadiz",
+"name": "Cádiz",
+"box": [
+36.369,
+-6.337,
+36.568,
+-6.084
+],
+"url": "cities/xw-cadiz.json",
+"ctr": [
+36.53,
+-6.293
+]
+},
+{
+"id": "xw-changqing",
+"name": "Changqing",
+"box": [
+36.458,
+116.74,
+36.722,
+116.94
+],
+"url": "cities/xw-changqing.json",
+"ctr": [
+36.554,
+116.746
+]
+},
+{
+"id": "xw-utsunomiya",
+"name": "Utsunomiya",
+"box": [
+36.504,
+139.849,
+36.619,
+140.065
+],
+"url": "cities/xw-utsunomiya.json",
+"ctr": [
+36.555,
+139.883
+]
+},
+{
+"id": "xw-jinan",
+"name": "Jinan",
+"box": [
+36.578,
+116.815,
+36.891,
+117.383
+],
+"url": "cities/xw-jinan.json",
+"ctr": [
+36.652,
+117.114
+]
+},
+{
+"id": "xw-zhangqiu",
+"name": "Zhangqiu",
+"box": [
+36.618,
+117.162,
+36.717,
+117.53
+],
+"url": "cities/xw-zhangqiu.json",
+"ctr": [
+36.681,
+117.52
+]
+},
+{
+"id": "xw-toyama",
+"name": "Toyama",
+"box": [
+36.631,
+136.962,
+36.829,
+137.284
+],
+"url": "cities/xw-toyama.json",
+"ctr": [
+36.696,
+137.214
+]
+},
+{
+"id": "xw-chesapeake",
+"name": "Chesapeake",
+"box": [
+36.801,
+-76.354,
+36.899,
+-76.14
+],
+"url": "cities/xw-chesapeake.json",
+"ctr": [
+36.717,
+-76.249
+]
+},
+{
+"id": "xw-algiers",
+"name": "Algiers",
+"box": [
+36.666,
+3.003,
+36.827,
+3.313
+],
+"url": "cities/xw-algiers.json",
+"ctr": [
+36.773,
+3.059
+]
+},
+{
+"id": "xw-tunis",
+"name": "Tunis",
+"box": [
+36.677,
+10.006,
+36.923,
+10.392
+],
+"url": "cities/xw-tunis.json",
+"ctr": [
+36.8,
+10.186
+]
+},
+{
+"id": "xw-cheonan",
+"name": "Cheonan",
+"box": [
+36.771,
+127.002,
+37.128,
+127.199
+],
+"url": "cities/xw-cheonan.json",
+"ctr": [
+36.815,
+127.114
+]
+},
+{
+"id": "xw-jiyang",
+"name": "Jiyang",
+"box": [
+36.706,
+117.047,
+37.044,
+117.22
+],
+"url": "cities/xw-jiyang.json",
+"ctr": [
+36.978,
+117.167
+]
+},
+{
+"id": "xw-pyeongtaek",
+"name": "Pyeongtaek",
+"box": [
+36.729,
+126.901,
+37.247,
+127.2
+],
+"url": "cities/xw-pyeongtaek.json",
+"ctr": [
+36.992,
+127.113
+]
+},
+{
+"id": "xw-gilroy",
+"name": "Gilroy",
+"box": [
+36.964,
+-121.681,
+37.045,
+-121.581
+],
+"url": "cities/xw-gilroy.json",
+"ctr": [
+37.007,
+-121.563
+]
+},
+{
+"id": "xw-gaziantep",
+"name": "Gaziantep",
+"box": [
+36.975,
+37.262,
+37.207,
+37.499
+],
+"url": "cities/xw-gaziantep.json",
+"ctr": [
+37.063,
+37.379
+]
+},
+{
+"id": "xw-yongin",
+"name": "Yongin",
+"box": [
+37.217,
+127.062,
+37.453,
+127.54
+],
+"url": "cities/xw-yongin.json",
+"ctr": [
+37.241,
+127.179
+]
+},
+{
+"id": "xw-suwon",
+"name": "Suwon",
+"box": [
+36.728,
+126.828,
+37.664,
+127.275
+],
+"url": "cities/xw-suwon.json",
+"ctr": [
+37.263,
+127.029
+]
+},
+{
+"id": "xw-gwangju-2",
+"name": "Gwangju",
+"box": [
+37.217,
+127.062,
+37.453,
+127.679
+],
+"url": "cities/xw-gwangju-2.json",
+"ctr": [
+37.41,
+127.258
+]
+},
+{
+"id": "xw-seongnam",
+"name": "Seongnam",
+"box": [
+37.427,
+127.444,
+37.529,
+127.679
+],
+"url": "cities/xw-seongnam.json",
+"ctr": [
+37.42,
+127.126
+]
+},
+{
+"id": "xw-incheon",
+"name": "Incheon",
+"box": [
+37.201,
+126.372,
+37.694,
+127.179
+],
+"url": "cities/xw-incheon.json",
+"ctr": [
+37.456,
+126.705
+]
+},
+{
+"id": "xw-san-mateo",
+"name": "San Mateo",
+"box": [
+37.573,
+-122.451,
+37.675,
+-122.334
+],
+"url": "cities/xw-san-mateo.json",
+"ctr": [
+37.563,
+-122.325
+]
+},
+{
+"id": "xw-seoul",
+"name": "Seoul",
+"box": [
+37.156,
+126.567,
+37.968,
+127.274
+],
+"url": "cities/xw-seoul.json",
+"ctr": [
+37.567,
+126.978
+]
+},
+{
+"id": "xw-namyangju",
+"name": "Namyangju",
+"box": [
+37.427,
+126.711,
+37.925,
+127.784
+],
+"url": "cities/xw-namyangju.json",
+"ctr": [
+37.636,
+127.217
+]
+},
+{
+"id": "xw-goyang",
+"name": "Goyang",
+"box": [
+37.424,
+126.567,
+38.14,
+127.126
+],
+"url": "cities/xw-goyang.json",
+"ctr": [
+37.658,
+126.832
+]
+},
+{
+"id": "xw-livermore",
+"name": "Livermore",
+"box": [
+37.289,
+-122.083,
+37.998,
+-121.212
+],
+"url": "cities/xw-livermore.json",
+"ctr": [
+37.682,
+-121.768
+]
+},
+{
+"id": "xw-uijeongbu",
+"name": "Uijeongbu",
+"box": [
+37.463,
+126.832,
+38.14,
+127.126
+],
+"url": "cities/xw-uijeongbu.json",
+"ctr": [
+37.738,
+127.034
+]
+},
+{
+"id": "xw-paju",
+"name": "Paju",
+"box": [
+37.762,
+126.658,
+37.939,
+126.845
+],
+"url": "cities/xw-paju.json",
+"ctr": [
+37.76,
+126.78
+]
+},
+{
+"id": "xw-taiyuan",
+"name": "Taiyuan",
+"box": [
+37.667,
+112.385,
+37.955,
+112.68
+],
+"url": "cities/xw-taiyuan.json",
+"ctr": [
+37.87,
+112.544
+]
+},
+{
+"id": "xw-konya",
+"name": "Konya",
+"box": [
+37.809,
+32.408,
+38.035,
+32.628
+],
+"url": "cities/xw-konya.json",
+"ctr": [
+37.873,
+32.492
+]
+},
+{
+"id": "xw-athens",
+"name": "Athens",
+"box": [
+37.94,
+23.694,
+38.022,
+23.794
+],
+"url": "cities/xw-athens.json",
+"ctr": [
+37.976,
+23.735
+]
+},
+{
+"id": "xw-shijiazhuang",
+"name": "Shijiazhuang",
+"box": [
+37.927,
+114.351,
+38.202,
+114.703
+],
+"url": "cities/xw-shijiazhuang.json",
+"ctr": [
+38.043,
+114.509
+]
+},
+{
+"id": "xw-tabriz",
+"name": "Tabriz",
+"box": [
+37.773,
+45.858,
+38.118,
+46.414
+],
+"url": "cities/xw-tabriz.json",
+"ctr": [
+38.074,
+46.298
+]
+},
+{
+"id": "xw-messina",
+"name": "Messina",
+"box": [
+38.123,
+15.49,
+38.257,
+15.616
+],
+"url": "cities/xw-messina.json",
+"ctr": [
+38.194,
+15.554
+]
+},
+{
+"id": "xw-petaluma",
+"name": "Petaluma",
+"box": [
+37.908,
+-122.869,
+38.589,
+-122.458
+],
+"url": "cities/xw-petaluma.json",
+"ctr": [
+38.233,
+-122.636
+]
+},
+{
+"id": "xw-fairfield",
+"name": "Fairfield",
+"box": [
+38.092,
+-121.939,
+38.246,
+-121.825
+],
+"url": "cities/xw-fairfield.json",
+"ctr": [
+38.249,
+-122.04
+]
+},
+{
+"id": "xw-sendai",
+"name": "Sendai",
+"box": [
+38.174,
+140.785,
+38.363,
+140.999
+],
+"url": "cities/xw-sendai.json",
+"ctr": [
+38.268,
+140.869
+]
+},
+{
+"id": "xw-alicante",
+"name": "Alicante",
+"box": [
+38.508,
+-0.185,
+38.88,
+0.163
+],
+"url": "cities/xw-alicante.json",
+"ctr": [
+38.344,
+-0.488
+]
+},
+{
+"id": "xw-izmir",
+"name": "İzmir",
+"box": [
+38.435,
+27.015,
+38.521,
+27.123
+],
+"url": "cities/xw-izmir.json",
+"ctr": [
+38.419,
+27.128
+]
+},
+{
+"id": "xw-marand",
+"name": "Marand",
+"box": [
+38.032,
+45.55,
+38.978,
+46.278
+],
+"url": "cities/xw-marand.json",
+"ctr": [
+38.431,
+45.774
+]
+},
+{
+"id": "xw-yinchuan",
+"name": "Yinchuan",
+"box": [
+38.492,
+106.155,
+38.591,
+106.269
+],
+"url": "cities/xw-yinchuan.json",
+"ctr": [
+38.487,
+106.227
+]
+},
+{
+"id": "xw-sacramento",
+"name": "Sacramento",
+"box": [
+38.41,
+-121.643,
+38.735,
+-121.13
+],
+"url": "cities/xw-sacramento.json",
+"ctr": [
+38.581,
+-121.494
+]
+},
+{
+"id": "xw-saint-louis",
+"name": "Saint Louis",
+"box": [
+38.469,
+-90.415,
+38.781,
+-89.828
+],
+"url": "cities/xw-saint-louis.json",
+"ctr": [
+38.625,
+-90.19
+]
+},
+{
+"id": "xw-woodbridge",
+"name": "Woodbridge",
+"box": [
+38.18,
+-77.511,
+38.94,
+-76.954
+],
+"url": "cities/xw-woodbridge.json",
+"ctr": [
+38.663,
+-77.253
+]
+},
+{
+"id": "xw-lisbon",
+"name": "Lisbon",
+"box": [
+38.678,
+-9.192,
+38.759,
+-9.09
+],
+"url": "cities/xw-lisbon.json",
+"ctr": [
+38.708,
+-9.137
+]
+},
+{
+"id": "xw-kayseri",
+"name": "Kayseri",
+"box": [
+38.648,
+35.318,
+38.827,
+35.679
+],
+"url": "cities/xw-kayseri.json",
+"ctr": [
+38.722,
+35.487
+]
+},
+{
+"id": "xw-amadora",
+"name": "Amadora",
+"box": [
+38.759,
+-9.519,
+38.866,
+-9.332
+],
+"url": "cities/xw-amadora.json",
+"ctr": [
+38.759,
+-9.237
+]
+},
+{
+"id": "xw-lushunkou",
+"name": "Lüshunkou",
+"box": [
+38.758,
+121.089,
+38.897,
+121.56
+],
+"url": "cities/xw-lushunkou.json",
+"ctr": [
+38.851,
+121.257
+]
+},
+{
+"id": "xw-arlington-2",
+"name": "Arlington",
+"box": [
+38.689,
+-77.576,
+38.94,
+-76.954
+],
+"url": "cities/xw-arlington-2.json",
+"ctr": [
+38.89,
+-77.084
+]
+},
+{
+"id": "xw-washington",
+"name": "Washington",
+"box": [
+38.847,
+-77.061,
+38.964,
+-76.928
+],
+"url": "cities/xw-washington.json",
+"ctr": [
+38.895,
+-77.036
+]
+},
+{
+"id": "xw-catanzaro",
+"name": "Catanzaro",
+"box": [
+38.86,
+16.545,
+38.943,
+16.651
+],
+"url": "cities/xw-catanzaro.json",
+"ctr": [
+38.908,
+16.596
+]
+},
+{
+"id": "xw-dalian",
+"name": "Dalian",
+"box": [
+38.802,
+121.455,
+39.099,
+121.848
+],
+"url": "cities/xw-dalian.json",
+"ctr": [
+38.913,
+121.61
+]
+},
+{
+"id": "xw-zhongshan",
+"name": "Zhongshan",
+"box": [
+38.882,
+121.546,
+39.126,
+122.052
+],
+"url": "cities/xw-zhongshan.json",
+"ctr": [
+38.918,
+121.64
+]
+},
+{
+"id": "xw-reston",
+"name": "Reston",
+"box": [
+38.903,
+-77.502,
+38.992,
+-77.394
+],
+"url": "cities/xw-reston.json",
+"ctr": [
+38.959,
+-77.359
+]
+},
+{
+"id": "xw-binhai",
+"name": "Binhai",
+"box": [
+39.052,
+117.668,
+39.266,
+117.897
+],
+"url": "cities/xw-binhai.json",
+"ctr": [
+39.015,
+117.689
+]
+},
+{
+"id": "xw-pyongyang",
+"name": "Pyongyang",
+"box": [
+38.934,
+125.597,
+39.118,
+125.883
+],
+"url": "cities/xw-pyongyang.json",
+"ctr": [
+39.02,
+125.753
+]
+},
+{
+"id": "xw-xiong-an",
+"name": "Xiong'an",
+"box": [
+38.968,
+115.881,
+39.534,
+116.51
+],
+"url": "cities/xw-xiong-an.json",
+"ctr": [
+39.048,
+115.908
+]
+},
+{
+"id": "xw-jinzhou",
+"name": "Jinzhou",
+"box": [
+39.012,
+121.67,
+39.187,
+121.824
+],
+"url": "cities/xw-jinzhou.json",
+"ctr": [
+39.048,
+121.777
+]
+},
+{
+"id": "xw-tianjin",
+"name": "Tianjin",
+"box": [
+38.908,
+117.006,
+39.344,
+117.475
+],
+"url": "cities/xw-tianjin.json",
+"ctr": [
+39.084,
+117.196
+]
+},
+{
+"id": "xw-dongli",
+"name": "Dongli",
+"box": [
+38.973,
+117.154,
+39.177,
+117.782
+],
+"url": "cities/xw-dongli.json",
+"ctr": [
+39.086,
+117.308
+]
+},
+{
+"id": "xw-kansas-city",
+"name": "Kansas City",
+"box": [
+38.995,
+-94.637,
+39.157,
+-94.522
+],
+"url": "cities/xw-kansas-city.json",
+"ctr": [
+39.1,
+-94.578
+]
+},
+{
+"id": "xw-cincinnati",
+"name": "Cincinnati",
+"box": [
+39.058,
+-84.57,
+39.158,
+-84.459
+],
+"url": "cities/xw-cincinnati.json",
+"ctr": [
+39.101,
+-84.513
+]
+},
+{
+"id": "xw-leesburg",
+"name": "Leesburg",
+"box": [
+38.858,
+-78.011,
+39.499,
+-76.944
+],
+"url": "cities/xw-leesburg.json",
+"ctr": [
+39.115,
+-77.565
+]
+},
+{
+"id": "xw-gaithersburg",
+"name": "Gaithersburg",
+"box": [
+38.858,
+-77.678,
+39.452,
+-76.944
+],
+"url": "cities/xw-gaithersburg.json",
+"ctr": [
+39.14,
+-77.193
+]
+},
+{
+"id": "xw-wonsan",
+"name": "Wonsan",
+"box": [
+39.11,
+127.426,
+39.227,
+127.562
+],
+"url": "cities/xw-wonsan.json",
+"ctr": [
+39.173,
+127.428
+]
+},
+{
+"id": "xw-columbia",
+"name": "Columbia",
+"box": [
+38.858,
+-77.057,
+39.379,
+-76.369
+],
+"url": "cities/xw-columbia.json",
+"ctr": [
+39.216,
+-76.858
+]
+},
+{
+"id": "xw-baltimore",
+"name": "Baltimore",
+"box": [
+38.858,
+-77.056,
+39.598,
+-76.024
+],
+"url": "cities/xw-baltimore.json",
+"ctr": [
+39.291,
+-76.611
+]
+},
+{
+"id": "xw-cosenza",
+"name": "Cosenza",
+"box": [
+39.255,
+16.208,
+39.358,
+16.312
+],
+"url": "cities/xw-cosenza.json",
+"ctr": [
+39.31,
+16.25
+]
+},
+{
+"id": "xw-hamilton",
+"name": "Hamilton",
+"box": [
+39.295,
+-84.575,
+39.376,
+-84.472
+],
+"url": "cities/xw-hamilton.json",
+"ctr": [
+39.4,
+-84.561
+]
+},
+{
+"id": "xw-pulandian",
+"name": "Pulandian",
+"box": [
+39.107,
+121.687,
+39.471,
+121.995
+],
+"url": "cities/xw-pulandian.json",
+"ctr": [
+39.404,
+121.968
+]
+},
+{
+"id": "xw-alcobaca",
+"name": "Alcobaça",
+"box": [
+39.563,
+-9.124,
+39.645,
+-9.023
+],
+"url": "cities/xw-alcobaca.json",
+"ctr": [
+39.552,
+-8.976
+]
+},
+{
+"id": "xw-palma",
+"name": "Palma",
+"box": [
+39.725,
+2.644,
+39.838,
+2.765
+],
+"url": "cities/xw-palma.json",
+"ctr": [
+39.57,
+2.65
+]
+},
+{
+"id": "xw-morgantown",
+"name": "Morgantown",
+"box": [
+39.59,
+-80.026,
+39.695,
+-79.906
+],
+"url": "cities/xw-morgantown.json",
+"ctr": [
+39.63,
+-79.956
+]
+},
+{
+"id": "xw-hammonton",
+"name": "Hammonton",
+"box": [
+39.323,
+-75.248,
+40.045,
+-74.391
+],
+"url": "cities/xw-hammonton.json",
+"ctr": [
+39.637,
+-74.803
+]
+},
+{
+"id": "xw-samarkand",
+"name": "Samarkand",
+"box": [
+39.595,
+66.869,
+39.724,
+67.03
+],
+"url": "cities/xw-samarkand.json",
+"ctr": [
+39.655,
+66.976
+]
+},
+{
+"id": "xw-daxing",
+"name": "Daxing",
+"box": [
+39.472,
+116.04,
+39.9,
+116.607
+],
+"url": "cities/xw-daxing.json",
+"ctr": [
+39.725,
+116.335
+]
+},
+{
+"id": "xw-denver",
+"name": "Denver",
+"box": [
+39.703,
+-105.067,
+39.799,
+-104.924
+],
+"url": "cities/xw-denver.json",
+"ctr": [
+39.739,
+-104.985
+]
+},
+{
+"id": "xw-fangshan",
+"name": "Fangshan",
+"box": [
+39.659,
+115.915,
+39.768,
+116.154
+],
+"url": "cities/xw-fangshan.json",
+"ctr": [
+39.747,
+116.137
+]
+},
+{
+"id": "xw-eskisehir",
+"name": "Eskisehir",
+"box": [
+39.669,
+30.393,
+39.836,
+30.669
+],
+"url": "cities/xw-eskisehir.json",
+"ctr": [
+39.774,
+30.519
+]
+},
+{
+"id": "xw-fengtai",
+"name": "Fengtai",
+"box": [
+39.848,
+116.044,
+39.972,
+116.223
+],
+"url": "cities/xw-fengtai.json",
+"ctr": [
+39.857,
+116.28
+]
+},
+{
+"id": "xw-beijing",
+"name": "Beijing",
+"box": [
+39.628,
+116.071,
+40.17,
+116.802
+],
+"url": "cities/xw-beijing.json",
+"ctr": [
+39.906,
+116.391
+]
+},
+{
+"id": "xw-hamhung",
+"name": "Hamhung",
+"box": [
+39.784,
+127.484,
+39.945,
+127.7
+],
+"url": "cities/xw-hamhung.json",
+"ctr": [
+39.917,
+127.538
+]
+},
+{
+"id": "xw-chaoyang",
+"name": "Chaoyang",
+"box": [
+39.953,
+116.281,
+40.171,
+116.729
+],
+"url": "cities/xw-chaoyang.json",
+"ctr": [
+39.92,
+116.437
+]
+},
+{
+"id": "xw-ankara",
+"name": "Ankara",
+"box": [
+39.805,
+32.515,
+40.011,
+33.02
+],
+"url": "cities/xw-ankara.json",
+"ctr": [
+39.921,
+32.854
+]
+},
+{
+"id": "xw-philadelphia",
+"name": "Philadelphia",
+"box": [
+39.658,
+-75.218,
+40.259,
+-74.664
+],
+"url": "cities/xw-philadelphia.json",
+"ctr": [
+39.953,
+-75.164
+]
+},
+{
+"id": "xw-bogota",
+"name": "Bogota",
+"box": [
+4.549,
+-74.284,
+4.796,
+-74.007
+],
+"url": "cities/xw-bogota.json",
+"ctr": [
+4.653,
+-74.084
+]
+},
+{
+"id": "xw-port-harcourt",
+"name": "Port Harcourt",
+"box": [
+4.724,
+6.956,
+4.822,
+7.068
+],
+"url": "cities/xw-port-harcourt.json",
+"ctr": [
+4.768,
+7.019
+]
+},
+{
+"id": "xw-lancaster",
+"name": "Lancaster",
+"box": [
+39.987,
+-76.269,
+40.07,
+-76.167
+],
+"url": "cities/xw-lancaster.json",
+"ctr": [
+40.038,
+-76.306
+]
+},
+{
+"id": "xw-bilecik",
+"name": "Bilecik",
+"box": [
+39.858,
+29.973,
+39.955,
+30.137
+],
+"url": "cities/xw-bilecik.json",
+"ctr": [
+40.144,
+29.975
+]
+},
+{
+"id": "xw-bursa",
+"name": "Bursa",
+"box": [
+40.143,
+28.82,
+40.307,
+29.257
+],
+"url": "cities/xw-bursa.json",
+"ctr": [
+40.183,
+29.068
+]
+},
+{
+"id": "xw-trenton",
+"name": "Trenton",
+"box": [
+40.277,
+-74.709,
+40.382,
+-74.574
+],
+"url": "cities/xw-trenton.json",
+"ctr": [
+40.22,
+-74.766
+]
+},
+{
+"id": "xw-changping",
+"name": "Changping",
+"box": [
+39.922,
+116.139,
+40.283,
+116.399
+],
+"url": "cities/xw-changping.json",
+"ctr": [
+40.22,
+116.225
+]
+},
+{
+"id": "xw-madrid",
+"name": "Madrid",
+"box": [
+40.451,
+-3.642,
+40.534,
+-3.517
+],
+"url": "cities/xw-madrid.json",
+"ctr": [
+40.417,
+-3.704
+]
+},
+{
+"id": "xw-pittsburgh",
+"name": "Pittsburgh",
+"box": [
+40.398,
+-80.069,
+40.48,
+-79.968
+],
+"url": "cities/xw-pittsburgh.json",
+"ctr": [
+40.441,
+-80.003
+]
+},
+{
+"id": "xw-yanqing",
+"name": "Yanqing",
+"box": [
+40.311,
+115.949,
+40.396,
+116.052
+],
+"url": "cities/xw-yanqing.json",
+"ctr": [
+40.457,
+115.971
+]
+},
+{
+"id": "xw-new-brunswick",
+"name": "New Brunswick",
+"box": [
+40.179,
+-74.804,
+40.813,
+-73.943
+],
+"url": "cities/xw-new-brunswick.json",
+"ctr": [
+40.494,
+-74.444
+]
+},
+{
+"id": "xw-fort-collins",
+"name": "Fort Collins",
+"box": [
+40.545,
+-105.159,
+40.627,
+-105.031
+],
+"url": "cities/xw-fort-collins.json",
+"ctr": [
+40.587,
+-105.077
+]
+},
+{
+"id": "xw-long-beach-2",
+"name": "Long Beach",
+"box": [
+40.602,
+-73.88,
+40.739,
+-73.729
+],
+"url": "cities/xw-long-beach-2.json",
+"ctr": [
+40.589,
+-73.658
+]
+},
+{
+"id": "xw-potenza",
+"name": "Potenza",
+"box": [
+40.588,
+15.672,
+40.779,
+15.873
+],
+"url": "cities/xw-potenza.json",
+"ctr": [
+40.638,
+15.802
+]
+},
+{
+"id": "xw-viseu",
+"name": "Viseu",
+"box": [
+40.62,
+-7.963,
+40.704,
+-7.862
+],
+"url": "cities/xw-viseu.json",
+"ctr": [
+40.657,
+-7.914
+]
+},
+{
+"id": "xw-salerno",
+"name": "Salerno",
+"box": [
+40.608,
+14.724,
+40.715,
+14.875
+],
+"url": "cities/xw-salerno.json",
+"ctr": [
+40.68,
+14.759
+]
+},
+{
+"id": "xw-new-york",
+"name": "New York",
+"box": [
+40.035,
+-74.336,
+40.869,
+-73.938
+],
+"url": "cities/xw-new-york.json",
+"ctr": [
+40.713,
+-74.006
+]
+},
+{
+"id": "xw-newark",
+"name": "Newark",
+"box": [
+40.632,
+-74.717,
+40.813,
+-73.941
+],
+"url": "cities/xw-newark.json",
+"ctr": [
+40.736,
+-74.172
+]
+},
+{
+"id": "xw-salt-lake-city",
+"name": "Salt Lake City",
+"box": [
+40.185,
+-112.095,
+41.266,
+-111.61
+],
+"url": "cities/xw-salt-lake-city.json",
+"ctr": [
+40.76,
+-111.887
+]
+},
+{
+"id": "xw-kocaeli",
+"name": "Kocaeli",
+"box": [
+40.716,
+29.963,
+40.808,
+30.066
+],
+"url": "cities/xw-kocaeli.json",
+"ctr": [
+40.765,
+29.941
+]
+},
+{
+"id": "xw-morristown",
+"name": "Morristown",
+"box": [
+40.519,
+-74.946,
+40.968,
+-73.941
+],
+"url": "cities/xw-morristown.json",
+"ctr": [
+40.797,
+-74.481
+]
+},
+{
+"id": "xw-hohhot",
+"name": "Hohhot",
+"box": [
+40.712,
+111.518,
+40.909,
+111.868
+],
+"url": "cities/xw-hohhot.json",
+"ctr": [
+40.818,
+111.66
+]
+},
+{
+"id": "xw-naples",
+"name": "Naples",
+"box": [
+40.786,
+14.163,
+40.887,
+14.298
+],
+"url": "cities/xw-naples.json",
+"ctr": [
+40.836,
+14.249
+]
+},
+{
+"id": "xw-avellino",
+"name": "Avellino",
+"box": [
+40.883,
+14.682,
+40.972,
+14.795
+],
+"url": "cities/xw-avellino.json",
+"ctr": [
+40.914,
+14.789
+]
+},
+{
+"id": "xw-yonkers",
+"name": "Yonkers",
+"box": [
+40.695,
+-74.217,
+41.154,
+-73.822
+],
+"url": "cities/xw-yonkers.json",
+"ctr": [
+40.931,
+-73.899
+]
+},
+{
+"id": "xw-istanbul",
+"name": "Istanbul",
+"box": [
+40.875,
+28.965,
+41.066,
+29.217
+],
+"url": "cities/xw-istanbul.json",
+"ctr": [
+41.006,
+28.976
+]
+},
+{
+"id": "xw-bari",
+"name": "Bari",
+"box": [
+41.073,
+16.635,
+41.18,
+16.919
+],
+"url": "cities/xw-bari.json",
+"ctr": [
+41.126,
+16.862
+]
+},
+{
+"id": "xw-porto",
+"name": "Porto",
+"box": [
+41.101,
+-8.718,
+41.189,
+-8.557
+],
+"url": "cities/xw-porto.json",
+"ctr": [
+41.15,
+-8.61
+]
+},
+{
+"id": "xw-samsun",
+"name": "Samsun",
+"box": [
+41.185,
+36.137,
+41.417,
+36.506
+],
+"url": "cities/xw-samsun.json",
+"ctr": [
+41.295,
+36.332
+]
+},
+{
+"id": "xw-new-haven",
+"name": "New Haven",
+"box": [
+41.006,
+-73.595,
+41.589,
+-72.043
+],
+"url": "cities/xw-new-haven.json",
+"ctr": [
+41.308,
+-72.925
+]
+},
+{
+"id": "xw-tashkent",
+"name": "Tashkent",
+"box": [
+41.165,
+69.113,
+41.418,
+69.416
+],
+"url": "cities/xw-tashkent.json",
+"ctr": [
+41.312,
+69.279
+]
+},
+{
+"id": "xw-barcelona",
+"name": "Barcelona",
+"box": [
+41.376,
+2.07,
+41.461,
+2.181
+],
+"url": "cities/xw-barcelona.json",
+"ctr": [
+41.383,
+2.177
+]
+},
+{
+"id": "xw-middletown",
+"name": "Middletown",
+"box": [
+41.067,
+-74.744,
+41.529,
+-74.042
+],
+"url": "cities/xw-middletown.json",
+"ctr": [
+41.45,
+-74.416
+]
+},
+{
+"id": "xw-sandusky",
+"name": "Sandusky",
+"box": [
+41.441,
+-82.744,
+41.526,
+-82.636
+],
+"url": "cities/xw-sandusky.json",
+"ctr": [
+41.456,
+-82.712
+]
+},
+{
+"id": "xw-newburgh",
+"name": "Newburgh",
+"box": [
+41.377,
+-74.117,
+41.471,
+-74.008
+],
+"url": "cities/xw-newburgh.json",
+"ctr": [
+41.5,
+-74.01
+]
+},
+{
+"id": "xw-cleveland",
+"name": "Cleveland",
+"box": [
+41.37,
+-81.888,
+41.571,
+-81.467
+],
+"url": "cities/xw-cleveland.json",
+"ctr": [
+41.5,
+-81.694
+]
+},
+{
+"id": "xw-braga",
+"name": "Braga",
+"box": [
+41.515,
+-8.431,
+41.595,
+-8.328
+],
+"url": "cities/xw-braga.json",
+"ctr": [
+41.551,
+-8.428
+]
+},
+{
+"id": "xw-gary",
+"name": "Gary",
+"box": [
+41.555,
+-87.673,
+41.924,
+-86.817
+],
+"url": "cities/xw-gary.json",
+"ctr": [
+41.602,
+-87.337
+]
+},
+{
+"id": "xw-hammond",
+"name": "Hammond",
+"box": [
+41.419,
+-87.774,
+41.927,
+-87.287
+],
+"url": "cities/xw-hammond.json",
+"ctr": [
+41.617,
+-87.522
+]
+},
+{
+"id": "xw-valladolid",
+"name": "Valladolid",
+"box": [
+41.595,
+-4.808,
+41.68,
+-4.7
+],
+"url": "cities/xw-valladolid.json",
+"ctr": [
+41.652,
+-4.729
+]
+},
+{
+"id": "xw-south-bend",
+"name": "South Bend",
+"box": [
+41.643,
+-86.918,
+41.758,
+-86.243
+],
+"url": "cities/xw-south-bend.json",
+"ctr": [
+41.683,
+-86.25
+]
+},
+{
+"id": "xw-tbilisi",
+"name": "Tbilisi",
+"box": [
+41.435,
+44.737,
+41.761,
+45.148
+],
+"url": "cities/xw-tbilisi.json",
+"ctr": [
+41.693,
+44.801
+]
+},
+{
+"id": "xw-viana-do-castelo",
+"name": "Viana do Castelo",
+"box": [
+41.657,
+-8.884,
+41.742,
+-8.78
+],
+"url": "cities/xw-viana-do-castelo.json",
+"ctr": [
+41.694,
+-8.828
+]
+},
+{
+"id": "xw-michigan-city",
+"name": "Michigan City",
+"box": [
+41.555,
+-87.673,
+41.924,
+-86.243
+],
+"url": "cities/xw-michigan-city.json",
+"ctr": [
+41.708,
+-86.895
+]
+},
+{
+"id": "xw-hakodate",
+"name": "Hakodate",
+"box": [
+41.713,
+140.654,
+41.829,
+140.841
+],
+"url": "cities/xw-hakodate.json",
+"ctr": [
+41.769,
+140.729
+]
+},
+{
+"id": "xw-naperville",
+"name": "Naperville",
+"box": [
+41.719,
+-88.516,
+41.94,
+-87.587
+],
+"url": "cities/xw-naperville.json",
+"ctr": [
+41.773,
+-88.148
+]
+},
+{
+"id": "xw-chongjin",
+"name": "Chŏngjin",
+"box": [
+41.691,
+129.639,
+41.802,
+129.791
+],
+"url": "cities/xw-chongjin.json",
+"ctr": [
+41.787,
+129.796
+]
+},
+{
+"id": "xw-shenyang",
+"name": "Shenyang",
+"box": [
+41.585,
+123.086,
+41.994,
+123.773
+],
+"url": "cities/xw-shenyang.json",
+"ctr": [
+41.803,
+123.428
+]
+},
+{
+"id": "xw-samjiyon",
+"name": "Samjiyon",
+"box": [
+41.954,
+128.035,
+42.036,
+128.147
+],
+"url": "cities/xw-samjiyon.json",
+"ctr": [
+41.806,
+128.325
+]
+},
+{
+"id": "xw-chicago",
+"name": "Chicago",
+"box": [
+41.378,
+-88.38,
+42.522,
+-87.498
+],
+"url": "cities/xw-chicago.json",
+"ctr": [
+41.876,
+-87.624
+]
+},
+{
+"id": "xw-rome",
+"name": "Rome",
+"box": [
+41.674,
+12.232,
+42.051,
+12.945
+],
+"url": "cities/xw-rome.json",
+"ctr": [
+41.893,
+12.483
+]
+},
+{
+"id": "xw-kingston",
+"name": "Kingston",
+"box": [
+41.878,
+-74.033,
+41.967,
+-73.912
+],
+"url": "cities/xw-kingston.json",
+"ctr": [
+41.929,
+-74.002
+]
+},
+{
+"id": "xw-elgin",
+"name": "Elgin",
+"box": [
+41.843,
+-88.668,
+42.46,
+-87.591
+],
+"url": "cities/xw-elgin.json",
+"ctr": [
+42.037,
+-88.281
+]
+},
+{
+"id": "xw-evanston",
+"name": "Evanston",
+"box": [
+41.839,
+-88.091,
+42.373,
+-87.589
+],
+"url": "cities/xw-evanston.json",
+"ctr": [
+42.047,
+-87.685
+]
+},
+{
+"id": "xw-kutaisi",
+"name": "Kutaisi",
+"box": [
+41.919,
+42.989,
+42.149,
+43.651
+],
+"url": "cities/xw-kutaisi.json",
+"ctr": [
+42.272,
+42.705
+]
+},
+{
+"id": "xw-detroit",
+"name": "Detroit",
+"box": [
+42.285,
+-83.124,
+42.411,
+-82.99
+],
+"url": "cities/xw-detroit.json",
+"ctr": [
+42.332,
+-83.047
+]
+},
+{
+"id": "xw-waukegan",
+"name": "Waukegan",
+"box": [
+41.843,
+-87.897,
+42.626,
+-87.591
+],
+"url": "cities/xw-waukegan.json",
+"ctr": [
+42.36,
+-87.832
+]
+},
+{
+"id": "xw-viterbo",
+"name": "Viterbo",
+"box": [
+42.681,
+12.07,
+42.764,
+12.176
+],
+"url": "cities/xw-viterbo.json",
+"ctr": [
+42.417,
+12.105
+]
+},
+{
+"id": "xw-kenosha",
+"name": "Kenosha",
+"box": [
+42.544,
+-87.875,
+42.628,
+-87.76
+],
+"url": "cities/xw-kenosha.json",
+"ctr": [
+42.585,
+-87.821
+]
+},
+{
+"id": "xw-lowell",
+"name": "Lowell",
+"box": [
+42.602,
+-71.366,
+42.689,
+-71.256
+],
+"url": "cities/xw-lowell.json",
+"ctr": [
+42.641,
+-71.309
+]
+},
+{
+"id": "xw-perpignan",
+"name": "Perpignan",
+"box": [
+43.177,
+2.301,
+43.366,
+2.574
+],
+"url": "cities/xw-perpignan.json",
+"ctr": [
+42.699,
+2.895
+]
+},
+{
+"id": "xw-buffalo",
+"name": "Buffalo",
+"box": [
+42.833,
+-78.928,
+42.995,
+-78.77
+],
+"url": "cities/xw-buffalo.json",
+"ctr": [
+42.886,
+-78.878
+]
+},
+{
+"id": "xw-liaoyuan",
+"name": "Liaoyuan",
+"box": [
+42.867,
+125.065,
+42.975,
+125.192
+],
+"url": "cities/xw-liaoyuan.json",
+"ctr": [
+42.901,
+125.141
+]
+},
+{
+"id": "xw-carcassonne",
+"name": "Carcassonne",
+"box": [
+43.177,
+2.301,
+43.371,
+2.452
+],
+"url": "cities/xw-carcassonne.json",
+"ctr": [
+43,
+2
+]
+},
+{
+"id": "xw-sukhum",
+"name": "Sukhum",
+"box": [
+43.051,
+40.76,
+43.142,
+40.864
+],
+"url": "cities/xw-sukhum.json",
+"ctr": [
+43.003,
+41.02
+]
+},
+{
+"id": "xw-vladikavkaz",
+"name": "Vladikavkaz",
+"box": [
+42.948,
+44.573,
+43.106,
+44.738
+],
+"url": "cities/xw-vladikavkaz.json",
+"ctr": [
+43.025,
+44.682
+]
+},
+{
+"id": "xw-milwaukee",
+"name": "Milwaukee",
+"box": [
+42.995,
+-87.966,
+43.088,
+-87.846
+],
+"url": "cities/xw-milwaukee.json",
+"ctr": [
+43.039,
+-87.909
+]
+},
+{
+"id": "xw-sapporo",
+"name": "Sapporo",
+"box": [
+42.982,
+141.273,
+43.062,
+141.375
+],
+"url": "cities/xw-sapporo.json",
+"ctr": [
+43.062,
+141.354
+]
+},
+{
+"id": "xw-perugia",
+"name": "Perugia",
+"box": [
+43.064,
+12.311,
+43.151,
+12.441
+],
+"url": "cities/xw-perugia.json",
+"ctr": [
+43.112,
+12.389
+]
+},
+{
+"id": "xw-vladivostok",
+"name": "Vladivostok",
+"box": [
+43.057,
+131.85,
+43.166,
+132.016
+],
+"url": "cities/xw-vladivostok.json",
+"ctr": [
+43.115,
+131.886
+]
+},
+{
+"id": "xw-almaty",
+"name": "Almaty",
+"box": [
+43.176,
+76.788,
+43.311,
+77.001
+],
+"url": "cities/xw-almaty.json",
+"ctr": [
+43.236,
+76.946
+]
+},
+{
+"id": "xw-bilbao",
+"name": "Bilbao",
+"box": [
+43.215,
+-3.099,
+43.341,
+-2.87
+],
+"url": "cities/xw-bilbao.json",
+"ctr": [
+43.263,
+-2.935
+]
+},
+{
+"id": "xw-marseille",
+"name": "Marseille",
+"box": [
+43.239,
+5.188,
+43.482,
+5.616
+],
+"url": "cities/xw-marseille.json",
+"ctr": [
+43.296,
+5.378
+]
+},
+{
+"id": "xw-donostia-san-sebastian",
+"name": "Donostia / San Sebastián",
+"box": [
+43.268,
+-2.059,
+43.361,
+-1.887
+],
+"url": "cities/xw-donostia-san-sebastian.json",
+"ctr": [
+43.322,
+-1.984
+]
+},
+{
+"id": "xw-kitchener",
+"name": "Kitchener",
+"box": [
+43.379,
+-80.595,
+43.542,
+-80.392
+],
+"url": "cities/xw-kitchener.json",
+"ctr": [
+43.451,
+-80.493
+]
+},
+{
+"id": "xw-santander",
+"name": "Santander",
+"box": [
+43.426,
+-3.855,
+43.507,
+-3.755
+],
+"url": "cities/xw-santander.json",
+"ctr": [
+43.462,
+-3.81
+]
+},
+{
+"id": "xw-arezzo",
+"name": "Arezzo",
+"box": [
+42.808,
+11.641,
+42.889,
+11.741
+],
+"url": "cities/xw-arezzo.json",
+"ctr": [
+43.463,
+11.878
+]
+},
+{
+"id": "xw-livorno",
+"name": "Livorno",
+"box": [
+43.453,
+10.295,
+43.537,
+10.399
+],
+"url": "cities/xw-livorno.json",
+"ctr": [
+43.551,
+10.309
+]
+},
+{
+"id": "xw-mississauga",
+"name": "Mississauga",
+"box": [
+43.642,
+-79.671,
+43.73,
+-79.563
+],
+"url": "cities/xw-mississauga.json",
+"ctr": [
+43.588,
+-79.644
+]
+},
+{
+"id": "xw-portland",
+"name": "Portland",
+"box": [
+43.369,
+-70.543,
+43.47,
+-70.439
+],
+"url": "cities/xw-portland.json",
+"ctr": [
+43.657,
+-70.259
+]
+},
+{
+"id": "xw-pisa",
+"name": "Pisa",
+"box": [
+43.659,
+10.341,
+43.748,
+10.448
+],
+"url": "cities/xw-pisa.json",
+"ctr": [
+43.716,
+10.402
+]
+},
+{
+"id": "xw-florence",
+"name": "Florence",
+"box": [
+43.508,
+10.991,
+43.871,
+11.369
+],
+"url": "cities/xw-florence.json",
+"ctr": [
+43.77,
+11.256
+]
+},
+{
+"id": "xw-la-crosse",
+"name": "La Crosse",
+"box": [
+43.711,
+-91.232,
+43.795,
+-91.128
+],
+"url": "cities/xw-la-crosse.json",
+"ctr": [
+43.812,
+-91.251
+]
+},
+{
+"id": "xw-urumqi",
+"name": "Ürümqi",
+"box": [
+43.72,
+87.421,
+43.961,
+87.669
+],
+"url": "cities/xw-urumqi.json",
+"ctr": [
+43.824,
+87.614
+]
+},
+{
+"id": "xw-jilin",
+"name": "Jilin",
+"box": [
+43.795,
+126.474,
+43.892,
+126.594
+],
+"url": "cities/xw-jilin.json",
+"ctr": [
+43.835,
+126.544
+]
+},
+{
+"id": "xw-changchun",
+"name": "Changchun",
+"box": [
+43.713,
+125.111,
+44.047,
+125.597
+],
+"url": "cities/xw-changchun.json",
+"ctr": [
+43.884,
+125.318
+]
+},
+{
+"id": "xw-pyatigorsk",
+"name": "Pyatigorsk",
+"box": [
+43.987,
+42.932,
+44.101,
+43.173
+],
+"url": "cities/xw-pyatigorsk.json",
+"ctr": [
+44.04,
+43.071
+]
+},
+{
+"id": "xw-craiova",
+"name": "Craiova",
+"box": [
+44.252,
+23.672,
+44.43,
+23.897
+],
+"url": "cities/xw-craiova.json",
+"ctr": [
+44.319,
+23.797
+]
+},
+{
+"id": "xw-cuneo",
+"name": "Cuneo",
+"box": [
+44.146,
+7.109,
+44.227,
+7.21
+],
+"url": "cities/xw-cuneo.json",
+"ctr": [
+44.39,
+7.548
+]
+},
+{
+"id": "xw-genoa",
+"name": "Genoa",
+"box": [
+44.372,
+8.881,
+44.464,
+8.988
+],
+"url": "cities/xw-genoa.json",
+"ctr": [
+44.407,
+8.934
+]
+},
+{
+"id": "xw-bucharest",
+"name": "Bucharest",
+"box": [
+44.367,
+25.973,
+44.528,
+26.249
+],
+"url": "cities/xw-bucharest.json",
+"ctr": [
+44.436,
+26.103
+]
+},
+{
+"id": "xw-bologna",
+"name": "Bologna",
+"box": [
+44.467,
+11.244,
+44.569,
+11.393
+],
+"url": "cities/xw-bologna.json",
+"ctr": [
+44.494,
+11.343
+]
+},
+{
+"id": "xw-bordeaux",
+"name": "Bordeaux",
+"box": [
+44.615,
+-1.308,
+44.698,
+-1.19
+],
+"url": "cities/xw-bordeaux.json",
+"ctr": [
+44.841,
+-0.58
+]
+},
+{
+"id": "xw-ploiesti",
+"name": "Ploiești",
+"box": [
+44.885,
+25.939,
+45.003,
+26.083
+],
+"url": "cities/xw-ploiesti.json",
+"ctr": [
+44.942,
+26.024
+]
+},
+{
+"id": "xw-minneapolis",
+"name": "Minneapolis",
+"box": [
+44.84,
+-93.36,
+44.976,
+-93.151
+],
+"url": "cities/xw-minneapolis.json",
+"ctr": [
+44.977,
+-93.265
+]
+},
+{
+"id": "xw-krasnodar",
+"name": "Krasnodar",
+"box": [
+44.959,
+38.855,
+45.134,
+39.165
+],
+"url": "cities/xw-krasnodar.json",
+"ctr": [
+45.035,
+38.977
+]
+},
+{
+"id": "xw-grenoble",
+"name": "Grenoble",
+"box": [
+45.26,
+5.837,
+45.348,
+5.948
+],
+"url": "cities/xw-grenoble.json",
+"ctr": [
+45.188,
+5.736
+]
+},
+{
+"id": "xw-yevpatoriya",
+"name": "Yevpatoriya",
+"box": [
+45.137,
+33.288,
+45.255,
+33.457
+],
+"url": "cities/xw-yevpatoriya.json",
+"ctr": [
+45.191,
+33.368
+]
+},
+{
+"id": "xw-braila",
+"name": "Brăila",
+"box": [
+45.151,
+27.846,
+45.343,
+28.022
+],
+"url": "cities/xw-braila.json",
+"ctr": [
+45.272,
+27.974
+]
+},
+{
+"id": "xw-resita",
+"name": "Reșița",
+"box": [
+45.247,
+21.818,
+45.371,
+21.963
+],
+"url": "cities/xw-resita.json",
+"ctr": [
+45.289,
+21.888
+]
+},
+{
+"id": "xw-galati",
+"name": "Galați",
+"box": [
+45.372,
+27.94,
+45.505,
+28.1
+],
+"url": "cities/xw-galati.json",
+"ctr": [
+45.434,
+28.055
+]
+},
+{
+"id": "xw-venice",
+"name": "Venice",
+"box": [
+45.398,
+12.258,
+45.482,
+12.367
+],
+"url": "cities/xw-venice.json",
+"ctr": [
+45.437,
+12.335
+]
+},
+{
+"id": "xw-saint-etienne",
+"name": "Saint-Étienne",
+"box": [
+45.368,
+4.314,
+45.521,
+4.455
+],
+"url": "cities/xw-saint-etienne.json",
+"ctr": [
+45.44,
+4.387
+]
+},
+{
+"id": "xw-montreal",
+"name": "Montreal",
+"box": [
+45.321,
+-73.962,
+45.781,
+-73.128
+],
+"url": "cities/xw-montreal.json",
+"ctr": [
+45.503,
+-73.57
+]
+},
+{
+"id": "xw-brescia",
+"name": "Brescia",
+"box": [
+45.471,
+10.162,
+45.62,
+10.33
+],
+"url": "cities/xw-brescia.json",
+"ctr": [
+45.54,
+10.22
+]
+},
+{
+"id": "xw-laval",
+"name": "Laval",
+"box": [
+45.346,
+-74.192,
+45.813,
+-73.52
+],
+"url": "cities/xw-laval.json",
+"ctr": [
+45.557,
+-73.721
+]
+},
+{
+"id": "xw-biella",
+"name": "Biella",
+"box": [
+45.962,
+7.701,
+46.045,
+7.804
+],
+"url": "cities/xw-biella.json",
+"ctr": [
+45.566,
+8.054
+]
+},
+{
+"id": "xw-bergamo",
+"name": "Bergamo",
+"box": [
+45.651,
+9.605,
+45.88,
+9.848
+],
+"url": "cities/xw-bergamo.json",
+"ctr": [
+45.694,
+9.67
+]
+},
+{
+"id": "xw-timisoara",
+"name": "Timișoara",
+"box": [
+45.702,
+21.14,
+45.812,
+21.311
+],
+"url": "cities/xw-timisoara.json",
+"ctr": [
+45.754,
+21.226
+]
+},
+{
+"id": "xw-harbin",
+"name": "Harbin",
+"box": [
+45.564,
+126.388,
+45.913,
+126.789
+],
+"url": "cities/xw-harbin.json",
+"ctr": [
+45.759,
+126.628
+]
+},
+{
+"id": "xw-como",
+"name": "Como",
+"box": [
+45.778,
+9.033,
+46.462,
+9.403
+],
+"url": "cities/xw-como.json",
+"ctr": [
+45.812,
+9.083
+]
+},
+{
+"id": "xw-astoria-riverfront-trolley",
+"name": "Astoria Riverfront Trolley",
+"box": [
+46.148,
+-123.905,
+46.235,
+-123.749
+],
+"url": "cities/xw-astoria-riverfront-trolley.json",
+"ctr": [
+46,
+-124
+]
+},
+{
+"id": "xw-ljubljana",
+"name": "Ljubljana",
+"box": [
+46.009,
+14.459,
+46.09,
+14.56
+],
+"url": "cities/xw-ljubljana.json",
+"ctr": [
+46.05,
+14.507
+]
+},
+{
+"id": "xw-arad",
+"name": "Arad",
+"box": [
+46.099,
+21.228,
+46.256,
+21.644
+],
+"url": "cities/xw-arad.json",
+"ctr": [
+46.175,
+21.32
+]
+},
+{
+"id": "xw-szeged",
+"name": "Szeged",
+"box": [
+46.199,
+20.075,
+46.457,
+20.389
+],
+"url": "cities/xw-szeged.json",
+"ctr": [
+46.255,
+20.149
+]
+},
+{
+"id": "xw-bolzano",
+"name": "Bolzano",
+"box": [
+46.368,
+11.159,
+46.638,
+11.729
+],
+"url": "cities/xw-bolzano.json",
+"ctr": [
+46.498,
+11.355
+]
+},
+{
+"id": "xw-lausanne",
+"name": "Lausanne",
+"box": [
+46.354,
+6.541,
+46.441,
+6.643
+],
+"url": "cities/xw-lausanne.json",
+"ctr": [
+46.522,
+6.633
+]
+},
+{
+"id": "xw-klagenfurt",
+"name": "Klagenfurt",
+"box": [
+46.477,
+14.207,
+46.657,
+14.355
+],
+"url": "cities/xw-klagenfurt.json",
+"ctr": [
+46.624,
+14.308
+]
+},
+{
+"id": "xw-yuzhno-sakhalinsk",
+"name": "Yuzhno-Sakhalinsk",
+"box": [
+46.83,
+142.636,
+47.093,
+142.797
+],
+"url": "cities/xw-yuzhno-sakhalinsk.json",
+"ctr": [
+46.957,
+142.727
+]
+},
+{
+"id": "xw-mykolaiv",
+"name": "Mykolaiv",
+"box": [
+46.886,
+31.91,
+47.022,
+32.131
+],
+"url": "cities/xw-mykolaiv.json",
+"ctr": [
+46.976,
+31.994
+]
+},
+{
+"id": "xw-2970-2",
+"name": "2970.2",
+"box": [
+46.462,
+9.769,
+46.548,
+9.885
+],
+"url": "cities/xw-2970-2.json",
+"ctr": [
+47,
+10
+]
+},
+{
+"id": "xw-lucerne",
+"name": "Lucerne",
+"box": [
+46.574,
+8.259,
+47.043,
+8.637
+],
+"url": "cities/xw-lucerne.json",
+"ctr": [
+47.052,
+8.306
+]
+},
+{
+"id": "xw-oradea",
+"name": "Oradea",
+"box": [
+46.989,
+21.829,
+47.127,
+22.005
+],
+"url": "cities/xw-oradea.json",
+"ctr": [
+47.055,
+21.929
+]
+},
+{
+"id": "xw-mariupol",
+"name": "Mariupol",
+"box": [
+47.061,
+37.458,
+47.222,
+37.703
+],
+"url": "cities/xw-mariupol.json",
+"ctr": [
+47.096,
+37.55
+]
+},
+{
+"id": "xw-iasi",
+"name": "Iași",
+"box": [
+47.084,
+27.487,
+47.231,
+27.71
+],
+"url": "cities/xw-iasi.json",
+"ctr": [
+47.162,
+27.584
+]
+},
+{
+"id": "xw-taganrog",
+"name": "Taganrog",
+"box": [
+47.159,
+38.832,
+47.303,
+38.988
+],
+"url": "cities/xw-taganrog.json",
+"ctr": [
+47.215,
+38.928
+]
+},
+{
+"id": "xw-nantes",
+"name": "Nantes",
+"box": [
+47.046,
+-1.599,
+47.757,
+-1.236
+],
+"url": "cities/xw-nantes.json",
+"ctr": [
+47.219,
+-1.554
+]
+},
+{
+"id": "xw-rostov-on-don",
+"name": "Rostov-on-Don",
+"box": [
+47.15,
+39.494,
+47.303,
+39.876
+],
+"url": "cities/xw-rostov-on-don.json",
+"ctr": [
+47.222,
+39.72
+]
+},
+{
+"id": "xw-tacoma",
+"name": "Tacoma",
+"box": [
+47.113,
+-122.55,
+47.638,
+-122.177
+],
+"url": "cities/xw-tacoma.json",
+"ctr": [
+47.256,
+-122.442
+]
+},
+{
+"id": "xw-innsbruck",
+"name": "Innsbruck",
+"box": [
+46.887,
+10.547,
+47.382,
+11.451
+],
+"url": "cities/xw-innsbruck.json",
+"ctr": [
+47.265,
+11.393
+]
+},
+{
+"id": "xw-zurich",
+"name": "Zurich",
+"box": [
+47.412,
+8.505,
+47.501,
+8.611
+],
+"url": "cities/xw-zurich.json",
+"ctr": [
+47.374,
+8.541
+]
+},
+{
+"id": "xw-kent",
+"name": "Kent",
+"box": [
+47.399,
+-122.354,
+47.482,
+-122.25
+],
+"url": "cities/xw-kent.json",
+"ctr": [
+47.383,
+-122.227
+]
+},
+{
+"id": "xw-novocherkassk",
+"name": "Novocherkassk",
+"box": [
+47.369,
+40.017,
+47.527,
+40.154
+],
+"url": "cities/xw-novocherkassk.json",
+"ctr": [
+47.411,
+40.102
+]
+},
+{
+"id": "xw-angers",
+"name": "Angers",
+"box": [
+47.462,
+-0.619,
+47.543,
+-0.518
+],
+"url": "cities/xw-angers.json",
+"ctr": [
+47.474,
+-0.552
+]
+},
+{
+"id": "xw-budapest",
+"name": "Budapest",
+"box": [
+47.649,
+18.993,
+47.738,
+19.105
+],
+"url": "cities/xw-budapest.json",
+"ctr": [
+47.498,
+19.04
+]
+},
+{
+"id": "xw-seattle",
+"name": "Seattle",
+"box": [
+47.276,
+-122.455,
+48.02,
+-122.058
+],
+"url": "cities/xw-seattle.json",
+"ctr": [
+47.604,
+-122.33
+]
+},
+{
+"id": "xw-zaporizhzhia",
+"name": "Zaporizhzhia",
+"box": [
+47.754,
+35.079,
+47.937,
+35.29
+],
+"url": "cities/xw-zaporizhzhia.json",
+"ctr": [
+47.851,
+35.118
+]
+},
+{
+"id": "xw-kryvyi-rih",
+"name": "Kryvyi Rih",
+"box": [
+47.786,
+33.235,
+48.043,
+33.548
+],
+"url": "cities/xw-kryvyi-rih.json",
+"ctr": [
+47.91,
+33.392
+]
+},
+{
+"id": "xw-ulaanbaatar",
+"name": "Ulaanbaatar",
+"box": [
+47.863,
+106.729,
+47.949,
+107.064
+],
+"url": "cities/xw-ulaanbaatar.json",
+"ctr": [
+47.918,
+106.918
+]
+},
+{
+"id": "xw-freiburg-im-breisgau",
+"name": "Freiburg im Breisgau",
+"box": [
+47.956,
+7.807,
+48.037,
+7.91
+],
+"url": "cities/xw-freiburg-im-breisgau.json",
+"ctr": [
+47.996,
+7.849
+]
+},
+{
+"id": "xw-mt",
+"name": "MT",
+"box": [
+47.737,
+15.232,
+47.831,
+15.362
+],
+"url": "cities/xw-mt.json",
+"ctr": [
+48,
+15
+]
+},
+{
+"id": "xw-donetsk",
+"name": "Donetsk",
+"box": [
+47.89,
+37.626,
+48.093,
+38.023
+],
+"url": "cities/xw-donetsk.json",
+"ctr": [
+48.016,
+37.802
+]
+},
+{
+"id": "xw-linz",
+"name": "Linz",
+"box": [
+47.909,
+14.716,
+48.008,
+14.84
+],
+"url": "cities/xw-linz.json",
+"ctr": [
+48.306,
+14.286
+]
+},
+{
+"id": "xw-horlivka",
+"name": "Horlivka",
+"box": [
+48.158,
+37.937,
+48.378,
+38.281
+],
+"url": "cities/xw-horlivka.json",
+"ctr": [
+48.306,
+38.003
+]
+},
+{
+"id": "xw-augsburg",
+"name": "Augsburg",
+"box": [
+48.23,
+10.833,
+48.398,
+10.952
+],
+"url": "cities/xw-augsburg.json",
+"ctr": [
+48.369,
+10.898
+]
+},
+{
+"id": "xw-dnipro",
+"name": "Dnipro",
+"box": [
+48.342,
+34.876,
+48.571,
+35.174
+],
+"url": "cities/xw-dnipro.json",
+"ctr": [
+48.468,
+35.042
+]
+},
+{
+"id": "xw-khabarovsk",
+"name": "Khabarovsk",
+"box": [
+48.333,
+134.986,
+48.604,
+135.183
+],
+"url": "cities/xw-khabarovsk.json",
+"ctr": [
+48.481,
+135.076
+]
+},
+{
+"id": "xw-kamianske",
+"name": "Kamianske",
+"box": [
+48.424,
+34.476,
+48.565,
+34.756
+],
+"url": "cities/xw-kamianske.json",
+"ctr": [
+48.517,
+34.607
+]
+},
+{
+"id": "xw-strasbourg",
+"name": "Strasbourg",
+"box": [
+48.22,
+7.67,
+48.309,
+7.774
+],
+"url": "cities/xw-strasbourg.json",
+"ctr": [
+48.585,
+7.751
+]
+},
+{
+"id": "xw-volgograd",
+"name": "Volgograd",
+"box": [
+48.428,
+44.39,
+48.839,
+44.687
+],
+"url": "cities/xw-volgograd.json",
+"ctr": [
+48.708,
+44.515
+]
+},
+{
+"id": "xw-kosice",
+"name": "Košice",
+"box": [
+48.583,
+21.136,
+48.779,
+21.35
+],
+"url": "cities/xw-kosice.json",
+"ctr": [
+48.717,
+21.25
+]
+},
+{
+"id": "xw-kramatorsk",
+"name": "Kramatorsk",
+"box": [
+48.556,
+37.461,
+48.669,
+37.604
+],
+"url": "cities/xw-kramatorsk.json",
+"ctr": [
+48.739,
+37.584
+]
+},
+{
+"id": "xw-stuttgart",
+"name": "Stuttgart",
+"box": [
+48.712,
+9.092,
+48.796,
+9.196
+],
+"url": "cities/xw-stuttgart.json",
+"ctr": [
+48.778,
+9.18
+]
+},
+{
+"id": "xw-volzhskiy",
+"name": "Volzhskiy",
+"box": [
+48.723,
+44.687,
+48.88,
+44.919
+],
+"url": "cities/xw-volzhskiy.json",
+"ctr": [
+48.786,
+44.752
+]
+},
+{
+"id": "xw-paris",
+"name": "Paris",
+"box": [
+48.831,
+2.528,
+49.045,
+2.829
+],
+"url": "cities/xw-paris.json",
+"ctr": [
+48.853,
+2.348
+]
+},
+{
+"id": "xw-pforzheim",
+"name": "Pforzheim",
+"box": [
+48.709,
+8.499,
+48.935,
+8.753
+],
+"url": "cities/xw-pforzheim.json",
+"ctr": [
+48.891,
+8.703
+]
+},
+{
+"id": "xw-trencin",
+"name": "Trenčín",
+"box": [
+48.87,
+18.063,
+48.977,
+18.221
+],
+"url": "cities/xw-trencin.json",
+"ctr": [
+48.892,
+18.039
+]
+},
+{
+"id": "xw-presov",
+"name": "Prešov",
+"box": [
+49.098,
+20.173,
+49.205,
+20.329
+],
+"url": "cities/xw-presov.json",
+"ctr": [
+49.0,
+21.239
+]
+},
+{
+"id": "xw-karlsruhe",
+"name": "Karlsruhe",
+"box": [
+48.723,
+8.194,
+49.266,
+8.753
+],
+"url": "cities/xw-karlsruhe.json",
+"ctr": [
+49.007,
+8.403
+]
+},
+{
+"id": "xw-metz",
+"name": "Metz",
+"box": [
+49.187,
+6.105,
+49.268,
+6.206
+],
+"url": "cities/xw-metz.json",
+"ctr": [
+49.12,
+6.176
+]
+},
+{
+"id": "xw-heilbronn",
+"name": "Heilbronn",
+"box": [
+48.997,
+8.825,
+49.394,
+9.734
+],
+"url": "cities/xw-heilbronn.json",
+"ctr": [
+49.142,
+9.219
+]
+},
+{
+"id": "xw-vinnytsia",
+"name": "Vinnytsia",
+"box": [
+49.173,
+28.341,
+49.288,
+28.56
+],
+"url": "cities/xw-vinnytsia.json",
+"ctr": [
+49.232,
+28.468
+]
+},
+{
+"id": "xw-heidelberg",
+"name": "Heidelberg",
+"box": [
+49.364,
+8.662,
+49.451,
+8.777
+],
+"url": "cities/xw-heidelberg.json",
+"ctr": [
+49.409,
+8.695
+]
+},
+{
+"id": "xw-mannheim",
+"name": "Mannheim",
+"box": [
+49.403,
+8.12,
+49.576,
+8.559
+],
+"url": "cities/xw-mannheim.json",
+"ctr": [
+49.489,
+8.467
+]
+},
+{
+"id": "xw-le-havre",
+"name": "Le Havre",
+"box": [
+49.445,
+0.06,
+49.586,
+0.249
+],
+"url": "cities/xw-le-havre.json",
+"ctr": [
+49.494,
+0.108
+]
+},
+{
+"id": "xw-nelson",
+"name": "Nelson",
+"box": [
+49.457,
+-117.344,
+49.549,
+-117.23
+],
+"url": "cities/xw-nelson.json",
+"ctr": [
+49.495,
+-117.29
+]
+},
+{
+"id": "xw-slobozhanske",
+"name": "Slobozhanske",
+"box": [
+48.852,
+35.916,
+50.029,
+37.351
+],
+"url": "cities/xw-slobozhanske.json",
+"ctr": [
+49.599,
+36.524
+]
+},
+{
+"id": "xw-nowy-sacz",
+"name": "Nowy Sącz",
+"box": [
+49.021,
+20.014,
+49.198,
+20.35
+],
+"url": "cities/xw-nowy-sacz.json",
+"ctr": [
+49.625,
+20.691
+]
+},
+{
+"id": "xw-oskemen",
+"name": "Öskemen",
+"box": [
+49.909,
+82.511,
+50.046,
+82.697
+],
+"url": "cities/xw-oskemen.json",
+"ctr": [
+49.948,
+82.627
+]
+},
+{
+"id": "xw-kharkiv",
+"name": "Kharkiv",
+"box": [
+49.32,
+35.395,
+50.2,
+36.916
+],
+"url": "cities/xw-kharkiv.json",
+"ctr": [
+49.992,
+36.231
+]
+},
+{
+"id": "xw-temirtau",
+"name": "Temirtau",
+"box": [
+50.008,
+72.895,
+50.106,
+73.077
+],
+"url": "cities/xw-temirtau.json",
+"ctr": [
+50.059,
+72.954
+]
+},
+{
+"id": "xw-wiesbaden",
+"name": "Wiesbaden",
+"box": [
+49.945,
+8.175,
+50.138,
+8.343
+],
+"url": "cities/xw-wiesbaden.json",
+"ctr": [
+50.082,
+8.242
+]
+},
+{
+"id": "xw-frankfurt",
+"name": "Frankfurt",
+"box": [
+49.988,
+8.518,
+50.093,
+8.652
+],
+"url": "cities/xw-frankfurt.json",
+"ctr": [
+50.111,
+8.682
+]
+},
+{
+"id": "xw-karlovy-vary",
+"name": "Karlovy Vary",
+"box": [
+50.179,
+12.823,
+50.262,
+12.934
+],
+"url": "cities/xw-karlovy-vary.json",
+"ctr": [
+50.231,
+12.87
+]
+},
+{
+"id": "xw-katowice",
+"name": "Katowice",
+"box": [
+50.217,
+18.962,
+50.337,
+19.247
+],
+"url": "cities/xw-katowice.json",
+"ctr": [
+50.26,
+19.022
+]
+},
+{
+"id": "xw-zhytomyr",
+"name": "Zhytomyr",
+"box": [
+50.204,
+28.609,
+50.301,
+28.777
+],
+"url": "cities/xw-zhytomyr.json",
+"ctr": [
+50.26,
+28.67
+]
+},
+{
+"id": "xw-koblenz",
+"name": "Koblenz",
+"box": [
+50.291,
+7.564,
+50.404,
+7.775
+],
+"url": "cities/xw-koblenz.json",
+"ctr": [
+50.353,
+7.594
+]
+},
+{
+"id": "xw-charleroi",
+"name": "Charleroi",
+"box": [
+50.279,
+4.211,
+50.457,
+4.502
+],
+"url": "cities/xw-charleroi.json",
+"ctr": [
+50.412,
+4.445
+]
+},
+{
+"id": "xw-kyiv",
+"name": "Kyiv",
+"box": [
+50.395,
+30.473,
+50.573,
+30.728
+],
+"url": "cities/xw-kyiv.json",
+"ctr": [
+50.45,
+30.524
+]
+},
+{
+"id": "xw-lille",
+"name": "Lille",
+"box": [
+50.578,
+2.995,
+50.733,
+3.166
+],
+"url": "cities/xw-lille.json",
+"ctr": [
+50.637,
+3.064
+]
+},
+{
+"id": "xw-bonn",
+"name": "Bonn",
+"box": [
+50.625,
+7.148,
+50.715,
+7.261
+],
+"url": "cities/xw-bonn.json",
+"ctr": [
+50.735,
+7.102
+]
+},
+{
+"id": "xw-chemnitz",
+"name": "Chemnitz",
+"box": [
+50.776,
+13.035,
+50.861,
+13.149
+],
+"url": "cities/xw-chemnitz.json",
+"ctr": [
+50.832,
+12.919
+]
+},
+{
+"id": "xw-brussels",
+"name": "Brussels",
+"box": [
+50.745,
+4.23,
+50.865,
+4.369
+],
+"url": "cities/xw-brussels.json",
+"ctr": [
+50.847,
+4.352
+]
+},
+{
+"id": "xw-erfurt",
+"name": "Erfurt",
+"box": [
+50.552,
+10.428,
+50.94,
+11.183
+],
+"url": "cities/xw-erfurt.json",
+"ctr": [
+50.978,
+11.029
+]
+},
+{
+"id": "xw-1",
+"name": "1",
+"box": [
+51.185,
+33.124,
+51.293,
+33.293
+],
+"url": "cities/xw-1.json",
+"ctr": [
+51,
+33
+]
+},
+{
+"id": "xw-2",
+"name": "2",
+"box": [
+51.185,
+33.119,
+51.302,
+33.273
+],
+"url": "cities/xw-2.json",
+"ctr": [
+51,
+33
+]
+},
+{
+"id": "xw-3",
+"name": "3",
+"box": [
+51.172,
+33.109,
+51.265,
+33.243
+],
+"url": "cities/xw-3.json",
+"ctr": [
+51,
+33
+]
+},
+{
+"id": "xw-dresden",
+"name": "Dresden",
+"box": [
+50.881,
+13.419,
+51.206,
+14.294
+],
+"url": "cities/xw-dresden.json",
+"ctr": [
+51.049,
+13.738
+]
+},
+{
+"id": "xw-ghent",
+"name": "Ghent",
+"box": [
+50.962,
+3.659,
+51.091,
+3.801
+],
+"url": "cities/xw-ghent.json",
+"ctr": [
+51.054,
+3.725
+]
+},
+{
+"id": "xw-astana",
+"name": "Astana",
+"box": [
+50.988,
+71.347,
+51.165,
+71.579
+],
+"url": "cities/xw-astana.json",
+"ctr": [
+51.128,
+71.43
+]
+},
+{
+"id": "xw-antwerp",
+"name": "Antwerp",
+"box": [
+51.162,
+4.352,
+51.262,
+4.484
+],
+"url": "cities/xw-antwerp.json",
+"ctr": [
+51.221,
+4.4
+]
+},
+{
+"id": "xw-orsk",
+"name": "Orsk",
+"box": [
+51.15,
+58.22,
+51.298,
+58.667
+],
+"url": "cities/xw-orsk.json",
+"ctr": [
+51.231,
+58.474
+]
+},
+{
+"id": "xw-stary-oskol",
+"name": "Stary Oskol",
+"box": [
+51.12,
+37.816,
+51.382,
+38.017
+],
+"url": "cities/xw-stary-oskol.json",
+"ctr": [
+51.298,
+37.833
+]
+},
+{
+"id": "xw-kassel",
+"name": "Kassel",
+"box": [
+51.122,
+8.985,
+51.206,
+9.095
+],
+"url": "cities/xw-kassel.json",
+"ctr": [
+51.316,
+9.498
+]
+},
+{
+"id": "xw-leipzig",
+"name": "Leipzig",
+"box": [
+51.254,
+11.945,
+51.378,
+12.121
+],
+"url": "cities/xw-leipzig.json",
+"ctr": [
+51.341,
+12.375
+]
+},
+{
+"id": "xw-halle-saale",
+"name": "Halle (Saale)",
+"box": [
+51.109,
+11.747,
+51.548,
+12.121
+],
+"url": "cities/xw-halle-saale.json",
+"ctr": [
+51.482,
+11.971
+]
+},
+{
+"id": "xw-middelburg",
+"name": "Middelburg",
+"box": [
+51.702,
+3.776,
+51.824,
+3.935
+],
+"url": "cities/xw-middelburg.json",
+"ctr": [
+51.5,
+3.614
+]
+},
+{
+"id": "xw-saratov",
+"name": "Saratov",
+"box": [
+51.49,
+45.877,
+51.642,
+46.078
+],
+"url": "cities/xw-saratov.json",
+"ctr": [
+51.53,
+46.035
+]
+},
+{
+"id": "xw-kursk",
+"name": "Kursk",
+"box": [
+51.621,
+36.058,
+51.802,
+36.313
+],
+"url": "cities/xw-kursk.json",
+"ctr": [
+51.731,
+36.192
+]
+},
+{
+"id": "xw-kalisz",
+"name": "Kalisz",
+"box": [
+51.625,
+17.76,
+51.713,
+17.866
+],
+"url": "cities/xw-kalisz.json",
+"ctr": [
+51.762,
+18.09
+]
+},
+{
+"id": "xw-ulan-ude",
+"name": "Ulan-Ude",
+"box": [
+51.765,
+107.524,
+51.895,
+107.729
+],
+"url": "cities/xw-ulan-ude.json",
+"ctr": [
+51.836,
+107.584
+]
+},
+{
+"id": "xw-mazyr",
+"name": "Mazyr",
+"box": [
+51.862,
+29.157,
+52.091,
+29.381
+],
+"url": "cities/xw-mazyr.json",
+"ctr": [
+52.049,
+29.268
+]
+},
+{
+"id": "xw-pavlodar",
+"name": "Pavlodar",
+"box": [
+52.197,
+76.877,
+52.424,
+77.102
+],
+"url": "cities/xw-pavlodar.json",
+"ctr": [
+52.286,
+76.946
+]
+},
+{
+"id": "xw-irkutsk",
+"name": "Irkutsk",
+"box": [
+52.216,
+104.202,
+52.334,
+104.414
+],
+"url": "cities/xw-irkutsk.json",
+"ctr": [
+52.289,
+104.28
+]
+},
+{
+"id": "xw-amsterdam",
+"name": "Amsterdam",
+"box": [
+52.264,
+4.8,
+52.389,
+4.907
+],
+"url": "cities/xw-amsterdam.json",
+"ctr": [
+52.373,
+4.892
+]
+},
+{
+"id": "xw-hanover",
+"name": "Hanover",
+"box": [
+52.058,
+9.611,
+52.139,
+9.712
+],
+"url": "cities/xw-hanover.json",
+"ctr": [
+52.374,
+9.739
+]
+},
+{
+"id": "xw-potsdam",
+"name": "Potsdam",
+"box": [
+52.318,
+12.961,
+52.472,
+13.192
+],
+"url": "cities/xw-potsdam.json",
+"ctr": [
+52.401,
+13.059
+]
+},
+{
+"id": "xw-poznan",
+"name": "Poznan",
+"box": [
+52.359,
+16.907,
+52.449,
+17.043
+],
+"url": "cities/xw-poznan.json",
+"ctr": [
+52.408,
+16.934
+]
+},
+{
+"id": "xw-zwolle",
+"name": "Zwolle",
+"box": [
+52.58,
+6.51,
+52.665,
+6.616
+],
+"url": "cities/xw-zwolle.json",
+"ctr": [
+52.509,
+6.094
+]
+},
+{
+"id": "xw-berlin",
+"name": "Berlin",
+"box": [
+52.418,
+13.576,
+52.616,
+13.931
+],
+"url": "cities/xw-berlin.json",
+"ctr": [
+52.517,
+13.395
+]
+},
+{
+"id": "xw-biysk",
+"name": "Biysk",
+"box": [
+52.44,
+85.008,
+52.599,
+85.298
+],
+"url": "cities/xw-biysk.json",
+"ctr": [
+52.539,
+85.215
+]
+},
+{
+"id": "xw-angarsk",
+"name": "Angarsk",
+"box": [
+52.461,
+103.557,
+52.821,
+103.987
+],
+"url": "cities/xw-angarsk.json",
+"ctr": [
+52.544,
+103.888
+]
+},
+{
+"id": "xw-lipetsk",
+"name": "Lipetsk",
+"box": [
+52.486,
+39.469,
+52.659,
+39.682
+],
+"url": "cities/xw-lipetsk.json",
+"ctr": [
+52.605,
+39.596
+]
+},
+{
+"id": "xw-limerick",
+"name": "Limerick",
+"box": [
+52.41,
+-9.546,
+52.49,
+-9.441
+],
+"url": "cities/xw-limerick.json",
+"ctr": [
+52.661,
+-8.63
+]
+},
+{
+"id": "xw-tambov",
+"name": "Tambov",
+"box": [
+52.554,
+41.377,
+52.757,
+41.574
+],
+"url": "cities/xw-tambov.json",
+"ctr": [
+52.722,
+41.452
+]
+},
+{
+"id": "xw-oryol",
+"name": "Oryol",
+"box": [
+52.876,
+35.938,
+53.017,
+36.163
+],
+"url": "cities/xw-oryol.json",
+"ctr": [
+52.971,
+36.064
+]
+},
+{
+"id": "xw-p530-910",
+"name": "Черёмушкинский трамвай",
+"box": [
+52.79,
+91.324,
+52.904,
+91.472
+],
+"url": "cities/xw-p530-910.json",
+"ctr": [
+53,
+91
+]
+},
+{
+"id": "xw-torun",
+"name": "Toruń",
+"box": [
+52.969,
+18.498,
+53.095,
+18.753
+],
+"url": "cities/xw-torun.json",
+"ctr": [
+53.01,
+18.605
+]
+},
+{
+"id": "xw-bydgoszcz",
+"name": "Bydgoszcz",
+"box": [
+53.061,
+18.014,
+53.158,
+18.158
+],
+"url": "cities/xw-bydgoszcz.json",
+"ctr": [
+53.122,
+18.0
+]
+},
+{
+"id": "xw-samara",
+"name": "Samara",
+"box": [
+53.142,
+50.038,
+53.313,
+50.344
+],
+"url": "cities/xw-samara.json",
+"ctr": [
+53.196,
+50.101
+]
+},
+{
+"id": "xw-barnaul",
+"name": "Barnaul",
+"box": [
+53.234,
+83.572,
+53.43,
+83.842
+],
+"url": "cities/xw-barnaul.json",
+"ctr": [
+53.348,
+83.779
+]
+},
+{
+"id": "xw-salavat",
+"name": "Salavat",
+"box": [
+53.293,
+55.84,
+53.442,
+55.97
+],
+"url": "cities/xw-salavat.json",
+"ctr": [
+53.362,
+55.925
+]
+},
+{
+"id": "xw-magnitogorsk",
+"name": "Magnitogorsk",
+"box": [
+53.313,
+58.906,
+53.516,
+59.152
+],
+"url": "cities/xw-magnitogorsk.json",
+"ctr": [
+53.407,
+58.981
+]
+},
+{
+"id": "xw-edmonton",
+"name": "Edmonton",
+"box": [
+53.417,
+-113.633,
+53.642,
+-113.361
+],
+"url": "cities/xw-edmonton.json",
+"ctr": [
+53.546,
+-113.491
+]
+},
+{
+"id": "xw-novokuznetsk",
+"name": "Novokuznetsk",
+"box": [
+53.553,
+87.049,
+53.93,
+87.413
+],
+"url": "cities/xw-novokuznetsk.json",
+"ctr": [
+53.758,
+87.147
+]
+},
+{
+"id": "xw-prokopyevsk",
+"name": "Prokopyevsk",
+"box": [
+53.815,
+86.56,
+53.951,
+86.877
+],
+"url": "cities/xw-prokopyevsk.json",
+"ctr": [
+53.888,
+86.749
+]
+},
+{
+"id": "xw-minsk",
+"name": "Minsk",
+"box": [
+53.801,
+27.385,
+53.994,
+27.738
+],
+"url": "cities/xw-minsk.json",
+"ctr": [
+53.902,
+27.562
+]
+},
+{
+"id": "xw-tula",
+"name": "Tula",
+"box": [
+54.1,
+37.483,
+54.261,
+37.76
+],
+"url": "cities/xw-tula.json",
+"ctr": [
+54.193,
+37.618
+]
+},
+{
+"id": "xw-ulyanovsk",
+"name": "Ulyanovsk",
+"box": [
+54.196,
+48.211,
+54.413,
+48.455
+],
+"url": "cities/xw-ulyanovsk.json",
+"ctr": [
+54.315,
+48.403
+]
+},
+{
+"id": "xw-gdansk",
+"name": "Gdansk",
+"box": [
+54.317,
+18.535,
+54.416,
+18.668
+],
+"url": "cities/xw-gdansk.json",
+"ctr": [
+54.348,
+18.654
+]
+},
+{
+"id": "xw-kaliningrad",
+"name": "Kaliningrad",
+"box": [
+54.645,
+20.4,
+54.77,
+20.575
+],
+"url": "cities/xw-kaliningrad.json",
+"ctr": [
+54.71,
+20.511
+]
+},
+{
+"id": "xw-ufa",
+"name": "Ufa",
+"box": [
+54.656,
+55.786,
+54.865,
+56.273
+],
+"url": "cities/xw-ufa.json",
+"ctr": [
+54.726,
+55.947
+]
+},
+{
+"id": "xw-smolensk",
+"name": "Smolensk",
+"box": [
+54.719,
+31.952,
+54.856,
+32.153
+],
+"url": "cities/xw-smolensk.json",
+"ctr": [
+54.781,
+32.046
+]
+},
+{
+"id": "xw-omsk",
+"name": "Omsk",
+"box": [
+54.896,
+73.261,
+55.093,
+73.489
+],
+"url": "cities/xw-omsk.json",
+"ctr": [
+54.991,
+73.372
+]
+},
+{
+"id": "xw-novosibirsk",
+"name": "Novosibirsk",
+"box": [
+54.899,
+82.717,
+55.164,
+83.17
+],
+"url": "cities/xw-novosibirsk.json",
+"ctr": [
+55.029,
+82.923
+]
+},
+{
+"id": "xw-kolomna",
+"name": "Kolomna",
+"box": [
+55.016,
+38.676,
+55.143,
+38.867
+],
+"url": "cities/xw-kolomna.json",
+"ctr": [
+55.094,
+38.767
+]
+},
+{
+"id": "xw-chelyabinsk",
+"name": "Chelyabinsk",
+"box": [
+55.059,
+61.242,
+55.341,
+61.543
+],
+"url": "cities/xw-chelyabinsk.json",
+"ctr": [
+55.16,
+61.403
+]
+},
+{
+"id": "xw-zlatoust",
+"name": "Zlatoust",
+"box": [
+55.06,
+59.584,
+55.244,
+59.778
+],
+"url": "cities/xw-zlatoust.json",
+"ctr": [
+55.167,
+59.679
+]
+},
+{
+"id": "xw-vitsebsk",
+"name": "Vitsebsk",
+"box": [
+55.116,
+30.073,
+55.245,
+30.316
+],
+"url": "cities/xw-vitsebsk.json",
+"ctr": [
+55.193,
+30.207
+]
+},
+{
+"id": "xw-kemerovo",
+"name": "Kemerovo",
+"box": [
+55.27,
+85.944,
+55.463,
+86.209
+],
+"url": "cities/xw-kemerovo.json",
+"ctr": [
+55.355,
+86.087
+]
+},
+{
+"id": "xw-podolsk",
+"name": "Podolsk",
+"box": [
+55.392,
+37.466,
+55.658,
+37.718
+],
+"url": "cities/xw-podolsk.json",
+"ctr": [
+55.431,
+37.545
+]
+},
+{
+"id": "xw-nizhnekamsk",
+"name": "Nizhnekamsk",
+"box": [
+55.569,
+51.757,
+55.721,
+51.902
+],
+"url": "cities/xw-nizhnekamsk.json",
+"ctr": [
+55.641,
+51.816
+]
+},
+{
+"id": "xw-odintsovo",
+"name": "Odintsovo",
+"box": [
+55.598,
+37.329,
+55.697,
+37.435
+],
+"url": "cities/xw-odintsovo.json",
+"ctr": [
+55.678,
+37.267
+]
+},
+{
+"id": "xw-copenhagen",
+"name": "Copenhagen",
+"box": [
+55.722,
+12.447,
+55.854,
+12.579
+],
+"url": "cities/xw-copenhagen.json",
+"ctr": [
+55.687,
+12.57
+]
+},
+{
+"id": "xw-panevezys",
+"name": "Panevėžys",
+"box": [
+55.479,
+24.301,
+55.791,
+25.333
+],
+"url": "cities/xw-panevezys.json",
+"ctr": [
+55.734,
+24.358
+]
+},
+{
+"id": "xw-naberezhnye-chelny",
+"name": "Naberezhnye Chelny",
+"box": [
+55.629,
+52.225,
+55.808,
+52.579
+],
+"url": "cities/xw-naberezhnye-chelny.json",
+"ctr": [
+55.742,
+52.399
+]
+},
+{
+"id": "xw-moscow",
+"name": "Moscow",
+"box": [
+55.392,
+37.017,
+56.054,
+38.289
+],
+"url": "cities/xw-moscow.json",
+"ctr": [
+55.751,
+37.617
+]
+},
+{
+"id": "xw-kazan",
+"name": "Kazan",
+"box": [
+55.69,
+48.951,
+55.91,
+49.289
+],
+"url": "cities/xw-kazan.json",
+"ctr": [
+55.795,
+49.112
+]
+},
+{
+"id": "xw-krasnogorsk",
+"name": "Krasnogorsk",
+"box": [
+55.51,
+37.017,
+55.841,
+37.669
+],
+"url": "cities/xw-krasnogorsk.json",
+"ctr": [
+55.82,
+37.32
+]
+},
+{
+"id": "xw-khimki",
+"name": "Khimki",
+"box": [
+55.739,
+37.124,
+56.02,
+37.704
+],
+"url": "cities/xw-khimki.json",
+"ctr": [
+55.892,
+37.44
+]
+},
+{
+"id": "xw-1-2",
+"name": "1",
+"box": [
+55.462,
+28.531,
+55.574,
+28.72
+],
+"url": "cities/xw-1-2.json",
+"ctr": [
+56,
+29
+]
+},
+{
+"id": "xw-krasnoyarsk",
+"name": "Krasnoyarsk",
+"box": [
+55.939,
+92.836,
+56.065,
+93.079
+],
+"url": "cities/xw-krasnoyarsk.json",
+"ctr": [
+56.009,
+92.873
+]
+},
+{
+"id": "xw-helsingborg",
+"name": "Helsingborg",
+"box": [
+55.887,
+12.235,
+56.163,
+12.377
+],
+"url": "cities/xw-helsingborg.json",
+"ctr": [
+56.044,
+12.704
+]
+},
+{
+"id": "xw-achinsk",
+"name": "Achinsk",
+"box": [
+56.181,
+90.34,
+56.316,
+90.557
+],
+"url": "cities/xw-achinsk.json",
+"ctr": [
+56.269,
+90.495
+]
+},
+{
+"id": "xw-nizhny-novgorod",
+"name": "Nizhny Novgorod",
+"box": [
+56.108,
+43.688,
+56.43,
+44.135
+],
+"url": "cities/xw-nizhny-novgorod.json",
+"ctr": [
+56.326,
+44.005
+]
+},
+{
+"id": "xw-tomsk",
+"name": "Tomsk",
+"box": [
+56.413,
+84.901,
+56.566,
+85.065
+],
+"url": "cities/xw-tomsk.json",
+"ctr": [
+56.489,
+84.952
+]
+},
+{
+"id": "xw-yekaterinburg",
+"name": "Yekaterinburg",
+"box": [
+56.706,
+60.447,
+57.004,
+60.744
+],
+"url": "cities/xw-yekaterinburg.json",
+"ctr": [
+56.838,
+60.601
+]
+},
+{
+"id": "xw-izhevsk",
+"name": "Izhevsk",
+"box": [
+56.755,
+53.102,
+56.922,
+53.331
+],
+"url": "cities/xw-izhevsk.json",
+"ctr": [
+56.853,
+53.21
+]
+},
+{
+"id": "xw-ivanovo",
+"name": "Ivanovo",
+"box": [
+56.958,
+40.841,
+57.069,
+41.03
+],
+"url": "cities/xw-ivanovo.json",
+"ctr": [
+56.996,
+40.981
+]
+},
+{
+"id": "xw-yaroslavl",
+"name": "Yaroslavl",
+"box": [
+57.488,
+39.707,
+57.743,
+40.011
+],
+"url": "cities/xw-yaroslavl.json",
+"ctr": [
+57.626,
+39.893
+]
+},
+{
+"id": "xw-nizhny-tagil",
+"name": "Nizhny Tagil",
+"box": [
+57.831,
+59.888,
+57.996,
+60.193
+],
+"url": "cities/xw-nizhny-tagil.json",
+"ctr": [
+57.908,
+59.971
+]
+},
+{
+"id": "xw-perm",
+"name": "Perm",
+"box": [
+57.873,
+55.818,
+58.194,
+56.499
+],
+"url": "cities/xw-perm.json",
+"ctr": [
+58.011,
+56.232
+]
+},
+{
+"id": "xw-kristiansand",
+"name": "Kristiansand",
+"box": [
+58.147,
+8.089,
+58.228,
+8.19
+],
+"url": "cities/xw-kristiansand.json",
+"ctr": [
+58.146,
+7.996
+]
+},
+{
+"id": "xw-kirovo-chepetsk",
+"name": "Kirovo-Chepetsk",
+"box": [
+58.495,
+49.976,
+58.598,
+50.231
+],
+"url": "cities/xw-kirovo-chepetsk.json",
+"ctr": [
+58.556,
+50.04
+]
+},
+{
+"id": "xw-cherepovets",
+"name": "Cherepovets",
+"box": [
+59.08,
+37.783,
+59.179,
+38.058
+],
+"url": "cities/xw-cherepovets.json",
+"ctr": [
+59.122,
+37.903
+]
+},
+{
+"id": "xw-eskilstuna",
+"name": "Eskilstuna",
+"box": [
+59.092,
+16.681,
+59.195,
+16.787
+],
+"url": "cities/xw-eskilstuna.json",
+"ctr": [
+59.372,
+16.505
+]
+},
+{
+"id": "xw-serov",
+"name": "Serov",
+"box": [
+59.723,
+59.962,
+59.978,
+60.282
+],
+"url": "cities/xw-serov.json",
+"ctr": [
+59.605,
+60.573
+]
+},
+{
+"id": "xw-oslo",
+"name": "Oslo",
+"box": [
+59.852,
+10.573,
+59.973,
+10.759
+],
+"url": "cities/xw-oslo.json",
+"ctr": [
+59.913,
+10.739
+]
+},
+{
+"id": "xw-saint-petersburg",
+"name": "Saint Petersburg",
+"box": [
+59.762,
+30.012,
+60.107,
+30.559
+],
+"url": "cities/xw-saint-petersburg.json",
+"ctr": [
+59.939,
+30.316
+]
+},
+{
+"id": "xw-medellin",
+"name": "Medellín",
+"box": [
+6.113,
+-75.676,
+6.378,
+-75.49
+],
+"url": "cities/xw-medellin.json",
+"ctr": [
+6.244,
+-75.574
+]
+},
+{
+"id": "xw-lagos",
+"name": "Lagos",
+"box": [
+6.406,
+3.262,
+6.519,
+3.445
+],
+"url": "cities/xw-lagos.json",
+"ctr": [
+6.455,
+3.394
+]
+},
+{
+"id": "xw-helsinki",
+"name": "Helsinki",
+"box": [
+60.137,
+24.757,
+60.274,
+25.125
+],
+"url": "cities/xw-helsinki.json",
+"ctr": [
+60.167,
+24.944
+]
+},
+{
+"id": "xw-bergen",
+"name": "Bergen",
+"box": [
+60.343,
+5.268,
+60.437,
+5.393
+],
+"url": "cities/xw-bergen.json",
+"ctr": [
+60.394,
+5.326
+]
+},
+{
+"id": "xw-turku",
+"name": "Turku",
+"box": [
+60.401,
+22.193,
+60.482,
+22.295
+],
+"url": "cities/xw-turku.json",
+"ctr": [
+60.452,
+22.267
+]
+},
+{
+"id": "xw-tampere",
+"name": "Tampere",
+"box": [
+61.398,
+23.63,
+61.569,
+23.92
+],
+"url": "cities/xw-tampere.json",
+"ctr": [
+61.498,
+23.762
+]
+},
+{
+"id": "xw-panama-city",
+"name": "Panama City",
+"box": [
+8.922,
+-79.6,
+9.144,
+-79.303
+],
+"url": "cities/xw-panama-city.json",
+"ctr": [
+8.971,
+-79.534
+]
+},
+{
+"id": "xw-addis-ababa",
+"name": "Addis Ababa",
+"box": [
+8.898,
+38.672,
+9.078,
+38.923
+],
+"url": "cities/xw-addis-ababa.json",
+"ctr": [
+9.036,
+38.752
+]
+},
+{
+"id": "xw-abuja",
+"name": "Abuja",
+"box": [
+8.966,
+7.222,
+9.195,
+7.522
+],
+"url": "cities/xw-abuja.json",
+"ctr": [
+9.064,
+7.489
+]
+},
+{
+"id": "xw-kochi-2",
+"name": "Kochi",
+"box": [
+9.91,
+76.232,
+10.151,
+76.402
+],
+"url": "cities/xw-kochi-2.json",
+"ctr": [
+9.968,
+76.244
+]
 }
 ]

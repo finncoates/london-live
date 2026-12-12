@@ -12,8 +12,8 @@ async function one([name, view]){ const ctx = await b.createBrowserContext(), p 
     const r = await p.evaluate(async () => { const n = {}, b = window.__map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast();
       for(const g of window.__GPSL().values()){ const q = window.__gpsPos(g, Date.now()); if(!q || q[0] < sw.lat() || q[0] > ne.lat() || q[1] < sw.lng() || q[1] > ne.lng()) continue; const v = g.v, k = v.kind || (v.train ? 'train' : v.metro ? 'metro' : v.tram ? 'tram' : 'bus'); n[k] = (n[k] || 0) + 1; }
       let f = 0; const t0 = performance.now(); await new Promise(r => { const s = () => { f++; performance.now() - t0 < 2000 ? requestAnimationFrame(s) : r(); }; requestAnimationFrame(s); });
-      const c = window.__trkCheck(), L = window.__cityLines(), k = {}; for(const l of L) (k[l.kind] ||= new Set()).add(l.name);
-      return {seen:n, lines:Object.fromEntries(Object.entries(k).map(([a, s]) => [a, s.size])), rail:{n:c.n, coded:c.coded, on:c.onOwn, noBody:c.nNoBody, piles:c.piles}, fps:Math.round(f/2), status:(document.getElementById('status') || {}).innerText, title:(document.querySelector('h1') || {}).innerText}; }).catch(e => ({err:e.message.slice(0, 200)}));
+      const st = window.__streets && window.__streets(); const c = window.__trkCheck(), L = window.__cityLines(), k = {}; for(const l of L) (k[l.kind] ||= new Set()).add(l.name);
+      return {seen:n, lines:Object.fromEntries(Object.entries(k).map(([a, s]) => [a, s.size])), rail:{n:c.n, coded:c.coded, on:c.onOwn, noBody:c.nNoBody, piles:c.piles}, streets:st, fps:Math.round(f/2), status:(document.getElementById('status') || {}).innerText, title:(document.querySelector('h1') || {}).innerText}; }).catch(e => ({err:e.message.slice(0, 200)}));
     if(out) await p.screenshot({path:path.join(out, name.replace(/[^\w-]+/g, '_') + '.png')});
     console.log(name + ' ' + JSON.stringify({...r, ...(errs.length ? {errs:[...new Set(errs)].slice(0, 3)} : {})})); }
   catch(e){ console.log(name, 'ERR', e.message.slice(0, 200)); } await ctx.close(); }

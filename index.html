@@ -2727,7 +2727,7 @@ const CITYL = {list:[{name:'Helsinki', box:p => inHelsinki(p), urls:['cities/fin
 // France: each city's network from its own open timetable (transport.data.gouv.fr: cities/fr_build.py), official line
 // colours, its bus map and one colour for its buses. Smaller areas first, so a town inside a bigger network's box is found.
 fetch('cities/fr-index.json').then(r => r.ok ? r.json() : []).then(list => { list.sort((a, b) => (a.box[2] - a.box[0])*(a.box[3] - a.box[1]) - (b.box[2] - b.box[0])*(b.box[3] - b.box[1]));
-  for(const c of list) CITYL.list.push({id:c.id, name:c.name, ctr:[(c.box[0] + c.box[2])/2, (c.box[1] + c.box[3])/2], box:p => p[0] > c.box[0] && p[0] < c.box[2] && p[1] > c.box[1] && p[1] < c.box[3] && (!c.cc || inCountry(c.cc, p)), urls:c.urls || [c.url], bus:c.bus}); // (cc: a country-wide entry, inside its outline only: Switzerland's lifts and boats) // (a city drawn from several operators' files: Lisbon)
+  for(const c of list) CITYL.list.push({id:c.id, name:c.name, ctr:c.ctr || [(c.box[0] + c.box[2])/2, (c.box[1] + c.box[3])/2], box:p => p[0] > c.box[0] && p[0] < c.box[2] && p[1] > c.box[1] && p[1] < c.box[3] && (!c.cc || inCountry(c.cc, p)), urls:c.urls || [c.url], bus:c.bus}); // (cc: a country-wide entry, inside its outline only: Switzerland's lifts and boats) // (a city drawn from several operators' files: Lisbon)
   for(const c of RAILC) CITYL.list.push({name:c.name, box:c.test, urls:[], bus:['#4E6E9E', '#97A6BF']}); }).catch(() => {}); // everywhere else in France: its towns' and intercity buses (cities/busnet)
 // mainland France and Corsica, roughly (~10 km): a rectangle would take in Belgium, Switzerland, Spain and southern England
 const FR_POLY = [[[51.12, 2.54], [50.75, 3.22], [50.12, 4.22], [49.96, 4.86], [49.55, 5.82], [49.47, 6.37], [49.17, 6.86], [49.06, 7.92], [48.97, 8.23], [48.6, 7.83], [47.6, 7.58], [47.47, 7.0], [47.02, 6.47], [46.56, 6.1], [46.16, 6.14], [46.4, 6.83], [46.0, 7.02], [45.85, 6.95], [45.15, 7.13], [44.75, 7.0], [44.16, 7.7], [43.78, 7.53], [43.05, 6.25], [43.25, 5.25], [43.38, 4.55], [43.35, 3.45], [42.95, 3.08], [42.42, 3.2], [42.43, 2.0], [42.68, 0.7], [42.78, -0.3], [43.0, -1.0], [43.36, -1.8], [44.6, -1.3], [45.6, -1.3], [46.3, -1.85], [47.2, -2.65], [47.6, -3.4], [47.7, -4.45], [48.4, -4.95], [48.85, -3.5], [48.65, -1.9], [49.72, -1.98], [49.68, -1.2], [49.32, -0.85], [49.5, 0.08], [49.96, 1.2], [50.22, 1.55], [50.96, 1.78]],
@@ -3394,6 +3394,46 @@ function busgTile(t){
   if(rp && !BUSG.rtiles.has(t)){ BUSG.rtiles.add(t); add(rp, true); }
   return BUSG.tiles.has(t) || BUSG.rtiles.has(t); }
 // the nearest point of a bus road to p (within lim metres), with the road's two ends
+// Streets anywhere: where neither of those files covers a place (Singapore, Cairo, Seoul…), the streets of the base map's
+// own tiles, as they load at street zoom. Their lines may cross without a shared point (tiles are simplified) and stop at a
+// tile's edge: each new piece is joined to what it crosses or touches (not on bridges and in tunnels)
+const VTR = {q:[], seen:new Set(), run:false, n:0}, VTR_CLASS = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service', 'busway', 'bus_guideway']);
+const streetsKnown = p => { const t = Math.floor(p[0]*10) + '_' + Math.floor(p[1]*10); return (BUSNET.tiles.get(t) || []).length > 30 || (BROADS.get(t) || []).length > 30; };
+function streetsFromMap(){
+  if(!PV || PV.z < 14 || !map.ml || !map.ml.getSource || !map.ml.getSource('openmaptiles')) return; const c = map.getCenter(); if(!c || streetsKnown([c.lat(), c.lng()])) return;
+  if(!busgTile(Math.floor(c.lat()*10) + '_' + Math.floor(c.lng()*10))) return; /* (that place's files, or their absence, come first) */
+  if(VTR.n > 250000){ BUSG.nodes.clear(); BUSG.grid.clear(); BUSG.segs.clear(); BUSG.tiles.clear(); BUSG.rtiles.clear(); VTR.seen.clear(); VTR.n = 0; }
+  let F = []; try{ F = map.ml.querySourceFeatures('openmaptiles', {sourceLayer:'transportation'}); }catch(e){ return; }
+  for(const f of F){ const P = f.properties || {}; if(!VTR_CLASS.has(P.class) || P.access === 'no') continue; const g = f.geometry, L = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+    for(const l of L){ if(l.length < 2) continue; const a = l[0], b = l.at(-1), k = a[0].toFixed(5) + a[1].toFixed(5) + b[0].toFixed(5) + b[1].toFixed(5) + l.length; if(VTR.seen.has(k)) continue; VTR.seen.add(k); VTR.q.push([l, !!P.brunnel, P.class === 'service']); } }
+  if(VTR.q.length && !VTR.run){ VTR.run = true; setTimeout(streetsStep, 0); } }
+function streetsStep(){ const t0 = performance.now(), K = (la, lo) => Math.floor(la*2000) + ',' + Math.floor(lo*1200);
+  const link = (a, b, f) => { if(a === b || a.e.some(x => x[0] === b)) return; const d = dist(a.p, b.p)*f; a.e.push([b, d]); b.e.push([a, d]); };
+  const node = q => { const k = Math.round(q[0]*1e5) + ',' + Math.round(q[1]*1e5); let n = BUSG.nodes.get(k); if(n) return n; n = {p:q, e:[]}; BUSG.nodes.set(k, n); VTR.n++;
+    const ci = Math.floor(q[0]*4000), cj = Math.floor(q[1]*2500); for(let i = -1; i <= 1; i++) for(let j = -1; j <= 1; j++) for(const m of BUSG.grid.get((ci+i) + ',' + (cj+j)) || []) if(dist(m.p, n.p) < 4) link(n, m, 1);
+    const gk = ci + ',' + cj; (BUSG.grid.get(gk) || BUSG.grid.set(gk, []).get(gk)).push(n); return n; };
+  while(VTR.q.length && performance.now() - t0 < 7){ const [l, br, sv] = VTR.q.pop(), w = sv ? 1.6 : 1;
+    for(let i = 1; i < l.length; i++){ const a = node([l[i-1][1], l[i-1][0]]), b = node([l[i][1], l[i][0]]); if(a === b) continue; link(a, b, w);
+      const D = dist(a.p, b.p), kx = Math.cos(a.p[0]*rad), dx = (b.p[1]-a.p[1])*kx, dy = b.p[0]-a.p[0], ext = 3/Math.max(D, 3), done = new Set(), seg = [a, b, true, br], n = Math.max(1, Math.ceil(D/40));
+      for(let s = 0; s <= n; s++){ const k = K(a.p[0] + dy*s/n, a.p[1] + (b.p[1]-a.p[1])*s/n), C = BUSG.segs.get(k) || BUSG.segs.set(k, []).get(k);
+        if(!br) for(const o of C){ if(o === seg || done.has(o) || o[3]) continue; done.add(o); const [c, d] = o; if(c === a || c === b || d === a || d === b) continue;
+          const ex = (d.p[1]-c.p[1])*kx, ey = d.p[0]-c.p[0], den = dx*ey - dy*ex; if(Math.abs(den) < 1e-14) continue; const gx = (c.p[1]-a.p[1])*kx, gy = c.p[0]-a.p[0], u = (gx*ey - gy*ex)/den, v = (gx*dy - gy*dx)/den, e2 = 3/Math.max(dist(c.p, d.p), 3);
+          if(u < -ext || u > 1 + ext || v < -e2 || v > 1 + e2) continue; const x = node([a.p[0] + dy*u, a.p[1] + (b.p[1]-a.p[1])*u]); link(x, a, w); link(x, b, w); link(x, c, 1); link(x, d, 1); }
+        if(C.at(-1) !== seg) C.push(seg); } } }
+  if(VTR.q.length) setTimeout(streetsStep, 12); else { VTR.run = false; VTR.at = Date.now(); } }
+map.addListener('idle', () => setTimeout(streetsFromMap, 60)); setInterval(() => { if(!document.hidden) streetsFromMap(); }, 4000);
+// a bus the timetable gives no route shape (a straight line from stop to stop): along the streets, the shortest way. Once
+// per pair of stops; a piece cut at the edge of the area fetched takes its share of the way
+const BWAY = new Map();
+function busStreets(){ if(!TTV.ferries || !PV || PV.z < 14) return; const t0 = performance.now(), sw = PV && map.getBounds().getSouthWest(), ne = map.getBounds().getNorthEast(), my = (ne.lat() - sw.lat())*0.15, mx = (ne.lng() - sw.lng())*0.15;
+  const inV = p => p[0] > sw.lat() - my && p[0] < ne.lat() + my && p[1] > sw.lng() - mx && p[1] < ne.lng() + mx;
+  for(const e of TTV.ferries.values()){ if(e.rd || !/BUS/.test(e.s[0])) continue; if(e.pts.length > 4){ e.rd = 1; continue; } const A = e.s[3].slice(2, 4), B = e.s[4].slice(2, 4), D = dist(A, B); if(D < 40 || D > 3000){ e.rd = 1; continue; } if(!inV(A) && !inV(B)) continue;
+    const k = A[0].toFixed(5) + ',' + A[1].toFixed(5) + '>' + B[0].toFixed(5) + ',' + B[1].toFixed(5); let w = BWAY.get(k);
+    if(w === undefined || w.no && Date.now() - w.no > 6000 && w.t < 4){ if(performance.now() - t0 > 9) return; const q = busRoute(A, B); w = q ? {q} : {no:Date.now(), t:((w && w.t) || 0) + 1}; BWAY.set(k, w); if(BWAY.size > 20000) BWAY.clear(); }
+    if(!w.q){ if(w.t >= 4) e.rd = 1; continue; } e.rd = 1; const q = w.q, T = q.cum.at(-1), f = p => Math.max(0, Math.min(1, dist(A, p)/D)), f0 = dist(e.pts[0], A) < 60 ? 0 : f(e.pts[0]), f1 = dist(e.pts.at(-1), B) < 60 ? 1 : f(e.pts.at(-1)); if(f1 <= f0) continue; e.way = 1;
+    const at = d => { let i = 1; while(i < q.length - 1 && q.cum[i] < d) i++; const u = (d - q.cum[i-1])/((q.cum[i] - q.cum[i-1]) || 1); return [q[i-1][0] + (q[i][0]-q[i-1][0])*u, q[i-1][1] + (q[i][1]-q[i-1][1])*u]; };
+    e.pts = f0 === 0 && f1 === 1 ? q.slice() : [at(T*f0), ...q.filter((_, i) => q.cum[i] > T*f0 && q.cum[i] < T*f1), at(T*f1)]; } }
+window.__streets = () => ({nodes:BUSG.nodes.size, queue:VTR.q.length, ways:[...BWAY.values()].filter(w => w.q).length, none:[...BWAY.values()].filter(w => !w.q).length, buses:[...(TTV.ferries || new Map()).values()].filter(e => /BUS/.test(e.s[0])).length, straight:[...(TTV.ferries || new Map()).values()].filter(e => /BUS/.test(e.s[0]) && !e.rd).length}); // (tests)
 function busSnap(p, lim){
   if(!busgTile(Math.floor(p[0]*10) + '_' + Math.floor(p[1]*10))) return null;
   const ci = Math.floor(p[0]*2000), cj = Math.floor(p[1]*1200), kx = Math.cos(p[0]*rad)*111320; let best = null;
@@ -3751,7 +3791,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ if(s[8].includes('_kr-korea_BR_')){ s[0] = 'BUS'; if(!modes.includes('bus')) continue; } /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
@@ -3825,10 +3865,11 @@ function drawTTLines(ctx){
   const W = lineW(), s0 = mapSize(), groups = new Map();
   // where the city's whole network is drawn (cities/*.json), its lines aren't drawn again from the timetable
   const cd = cityData(), drawn = cd.length ? (CITYL.cur.names ||= new Set(cd.flatMap(d => d.lines.map(l => l.kind + '|' + l.name)))) : null;
-  for(const {s, pts} of TTV.ferries.values()){ const m = s[0], kind = /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TRAM|FUNICULAR|AERIAL|CABLE|GONDOLA/.test(m) ? 'tram' : /SUBWAY|METRO/.test(m) ? 'metro' : 'train';
+  for(const {s, pts, way} of TTV.ferries.values()){ const m = s[0], kind = /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TRAM|FUNICULAR|AERIAL|CABLE|GONDOLA/.test(m) ? 'tram' : /SUBWAY|METRO/.test(m) ? 'metro' : 'train';
     if(drawn && (drawn.has(kind + '|' + s[2]) || (kind === 'tram' && drawn.has('metro|' + s[2])) || (s[2] && [...drawn].some(k => k.startsWith(kind + '|') && k.endsWith(' ' + s[2]))))) continue;
     if((kind === 'metro' || kind === 'tram') && drawn && pts.length > 1){ let on = TT_ON.get(pts); if(on === undefined) TT_ON.set(pts, on = !!cityPath(kind, s[2] || '?', pts[0], pts.at(-1))); if(on) continue; } // runs along a drawn line under another name (Porto's 'B' on 'Bx')
     if(drawn && kind !== 'bus' && kind !== 'ferry' && pts.length <= 3) continue; /* (a train or metro the timetable gives no shape, where the city's lines are drawn: its straight hops are not a line: Osaka's metro was ruled across the city, station to station) */
+    if(kind === 'bus' && !way && pts.length <= 4 && dist(pts[0], pts.at(-1)) > 200) continue; /* (no shape and no streets for it yet: a straight line across the blocks is not its route) */
     if(kind === 'bus' && CITYL.cur?.bus) continue; // the city's bus map already draws every bus road, in one colour (as London)
     if(kind === 'train' && (railC(s[3].slice(2)) || railC(s[4].slice(2)))) continue; // France's whole rail network is drawn (cities/nr): trains run on it (either end: an international train from Germany was drawn straight across Amsterdam)
     if(LINES_OFF.has(kind)) continue; const col = s[1] && /^[0-9a-f]{6}$/i.test(s[1]) ? inkA('#' + s[1].toLowerCase()) : {ferry:'#00A0E2', train:'#5D6670', tram:'#7A1F3D', metro:'#0E4C92', bus:'#DC241F'}[kind];
@@ -3894,6 +3935,21 @@ const kind0 = m => /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TR
 // end, they're spread at a plausible cruising speed.
 // the city's own drawn line between two stations (Paris's RER A from La Défense to Nanterre has a 15 km timetable path
 // for a 1.2 km hop): a timetable train, metro or tram follows the line you see, station to station
+/* Cities drawn from the world's map (cities/xw-*): the timetable names a line its own way ('CC' for the map's 'CCL',
+   '서울2호선' for '2'). Every hop under one name votes for the lines that pass both its stops; the line most of them run on,
+   the one with the same number or letters first, gives the vehicle its name, colour and track. Done once per hop (s[13]) */
+const lineCore = n => { const t = String(n || '').toUpperCase().replace(/LINE|LÍNEA|LINEA|LINHA|LIGNE|METRO|MRT|LRT|BTS|호선|号线|號線|线|線/g, ' '), d = /\d+/.exec(t); return d ? d[0] : t.replace(/[^\p{L}]/gu, '').replace(/^L(?=.)|(?<=..)L$/g, ''); };
+function linesAt(P, r){ TTV.linesAtC ||= new Map(); const k = P[0].toFixed(4) + ',' + P[1].toFixed(4) + '|' + cityData().length + (CITYL.cur?.id || ''); let m = TTV.linesAtC.get(k); if(m) return m; m = new Map();
+  const ci = Math.floor(P[0]*1000), cj = Math.floor(P[1]*500); for(const d of cityData()) for(let i = -2; i <= 2; i++) for(let j = -2; j <= 2; j++){ const g = d.grid.get(CELLK(ci+i, cj+j)); if(!g) continue;
+    for(const c of g){ const l = d.lines[Math.floor(c/100000)], x = c % 100000; if(!l || !/^(train|metro|tram)$/.test(l.kind)) continue; const a = l.pts[x-1], b = l.pts[x]; if(!a || typeof a[0] !== 'number') continue; const q = segDist(P, a, b), n = l.kind + '|' + l.name; if(q < r && q < (m.get(n) ?? 1e9)) m.set(n, q); } }
+  TTV.linesAtC.set(k, m); if(TTV.linesAtC.size > 8000) TTV.linesAtC.clear(); return m; }
+function worldLines(){ if(!TTV.ferries || !cityData().some(d => /\/xw-/.test(d.url))) return; const G = new Map();
+  for(const e of TTV.ferries.values()){ const s = e.s; if(s[13] || NUMF.test(s[8])) continue; const k = kind0(s[0]); if(k !== 'metro' && k !== 'tram' && k !== 'train') continue; const g = k + '|' + s[2]; (G.get(g) || G.set(g, []).get(g)).push(s); }
+  for(const [g, L] of G){ const bar = g.indexOf('|'), k = g.slice(0, bar), nm = g.slice(bar + 1), T = new Map(), core = lineCore(nm); let n = 0;
+    for(const s of L.slice(0, 60)){ const a = linesAt(s[3].slice(2), 220), b = linesAt(s[4].slice(2), 220); n++; for(const [x, d] of a) if(b.has(x)){ const t = T.get(x) || [0, 0]; t[0]++; t[1] += d + b.get(x); T.set(x, t); } }
+    const C = [...T].filter(([x, t]) => t[0] >= 0.6*n && (k !== 'train' || x.startsWith('train|') || t[1]/t[0] < 120)).map(([x, t]) => { const b = x.indexOf('|'), lk = x.slice(0, b), ln = x.slice(b + 1); return {lk, ln, sc:t[0]/n*100 - t[1]/t[0]*0.2 + (ln === nm ? 200 : core && lineCore(ln) === core ? 120 : 0) + (lk === k ? 25 : 0)}; }).sort((a, b) => b.sc - a.sc);
+    const w = C[0]; for(const s of L){ s[13] = 1; if(!w) continue; if(k === 'train' && w.ln !== nm && lineCore(w.ln) !== core) continue; /* (a train only over a line of its own name: expresses run over many) */ s[2] = w.ln; if(w.lk !== k) s[0] = {metro:'SUBWAY', tram:'TRAM', train:'SUBURBAN'}[w.lk]; const c = cityLineCol(w.lk, w.ln); if(c) s[1] = null; } } }
+window.__lineNames = () => { const n = {}; for(const e of (TTV.ferries || new Map()).values()){ const k = kind0(e.s[0]); if(k === 'bus' || k === 'ferry') continue; const on = cityPath(k, e.s[2], e.s[3].slice(2), e.s[4].slice(2)) ? 'on' : 'off', x = k + ' ' + e.s[2]; (n[x] ||= {on:0, off:0})[on]++; } return n; }; // (tests)
 function cityPath(kind, name, A, B){
   if(!name || !/^(train|metro|tram)$/.test(kind)) return null; const key = kind + '|' + name + '|' + A + '|' + B; TTV.pathC ||= new Map();
   if(TTV.pathC.has(key)) return TTV.pathC.get(key); let best = null;
@@ -3971,7 +4027,7 @@ function platAbroad(stop){ // stop: [name, code, lat, lon, platform] → {pts, c
   let q = null, bd = 450; for(const st of L){ const d = dist(st.p, [stop[2], stop[3]]); if(d < bd){ const h = has(st); if(h){ bd = d; q = h; } } }
   let r = null; if(q && q.length > 1){ const cum = [0]; for(let i = 1; i < q.length; i++) cum.push(cum[i-1] + dist(q[i-1], q[i])); if(cum.at(-1) >= 30) r = {pts:q, cum, len:cum.at(-1)}; }
   PLATEU.path.set(key, r); if(PLATEU.path.size > 4000) PLATEU.path.clear(); return r; }
-function ttPlace(now){ TTV.railBudget = 1; if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
+function ttPlace(now){ TTV.railBudget = 1; worldLines(); if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
   const byTrip = new Map(); for(const e of TTV.ferries.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push(e); }
   for(const e of STD.es.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push({s:e.s, pts:e.pts, body:e.body}); } /* (trains standing at a station: from its departures and arrivals) */
   const out = new Map();
@@ -4151,7 +4207,7 @@ window.__smoke = () => ({city:CITYL.cur?.name || null, cityFiles:cityData().leng
   // timetable trams, metros and boats of a line the city draws that are still over 300 m from it after snapping
   offLine:(() => { if(!TTV.ferries) return null; const names = new Set(cityData().flatMap(d => d.lines.map(l => l.name))); let n = 0, of = 0; const bad = [];
     for(const [, v] of ttPlace(Date.now())){ const k = kind0(v.s[0]); if(!/^(tram|metro|ferry)$/.test(k) || !names.has(v.s[2])) continue; n++; if(!ttSnap(k, v.s[2], v.p)){ of++; if(bad.length < 6) bad.push([k, v.s[2], v.s[3], v.s[4], v.p.map(x => +x.toFixed(5)), v.s[9]?.length || 0, v.s[10] || '']); } } return {n, of, bad}; })()});
-function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().lat(), map.getCenter().lng()])) return; const now = Date.now(), seen = new Set();
+function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().lat(), map.getCenter().lng()])) return; busStreets(); const now = Date.now(), seen = new Set();
   const liveKinds = new Set(); for(const [k, g] of GPS.list) if(k.startsWith('la:')) liveKinds.add(g.v.kind || 'bus'); // what the city's live feed actually has (Amsterdam's has no metro, Rotterdam's does)
   // live vehicles here, by kind and line: a timetable vehicle with a live twin nearby (same kind and line, within ~1.2 km,
   // allowing for delays) isn't shown, whichever feed the two come from (Bordeaux's trams: TBM live, the region's timetable)
