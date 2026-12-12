@@ -1439,7 +1439,7 @@ const trkHere = () => !document.body.classList.contains('abroad') && !MODES_OFF.
 function trkSquare(i, j){ const k = i*4096 + j; let v = TRK.sq.get(k); // (a number, not a string: asked thousands of times a frame)
   if(v === undefined){ TRK.sq.set(k, null); fetch('cities/tracks/' + i + '_' + j + '.json').then(r => r.ok ? r.json() : []).then(L => TRK.sq.set(k, (L || []).map(([d, pts, kd = 'r', ln, cl]) => { if(ln) for(const x of ln) TRK.lines.add(x);
       let a = 90, b = -90, c = 180, e = -180; for(const q of pts){ if(q[0] < a) a = q[0]; if(q[0] > b) b = q[0]; if(q[1] < c) c = q[1]; if(q[1] > e) e = q[1]; } return trkEdge({d, pts, bb:[a, b, c, e], kind:kd[0], tun:kd[1] === 't', lines:ln || null, cols:cl || null}); }))) /* (cols, abroad: each line's colour there, Tokyo's line codes) */
-      .catch(() => TRK.sq.set(k, [])); return null; }
+      .catch(() => setTimeout(() => { if(TRK.sq.get(k) === null) TRK.sq.delete(k); }, 6000)); return null; }
   return v; }
 function trkNear(p, r){ const out = [], m = r/111320, i0 = Math.floor((p[0] - m)*10), i1 = Math.floor((p[0] + m)*10), j0 = Math.floor((p[1] - m*1.7)*10), j1 = Math.floor((p[1] + m*1.7)*10);
   for(let i = i0; i <= i1; i++) for(let j = j0; j <= j1; j++){ const L = trkSquare(i, j); if(L) for(const t of L) if(t.bb[0] - m < p[0] && p[0] < t.bb[1] + m && t.bb[2] - m*1.7 < p[1] && p[1] < t.bb[3] + m*1.7) out.push(t); }
@@ -2751,7 +2751,7 @@ async function loadCityLines(p){
       d.lines.forEach((l, li) => { for(let i = 1; i < l.pts.length; i++){ const a = l.pts[i-1], b = l.pts[i], n = Math.max(1, Math.ceil(dist(a, b)/80));
         for(let k = 0; k <= n; k++){ const q = CELL(a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n); let g = grid.get(q); if(!g) grid.set(q, g = new Set()); g.add(li*100000 + i); } } });
       d.grid = grid; d.url = url; d.dupRail = /helsinki\.json/.test(url); d.tramMain = /\/[a-z]{2}-[^/]*\.json$/.test(url) && !d.lines.some(l => l.kind === 'metro'); CITYL.data.set(url, d); }
-    catch(e){ CITYL.data.delete(url); console.warn('city lines', e.message); } }));
+    catch(e){ CITYL.data.delete(url); console.warn('city lines', e.message); setTimeout(() => { const c = map.getCenter(); if(c) loadCityLines([c.lat(), c.lng()]); }, 6000); } }));
 }
 const lineKey = n => String(n).toLowerCase().replace(/\s+line$/, '').trim();
 // where lines share track they are drawn side by side: the screen offset (px) of a vehicle's own line there, so it sits on its lane
@@ -3348,7 +3348,7 @@ function drawBusNet(ctx){
   const ldn = regionOf([c.lat(), c.lng()]) === 'london';
   for(const t of busnetTiles()){
     if(ldn && !BUSNET.tiles.has(t)){ const [a, b] = t.split('_').map(Number); if([[a, b], [a + 1, b], [a, b + 1], [a + 1, b + 1]].every(([y, x]) => inGreaterLondon([y/10, x/10]))) { BUSNET.tiles.set(t, []); continue; } } // deep inside London: TfL's routes, no tile
-    if(!BUSNET.tiles.has(t)){ BUSNET.tiles.set(t, null); fetch('cities/busnet/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { BUSNET.tiles.set(t, j); }).catch(() => BUSNET.tiles.set(t, [])); continue; }
+    if(!BUSNET.tiles.has(t)){ BUSNET.tiles.set(t, null); fetch('cities/busnet/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { BUSNET.tiles.set(t, j); }).catch(() => tileAgain(BUSNET.tiles, t)); continue; }
     const polys = BUSNET.tiles.get(t); if(!polys || !polys.length) continue;
     const key = t + '@' + zc + ':' + ORG.id; let path = BUSNET.path.get(key);
     if(!path){ path = new Path2D(); for(const poly of polys) poly.forEach((q, i) => { const w = wl(q, zc, O); i ? path.lineTo(w[0], w[1]) : path.moveTo(w[0], w[1]); }); BUSNET.path.set(key, path); if(BUSNET.path.size > 200) BUSNET.path.delete(BUSNET.path.keys().next().value); }
@@ -3379,7 +3379,7 @@ function coachRoadAng(v, prev){
 const BUSG = {nodes:new Map(), grid:new Map(), segs:new Map(), tiles:new Set(), rtiles:new Set()}, BROADS = new Map();
 // (and where the bus route map is thin, the streets buses can use, cities/roads: not drawn, only used here, and less preferred)
 function busgTile(t){
-  const get = (M, dir) => { if(!M.has(t)){ M.set(t, null); fetch('cities/' + dir + '/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { M.set(t, j); }).catch(() => M.set(t, [])); } return M.get(t); };
+  const get = (M, dir) => { if(!M.has(t)){ M.set(t, null); fetch('cities/' + dir + '/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { M.set(t, j); }).catch(() => tileAgain(M, t)); } return M.get(t); };
   const bp = get(BUSNET.tiles, 'busnet'), rp = get(BROADS, 'roads'); if(BUSG.tiles.has(t) && (BUSG.rtiles.has(t) || !rp)) return true;
   if(BUSG.tiles.size > 60){ BUSG.nodes.clear(); BUSG.grid.clear(); BUSG.segs.clear(); BUSG.tiles.clear(); BUSG.rtiles.clear(); }
   const link = (a, b, f) => { if(a === b || a.e.some(x => x[0] === b)) return; const d = dist(a.p, b.p)*f; a.e.push([b, d]); b.e.push([a, d]); };
@@ -3471,6 +3471,8 @@ function busRoadAng(v, prev){
   return best;
 }
 // the National Rail network (OpenStreetMap main and branch lines): a grey double line, like London's rail lines; live trains need the rail data key
+// a tile that didn't come (a dropped connection, not a place with nothing): asked for again shortly, not left blank for good
+function tileAgain(M, t){ setTimeout(() => { if(M.get(t) === null){ M.delete(t); NRNET.n++; } }, 6000); }
 const NRNET = {tiles:new Map(), path:new Map(), all:null, loading:false, n:0};
 // countries whose whole railway is drawn like Britain's National Rail (lines in cities/nr) with their stations ([id, name, lat, lon])
 const AT_POLY = [[48.802,15.962],[48.75,16.095],[48.745,16.399],[48.811,16.458],[48.819,16.54],[48.718,16.776],[48.725,16.916],[48.545,16.959],[48.381,16.836],[48.268,16.961],[48.173,16.979],[48.098,17.097],[48.044,17.091],[48.007,17.164],[47.969,17.108],[47.872,17.091],[47.86,17.035],[47.707,17.103],[47.678,16.746],[47.756,16.607],[47.665,16.43],[47.627,16.652],[47.54,16.718],[47.403,16.579],[47.406,16.452],[47.352,16.438],[47.284,16.493],[47.204,16.424],[47.127,16.539],[47.093,16.47],[47.054,16.539],[47.039,16.466],[47.0,16.519],[46.997,16.289],[46.873,16.132],[46.828,15.99],[46.653,16.041],[46.719,15.845],[46.704,15.656],[46.612,15.507],[46.65,15.412],[46.647,15.04],[46.596,14.978],[46.629,14.956],[46.604,14.875],[46.509,14.82],[46.428,14.59],[46.37,14.56],[46.444,14.423],[46.432,14.155],[46.519,13.888],[46.55,13.24],[46.691,12.43],[46.78,12.279],[46.881,12.261],[46.912,12.141],[47.014,12.118],[47.074,12.233],[47.085,12.187],[46.965,11.744],[47.003,11.621],[46.982,11.318],[46.901,11.104],[46.763,11.028],[46.785,10.728],[46.825,10.749],[46.868,10.669],[46.852,10.464],[46.935,10.482],[46.996,10.389],[46.916,10.312],[46.925,10.251],[46.863,10.239],[46.837,10.111],[46.935,9.864],[47.002,9.871],[47.06,9.604],[47.086,9.631],[47.27,9.527],[47.389,9.67],[47.547,9.553],[47.536,9.733],[47.597,9.776],[47.532,9.872],[47.549,9.97],[47.463,10.095],[47.372,10.099],[47.387,10.247],[47.28,10.207],[47.314,10.33],[47.435,10.467],[47.585,10.434],[47.539,10.569],[47.571,10.596],[47.538,10.892],[47.515,10.929],[47.487,10.875],[47.482,10.941],[47.401,10.975],[47.436,11.204],[47.4,11.275],[47.452,11.407],[47.472,11.379],[47.522,11.445],[47.522,11.574],[47.596,11.635],[47.608,12.204],[47.702,12.159],[47.746,12.253],[47.696,12.258],[47.7,12.442],[47.627,12.511],[47.675,12.602],[47.68,12.784],[47.611,12.833],[47.575,12.79],[47.473,13.012],[47.686,13.072],[47.725,12.901],[47.849,13.002],[48.072,12.757],[48.126,12.749],[48.259,13.012],[48.338,13.34],[48.434,13.437],[48.558,13.437],[48.594,13.511],[48.516,13.725],[48.622,13.819],[48.715,13.792],[48.775,13.838],[48.675,14.063],[48.639,14.018],[48.593,14.112],[48.555,14.333],[48.652,14.47],[48.587,14.692],[48.781,14.806],[48.773,14.976],[49.024,14.99],[48.959,15.183],[48.983,15.371],[48.857,15.749],[48.88,15.844],[48.802,15.962]]; // Austria's outline (Geofabrik, simplified)
@@ -3606,12 +3608,20 @@ const inBE = p => p[0] > 49.4 && p[0] < 51.6 && p[1] > 2.4 && p[1] < 6.5 && inPo
 const NL_POLY = [[53.62, 7.1], [53.25, 7.23], [52.85, 7.1], [52.63, 6.75], [52.45, 7.08], [52.23, 7.07], [52.03, 6.72], [51.85, 6.85], [51.88, 6.1], [51.65, 6.12], [51.36, 6.24], [51.17, 6.1], [50.9, 6.1], [50.74, 6.03], [50.75, 5.63], [50.98, 5.73], [51.12, 5.86], [51.26, 5.53], [51.3, 5.08], [51.43, 4.78], [51.5, 4.4], [51.36, 4.18], [51.37, 3.95], [51.26, 3.78], [51.21, 3.37], [51.38, 3.35], [51.75, 3.65], [52.0, 4.0], [52.48, 4.55], [52.97, 4.68], [53.25, 4.75], [53.52, 5.6], [53.62, 6.4]];
 const inNL = p => p[0] > 50.7 && p[0] < 53.7 && p[1] > 3.3 && p[1] < 7.3 && inPoly(NL_POLY, p);
 const inCountry = (cc, p) => ({fr:inFrance, nl:inNL, be:inBE, lu:inLU, ie:inIrelandNotUK, dk:inDK, lt:inLT, ee:inEE, lv:inLV, pt:inPT, si:inSI, hr:inHR, cz:inCZ, cy:inCY, is:inIS, hu:inHU, ch:inCH, at:inAT, es:inES, gr:inGR, bg:inBG, ro:inRO, rs:inRS, sk:inSK, ba:inBA, md:inMD, mk:inMK, al:inAL, me:inME, ge:inGE, am:inAM, az:inAZ, xk:inXK, tr:inTR, ua:inUA, se:inSE}[cc] || (() => true))(p);
-const railC = p => p && RAILC.find(c => c.test(p)) || null;
+// everywhere else in the world: the same rail tiles (cities/world_rail.py) and its stations by 1° square (cities/stn)
+const WRAIL = {name:'', op:'', url:null, loading:true, world:true, list:[], sq:new Map()};
+const worldRailAt = p => !(p[0] > 49.8 && p[0] < 61 && p[1] > -8.6 && p[1] < 1.9) && !inNorway(p) && !inFinland(p);
+const railC = p => p && (RAILC.find(c => c.test(p)) || (worldRailAt(p) ? WRAIL : null)) || null;
+function worldStations(){ const c = map.getCenter(); if(!c || map.getZoom() < 10 || railC([c.lat(), c.lng()]) !== WRAIL) return; const b = map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast();
+  for(let la = Math.floor(sw.lat() - 0.1); la <= Math.floor(ne.lat() + 0.1); la++) for(let lo = Math.floor(sw.lng() - 0.1); lo <= Math.floor(ne.lng() + 0.1); lo++){ const k = la + '_' + lo; if(WRAIL.sq.has(k)) continue;
+    if(WRAIL.sq.size > 40){ WRAIL.sq.clear(); WRAIL.list = []; } WRAIL.sq.set(k, 1); fetch('cities/stn/' + k + '.json').then(x => x.ok ? x.json() : []).then(j => { const have = new Set(WRAIL.list.map(x => x[0])); WRAIL.list = WRAIL.list.concat(j.filter(x => !have.has(x[0]))); SDOTS = null; linesSig = ''; }).catch(() => WRAIL.sq.delete(k)); } }
+setTimeout(() => { map.addListener('idle', worldStations); worldStations(); }, 1200);
+const europeWide = () => { const c = map.getCenter(); return c.lat() > 34 && c.lat() < 72 && c.lng() > -25 && c.lng() < 50; }; // (zoomed out near Europe: its own overview too)
 function nrPolysets(z){ const polysets = []; // the National Rail map tiles for the view (fetched as needed)
-  if(z < 9){ if(!NRNET.all){ if(!NRNET.loading){ NRNET.loading = true; fetch('cities/nr/all.json').then(r => r.json()).then(j => { NRNET.all = j; NRNET.n++; }).catch(() => { NRNET.loading = false; }); } return polysets; } polysets.push(['all', NRNET.all]); }
+  if(z < 9){ { const c = map.getCenter(); if(c && railC([c.lat(), c.lng()]) === WRAIL){ if(NRNET.world) polysets.push(['world', NRNET.world]); else if(NRNET.world === undefined){ NRNET.world = null; fetch('cities/nr/world.json').then(r => r.json()).then(j => { NRNET.world = j; NRNET.n++; }).catch(() => { NRNET.world = undefined; }); } if(!europeWide()) return polysets; } } if(!NRNET.all){ if(!NRNET.loading){ NRNET.loading = true; fetch('cities/nr/all.json').then(r => r.json()).then(j => { NRNET.all = j; NRNET.n++; }).catch(() => { NRNET.loading = false; }); } return polysets; } polysets.push(['all', NRNET.all]); }
   else { const b = map.getBounds(); if(!b) return polysets; const sw = b.getSouthWest(), ne = b.getNorthEast();
     for(let la = Math.floor(sw.lat()*2); la <= Math.floor(ne.lat()*2); la++) for(let lo = Math.floor(sw.lng()*2); lo <= Math.floor(ne.lng()*2); lo++){ const t = la + '_' + lo;
-      if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => NRNET.tiles.set(t, [])); continue; }
+      if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
       const ps = NRNET.tiles.get(t); if(ps && ps.length) polysets.push([t, ps]); } }
   if(nrPolysets.es && polysets.length) polysets.push(['es', nrPolysets.es]); // Eurostar's lines abroad
   return polysets; }
@@ -3704,7 +3714,7 @@ function nrAddTile(t, ps){
 function nrTiles(A, B){ // the map tiles between two stations: true once all are here (fetches the missing ones)
   let ok = true; const la0 = Math.floor(Math.min(A[0], B[0])*2), la1 = Math.floor(Math.max(A[0], B[0])*2), lo0 = Math.floor(Math.min(A[1], B[1])*2), lo1 = Math.floor(Math.max(A[1], B[1])*2);
   for(let la = la0; la <= la1; la++) for(let lo = lo0; lo <= lo1; lo++){ const t = la + '_' + lo;
-    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => NRNET.tiles.set(t, [])); }
+    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); }
     const ps = NRNET.tiles.get(t); if(ps == null) ok = false; else nrAddTile(t, ps); }
   return ok; }
 // shortest way along the track between two graph points (A*), not much longer than the straight line -> points, or null
@@ -3997,7 +4007,7 @@ function ttSnap0(kind, name, p){
     for(const pts of L.multi || []) look(pts, 300); if(best) return best; }
   if(kind !== 'train' || !railC(p) || typeof NRNET === 'undefined') return null;
   for(const dl of [-1, 0, 1]) for(const dn of [-1, 0, 1]){ const t = (Math.floor(p[0]*2) + dl) + '_' + (Math.floor(p[1]*2) + dn);
-    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => NRNET.tiles.set(t, [])); continue; }
+    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
     for(const pts of NRNET.tiles.get(t) || []) look(pts, 2500); }
   return best; }
 const TT_DWELL = {train:40000, metro:20000, tram:15000}; /* ms: a stop's dwell where the timetable gives none (buses and boats: as given) */
@@ -4876,6 +4886,8 @@ setTimeout(() => fetch('cities/world.json').then(x => x.json()).then(j => { WORL
     co.cities.push({name:c.name, at:c.at, live:'map', modes:[...(/r/.test(c.k) ? [['train', 'Trains']] : []), ...(/m/.test(c.k) ? [['metro', 'Metro']] : []), ...(/t/.test(c.k) ? [['tram', 'Trams']] : []), ['bus', 'Buses']], note:'Every line is on the map. Vehicles run on them where the city publishes its timetable.'}); }
   const by = (a, b) => a.name.localeCompare(b.name, undefined, {sensitivity:'base'}); CATALOG.sort(by); for(const ct of CATALOG){ ct.countries.sort(by); for(const co of ct.countries) co.cities.sort(by); }
   if(!$('explore').hidden){ const h = cityHere() || []; EX.path = h.slice(0, EX.path.length); renderExplore(); } }).catch(() => {}), 1500);
+const worldName = p => { let b = null, bd = 9e6; for(const [cc, [n, , la, lo]] of Object.entries(WORLD.countries)){ const d = dist(p, [la, lo]); if(d < bd){ bd = d; b = cc; } } /* (zoomed out: the country of the nearest big city) */
+  let c = null, cd = 4e5; for(const x of WORLD.cities.slice(0, 2500)){ const d = dist(p, x.at); if(d < cd){ cd = d; c = x; } } return c ? (WORLD.countries[c.cc] || [''])[0] : b && bd < 8e5 ? WORLD.countries[b][0] : ''; };
 const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 function worldSearch(text, have){ const q = fold(text); if(q.length < 2) return []; const c = map.getCenter(), here = c ? [c.lat(), c.lng()] : null, out = [];
   for(const [cc, [name, , la, lo]] of Object.entries(WORLD.countries)){ const n = fold(name); if((n === q || (q.length >= 4 && n.startsWith(q))) && !have.some(h => h.ci.name === name)) out.push({placeHit:true, ci:{name, at:[la, lo, 6], modes:[], note:''}, country:'Country', exact:n === q, w:n === q ? 3e9 : 1e8}); }
@@ -4945,11 +4957,11 @@ function applyRegion(){
       if(st) $('ttl').textContent = st[1].replace(/\s*\(.*\)$/, '').replace(/\s+(Central|General|Parkway|Interchange|International|Priory|Paragon|Exchange|Junction|High Street|Town|City|Low Level|High Level|(North|South|East|West)( Street)?)$/i, '') + ' live'; } }
   { const p = [c.lat(), c.lng()], rc = away && railC(p); // France, the Netherlands, Belgium: the city in view, else the nearest station's town, else the country
     if(rc){ const named = CITYL.cur && CITYL.cur.id && CITYL.cur.box(p) ? (/^n-/.test(CITYL.cur.id) ? townName(CITYL.cur.name) : CITYL.cur.name) : null;
-      if(map.getZoom() < 9) $('ttl').textContent = rc.name + ' live';
+      if(map.getZoom() < 9) $('ttl').textContent = rc.name ? rc.name + ' live' : worldName(p) ? worldName(p) + ' live' : 'Live map';
       else if(named) $('ttl').textContent = named + ' live';
       else if(map.getZoom() >= 11 && rc.list){ let st = null, sd = 5000; for(const x of rc.list){ if(Math.abs(x[2] - p[0]) > 0.05) continue; const d = dist(p, [x[2], x[3]]); if(d < sd){ sd = d; st = x; } }
-        $('ttl').textContent = !st ? rc.name + ' live' : st[1].replace(/\s*\/.*$/, '').replace(/[- ](Ville|Centre|Centraal|Central|Centrum|Gare|Hbf|Station|Nord|Sud|Est|Ouest|Midi|Noord|Zuid|Oost|West|Saint-Jean|Part-Dieu|Perrache|Flandres|Europe|Matabiau|Saint-Charles|Viotte|Guillemins|Rive[ -]Droite|Rive[ -]Gauche|B[ée]n[ée]dictins|Saint-Roch|Vauban|Porte[ -]Neuve|Saint-Laud|St-Laud|Ch[âa]teaucreux|Sud de France|Saint-Sauveur|Mont-Bernanchon|Monts-Jura|Thiers|Saint-Gervais|Jean-Jaur[eè]s|Saint-Germain|Central|Carnot|Centraal|Zentrum|Rive|Gare|Hôpital|Port|Ville|Montparnasse|Saint-Lazare|Austerlitz|Bercy)\b.*$/i, '').replace(/^Bruxelles$/, 'Brussels') + ' live'; }
-      else { $('ttl').textContent = rc.name + ' live'; if(map.getZoom() >= 11 && !rc.list && !rc.loading){ rc.loading = true; fetch(rc.url).then(r => r.json()).then(j => { rc.list = j; applyRegion(); }).catch(() => { rc.loading = false; }); } } } } // (the station list loads, then the title follows)
+        $('ttl').textContent = !st ? (rc.name || worldName(p) || 'Map') + ' live' : st[1].replace(/\s*\/.*$/, '').replace(/[- ](Ville|Centre|Centraal|Central|Centrum|Gare|Hbf|Station|Nord|Sud|Est|Ouest|Midi|Noord|Zuid|Oost|West|Saint-Jean|Part-Dieu|Perrache|Flandres|Europe|Matabiau|Saint-Charles|Viotte|Guillemins|Rive[ -]Droite|Rive[ -]Gauche|B[ée]n[ée]dictins|Saint-Roch|Vauban|Porte[ -]Neuve|Saint-Laud|St-Laud|Ch[âa]teaucreux|Sud de France|Saint-Sauveur|Mont-Bernanchon|Monts-Jura|Thiers|Saint-Gervais|Jean-Jaur[eè]s|Saint-Germain|Central|Carnot|Centraal|Zentrum|Rive|Gare|Hôpital|Port|Ville|Montparnasse|Saint-Lazare|Austerlitz|Bercy)\b.*$/i, '').replace(/^Bruxelles$/, 'Brussels') + ' live'; }
+      else { $('ttl').textContent = (rc.name || worldName(p) || 'Map') + ' live'; if(map.getZoom() >= 11 && !rc.list && !rc.loading){ rc.loading = true; fetch(rc.url).then(r => r.json()).then(j => { rc.list = j; applyRegion(); }).catch(() => { rc.loading = false; }); } } } } // (the station list loads, then the title follows)
   // anywhere else with a city file (Poland's cities, which have no national rail map yet): the city's name, not 'Live map'
   if(away && $('ttl').textContent === 'Live map' && map.getZoom() >= 10){ const p = [c.lat(), c.lng()]; if(CITYL.cur && CITYL.cur.box(p) && CITYL.cur.name) $('ttl').textContent = CITYL.cur.name + ' live'; }
   // last word, the Explore catalogue: a whole country zoomed out is named as the country (not a town picked at random,
