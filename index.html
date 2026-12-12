@@ -2734,7 +2734,7 @@ function schedVehicles(){
       for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi], el = t - t0; if(el < 0 || el > pt.off[pt.off.length-1]) continue;
         let i = 1; while(i < pt.off.length - 1 && pt.off[i] < el) i++;
         const f = Math.max(0, Math.min(1, (el - pt.off[i-1]) / ((pt.off[i] - pt.off[i-1]) || 1))), q = alongHop(d, pt, i, f);
-        out.push({id:'sch:' + pi + ':' + t0, line:pt.line.replace(/ Line$/, ''), op:pt.op || d.op || 'Metrolink', dest:pt.dest, lat:q[0], lon:q[1], segAng:q[2], brg:null, t:null, tram:(pt.kind || 'tram') === 'tram', metro:pt.kind === 'metro', kind:pt.kind || 'tram', col:pt.col, sched:true}); } } }
+        out.push({id:'sch:' + pi + ':' + t0, line:pt.line.replace(/ Line$/, ''), op:(pt.op || d.op || 'Metrolink') + (S.note ? ' · ' + S.note : '') /* (a timetable past its dates says its year: Chennai's metro) */, dest:pt.dest, lat:q[0], lon:q[1], segAng:q[2], brg:null, t:null, tram:(pt.kind || 'tram') === 'tram', metro:pt.kind === 'metro', kind:pt.kind || 'tram', col:pt.col, sched:true}); } } }
   { const e = out.filter(v => v.op === 'Edinburgh Trams').length; if(e) LIVE_TRAMS.sn = e; } // how many trams the timetable has out (to judge the live feed)
   { const live = [...GPS.list.entries()].filter(([k, g]) => !k.startsWith('sch:') && g.v.op === 'Edinburgh Trams' && Date.now() - g.seen < 120000).map(([, g]) => g.to); // a tram already shown live: not again from the timetable
     if(live.length) for(let i = out.length - 1; i >= 0; i--) if(out[i].op === 'Edinburgh Trams' && live.some(p => dist(p, [out[i].lat, out[i].lon]) < 700)) out.splice(i, 1); }
@@ -4263,9 +4263,10 @@ function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().l
   /* (worked out once per line name, not at every comparison of the sort: with 3,000 vehicles, Paris fell to 15 frames a second) */
   const dupT = new Map(), lnC = new Map(), lineName = v => { const k = v.s[0] + '|' + v.s[2]; let r = lnC.get(k); if(r === undefined){ r = v.s[2] && (TRK.lines.has(v.s[2]) || cityLineCol(kind0(v.s[0]), v.s[2])) ? 1 : 0; lnC.set(k, r); } return r; };
   for(const [trip, {s, p, A, B, plat, real}] of [...best].map(x => [x[0], x[1], (x[1].s[7] || 0)*2 + lineName(x[1])]).sort((a, b) => b[2] - a[2])){ const [, col, name, from, to, dep, arr] = s;
-    { const fd = trip.split('_')[2] || '', kd = kind0(s[0]), m = Math.round(arr/120000); let dup = false;
-      for(const mm of [m - 1, m, m + 1]){ const L = dupT.get(kd + mm); if(L && L.some(x => x[0] !== fd && Math.abs(x[1] - dep) < 90000 && Math.abs(x[2] - arr) < 90000 && Math.abs(x[3][0] - p[0]) < 0.004 && dist(x[3], p) < 300)){ dup = true; break; } }
-      if(dup) continue; (dupT.get(kd + m) || dupT.set(kd + m, []).get(kd + m)).push([fd, dep, arr, p]); }
+    { const fd = trip.split('_')[2] || '', kd = kind0(s[0]), m = Math.round(arr/120000), sk = name + '|' + from[0] + '|' + to[0]; let dup = false;
+      for(const mm of [m - 1, m, m + 1]){ const L = dupT.get(kd + mm); if(L && L.some(x => x[0] !== fd ? Math.abs(x[1] - dep) < 90000 && Math.abs(x[2] - arr) < 90000 && Math.abs(x[3][0] - p[0]) < 0.004 && dist(x[3], p) < 300
+          : x[4] === sk && Math.abs(x[1] - dep) < 15000 && Math.abs(x[2] - arr) < 15000 && dist(x[3], p) < 60)){ dup = true; break; } } /* (or one timetable listing a journey twice: Bangkok's Blue line has a full-loop and a part-loop trip at the same minute between the same two stations, drawn as two trains in one place) */
+      if(dup) continue; (dupT.get(kd + m) || dupT.set(kd + m, []).get(kd + m)).push([fd, dep, arr, p, sk]); }
     if(TTV.esLive && Date.now() - TTV.esLive < 120000 && /RENFE-?Cercan|Rodalies|Cercan/i.test(trip)) continue;
     if(SRV.shipsAt && Date.now() - SRV.shipsAt < 120000 && /FERRY/.test(s[0]) && [...GPS.list].some(([k, g]) => k.startsWith('ais:') && dist(g.to || [g.v.lat, g.v.lon], p) < 600)) continue; // a ship live by AIS right there instead (only then: Bordeaux's river shuttles have no AIS, and all ferries vanished whenever any ship was tracked)
     { const lk = liveAt.get(kind0(s[0]) + '|' + String(name || '').toLowerCase()); let tw = null, td = 1200;
