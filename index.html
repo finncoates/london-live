@@ -2084,7 +2084,7 @@ const abroadAt = n => { const k = String(n || '').toLowerCase().normalize('NFD')
 RAIL.railKey = null; // null = not checked yet
 const railOn = () => !!RAIL.relay && (RAIL.relay === 'demo' || RAIL.railKey === true);
 async function railHealth(){ if(!RAIL.relay) return; if(RAIL.relay === 'demo'){ setTimeout(refreshRail, 2500); RAIL.timer = setInterval(refreshRail, 60000); return; }
-  try{ const h = await (await fetch(RAIL.relay + '/health', {signal:AbortSignal.timeout(8000)})).json(); RAIL.railKey = !!(h.rail ?? h.configured); RAIL.liveSrc = new Set(h.live || ['warsaw']); /* (the cities the relay serves live: a new one switches on once the relay has it) */ RAIL.darwin = !!h.darwin; window.__tflRelay = h.tfl ? RAIL.relay + '/tfl' : null; setTimeout(() => { try{ refreshTT(); }catch(e){} }, 0); }catch(e){ RAIL.railKey = false; } // (timetable vehicles as soon as the relay answers, not at the next timer) // (TfL data through the relay: one shared copy for everyone)
+  try{ const h = await (await fetch(RAIL.relay + '/health', {signal:AbortSignal.timeout(8000)})).json(); RAIL.railKey = !!(h.rail ?? h.configured); RAIL.liveSrc = new Set(h.live || ['warsaw']); /* (the cities the relay serves live: a new one switches on once the relay has it) */ RAIL.darwin = !!h.darwin; RAIL.gtfsrt = h.gtfsrt || 0; window.__tflRelay = h.tfl ? RAIL.relay + '/tfl' : null; setTimeout(() => { try{ refreshTT(); }catch(e){} }, 0); }catch(e){ RAIL.railKey = false; } // (timetable vehicles as soon as the relay answers, not at the next timer) // (TfL data through the relay: one shared copy for everyone)
   if(typeof renderModeChips === 'function') renderModeChips(); if(typeof renderRailStatus === 'function') renderRailStatus();
   if(railOn() && !RAIL.timer){ refreshRail(); RAIL.timer = setInterval(refreshRail, 60000); } }
 // which stations to poll: London's termini/hubs in London, elsewhere the 25 nearest stations to the view
@@ -2617,6 +2617,37 @@ async function srvSetup(){
   catch(e){ console.warn('server', e); health('server', false); }
   try{ const bx = Object.values(SRV.feeds).map(f => f.box).filter(Boolean); if(bx.length) localStorage.setItem('srvBoxes', JSON.stringify(bx)); }catch(e){}
   if(SRV.added){ SRV.added = false; setTimeout(() => refreshGps().catch(() => {}), 50); } } // new live feeds: show their vehicles now, not at the next refresh
+// The world's open GTFS-realtime feeds (cities/live, made by cities/world_live.py): their bytes through the relay, read here.
+// A vehicle is named by its route (the feed's route list), else by its trip in the timetable; one with neither isn't in
+// service. Its timetable twin is hidden; every other vehicle of that timetable too once half of them are live
+const WLIVE = {on:new Set(), list:null}, wlTrip = new Map(); // (wlTrip: a trip's own id → its whole id in the timetable here)
+function gtfsrtVehicles(buf){ const out = [], u8 = new Uint8Array(buf); let t0 = 0; for(const [f, w, v] of pbFields(u8)){ if(f === 1 && w === 2) t0 = pbGet(pbFields(v), 3) || 0; if(f !== 2 || w !== 2) continue;
+    const e = pbFields(v), vb = pbGet(e, 4); if(!vb) continue; const x = pbFields(vb), pos = pbGet(x, 2); if(!pos) continue; const P = pbFields(pos), lat = pbGet(P, 1), lon = pbGet(P, 2); if(!lat && !lon || Math.abs(lat) > 85) continue;
+    const tr = pbGet(x, 1), T0 = tr ? pbFields(tr) : [], vh = pbGet(x, 8), V = vh ? pbFields(vh) : [];
+    out.push({id:pbStr(pbGet(V, 1)) || pbStr(pbGet(e, 1)), trip:pbStr(pbGet(T0, 1)), route:pbStr(pbGet(T0, 5)), lat, lon, brg:pbGet(P, 3), speed:pbGet(P, 5), occ:pbGet(x, 9), t:(pbGet(x, 5) || t0)*1000}); } return out; }
+async function worldLive(){ // (a feed that lets browsers read it comes straight from its network; the rest once the relay passes them on)
+  try{ const L = WLIVE.list || (WLIVE.list = await (await fetch('cities/live/index.json')).json()), esc2 = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let added = 0; for(const [id, name, box, tt, kinds, direct] of L){ if(WLIVE.on.has(id) || !direct && !RAIL.gtfsrt) continue; WLIVE.on.add(id); added++; const st = {routes:null, trips:new Set(), share:0}, K = {b:'BUS', t:'TRAM|FUNICULAR', m:'SUBWAY|METRO', r:'RAIL|SUBURBAN', f:'FERRY'}, pre = tt ? new RegExp('^\\d{8}_\\d\\d:\\d\\d_' + esc2(tt) + '_(.+)$') : null, modes = new RegExp([...kinds].map(k => K[k] || 'BUS').join('|'));
+      LIVE_ABROAD.push([name, box, () => direct || `${RAIL.relay}/gtfsrt?id=${encodeURIComponent(id)}`, async buf => {
+        if(!st.routes) st.routes = await (await fetch('cities/live/' + id + '.json')).json().catch(() => ({})); const now = Date.now(), b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), my = (ne.lat() - sw.lat())*0.3, mx = (ne.lng() - sw.lng())*0.3;
+        const V = gtfsrtVehicles(buf).filter(v => now - v.t < 600000), own = new Map(); let total = 0; if(pre) for(const e of (TTV.ferries || new Map()).values()){ const m = pre.exec(e.s[8]); if(m){ own.set(m[1], e.s); if(e.s[5] <= now && e.s[6] >= now && modes.test(e.s[0])) total++; } }
+        st.trips = new Set(V.map(v => v.trip).filter(Boolean)); let hit = 0; if(total) for(const [t, s] of own) if(s[5] <= now && s[6] >= now && st.trips.has(t)) hit++; st.share = total > 3 ? hit/total : 0;
+        const seen = new Set(), out = []; for(const v of V){ if(v.lat < sw.lat() - my || v.lat > ne.lat() + my || v.lon < sw.lng() - mx || v.lon > ne.lng() + mx || seen.has(v.id)) continue; const R = st.routes[v.route], s = v.trip ? own.get(v.trip) : null; if(!R && !s) continue; seen.add(v.id);
+          const kind = R ? R[2] : kind0(s[0]); if(kind === 'bus' && busOff()) continue; const line = R && R[0] || s && s[2] || '', c = kind === 'bus' ? (CITYL.cur?.bus ? CITYL.cur.bus[0] : R && R[1] ? inkA('#' + R[1]) : null) : cityLineCol(kind, line) || (R && R[1] ? inkA('#' + R[1]) : null);
+          out.push({id:'la:' + id + ':' + v.id, line, op:name, dest:'', lat:v.lat, lon:v.lon, brg:v.brg || null, speed:v.speed > 0 ? v.speed*3.6 : null, t:v.t, occ:v.occ > 0 ? v.occ : null, kind, tram:kind === 'tram', metro:kind === 'metro', train:kind === 'train', col:c, trip:s ? s[8] : null, ttTrip:s ? s[8] : null}); } return out; },
+        {test:t => { const m = pre && pre.exec(t); return !!m && (st.share >= 0.5 || st.trips.has(m[1])); }}, modes, null, null, true]); }
+    if(added && inAnyLive()) refreshGps().catch(() => {}); }catch(e){ console.warn('world live', e); } }
+const inAnyLive = () => { const c = map.getCenter(); return !!c && LIVE_ABROAD.some(x => x[8] && c.lat() > x[1][0] && c.lat() < x[1][2] && c.lng() > x[1][1] && c.lng() < x[1][3]); };
+setTimeout(worldLive, 2500); setInterval(worldLive, 60000);
+// Tokyo's trains: each running train's live delay (JR East, Tokyo Metro, Tokyu, Seibu, Odakyu, Keio, Keisei, Sotetsu…; Mikołaj
+// Kuranowski's open feed, CC BY 4.0), added to its timetable: it runs where it really is, to the minute
+const TKY = {d:new Map(), at:0, n:0};
+async function tokyoLive(){ const c = map.getCenter(); if(!c || document.hidden || !RAIL.gtfsrt || c.lat() < 34.8 || c.lat() > 36.8 || c.lng() < 138.7 || c.lng() > 141 || Date.now() - TKY.at < 50000) return; TKY.at = Date.now();
+  try{ const buf = await (await fetch(RAIL.relay + '/gtfsrt?id=tokyo-rail', {signal:AbortSignal.timeout(15000)})).arrayBuffer(), D = new Map(); for(const [f, w, v] of pbFields(new Uint8Array(buf))){ if(f !== 2 || w !== 2) continue; const tu = pbGet(pbFields(v), 3); if(!tu) continue; const x = pbFields(tu), tr = pbGet(x, 1), id = tr ? pbStr(pbGet(pbFields(tr), 1)) : ''; if(!id) continue; let d = pbGet(x, 5) || 0; if(d > 1e6) d = 0; D.set(id.replace(/\.[^.]+$/, ''), d); }
+    if(D.size){ TKY.d = D; TKY.ok = Date.now(); } }catch(e){} }
+setInterval(tokyoLive, 10000); setTimeout(tokyoLive, 3500);
+function tokyoDelays(){ if(!TKY.d.size || Date.now() - TKY.ok > 300000) return; TKY.n = 0; for(const e of TTV.ferries.values()){ const s = e.s, i = s[8].indexOf('_jp-tokyo-rail_'); if(i < 0) continue; const d = TKY.d.get(s[8].slice(i + 15).replace(/\.[^.]+$/, '')); if(d === undefined) continue; TKY.n++; const was = s[14] || 0; if(d !== was){ s[5] += (d - was)*1000; s[6] += (d - was)*1000; s[14] = d; } s[7] = 1; } }
+window.__live = () => ({feeds:LIVE_ABROAD.filter(x => x[8]).length, tokyo:TKY.d.size, tokyoOn:TKY.n, live:[...GPS.list.keys()].filter(k => k.startsWith('la:')).length, tf:[...GPS.list.keys()].filter(k => k.startsWith('tf:')).length, nets:[...(TTV.live || [])].map(([n, v]) => n + ' ' + v.n)}); // (tests)
 // live ferries (AIS, from the server): every passenger ship and fast ferry in view, where it really is
 async function refreshShips(){ if(document.hidden) return; // (a tab out of sight: nothing fetched; all of it again on coming back)
   if(!SRV.ferries || !TRAINS_ON || GPS_OFF.has('ferry') || map.getZoom() < 7) return;
@@ -3054,8 +3085,8 @@ async function refreshGps(){ if(document.hidden) return;
     GPS.busy = false; renderBusNote(); return;
   }
   if(regionOf(p) === 'world'){ gpsOnly('tf:', 'es:', 'la:', 'sch:'); /* (sch: a city's own timetable abroad, Madrid's Metro: it was cleared here as soon as it was placed) */
-    for(const [nm, bx, url0, parse, , , cc, src] of LIVE_ABROAD) if((!src || RAIL.liveSrc?.has(src)) && p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3] && z >= 11 && TRAINS_ON && (!cc || inCountry(cc, p))){ // (a feed's rectangle can overlap a border: the Netherlands' covers Ghent) // a city with its own live feed (buses hidden by the Buses switch as usual)
-      try{ const url = typeof url0 === 'function' ? url0() : url0, j = await (await bfetch(url, {signal:AbortSignal.timeout(15000)})).json(), vs = parse(j); gpsMerge({vehicles:vs}, 'la:');
+    for(const [nm, bx, url0, parse, , , cc, src, pb] of LIVE_ABROAD) if((!src || RAIL.liveSrc?.has(src)) && p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3] && z >= 11 && TRAINS_ON && (!cc || inCountry(cc, p))){ // (a feed's rectangle can overlap a border: the Netherlands' covers Ghent) // a city with its own live feed (buses hidden by the Buses switch as usual)
+      try{ const url = typeof url0 === 'function' ? url0() : url0, j = pb ? await (await fetch(url, {signal:AbortSignal.timeout(15000)})).arrayBuffer() : await (await bfetch(url, {signal:AbortSignal.timeout(15000)})).json(), vs = await parse(j); gpsMerge({vehicles:vs}, 'la:');
         const kinds = [...new Set(vs.map(v => v.kind === 'tram' ? 'trams' : v.kind === 'metro' ? 'metros' : v.kind === 'ferry' ? 'boats' : v.kind === 'train' ? 'trains' : 'buses'))];
         // every live feed here counts (a city's buses and the region's coaches can both be live): each one's timetable twins are hidden
         const near = vs.filter(v => v.lat != null && dist(p, [v.lat, v.lon]) < 20000).length; // (a feed counts only with vehicles near the view: a region's learned rectangle can reach the next city, Haut-Rhin's coaches in Dijon)
@@ -4037,7 +4068,7 @@ function platAbroad(stop){ // stop: [name, code, lat, lon, platform] → {pts, c
   let q = null, bd = 450; for(const st of L){ const d = dist(st.p, [stop[2], stop[3]]); if(d < bd){ const h = has(st); if(h){ bd = d; q = h; } } }
   let r = null; if(q && q.length > 1){ const cum = [0]; for(let i = 1; i < q.length; i++) cum.push(cum[i-1] + dist(q[i-1], q[i])); if(cum.at(-1) >= 30) r = {pts:q, cum, len:cum.at(-1)}; }
   PLATEU.path.set(key, r); if(PLATEU.path.size > 4000) PLATEU.path.clear(); return r; }
-function ttPlace(now){ TTV.railBudget = 1; worldLines(); if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
+function ttPlace(now){ TTV.railBudget = 1; worldLines(); tokyoDelays(); if(TTV.world) for(const e of TTV.ferries.values()) if(e.s[11] == null && NUMF.test(e.s[8])) jpLine(e.s, e.pts); /* (Japan's trains named by number: their line's name, once the city's lines are in) */
   const byTrip = new Map(); for(const e of TTV.ferries.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push(e); }
   for(const e of STD.es.values()){ const t = e.s[8]; (byTrip.get(t) || byTrip.set(t, []).get(t)).push({s:e.s, pts:e.pts, body:e.body}); } /* (trains standing at a station: from its departures and arrivals) */
   const out = new Map();

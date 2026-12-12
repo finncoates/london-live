@@ -30,6 +30,7 @@
 //   GET /tfl/<TfL API path>     → TfL's answer, shared by every visitor (cached briefly); optional secret TFL_KEY
 //   GET /transitous/api/v5/plan?… → Transitous journey planning (open data, worldwide), named and cached 60 s
 
+import LIVE_FEEDS from './live-feeds.js';
 const DEFAULT_BOARD_URL = 'https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/{crs}?numRows=10';
 const DEFAULT_ORIGINS = 'https://finncoates.github.io';
 const BOARD_TTL = 80;      // seconds a station board is cached (the maps poll every 60 s)
@@ -47,7 +48,7 @@ export default {
     if(request.method !== 'GET') return json({error:'GET only'}, 405, cors);
     try{
       if(url.pathname === '/' || url.pathname === '/health')
-        return json({ok:true, configured:!!env.RDM_KEY, rail:!!env.RDM_KEY, bods:!!env.BODS_KEY, tfe:true, metrolink:!!env.TFGM_KEY, tfl:true, tflKey:!!env.TFL_KEY, live:LIVE_CITIES, darwin:!!env.DARWIN_URL, server:!!env.DARWIN_URL,
+        return json({ok:true, configured:!!env.RDM_KEY, rail:!!env.RDM_KEY, bods:!!env.BODS_KEY, tfe:true, metrolink:!!env.TFGM_KEY, tfl:true, tflKey:!!env.TFL_KEY, live:LIVE_CITIES, darwin:!!env.DARWIN_URL, server:!!env.DARWIN_URL, gtfsrt:Object.keys(LIVE_FEEDS).length,
           boardUrl:(env.BOARD_URL || DEFAULT_BOARD_URL).replace(/\?.*$/, '')}, 200, cors);
       if(url.pathname === '/vehicles') return json(await vehicles(url, env, ctx), 200, cors, 10);
       if(url.pathname === '/metrolink') return json(await metrolink(env, ctx), 200, cors, 20);
@@ -56,6 +57,7 @@ export default {
       if(url.pathname === '/tt') return await ttTile(url, cors);
       if(url.pathname === '/planes') return await planes(url, cors);
       if(url.pathname === '/gbfs') return await gbfsProxy(url, cors);
+      if(url.pathname === '/gtfsrt') return await gtfsrt(url, cors, ctx);
       if(url.pathname === '/darwin/trains') return await darwinTrains(url, env, cors);
       if(/^\/srv\/(health|ferries|rt)$/.test(url.pathname)) return await srv(url, env, cors);
       if(!env.RDM_KEY) return json({error:'RDM_KEY secret is not set on the worker'}, 503, cors);
@@ -501,6 +503,18 @@ const polyClip = (str, dep, arr, box, m) => { if(!str) return [str, dep, arr]; c
 const TT_MODES = {rail:/RAIL|LONG_DISTANCE|SUBURBAN|NIGHT_RAIL|HIGHSPEED/, tram:/TRAM|SUBWAY|METRO|FUNICULAR|CABLE/, bus:/BUS|COACH/, ferry:/FERRY/};
 // bikes and scooters for hire whose open GBFS feeds don't let browsers read them (Vélib', Lime, Voi…): passed through,
 // only from these hosts (cities/gbfs-fr-hosts.json, made by cities/fr_gbfs.py), kept 30 s
+// the world's open GTFS-realtime vehicle feeds (rail/live-feeds.json, made by cities/world_live.py): the bytes as they come,
+// for the page to read; one fetch per 15 s for every visitor in the data centre, the last good answer when one fails
+async function gtfsrt(url, cors, ctx){
+  const id = url.searchParams.get('id') || '', u = Object.hasOwn(LIVE_FEEDS, id) ? LIVE_FEEDS[id] : null; if(!u) return json({error:'no such feed'}, 404, cors);
+  const cache = typeof caches !== 'undefined' ? caches.default : null, ck = new Request('https://rt-cache.invalid/' + id), lk = new Request('https://rt-cache.invalid/last/' + id);
+  const out = (b, src) => new Response(b, {status:200, headers:{'content-type':'application/x-protobuf', 'cache-control':'public, max-age=15', 'x-ll-cache':src, ...cors}});
+  const hit = cache ? await cache.match(ck).catch(() => null) : null; if(hit) return out(hit.body, 'shared');
+  const r = await fetch(u, {headers:{'user-agent':'LondonLive/1.0 (+https://github.com/finncoates/london-live)'}, signal:AbortSignal.timeout(15000)}).catch(e => ({ok:false, status:e.message}));
+  if(!r.ok){ const l = cache ? await cache.match(lk).catch(() => null) : null; return l ? out(l.body, 'last') : json({error:'feed: ' + r.status}, 502, cors); }
+  const b = await r.arrayBuffer(); if(b.byteLength > 6e6) return json({error:'too big'}, 502, cors);
+  if(cache){ const keep = (k, s) => cache.put(k, new Response(b.slice(0), {headers:{'cache-control':'public, max-age=' + s}})).catch(() => {}); const w = Promise.all([keep(ck, 15), keep(lk, 180)]); ctx ? ctx.waitUntil(w) : await w; }
+  return out(b, 'fetched'); }
 const GBFS_HOSTS = new Set(["api.gbfs.ecovelo.mobi", "api.gbfs.v2.2.ecovelo.mobi", "api.gbfs.v3.0.ecovelo.mobi", "api.voiapp.io", "data.lime.bike", "eu.ftp.opendatasoft.com", "gbfs.getapony.com", "services.rideyego.com", "stables.donkey.bike", "stce.transdev-hdf.fr", "velib-metropole-opendata.smovengo.cloud", "www.mobility-parc.net"]);
 async function gbfsProxy(url, cors){
   const u = url.searchParams.get('u') || ''; let h = ''; try{ h = new URL(u).hostname; }catch(e){}
