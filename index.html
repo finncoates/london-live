@@ -2910,6 +2910,7 @@ const showSt = (d, st) => st[4].some(l => !STOPS_OFF.has(l[2])) && !(d.dupRail &
 const stName = n => String(n).replace(/\s*\[[^\]]*\]$/, '').replace(/ \((Berlin|Helsinki|Helsingfors|Manchester Metrolink)\)$/, '').replace(/ Bhf\b/, '').replace(/ (0\d|T\d)$/, '').trim(); // Gdańsk's platform numbers (Śródmieście SKM 01) off the name
 // departures grouped by kind (train, metro, tram, bus…), soonest first, a few of each
 function depGroups(rows, per = 4){
+  { const soon = rows.filter(r => !(r.when - Date.now() > 12*3600e3)); if(soon.length) rows = soon; } /* (a board is about now: Vienna's Stephansplatz listed Monday morning's buses on a Saturday evening, '2020 min') */
   const g = new Map(); for(const r of rows){ const k = r.cat || 'Departures'; if(!g.has(k)) g.set(k, []); g.get(k).push(r); }
   const order = [...g.keys()].sort((a, b) => g.get(a)[0].when - g.get(b)[0].when);
   // (where rows say which line and way they are, key: the next of every line each way first, up to 8, so a big interchange's board isn't all one line: Madrid's Sol listed line 1 only, 12 Dec 2026)
@@ -2946,7 +2947,7 @@ async function openCityStation(hit){
   map.panTo({lat:st[2], lng:st[3]});
   focusMarker = new google.maps.Marker({position:{lat:st[2], lng:st[3]}, map, zIndex:50, clickable:false, // ringed, as in London
     icon:{path:google.maps.SymbolPath.CIRCLE, scale:14, fillColor:'#fff', fillOpacity:.25, strokeColor:(c => dark && c === '#5D6670' ? '#C9CED4' : ink(c))((st[4][0] || [])[1] || '#5D6670'), strokeWeight:4}});
-  const row = (col, to, sub, mins) => `<li data-dep="${esc(String(sub).split(' · ')[0] + '|' + to)}" data-at="${Date.now() + Math.max(0, mins)*60000}"><span class="sw" style="background:${col}"></span><span class="to">${esc(to)}<small>${esc(sub)}</small></span><b>${mins < 1 ? 'due' : mins + ' min'}</b></li>`;
+  const row = (col, to, sub, mins) => `<li data-dep="${esc(String(sub).split(' · ')[0] + '|' + to)}" data-at="${Date.now() + Math.max(0, mins)*60000}"><span class="sw" style="background:${col}"></span><span class="to">${esc(to)}<small>${esc(sub)}</small></span><b>${mins < 1 ? 'due' : mins < 60 ? mins + ' min' : Math.floor(mins/60) + ' h' + (mins % 60 ? ' ' + mins % 60 + ' min' : '')}</b></li>`;
   const load = async () => {
     let rows = null, note = '', alerts = [];
     try{
@@ -3007,7 +3008,7 @@ async function openCityStation(hit){
         const seen = new Set(); rows = [];
         for(const j of js) for(const x of j.stopTimes || []){ const pl = x.place || {}, when = Date.parse(pl.departure || pl.arrival); if(!when || pl.cancelled || x.cancelled) continue;
           const key = (x.routeShortName || '') + '|' + (x.headsign || '').toLowerCase() + '|' + Math.round(when/60000); if(seen.has(key)) continue; seen.add(key); // one row per departure (a network can be in two timetables)
-          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = x.routeShortName || x.displayName || '', l = st[4].find(q => q[0] === ln), k = kind0(x.mode || '');
+          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = ttName(x.routeShortName || x.displayName || ''), l = st[4].find(q => q[0] === ln), k = kind0(x.mode || '');
           rows.push({when, key:ln + '|' + (x.headsign || x.tripTo?.name || '').toLowerCase(), cat:{tram:'Trams', metro:'Metro', train:'Trains', bus:'Buses', ferry:'Boats'}[k] || 'Other',
             html:row(l && l[1] || (k === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : x.routeColor ? inkA('#' + x.routeColor.toLowerCase()) : '#5D6670'), tcase(x.headsign || x.tripTo?.name || ''), (ln ? ln + ' · ' : '') + (x.realTime ? (late >= 2 ? late + ' min late' : 'live') : 'timetable'), Math.max(0, Math.round((when - now)/60000)))}); }
         alerts = altList(js.flatMap(j => (j.stopTimes || []).flatMap(x => [['', x.place?.alerts], [x.routeShortName || x.displayName || '', x.alerts]]))); // (a notice on the stop itself isn't about the lines that happen to call there)
@@ -3841,7 +3842,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ if(s[8].includes('_kr-korea_BR_')){ s[0] = 'BUS'; if(!modes.includes('bus')) continue; } /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2]); if(s[8].includes('_kr-korea_BR_')){ s[0] = 'BUS'; if(!modes.includes('bus')) continue; } /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
@@ -3988,6 +3989,7 @@ const kind0 = m => /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TR
 /* Cities drawn from the world's map (cities/xw-*): the timetable names a line its own way ('CC' for the map's 'CCL',
    '서울2호선' for '2'). Every hop under one name votes for the lines that pass both its stops; the line most of them run on,
    the one with the same number or letters first, gives the vehicle its name, colour and track. Done once per hop (s[13]) */
+const ttName = n => /^ME[ABC]1?$/.test(n || '') ? n.slice(2) : n; /* (Rome's timetable calls metro line A 'MEA', B1 'MEB1': the letter the signs show) */
 const lineCore = n => { const t = String(n || '').toUpperCase().replace(/LINE|LÍNEA|LINEA|LINHA|LIGNE|METRO|MRT|LRT|BTS|호선|号线|號線|线|線/g, ' '), d = /\d+/.exec(t); return d ? d[0] : t.replace(/[^\p{L}]/gu, '').replace(/^L(?=.)|(?<=..)L$/g, ''); };
 function linesAt(P, r){ TTV.linesAtC ||= new Map(); const k = P[0].toFixed(4) + ',' + P[1].toFixed(4) + '|' + cityData().length + (CITYL.cur?.id || ''); let m = TTV.linesAtC.get(k); if(m) return m; m = new Map();
   const ci = Math.floor(P[0]*1000), cj = Math.floor(P[1]*500); for(const d of cityData()) for(let i = -2; i <= 2; i++) for(let j = -2; j <= 2; j++){ const g = d.grid.get(CELLK(ci+i, cj+j)); if(!g) continue;
@@ -4268,12 +4270,14 @@ function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().l
   // national one; Toei's lines are in three): the same kind, the same stretch at the same times (to 90 s), within 300 m,
   // from another feed, drawn once: the one with live delays, else the one named as a line drawn here
   /* (worked out once per line name, not at every comparison of the sort: with 3,000 vehicles, Paris fell to 15 frames a second) */
-  const dupT = new Map(), lnC = new Map(), lineName = v => { const k = v.s[0] + '|' + v.s[2]; let r = lnC.get(k); if(r === undefined){ r = v.s[2] && (TRK.lines.has(v.s[2]) || cityLineCol(kind0(v.s[0]), v.s[2])) ? 1 : 0; lnC.set(k, r); } return r; };
+  const dupT = new Map(), numT = new Map(), lnC = new Map(), lineName = v => { const k = v.s[0] + '|' + v.s[2]; let r = lnC.get(k); if(r === undefined){ r = v.s[2] && (TRK.lines.has(v.s[2]) || cityLineCol(kind0(v.s[0]), v.s[2])) ? 1 : 0; lnC.set(k, r); } return r; };
   for(const [trip, {s, p, A, B, plat, real}] of [...best].map(x => [x[0], x[1], (x[1].s[7] || 0)*2 + lineName(x[1])]).sort((a, b) => b[2] - a[2])){ const [, col, name, from, to, dep, arr] = s;
     { const fd = trip.split('_')[2] || '', kd = kind0(s[0]), m = Math.round(arr/120000), sk = name + '|' + from[0] + '|' + to[0], ci = Math.floor(p[0]*200), cj = Math.floor(p[1]*100); let dup = false; /* (looked up by place too, ~500 m squares: by minute alone, Bogotá's 5,700 buses were each compared with all the others every 2 s, and the map ran at 16 frames a second, 12 Dec 2026) */
       for(let mm = m - 1; mm <= m + 1 && !dup; mm++) for(let ai = ci - 1; ai <= ci + 1 && !dup; ai++) for(let aj = cj - 1; aj <= cj + 1; aj++){ const L = dupT.get(kd + mm + ':' + ai + ',' + aj); if(L && L.some(x => x[0] !== fd ? Math.abs(x[1] - dep) < 90000 && Math.abs(x[2] - arr) < 90000 && Math.abs(x[3][0] - p[0]) < 0.004 && dist(x[3], p) < 300
           : x[4] === sk && Math.abs(x[1] - dep) < 15000 && Math.abs(x[2] - arr) < 15000 && dist(x[3], p) < 60)){ dup = true; break; } } /* (or one timetable listing a journey twice: Bangkok's Blue line has a full-loop and a part-loop trip at the same minute between the same two stations, drawn as two trains in one place) */
       if(dup) continue; const dk = kd + m + ':' + ci + ',' + cj; (dupT.get(dk) || dupT.set(dk, []).get(dk)).push([fd, dep, arr, p, sk]); }
+    /* (one numbered train listed twice: Italy's timetable has 'RV 4667' and 'REG 4667' as two journeys in one place, and two dated versions of 'FR 8868' both running, 10 km apart; Vienna's night train is 'NJ 294' in Austria's and 'EN 294' in Italy's. A train number is one train a day: drawn once, 12 Dec 2026) */
+    { const tn = kind0(s[0]) === 'train' && /^[A-Z]{1,4} ?(\d{3,6})$/.exec(name || ''); if(tn){ const fd = trip.split('_')[2] || '', L = numT.get(tn[1]); if(L && L.some(x => x[0] === fd ? fd.startsWith('it-trenitalia') || dist(x[1], p) < 300 : Math.abs(x[1][0] - p[0]) < 0.2 && dist(x[1], p) < 20000)) continue; (L || numT.set(tn[1], []).get(tn[1])).push([fd, p]); } }
     if(TTV.esLive && Date.now() - TTV.esLive < 120000 && /RENFE-?Cercan|Rodalies|Cercan/i.test(trip)) continue;
     if(SRV.shipsAt && Date.now() - SRV.shipsAt < 120000 && /FERRY/.test(s[0]) && [...GPS.list].some(([k, g]) => k.startsWith('ais:') && dist(g.to || [g.v.lat, g.v.lon], p) < 600)) continue; // a ship live by AIS right there instead (only then: Bordeaux's river shuttles have no AIS, and all ferries vanished whenever any ship was tracked)
     { const lk = liveAt.get(kind0(s[0]) + '|' + String(name || '').toLowerCase()); let tw = null, td = 1200;
@@ -4373,7 +4377,7 @@ async function stdRefresh(){
         const a = P.arrival ? Date.parse(P.arrival) : null, d = P.departure ? Date.parse(P.departure) : null;
         const t0 = a ?? (d != null ? d - 10*60000 : null), t1 = d ?? (a != null ? a + 8*60000 : null); if(t0 == null || t1 - t0 < 40000 || t1 < now - 60000 || t0 > now + 5*60000) continue;
         const tk = P.track || P.scheduledTrack, stop = [P.name || st.name, null, +P.lat, +P.lon]; if(tk) stop.push(String(tk).trim());
-        const nm0 = x.displayName || x.routeShortName || '', sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && NUMF.test(tid) && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
+        const nm0 = ttName(x.displayName || x.routeShortName || ''), sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && NUMF.test(tid) && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
         raw.push({x, tid, a, d, t0, t1, tk, stop, nm}); }
       // one train in two timetables (Tokyo's and the national one, there under its train number): once, as the line's
       for(const r of raw) if(/^\d+[A-Z]?$/.test(r.nm) && raw.some(q => q !== r && !/^\d+[A-Z]?$/.test(q.nm) && q.tid.split('_')[2] !== r.tid.split('_')[2] && q.a === r.a && q.d === r.d)) r.gone = true;

@@ -21,7 +21,10 @@ SMALL = {'sarajevo'}
 # Suburban railways as busy as a metro with no open timetable, by name: minutes between trains (peak, daytime, evening), from what the railways say of themselves
 TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (10, 12, 15)}, # Western, Central, Harbour, Trans-Harbour (the Uran line's train or two an hour left out)
           'xw-buenos-aires': {'LM': (12, 15, 20), 'LGR': (15, 20, 30), 'LGR6': (12, 15, 20), 'LGR9': (15, 20, 30), 'LBS': (20, 20, 30)}, # Mitre, Roca and its branches, Belgrano Sur
-          'xw-santiago': {'MTN': (6, 10, 15)}} # Tren Nos # a tram network proper in a town under 300,000
+          'xw-santiago': {'MTN': (6, 10, 15)},
+          'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters
+# Metros known to run far more often than a city of their size usually does (a Moscow train is 90 seconds behind the last at the peak)
+FAST = {'xw-moscow': (2, 3, 4), 'xw-saint-petersburg': (3, 4, 5)} # Tren Nos # a tram network proper in a town under 300,000
 NOT = {'ESFECO', 'Dois Irmãos', 'Paula Mattos', 'Aeromovel', 'T1', 'T14'} # Rio's rack railway and heritage trams, a theme park's ride, Hanoi's lines not yet open (the names only where they are: see NOTC; Delhi's 4 is the Vaishali branch, which its real timetable runs as line 3)
 NOTC = {'4': 'Delhi', 'ESFECO': 'Rio de Janeiro', 'Dois Irmãos': 'Rio de Janeiro', 'Paula Mattos': 'Rio de Janeiro', 'Aeromovel': 'Jakarta', 'T1': 'Hanoi', 'T14': 'Hanoi'}
 import re; RIDE = re.compile(r'sightseeing|expo|tourist|heritage|观光|旅游', re.I) # rides, not transport
@@ -98,7 +101,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
             if kind == 'metro' and not (sub < 2 or sub < 2*nm): continue
             if kind == 'tram' and not (trm < 2 and (pop >= 300000 or city in SMALL)): continue
             if kind == 'train': hw = TRAINS[city][name]
-            else: hw = ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
+            else: hw = kind == 'metro' and FAST.get(city) or ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
             v, dwell, minL = (11.5, 25, 4000) if kind == 'metro' else (14, 30, 8000) if kind == 'train' else (6.5, 20, 3000)
             if SLOW.search(name) and kind != 'train': hw, v = (10, 12, 15), 16
             for l in sorted(V, key=lambda l: -len(l['pts'])):
