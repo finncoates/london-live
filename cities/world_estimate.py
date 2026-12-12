@@ -16,7 +16,8 @@ OFF = {'Mariupol', 'Kramatorsk', 'Horlivka', 'Avdiivka', 'Kostiantynivka', 'Druz
        'Mecca', # (its metro runs for the week of the Hajj only)
        'Yangon', 'Natal', 'João Pessoa', 'Maceió', 'La Plata', 'Ulaanbaatar', 'Hamhung', # drawn as trams, really a few diesel trains a day
        'Ciudad Juárez', 'xw-istanbul', 'New Cairo'} # El Paso's streetcar, a minibus route (Istanbul's own file, tr-istanbul, has its metro), a monorail not yet open
-FORCE = {'madrid': {'3'}} # one line with no timetable in a city that has one for the rest: Madrid's line 3 is not in Metro de Madrid's last open timetable
+FORCE = {'madrid': {'3'}, 'xw-hong-kong': {'Hong Kong Tramways Causeway Bay to Shek ', 'Hong Kong Tramways Happy Valley to Kenne', 'Hong Kong Tramways North Point to Shek T', 'Hong Kong Tramways Shau Kei Wan to Happy', 'Hong Kong Tramways Shau Kei Wan to Kenne', 'Hong Kong Tramways Shau Kei Wan to Sheun'}}
+TRAMHW = {'xw-hong-kong': (3, 4, 6)} # trams far busier than a town's: Hong Kong's run a minute or two apart along the island (its six routes share one track, so two or three are estimated: see the twin rule) # one line with no timetable in a city that has one for the rest: Madrid's line 3 is not in Metro de Madrid's last open timetable
 SMALL = {'sarajevo'}
 # Suburban railways as busy as a metro with no open timetable, by name: minutes between trains (peak, daytime, evening), from what the railways say of themselves
 TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (10, 12, 15)}, # Western, Central, Harbour, Trans-Harbour (the Uran line's train or two an hour left out)
@@ -104,10 +105,12 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
             if kind == 'metro' and not (sub < 2 or sub < 2*nm): continue
             if kind == 'tram' and not (trm < 2 and (pop >= 300000 or city in SMALL)): continue
             if kind == 'train': hw = TRAINS[city][name]
+            elif kind == 'tram' and city in TRAMHW: hw = TRAMHW[city]
             else: hw = kind == 'metro' and FAST.get(city) or ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
             v, dwell, minL = (11.5, 25, 4000) if kind == 'metro' else (14, 30, 8000) if kind == 'train' else (6.5, 20, 3000)
             if SLOW.search(name) and kind != 'train': hw, v = (10, 12, 15), 16
             if kind == 'train' and city in VFAST: v = VFAST[city]
+            if kind == 'tram' and city in TRAMHW: v = 4 # (and slower: Hong Kong's take over an hour end to end)
             for l in sorted(V, key=lambda l: -len(l['pts'])):
                 Pm, cum, k = along(l['pts'])
                 if cum[-1] < minL: continue
