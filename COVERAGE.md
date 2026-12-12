@@ -129,3 +129,12 @@ Paris has no open live positions (IDFM's need a free PRIM key); Lille and Strasb
 - **Photon** (place search): fair use; can be self-hosted.
 - **Esri** satellite photos: get a free ArcGIS key.
 - Credits on screen: "Powered by TfL Open Data", National Rail Enquiries, OpenStreetMap, Transitous.
+
+## Estimated trains where no timetable is published (12 December 2026)
+
+In 213 cities (103 in mainland China, 37 in Russia, 15 in India, 8 in Iran and others) nobody publishes an open
+timetable for the metro or trams. There the map runs a train each way at the usual frequency for a city of that size
+(a metro every 4 to 10 minutes, a tram every 8 to 15, from 06:00 to 23:00 local time), stopping at the line's stations.
+These are estimates, not real trains: they are drawn hollow, their card says "estimated", and a stop's board says
+"every N min" instead of made-up minutes. A line's estimates disappear as soon as a timetable or live feed for it
+shows up. Built by `cities/world_estimate.py` (830 lines); the rules and what is left out are at the top of that file.

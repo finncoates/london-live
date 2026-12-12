@@ -291,6 +291,7 @@ body.dark #upd{background:#10284d;color:#cfe0ff;border-color:#2f5a99}
 #howto .hv{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
 #howto .hv.live{background:#E4002B}
 #howto .hv.sched{background:#f6c9d2;border:1.5px solid #E4002B}
+#howto .hv.guess{background:transparent;border:1.5px solid #E4002B}
 #howto .hv.catch{background:#E4002B;opacity:.35}
 #howto .hb{display:flex;gap:6px;flex-wrap:wrap}
 #howto button{font-size:12.5px;padding:5px 10px}
@@ -397,7 +398,7 @@ button.lnk{border:0;background:none;padding:0;color:var(--acc);font-weight:600;f
     <li><b>Madrid’s Metro</b>, Barcelona’s trams and FGC, Stockholm, Malmö and more cities · Directions and search easier to use</li></ul>
     <div class="hb"><button type="button" id="newsOk">OK</button></div></div>
   <div id="howto" hidden><b>How to read the map</b>
-    <ul><li><i class="hv live"></i>Solid: where the vehicle really is (live GPS)</li><li><i class="hv sched"></i>Pale with a coloured edge: placed from the timetable (with live delays where the network shares them)</li>
+    <ul><li><i class="hv live"></i>Solid: where the vehicle really is (live GPS)</li><li><i class="hv sched"></i>Pale with a coloured edge: placed from the timetable (with live delays where the network shares them)</li><li><i class="hv guess"></i>Hollow: an estimate, at the line's usual frequency, where no timetable is published</li>
     <li>Tap a vehicle for its next stops, or <b>Follow</b> it · tap a stop for its departures · <b>⌖</b> for what's near you</li><li><i class="hv catch"></i>See-through: catching up with where it really is (a new report put it further on or back)</li></ul>
     <div class="hb"><button type="button" id="howOk">Got it</button><button type="button" id="bInstall" hidden>Install as an app</button></div></div>
   <div id="explore" class="explore" hidden></div>
@@ -2727,14 +2728,16 @@ function schedVehicles(){
   const clock = tz => { const P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
     const Q2 = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date(Date.now() - 864e5)).map(x => [x.type, x.value]));
     return [P.year + P.month + P.day, +P.hour*3600 + +P.minute*60 + +P.second, Q2.year + Q2.month + Q2.day]; }; /* (each timetable in its own zone: Madrid's Metro is an hour ahead of London) */
-  const out = [];
-  for(const d of sets){ const S = d.sched, [today, sec, yday] = clock(S.tz || 'Europe/London');
+  const out = []; let RL = null; const realL = () => { if(!RL){ RL = new Set(); for(const [k, g] of GPS.list) if(!k.startsWith('sch:') && g.v.line) RL.add(vkind(g.v) + '|' + String(g.v.line).toLowerCase()); } return RL; };
+  const spot = new Set(), realS = new Set(); for(const d of sets) for(const pt of d.sched.patterns) if(!pt.e) realS.add(pt.kind + '|' + pt.line); /* (a line with a real timetable in a neighbouring city's file: not estimated here as well) */
+  for(const d of sets){ const S = d.sched, [today, sec, yday] = clock(S.tz || 'Europe/London'); d._sk ??= (schedVehicles.n = (schedVehicles.n || 0) + 1); /* (each file's own number in the ids: two cities' timetables side by side, Delhi's and Noida's, shared ids and took each other's trains) */
     if(!S.lists && S.listsD) S.lists = S.listsD.map(o => { const a = []; for(const pi in o){ let t = 0; for(const x of o[pi].split(',')){ t += parseInt(x, 36); a.push([+pi, t]); } } return a; }); /* (start times kept compact in the file: Madrid's EMT, ~38,000 a weekday) */ if(d.op === 'Edinburgh Trams' && LIVE_TRAMS.seen && Date.now() - LIVE_TRAMS.seen < 120000 && LIVE_TRAMS.n >= (LIVE_TRAMS.sn || 0)*0.6) continue; // live GPS trams instead (when the live feed has most of them)
     for(const [day, t] of [[today, sec], [yday, sec + 86400]]){ const li = schedDay(S, day); if(li == null) continue;
-      for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi], el = t - t0; if(el < 0 || el > pt.off[pt.off.length-1]) continue;
+      for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi], el = t - t0; if(el < 0 || el > pt.off[pt.off.length-1]) continue; if(pt.e && (realL().has(pt.kind + '|' + String(pt.line).toLowerCase()) || realS.has(pt.kind + '|' + pt.line))) continue; /* (an estimate gives way to the real thing: a timetable or live vehicle of that line) */
         let i = 1; while(i < pt.off.length - 1 && pt.off[i] < el) i++;
         const f = Math.max(0, Math.min(1, (el - pt.off[i-1]) / ((pt.off[i] - pt.off[i-1]) || 1))), q = alongHop(d, pt, i, f);
-        out.push({id:'sch:' + pi + ':' + t0, line:pt.line.replace(/ Line$/, ''), op:(pt.op || d.op || 'Metrolink') + (S.note ? ' · ' + S.note : '') /* (a timetable past its dates says its year: Chennai's metro) */, dest:pt.dest, lat:q[0], lon:q[1], segAng:q[2], brg:null, t:null, tram:(pt.kind || 'tram') === 'tram', metro:pt.kind === 'metro', kind:pt.kind || 'tram', col:pt.col, sched:true}); } } }
+        { const k2 = pt.line + '|' + q[0] + '|' + q[1]; if(spot.has(k2)) continue; spot.add(k2); } /* (two branches' trains timed the same along the shared stretch, Delhi's Blue line to Noida and to Vaishali: one train there, two once they part) */
+        out.push({id:'sch:' + (d._sk > 1 ? d._sk + '.' : '') + pi + ':' + t0, line:pt.line.replace(/ Line$/, ''), op:(pt.op || d.op || 'Metrolink') + (S.note ? ' · ' + S.note : '') /* (a timetable past its dates says its year: Chennai's metro) */, dest:pt.dest, lat:q[0], lon:q[1], segAng:q[2], brg:null, t:null, tram:(pt.kind || 'tram') === 'tram', metro:pt.kind === 'metro', kind:pt.kind || 'tram', col:pt.col, sched:true, guess:pt.e || 0}); /* (guess: no timetable is published; a train about every so many minutes, drawn hollow and said to be an estimate) */ } } }
   { const e = out.filter(v => v.op === 'Edinburgh Trams').length; if(e) LIVE_TRAMS.sn = e; } // how many trams the timetable has out (to judge the live feed)
   { const live = [...GPS.list.entries()].filter(([k, g]) => !k.startsWith('sch:') && g.v.op === 'Edinburgh Trams' && Date.now() - g.seen < 120000).map(([, g]) => g.to); // a tram already shown live: not again from the timetable
     if(live.length) for(let i = out.length - 1; i >= 0; i--) if(out[i].op === 'Edinburgh Trams' && live.some(p => dist(p, [out[i].lat, out[i].lon]) < 700)) out.splice(i, 1); }
@@ -2977,11 +2980,12 @@ async function openCityStation(hit){
         const js = await Promise.all([st, ...sib].map(o => railGet('/vehicles?src=gdstop&id=' + encodeURIComponent(o[0])).catch(() => ({}))));
         rows = js.flatMap(j => j.departures || []).map(x => { const l = st[4].find(q => q[0] === x.line); return {when:x.t, cat:l ? 'Trams' : 'Buses', html:row(l && l[1] || '#A0006E', x.dest, x.line + (x.live ? ' · live' : ' · timetable') + (x.late >= 120 ? ` · ${Math.round(x.late/60)} min late` : ''), Math.round((x.t - now)/60000))}; });
       } else if(CITYL.data.get(url)?.sched){ // timetable departures (Metrolink, Supertram, Tyne and Wear Metro, Subway…)
-        const d = CITYL.data.get(url), S = d.sched, P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
-        const sec = +P.hour*3600 + +P.minute*60 + +P.second, li = schedDay(S, P.year + P.month + P.day); rows = []; let later = Infinity;
+        const d = CITYL.data.get(url), S = d.sched, P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:S.tz || 'Europe/London' /* (the timetable's own clock: Mexico City's board listed the trains of London's time of day) */, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+        const sec = +P.hour*3600 + +P.minute*60 + +P.second, li = schedDay(S, P.year + P.month + P.day); rows = []; let later = Infinity; const estSeen = new Set();
         if(li != null) for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi];
           const k = pt.stops.findIndex(q => dist(q, [st[2], st[3]]) < 150); if(k < 0 || k === pt.stops.length - 1) continue; // not here, or terminates here
           const at = t0 + pt.off[k]; if(at > sec + 5400 && at < later) later = at; if(at < sec - 30 || at > sec + 5400) continue;
+          if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, cat:{tram:'Trams', metro:'Metro'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(pt.dest)}<small>${esc(pt.line)} · estimate (no timetable is published here)</small></span><b>every ${pt.e} min</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
           rows.push({when:now + (at - sec)*1000, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, pt.dest, pt.line.replace(/ Line$/, ' line') + ' · timetable', Math.max(0, Math.round((at - sec)/60)))}); }
         const seen = new Set(); rows = rows.filter(r => { const k2 = r.html; if(seen.has(k2)) return false; seen.add(k2); return true; }).slice(0, 24);
         const hm = t => String(Math.floor(t/3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t/60) % 60).padStart(2, '0');
@@ -3345,14 +3349,14 @@ function drawGps(ctx, s, hl0, hw0, mpp){
     if(body){ const col = shadeInk(g.v.col || (tram ? '#7A1F3D' : opCol(g.v.op))), line = w => /* (lying along its own line, drawn in that colour: a shade darker, or lighter on the dark map, else it vanished into it: Zagreb's and Warsaw's trams) */ { ctx.lineWidth = w; ctx.beginPath(); body.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); };
       ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.strokeStyle = dark ? 'rgba(0,0,0,.9)' : 'rgba(255,255,255,.95)'; line(2*hw + 4);
       ctx.strokeStyle = col; line(2*hw);
-      if(g.v.sched){ const a0 = ctx.globalAlpha; ctx.strokeStyle = MAP_BG(); line(Math.max(1, 2*hw - 3)); ctx.globalAlpha = a0*0.5; ctx.strokeStyle = col; line(Math.max(1, 2*hw - 3)); ctx.globalAlpha = a0; } // placed from the timetable: pale inside, edged in its colour
+      if(g.v.sched){ const a0 = ctx.globalAlpha; ctx.strokeStyle = MAP_BG(); line(Math.max(1, 2*hw - 3)); ctx.globalAlpha = a0*(g.v.guess ? 0.12 : 0.5); ctx.strokeStyle = col; line(Math.max(1, 2*hw - 3)); ctx.globalAlpha = a0; } /* (an estimate: hollow) */ // placed from the timetable: pale inside, edged in its colour
       if(PARALLEL.has(mode) && hw >= 2.5){ ctx.strokeStyle = MAP_BG(); line(hw*2/3); }
       ctx.lineCap = 'round'; ctx.lineWidth = 1; }
     else {
       ctx.beginPath(); ctx.moveTo(c.x+ux+vx, c.y+uy+vy); ctx.lineTo(c.x+ux-vx, c.y+uy-vy); ctx.lineTo(c.x-ux-vx, c.y-uy-vy); ctx.lineTo(c.x-ux+vx, c.y-uy+vy); ctx.closePath();
       ctx.fillStyle = coach ? '#fff' : g.v.col || (tram ? '#7A1F3D' : opCol(g.v.op)); ctx.strokeStyle = coach ? coach[1] : dark ? 'rgba(0,0,0,.9)' : 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.stroke();
       if(g.v.sched && !coach){ // placed from the timetable, not seen live: paler inside, outlined in its colour (live ones are solid)
-        const col = ctx.fillStyle, a = ctx.globalAlpha; ctx.fillStyle = MAP_BG(); ctx.fill(); ctx.globalAlpha = a*0.5; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = col; }
+        const col = ctx.fillStyle, a = ctx.globalAlpha; ctx.fillStyle = MAP_BG(); ctx.fill(); ctx.globalAlpha = a*(g.v.guess ? 0.12 : 0.5); ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = col; }
       else ctx.fill();
       if(coach){ const ux2 = cs*hl*0.85, uy2 = sn*hl*0.85, vx2 = -sn*hw*0.45, vy2 = cs*hw*0.45; ctx.beginPath(); // coach: white with a band in the brand colour
         ctx.moveTo(c.x+ux2+vx2, c.y+uy2+vy2); ctx.lineTo(c.x+ux2-vx2, c.y+uy2-vy2); ctx.lineTo(c.x-ux2-vx2, c.y-uy2-vy2); ctx.lineTo(c.x-ux2+vx2, c.y-uy2+vy2); ctx.closePath(); ctx.fillStyle = coach[1]; ctx.fill(); }
@@ -4192,7 +4196,7 @@ function vlistFill(){ const box = document.getElementById('vlist'); if(!box || !
   rows.sort((a, b2) => a[0] - b2[0]); const ol = document.getElementById('vlistOl');
   document.getElementById('vlistNote').textContent = rows.length ? `${rows.length} in view; the nearest 40 to the middle of the map, updated every 10 seconds.` : 'Nothing moving in view.';
   ol.innerHTML = rows.slice(0, 40).map(([d, v]) => { const k = v.tfl ? v.kind + (/line$|^DLR$|train/i.test(v.kind) ? '' : ' train') : ({train:'Train', metro:'Metro', tram:'Tram', ferry:'Boat', bus:'Bus'})[vkind(v)];
-    const how = v.tfl ? 'live' : v.sched ? 'timetable position' : v.est ? 'live timings' : 'live GPS';
+    const how = v.tfl ? 'live' : v.guess ? 'estimated position' : v.sched ? 'timetable position' : v.est ? 'live timings' : 'live GPS';
     const txt = `${esc(k)}${v.line ? ' ' + esc(v.line) : ''}${v.dest ? ' to ' + esc(v.dest) : ''}${v.next ? ' · ' + esc(v.next) : ''}${v.late ? ' · ' + esc(v.late) : ''} · ${d < 1000 ? Math.round(d/10)*10 + ' m' : (d/1000).toFixed(1) + ' km'} from the middle · ${how}`;
     return `<li>${v.tfl ? `<button type="button" class="vl" data-tkey="${esc(v.key)}">${txt}</button>` : !v.id ? txt : `<button type="button" class="vl" data-vid="${esc(v.id)}">${txt}</button>`}</li>`; }).join(''); } // (a button: its card, its stops and Follow, from the keyboard too)
 document.getElementById('vlist')?.addEventListener('toggle', vlistFill); setInterval(vlistFill, 10000);
@@ -4528,7 +4532,7 @@ function renderGFollow(){
   // the next stops up to its destination (Transitous can send the vehicle's whole day of trips, looping back past it)
   const up = (GF.stops || []).filter(x => x.t >= now - 20000), di = dest ? up.findIndex(x => x.name && (x.name === dest || dest.startsWith(x.name) || x.name.startsWith(dest))) : -1;
   const next = (di >= 0 ? up.slice(0, di + 1) : up).slice(0, 6), late = next[0] && next[0].s ? Math.round((next[0].t - next[0].s)/60000) : null;
-  const how = String(v.id).startsWith('tf:') ? (GF.live || v.est ? 'live timings' : 'timetable') : 'live GPS';
+  const how = v.guess ? 'estimated (no timetable is published here)' : v.sched && String(v.id).startsWith('sch:') ? 'timetable' /* (a city's own baked timetable: it said live GPS) */ : String(v.id).startsWith('tf:') ? (GF.live || v.est ? 'live timings' : 'timetable') : 'live GPS';
   // how full it is, where the operator says (GTFS-RT occupancy from the server's feeds)
   const occ = v.occ == null ? '' : v.occ >= 100 ? (v.occ - 100 < 40 ? 'Plenty of seats' : v.occ - 100 < 75 ? 'Some seats' : v.occ - 100 < 95 ? 'Standing room' : 'Full') : ['Empty', 'Plenty of seats', 'Few seats', 'Standing room', 'Crowded', 'Full', 'Not taking passengers'][v.occ] || '';
   el.style.setProperty('--c', col);
@@ -4556,7 +4560,7 @@ function gpsTip(e, r, tip){
   const ico = coach ? 'busg' : v.train ? 'rail' : v.metro ? 'metrog' : vkind(v) === 'tram' ? 'tramg' : vkind(v) === 'ferry' ? 'ferryg' : vkind(v) === 'bus' ? 'busg' : 'tube';
   tip.innerHTML = coach ? `<div class="tt-h">${symbol('busg', coach[1], 20)}<b>${esc(coach[0])} coach${v.line ? ' ' + esc(v.line) : ''}</b></div>${v.dest ? `<div>To <b>${esc(coachDest(v.dest))}</b></div>` : ''}<div class="tt-m">long-distance coach${age != null ? ` · position ${age < 90 ? age + ' s' : Math.round(age/60) + ' min'} ago` : ''}</div>` : `<div class="tt-h">${symbol(ico, col, 20)}<b>${v.line ? esc(v.line) + ' ' + ((v.train && /\d/.test(v.line)) || new RegExp(kind + 's?$', 'i').test(v.line) ? '' : kind) : kind.replace(/^./, c => c.toUpperCase())}</b></div>
     ${!v.line && !v.dest && kind === 'bus' ? '<div>Not in service (no route right now)</div>' : ''}${v.dest ? `<div>${v.from ? esc(v.from) + ' → ' : 'To '}<b>${esc(tidyStop(v.dest))}</b></div>` : ''}${v.next && v.next !== v.dest ? `<div>Next stop ${esc(v.next)}</div>` : ''}${v.speed != null ? `<div>${Math.round(v.speed)} km/h${v.late != null ? ` · ${v.late <= -90 ? Math.round(-v.late/60) + ' min late' : v.late >= 90 ? Math.round(v.late/60) + ' min early' : 'on time'}` : ''}</div>` : ''}
-    <div class="tt-m">${[esc(opName(v.op || '')), v.sched ? 'position from the timetable (no live feed)' : v.est ? 'position from live timings' : '', age != null ? `position ${age < 90 ? age + ' s' : Math.round(age/60) + ' min'} ago` : ''].filter(Boolean).join(' · ')}</div>`;
+    <div class="tt-m">${[esc(opName(v.op || '')), v.guess ? `estimated: a train about every ${v.guess} min (no timetable is published here)` : v.sched ? 'position from the timetable (no live feed)' : v.est ? 'position from live timings' : '', age != null && !v.guess ? `position ${age < 90 ? age + ' s' : Math.round(age/60) + ' min'} ago` : ''].filter(Boolean).join(' · ')}</div>`;
   tip.style.display = 'block';
   tip.style.left = Math.max(8, Math.min(innerWidth - 258, e.clientX + 14)) + 'px'; tip.style.top = Math.max(8, Math.min(innerHeight - 150, e.clientY + 14)) + 'px';
   return true;
