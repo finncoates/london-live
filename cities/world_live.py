@@ -45,6 +45,7 @@ def nice(n): # 'Autolinee Toscane - BusOne' -> 'Autolinee Toscane'; 'Regional Tr
     n = re.sub(r'\s*-\s*BusOne$|, Î\.M\..*$', '', n); m = re.search(r'\(([A-Z][A-Za-z&-]{1,9})\)', n); return m[1] if m and len(n) > 24 else n[:40]
 def one(i):
     r, p = R.get(i), P[i]
+    if r and re.match(r'https?://\d+\.\d+\.\d+\.\d+', r['urls.direct_download']): return None # (a bare IP address: the relay's host can't fetch those; Kyiv, Cyprus)
     if not r or not p.get('n') or p.get('age') is None or p['age'] > 900 or HAVE.search(r['provider'] + ' ' + r['name']): return None
     try:
         t, v = vehicles(get(r['urls.direct_download'], t=30)[0]); now = time.time(); v = [x for x in v if abs(now - (x['t'] or t)) < 1200]
