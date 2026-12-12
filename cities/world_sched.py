@@ -4,16 +4,19 @@
 #   drawn one its stops lie along, so the feed's own names don't matter. SRC: city file, zone, feeds (a catalogue id of the
 #   Mobility Database). Left out as too old to be true: Buenos Aires' trains (2020, a lockdown timetable), Manila's (2014: both lines longer since)
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, io, csv, json, math, zipfile, datetime, collections, urllib.request
+import os, io, re, csv, json, math, zipfile, datetime, collections, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); S = os.path.join(B, 'sched'); Z = os.path.join(B, 'zips'); os.makedirs(S, exist_ok=True); os.makedirs(Z, exist_ok=True)
 MH = 'https://modahub.petakpeta.com/gtfs/'
 SRC = {'xw-jakarta': ('Asia/Jakarta', ['mdb-3723', 'mdb-3724', 'mdb-3693']), 'xw-palembang': ('Asia/Jakarta', ['mdb-3642']), 'xw-bengaluru': ('Asia/Kolkata', ['mdb-3634']), 'xw-casablanca': ('Africa/Casablanca', ['mdb-3462']),
        'xw-delhi': ('Asia/Kolkata', ['mdb-3668']), 'xw-noida': ('Asia/Kolkata', ['mdb-3668']), 'xw-gurgaon': ('Asia/Kolkata', ['mdb-3668']), 'xw-ghaziabad': ('Asia/Kolkata', ['mdb-3668']), 'xw-mexico-city': ('America/Mexico_City', ['mdb-1830']), 'xw-dubai': ('Asia/Dubai', ['mdb-3359']), 'xw-chennai': ('Asia/Kolkata', ['mdb-3360']),
        'xw-kochi-2': ('Asia/Kolkata', ['tld-1031']), 'xw-guadalajara': ('America/Mexico_City', ['mdb-3632']), 'xw-recife': ('America/Recife', ['mdb-3704']), 'xw-fortaleza': ('America/Fortaleza', ['mdb-2367']),
-       'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398']), 'xw-buenos-aires': ('America/Argentina/Buenos_Aires', ['mdb-6']), 'xw-hyderabad': ('Asia/Kolkata', ['mdb-2457'])}
+       'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398']), 'xw-buenos-aires': ('America/Argentina/Buenos_Aires', ['mdb-6']), 'xw-hyderabad': ('Asia/Kolkata', ['mdb-2457']), 'ca-toronto-ttc': ('America/Toronto', ['mdb-732'])}
 DAILY = {'xw-delhi', 'xw-gurgaon', 'xw-noida', 'xw-ghaziabad', 'xw-chennai'}
 ROUTES = {'xw-chennai': 'CMRL-'} # only these routes of the feed (Chennai's suburban trains are in the shared timetable already: they ran twice)
 STALE = {'xw-chennai', 'xw-buenos-aires'} # a service past its dates still runs to its weekly pattern, and the map says which year's timetable it is (Chennai's metro's is from 2021, the same two lines as now; Buenos Aires' underground's too, its six lines every few minutes)
+TYPES = {'ca-toronto-ttc': {'1'}} # only these kinds of route (Toronto: the subway; its streetcars and buses are live)
+CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
+FB = {'ca-toronto-ttc'} # a stand-in: the shared timetable has this network, with gaps (Toronto's starts a week late each time a new one is published); the page runs these trains only while the shared one has none
 RAIL = {'0', '1', '2', '5', '7', '12', '100', '106', '109', '400', '401', '402', '403', '405', '900'}
 MDB = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encoding='utf-8'))}
 def feed(i):
@@ -31,7 +34,7 @@ def tos(t):
     except ValueError: return None
 def bake(i, lines, P, W, city=''): # this feed's patterns into P, its trips into W[weekday]; -> the year of a timetable past its dates
     z = feed(i); nm = {n.split('/')[-1]: n for n in z.namelist()}; rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(nm[n]), 'utf-8-sig', errors='replace')) if n in nm else []
-    R = {r['route_id'] for r in rd('routes.txt') if (r.get('route_type') or '').strip() in RAIL and r['route_id'].startswith(ROUTES.get(city, ''))}; T = {t['trip_id']: (t['service_id'], t.get('trip_headsign') or '') for t in rd('trips.txt') if t['route_id'] in R}
+    R = {r['route_id'] for r in rd('routes.txt') if (r.get('route_type') or '').strip() in TYPES.get(city, RAIL) and r['route_id'].startswith(ROUTES.get(city, ''))}; T = {t['trip_id']: (t['service_id'], t.get('trip_headsign') or '') for t in rd('trips.txt') if t['route_id'] in R}
     stops = {s['stop_id']: (float(s['stop_lat']), float(s['stop_lon']), s['stop_name']) for s in rd('stops.txt') if s.get('stop_lat', '').strip()}
     seq = collections.defaultdict(list)
     for s in rd('stop_times.txt'):
@@ -49,11 +52,13 @@ def bake(i, lines, P, W, city=''): # this feed's patterns into P, its trips into
                 if c['date'] == ds: (s.add if c['exception_type'] == '1' else s.discard)(c['service_id'])
             run[d.weekday()] = {x for x in s if x in use}
         return run
-    for w in range(0, 60): # this week's pattern; else the latest one with trains on the most days (a feed past its dates, a holiday week)
+    for w in [0, -1, -2, -3] + list(range(1, 60)): # this week's pattern; else the next weeks' (a timetable published before it starts: Toronto's); else the latest one with trains on the most days (a feed past its dates, a holiday week)
         ref = min(today, last - datetime.timedelta(days=6)) - datetime.timedelta(days=7*w); r = week(ref); n = sum(1 for v in r.values() if v)
         if best is None or n > best[0]: best = (n, r)
         if n == 7: break
-    run = best[1]; old = str(last.year) if (today - last).days > 365 else None # (more than a year past its dates: the map says which year's timetable it is)
+    run = best[1]
+    if city in FB: run = {k: {c['service_id'] for c in cal if c[wd[k]].strip() == '1' and c['service_id'] in use} for k in range(7)} # (a stand-in runs to the plain week, not to the holiday days its feed happens to cover)
+    old = str(last.year) if (today - last).days > 365 else None # (more than a year past its dates: the map says which year's timetable it is)
     if city in STALE:
         for c in cal:
             if c['service_id'] in use and not any(c['service_id'] in v for v in run.values()):
@@ -80,7 +85,7 @@ def bake(i, lines, P, W, city=''): # this feed's patterns into P, its trips into
                 for l, m in at(s).items(): V[l] += 1; far[l] += m
             best = max(V, key=lambda l: (V[l] - far[l]/V[l]/350*0.5), default=None); ix[key] = None
             if best and V[best] >= 0.7*len(key[0]):
-                c = next(l['col'] for l in lines if (l['name'], l['kind']) == best); ix[key] = len(P); P.append({'line': best[0], 'col': c, 'kind': best[1], 'stops': [[round(stops[s][0], 5), round(stops[s][1], 5)] for s in key[0]], 'off': list(key[1]), 'dest': stops[key[0][-1]][2]})
+                c = next(l['col'] for l in lines if (l['name'], l['kind']) == best); ix[key] = len(P); P.append({'line': best[0], 'col': c, 'kind': best[1], 'stops': [[round(stops[s][0], 5), round(stops[s][1], 5)] for s in key[0]], 'off': list(key[1]), 'dest': re.sub(CLEAN.get(city, '$^'), '', stops[key[0][-1]][2])})
         if ix[key] is None: miss += 1; continue
         n += 1; st = [t for a, b, h in F[tid] for t in range(a, b, h)] if tid in F else [t0]
         for k, s in run.items():
@@ -108,5 +113,6 @@ for city, (tz, feeds) in SRC.items():
         days[dt.strftime('%Y%m%d')] = seen[key]
     n = {'patterns': P, 'days': days, 'lists': L, 'tz': tz}; d['sched'] = n
     if old: n['note'] = old + ' timetable'
+    if city in FB: n['fb'] = 1
     for g, x in ((os.path.join(S, city + '.json'), n), (f, d)): json.dump(x, open(g, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(city, len(P), 'patterns', [len(x) for x in L], sorted({p['line'] for p in P}), os.path.getsize(f)//1024, 'KB')

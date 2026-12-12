@@ -2733,7 +2733,7 @@ function schedVehicles(){
   for(const d of sets){ const S = d.sched, [today, sec, yday] = clock(S.tz || 'Europe/London'); d._sk ??= (schedVehicles.n = (schedVehicles.n || 0) + 1); /* (each file's own number in the ids: two cities' timetables side by side, Delhi's and Noida's, shared ids and took each other's trains) */
     if(!S.lists && S.listsD) S.lists = S.listsD.map(o => { const a = []; for(const pi in o){ let t = 0; for(const x of o[pi].split(',')){ t += parseInt(x, 36); a.push([+pi, t]); } } return a; }); /* (start times kept compact in the file: Madrid's EMT, ~38,000 a weekday) */ if(d.op === 'Edinburgh Trams' && LIVE_TRAMS.seen && Date.now() - LIVE_TRAMS.seen < 120000 && LIVE_TRAMS.n >= (LIVE_TRAMS.sn || 0)*0.6) continue; // live GPS trams instead (when the live feed has most of them)
     for(const [day, t] of [[today, sec], [yday, sec + 86400]]){ const li = schedDay(S, day); if(li == null) continue;
-      for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi], el = t - t0; if(el < 0 || el > pt.off[pt.off.length-1]) continue; if(pt.e && (realL().has(pt.kind + '|' + String(pt.line).toLowerCase()) || realS.has(pt.kind + '|' + pt.line))) continue; /* (an estimate gives way to the real thing: a timetable or live vehicle of that line) */
+      for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi], el = t - t0; if(el < 0 || el > pt.off[pt.off.length-1]) continue; if((pt.e || S.fb) && (realL().has(pt.kind + '|' + String(pt.line).toLowerCase()) || pt.e && realS.has(pt.kind + '|' + pt.line))) continue; /* (an estimate gives way to the real thing: a timetable or live vehicle of that line) */
         let i = 1; while(i < pt.off.length - 1 && pt.off[i] < el) i++;
         const f = Math.max(0, Math.min(1, (el - pt.off[i-1]) / ((pt.off[i] - pt.off[i-1]) || 1))), q = alongHop(d, pt, i, f);
         { const k2 = pt.line + '|' + q[0] + '|' + q[1]; if(spot.has(k2)) continue; spot.add(k2); } /* (two branches' trains timed the same along the shared stretch, Delhi's Blue line to Noida and to Vaishali: one train there, two once they part) */
@@ -2784,6 +2784,7 @@ async function loadCityLines(p){
   if(c !== was && c.bus) setTimeout(() => { TTV.busy || refreshTT(); }, 50); // just arrived in a city with a bus map: fetch its buses now, not at the next minute
   await Promise.all(c.urls.filter(u => !CITYL.data.has(u)).map(async url => { CITYL.data.set(url, null);
     try{ const d = await (await fetch(url, {signal:AbortSignal.timeout(15000)})).json(), grid = new Map();
+      { const T = /xw-melbourne\.json/.test(url) ? MELN : /ca-go\.json/.test(url) ? GON : null; if(T){ for(const l of d.lines) if(l.kind === 'train') l.name = codeName(l.name, T); for(const o of d.stations || []) for(const x of o[4] || []) if(x[2] === 'train') x[0] = codeName(x[0], T); } } /* (lines drawn under their operators' codes: named as their trains are) */
       d.lines.forEach((l, li) => { for(let i = 1; i < l.pts.length; i++){ const a = l.pts[i-1], b = l.pts[i], n = Math.max(1, Math.ceil(dist(a, b)/80));
         for(let k = 0; k <= n; k++){ const q = CELL(a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n); let g = grid.get(q); if(!g) grid.set(q, g = new Set()); g.add(li*100000 + i); } } });
       d.grid = grid; d.url = url; d.dupRail = /helsinki\.json/.test(url); d.tramMain = /\/[a-z]{2}-[^/]*\.json$/.test(url) && !d.lines.some(l => l.kind === 'metro'); CITYL.data.set(url, d); }
@@ -2952,6 +2953,19 @@ async function openCityStation(hit){
     let rows = null, note = '', alerts = [];
     try{
       const now = Date.now();
+      const schedBoard = () => { /* (a city's own baked timetable at this stop) */
+        const d = CITYL.data.get(url), S = d.sched, P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:S.tz || 'Europe/London' /* (the timetable's own clock: Mexico City's board listed the trains of London's time of day) */, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+        const sec = +P.hour*3600 + +P.minute*60 + +P.second, li = schedDay(S, P.year + P.month + P.day); rows = []; let later = Infinity; const estSeen = new Set();
+        if(li != null) for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi];
+          let k = -1; { const lim = st[4].some(r => r[0] === pt.line) ? 450 : 150; let bd = lim; pt.stops.forEach((q, i) => { const dd = dist(q, [st[2], st[3]]); if(dd < bd){ bd = dd; k = i; } }); } /* (a line the station is on: its platforms may be 400 m from the station's point, Sol's lines 2 and 3; any other line only right here) */
+          if(k < 0 || k === pt.stops.length - 1) continue; // not here, or terminates here
+          const at = t0 + pt.off[k]; if(at > sec + 5400 && at < later) later = at; if(at < sec - 30 || at > sec + 5400) continue;
+          if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, key:'e' + pi, cat:{tram:'Trams', metro:'Metro', train:'Trains'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(pt.dest)}<small>${esc(pt.line)} · estimate (no timetable is published here)</small></span><b>every ${pt.e} min</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
+          rows.push({when:now + (at - sec)*1000, key:pt.line + '|' + pt.dest, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, pt.dest, pt.line.replace(/ Line$/, ' line') + ' · timetable', Math.max(0, Math.round((at - sec)/60)))}); }
+        const seen = new Set(); rows = rows.filter(r => { const k2 = r.html; if(seen.has(k2)) return false; seen.add(k2); return true; }).sort((a, b) => a.when - b.when).slice(0, 60); /* (soonest first before the cut: in the list's order, by when each train set off, a line's next train could fall outside it) */
+        const hm = t => String(Math.floor(t/3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t/60) % 60).padStart(2, '0');
+        note = later < Infinity ? `No departures in the next 90 minutes; the next is at ${hm(later)} (timetable).` : 'No more departures today (timetable).';
+      };
       if(/finland\.json/.test(url)){ // Fintraffic: trains at this station
         const j = await (await fetch(`https://rata.digitraffic.fi/api/v1/live-trains/station/${encodeURIComponent(st[0])}?minutes_before_departure=90&minutes_after_departure=0&minutes_before_arrival=0&minutes_after_arrival=0`, {signal:AbortSignal.timeout(10000)})).json();
         const nameOf = code => { for(const d of cityData()) for(const x of d.stations || []) if(x[0] === code) return stName(x[1]); return code; };
@@ -2982,18 +2996,7 @@ async function openCityStation(hit){
         const sib = (CITYL.data.get(url)?.stations || []).filter(o => o[0] !== st[0] && stName(o[1]) === stName(st[1]) && dist([o[2], o[3]], [st[2], st[3]]) < 300).slice(0, 3); // the stop's other platforms too
         const js = await Promise.all([st, ...sib].map(o => railGet('/vehicles?src=gdstop&id=' + encodeURIComponent(o[0])).catch(() => ({}))));
         rows = js.flatMap(j => j.departures || []).map(x => { const l = st[4].find(q => q[0] === x.line); return {when:x.t, cat:l ? 'Trams' : 'Buses', html:row(l && l[1] || '#A0006E', x.dest, x.line + (x.live ? ' · live' : ' · timetable') + (x.late >= 120 ? ` · ${Math.round(x.late/60)} min late` : ''), Math.round((x.t - now)/60000))}; });
-      } else if(CITYL.data.get(url)?.sched){ // timetable departures (Metrolink, Supertram, Tyne and Wear Metro, Subway…)
-        const d = CITYL.data.get(url), S = d.sched, P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:S.tz || 'Europe/London' /* (the timetable's own clock: Mexico City's board listed the trains of London's time of day) */, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
-        const sec = +P.hour*3600 + +P.minute*60 + +P.second, li = schedDay(S, P.year + P.month + P.day); rows = []; let later = Infinity; const estSeen = new Set();
-        if(li != null) for(const [pi, t0] of S.lists[li]){ const pt = S.patterns[pi];
-          let k = -1; { const lim = st[4].some(r => r[0] === pt.line) ? 450 : 150; let bd = lim; pt.stops.forEach((q, i) => { const dd = dist(q, [st[2], st[3]]); if(dd < bd){ bd = dd; k = i; } }); } /* (a line the station is on: its platforms may be 400 m from the station's point, Sol's lines 2 and 3; any other line only right here) */
-          if(k < 0 || k === pt.stops.length - 1) continue; // not here, or terminates here
-          const at = t0 + pt.off[k]; if(at > sec + 5400 && at < later) later = at; if(at < sec - 30 || at > sec + 5400) continue;
-          if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, key:'e' + pi, cat:{tram:'Trams', metro:'Metro', train:'Trains'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(pt.dest)}<small>${esc(pt.line)} · estimate (no timetable is published here)</small></span><b>every ${pt.e} min</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
-          rows.push({when:now + (at - sec)*1000, key:pt.line + '|' + pt.dest, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, pt.dest, pt.line.replace(/ Line$/, ' line') + ' · timetable', Math.max(0, Math.round((at - sec)/60)))}); }
-        const seen = new Set(); rows = rows.filter(r => { const k2 = r.html; if(seen.has(k2)) return false; seen.add(k2); return true; }).sort((a, b) => a.when - b.when).slice(0, 60); /* (soonest first before the cut: in the list's order, by when each train set off, a line's next train could fall outside it) */
-        const hm = t => String(Math.floor(t/3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t/60) % 60).padStart(2, '0');
-        note = later < Infinity ? `No departures in the next 90 minutes; the next is at ${hm(later)} (timetable).` : 'No more departures today (timetable).';
+      } else if(CITYL.data.get(url)?.sched && !CITYL.data.get(url).sched.fb){ schedBoard(); // timetable departures (Metrolink, Supertram, Tyne and Wear Metro, Subway…)
       } else if(url === 'nr'){ // National Rail: live departures through the relay once the rail data key is set
         if(typeof railOn === 'function' && railOn()){ const arr = (await railArrivals(st[0])).filter(a => !a.cancelled);
           rows = arr.map(a => { const l = BY[a.lineId]; return {when:now + a.timeToStation*1000, cat:'Trains', html:row(l ? ink(l.colour) : '#5D6670', a.destinationName, (l ? l.name : 'National Rail') + (a.platformName ? ' · ' + a.platformName : ''), Math.round(a.timeToStation/60))}; }); }
@@ -3008,14 +3011,15 @@ async function openCityStation(hit){
         const seen = new Set(); rows = [];
         for(const j of js) for(const x of j.stopTimes || []){ const pl = x.place || {}, when = Date.parse(pl.departure || pl.arrival); if(!when || pl.cancelled || x.cancelled) continue;
           const key = (x.routeShortName || '') + '|' + (x.headsign || '').toLowerCase() + '|' + Math.round(when/60000); if(seen.has(key)) continue; seen.add(key); // one row per departure (a network can be in two timetables)
-          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = ttName(x.routeShortName || x.displayName || ''), l = st[4].find(q => q[0] === ln), k = kind0(x.mode || '');
+          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = !x.routeShortName && /^\d+$/.test(x.displayName || '') && /^[\x20-\x7e]{2,24}$/.test(x.routeLongName || '') ? x.routeLongName /* (a train known by its number, Metro-North's '6344': its line, 'New Haven', as the signs say) */ : ttName(x.routeShortName || x.displayName || '', x.tripId), l = st[4].find(q => q[0] === ln), k = kind0(x.mode || '');
           rows.push({when, key:ln + '|' + (x.headsign || x.tripTo?.name || '').toLowerCase(), cat:{tram:'Trams', metro:'Metro', train:'Trains', bus:'Buses', ferry:'Boats'}[k] || 'Other',
             html:row(l && l[1] || (k === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : x.routeColor ? inkA('#' + x.routeColor.toLowerCase()) : '#5D6670'), tcase(x.headsign || x.tripTo?.name || ''), (ln ? ln + ' · ' : '') + (x.realTime ? (late >= 2 ? late + ' min late' : 'live') : 'timetable'), Math.max(0, Math.round((when - now)/60000)))}); }
         alerts = altList(js.flatMap(j => (j.stopTimes || []).flatMap(x => [['', x.place?.alerts], [x.routeShortName || x.displayName || '', x.alerts]]))); // (a notice on the stop itself isn't about the lines that happen to call there)
-        if(!rows.length) note = near.length ? 'No departures from here in the next while.' : 'No stop found here in the timetables.'; }
+        if(!rows.length) note = near.length ? 'No departures from here in the next while.' : 'No stop found here in the timetables.';
+        if(CITYL.data.get(url)?.sched?.fb && !rows.some(r => r.when - now < 12*3600e3)){ const r0 = rows, n0 = note; schedBoard(); if(!rows.length){ rows = r0; note = n0; } } /* (Toronto: the shared timetable had no TTC for a week, a new one published before its start date; the subway's own baked one stands in) */ }
     }catch(e){ note = 'Departures could not be loaded right now.'; }
     if(box.hidden) return;
-    rows = (rows || []).filter(r => r && r.when > Date.now() - 60000).sort((a, b) => a.when - b.when);
+    rows = (rows || []).filter(r => r && r.when > Date.now() - 60000 && !(r.when - Date.now() > 24*3600e3) /* (not next week's: Toronto's trams '180 h 50 min' away) */).sort((a, b) => a.when - b.when);
     box.innerHTML = head + altHtml(alerts) + (rows.length ? depGroups(rows) : `<div class="muted">${esc(note || 'No departures listed right now.')}</div>`);
   };
   load(); clearInterval(focusTimer); focusTimer = setInterval(load, 30000); focusLoad = load;
@@ -3842,7 +3846,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2]); if(s[8].includes('_kr-korea_BR_')){ s[0] = 'BUS'; if(!modes.includes('bus')) continue; } /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2], s[8]); if(s[8].includes('_kr-korea_BR_')){ s[0] = 'BUS'; if(!modes.includes('bus')) continue; } /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
@@ -3989,7 +3993,10 @@ const kind0 = m => /FERRY/.test(m) ? 'ferry' : /BUS|COACH/.test(m) ? 'bus' : /TR
 /* Cities drawn from the world's map (cities/xw-*): the timetable names a line its own way ('CC' for the map's 'CCL',
    '서울2호선' for '2'). Every hop under one name votes for the lines that pass both its stops; the line most of them run on,
    the one with the same number or letters first, gives the vehicle its name, colour and track. Done once per hop (s[13]) */
-const ttName = n => /^ME[ABC]1?$/.test(n || '') ? n.slice(2) : n; /* (Rome's timetable calls metro line A 'MEA', B1 'MEB1': the letter the signs show) */
+const MELN = {ALM:'Alamein', BEG:'Belgrave', CBE:'Cranbourne', CCL:'City Circle', CGB:'Craigieburn', EPH:'East Pakenham', FKN:'Frankston', GWY:'Glen Waverley', HBE:'Hurstbridge', LAV:'Laverton', LIL:'Lilydale', MDD:'Mernda', NPT:'Newport', PKM:'Pakenham', RCE:'Flemington Racecourse', SHM:'Sandringham', STY:'Stony Point', SUY:'Sunbury', UFD:'Upfield', WER:'Werribee', WFY:'West Footscray', WGS:'Westall', WIL:'Williamstown', WTL:'Watergardens'},
+  GON = {LW:'Lakeshore West', LE:'Lakeshore East', KI:'Kitchener', BR:'Barrie', ST:'Stouffville', MI:'Milton', RH:'Richmond Hill', UP:'UP Express'}; /* (Melbourne's and Toronto's trains come under their operators' codes, 'ALM', 'CBE => WGS', 'LW': the names on the signs, on the lines and on the trains alike) */
+const codeName = (n, T) => String(n || '').split(/\s*=>?\s*/).map(x => T[x] || x).join('–');
+const ttName = (n, trip) => /^ME[ABC]1?$/.test(n || '') ? n.slice(2) : trip && /^[A-Z]{2,3}\b/.test(n || '') ? (trip.includes('_au-vic-Transport-Victoria-metro-trains_') ? codeName(n, MELN) : /_ca-on-(Metrolinx-|UP-Express_)/.test(trip) ? GON[n] || n : n) : n; /* (Rome's timetable calls metro line A 'MEA', B1 'MEB1': the letter the signs show) */
 const lineCore = n => { const t = String(n || '').toUpperCase().replace(/LINE|LÍNEA|LINEA|LINHA|LIGNE|METRO|MRT|LRT|BTS|호선|号线|號線|线|線/g, ' '), d = /\d+/.exec(t); return d ? d[0] : t.replace(/[^\p{L}]/gu, '').replace(/^L(?=.)|(?<=..)L$/g, ''); };
 function linesAt(P, r){ TTV.linesAtC ||= new Map(); const k = P[0].toFixed(4) + ',' + P[1].toFixed(4) + '|' + cityData().length + (CITYL.cur?.id || ''); let m = TTV.linesAtC.get(k); if(m) return m; m = new Map();
   const ci = Math.floor(P[0]*1000), cj = Math.floor(P[1]*500); for(const d of cityData()) for(let i = -2; i <= 2; i++) for(let j = -2; j <= 2; j++){ const g = d.grid.get(CELLK(ci+i, cj+j)); if(!g) continue;
@@ -4377,7 +4384,7 @@ async function stdRefresh(){
         const a = P.arrival ? Date.parse(P.arrival) : null, d = P.departure ? Date.parse(P.departure) : null;
         const t0 = a ?? (d != null ? d - 10*60000 : null), t1 = d ?? (a != null ? a + 8*60000 : null); if(t0 == null || t1 - t0 < 40000 || t1 < now - 60000 || t0 > now + 5*60000) continue;
         const tk = P.track || P.scheduledTrack, stop = [P.name || st.name, null, +P.lat, +P.lon]; if(tk) stop.push(String(tk).trim());
-        const nm0 = ttName(x.displayName || x.routeShortName || ''), sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && NUMF.test(tid) && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
+        const nm0 = ttName(x.displayName || x.routeShortName || '', tid), sc = /^([A-Z]{1,3})-?\d/.exec(P.stopCode || ''), nm = (/^\d+[A-Z]?$/.test(nm0) || nm0 === 'N’EX' && !tid.includes('NaritaExpress')) && sc && tid.includes('_jp-') ? sc[1] : /^\d+[A-Z]?$/.test(nm0) && NUMF.test(tid) && x.routeColor ? lineByCol(kind0(x.mode || ''), '#' + x.routeColor.toUpperCase(), [stop[2], stop[3]], [stop[2], stop[3]]) || nm0 : nm0; /* (Japan: a train number: its line's code from the stop's, as jpLine) */
         raw.push({x, tid, a, d, t0, t1, tk, stop, nm}); }
       // one train in two timetables (Tokyo's and the national one, there under its train number): once, as the line's
       for(const r of raw) if(/^\d+[A-Z]?$/.test(r.nm) && raw.some(q => q !== r && !/^\d+[A-Z]?$/.test(q.nm) && q.tid.split('_')[2] !== r.tid.split('_')[2] && q.a === r.a && q.d === r.d)) r.gone = true;
