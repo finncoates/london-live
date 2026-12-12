@@ -223,7 +223,7 @@ body.dark #outage{background:#3a2a10;color:#ffe2b0;border-color:#7a5a20}
 #gfollow small{display:block;color:var(--mute);font-size:12px}
 #gfollow .gfb{display:flex;flex-direction:column;gap:6px;flex:none}
 #gfollow button{font-size:12.5px;padding:5px 9px}
-#gfollow ol{list-style:none;margin:6px 0 0;padding:0 0 0 10px;border-left:3px solid var(--c);display:grid;gap:2px;font-size:12.5px}
+#gfollow ol{grid-template-columns:minmax(0,1fr);list-style:none;margin:6px 0 0;padding:0 0 0 10px;border-left:3px solid var(--c);display:grid;gap:2px;font-size:12.5px}
 #gfollow li{display:flex;justify-content:space-between;gap:8px}
 #gfollow li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gfollow time{font-variant-numeric:tabular-nums;flex:none}
@@ -4440,7 +4440,10 @@ async function showBusRoute(g){
   // abroad (timetable vehicles): the whole trip's route from Transitous, so a tapped bus, tram or boat shows where it goes
   if(v.trip && String(v.id).startsWith('tf:')){ try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(v.trip), {signal:AbortSignal.timeout(10000)})).json();
       const polys = (j.legs || []).map(L => L.legGeometry && decodePolyP(L.legGeometry.points, L.legGeometry.precision || 6)).filter(p => p && p.length > 1);
-      if(polys.length && BROUTE.key === key){ BROUTE.polys = polys; if(!TRIPI.get(v.trip) && j.legs?.[0]) TRIPI.set(v.trip, {dest:j.legs[0].headsign || j.legs[0].tripTo?.name || j.legs[0].to?.name || ''}); } }catch(e){} }
+      // (a trip with no route shape, only its stops joined up: along its drawn line, or a bus along the streets, hop by hop)
+      const lv = g.v, lk = vkind(lv), own = (j.legs || []).map((L, i) => { const st = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean), q = polys[i]; if(!q || q.length > st.length*2.5 || st.length < 2) return q;
+        return st.slice(1).flatMap((b, k) => { const A = [st[k].lat, st[k].lon], B = [b.lat, b.lon]; return (lk === 'bus' ? busRoute(A, B) : cityPath(lk, lv.line, A, B)) || [A, B]; }); }).filter(q => q && q.length > 1);
+      if(polys.length && BROUTE.key === key){ BROUTE.polys = own.length ? own : polys; if(!TRIPI.get(v.trip) && j.legs?.[0]) TRIPI.set(v.trip, {dest:tidyDest(j.legs[0].headsign || j.legs[0].tripTo?.name || j.legs[0].to?.name || '')}); } }catch(e){} }
 }
 // an encoded polyline at any precision (Transitous' trip shapes: 6 or 7 decimals) → [[lat, lon], …]
 function decodePolyP(str, prec){ const f = 10 ** prec, out = []; let i = 0, la = 0, lo = 0;
@@ -4453,7 +4456,11 @@ const coachDest = d => { const x = String(d).replace(/\s*\((?:opposite|near|outs
 // ---- a tapped vehicle (anywhere but TfL's): a card with its line, where it's going and its next stops (from Transitous,
 // with live times where the network shares them), and Follow: the map keeps it in the middle until you move the map
 const GF = {id:null, on:false, stops:null, trip:null, dest:''};
-const hhmm = t => new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+const hhmm = (t, tz) => { try{ return new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', timeZone:tz || undefined}); }catch(e){ return new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); } };
+const awayTz = tz => { try{ return !!tz && hhmm(0, tz) + hhmm(1.8e12, tz) !== hhmm(0) + hhmm(1.8e12); }catch(e){ return false; } }; // (a place whose clocks differ from yours)
+// names in capitals in easy letters ('DHOBY GHAUT' → 'Dhoby Ghaut'); a headsign that names both ends: where it is going
+const tidyStop = n => { n = String(n || ''); return n.length > 4 && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s\-/(.])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Stn|Opp|Aft|Bef|Blk|Int|Ter)\b/g, x => x) : n; };
+const tidyDest = d => { d = String(d || ''); const m = /^(.{3,}?)\s+(?:to|→|->)\s+(.{3,})$/i.exec(d); return tidyStop(m ? m[2] : d); };
 function gfVehicle(){ if(!GF.id) return null; for(const g of GPS.list.values()) if(g.v.id === GF.id) return g;
   // gone from the data (a timetable stretch ended, a live id changed): the same line's vehicle where it was takes over
   if(GF.lastP){ let best = null, bd = 400; for(const g of GPS.list.values()){ if(g.v.line !== GF.line || vkind(g.v) !== GF.kind) continue; const d = dist(gpsPos(g, Date.now()), GF.lastP); if(d < bd){ bd = d; best = g; } }
@@ -4462,12 +4469,12 @@ function gfVehicle(){ if(!GF.id) return null; for(const g of GPS.list.values()) 
 // following: the map kept on the vehicle every frame (smooth, as Ride along), and where it is remembered for a takeover
 function gfCenter(){ if(!GF.id) return; const g = gfVehicle(); if(!g) return; const p = gpsPos(g, Date.now()); if(!p || !isFinite(p[0])) return;
   GF.lastP = p; GF.line = g.v.line; GF.kind = vkind(g.v); if(!GF.on) return; const c = map.getCenter(); if(c && dist([c.lat(), c.lng()], p) > 1.5) map.setCenter(LL(p)); }
-function openGFollow(g){ const v = g.v; if(GF.id === v.id) return; GF.id = v.id; GF.lastP = gpsPos(g, Date.now()); GF.line = v.line; GF.kind = vkind(v); /* (known at once: a timetable tram hidden for its live twin is taken over by it) */ GF.on = false; GF.stops = null; GF.alerts = null; GF.dest = ''; GF.trip = v.trip || null; GF.lost = 0;
+function openGFollow(g){ const v = g.v; if(GF.id === v.id) return; GF.id = v.id; GF.lastP = gpsPos(g, Date.now()); GF.line = v.line; GF.kind = vkind(v); /* (known at once: a timetable tram hidden for its live twin is taken over by it) */ GF.on = false; GF.tz = null; GF.stops = null; GF.alerts = null; GF.dest = ''; GF.trip = v.trip || null; GF.lost = 0;
   renderGFollow(); if(GF.trip && (String(v.id).startsWith('tf:') || v.ttTrip)) loadGFStops(GF.trip); } // (a live vehicle lent its timetable twin's trip: that trip's stops too)
 async function loadGFStops(trip, again){
   try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(); if(GF.trip !== trip) return;
-    const L = j.legs?.[0]; if(!L) return; GF.dest = L.headsign || L.to?.name || '';
-    GF.stops = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean).map(o => ({name:o.name, t:Date.parse(o.arrival || o.departure), s:Date.parse(o.scheduledArrival || o.scheduledDeparture), p:[o.lat, o.lon]})).filter(x => x.t);
+    const L = j.legs?.[0]; if(!L) return; GF.dest = tidyDest(L.headsign || L.to?.name || ''); GF.tz = awayTz(L.from?.tz) ? L.from.tz : null;
+    GF.stops = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean).map(o => ({name:tidyStop(o.name), t:Date.parse(o.arrival || o.departure), s:Date.parse(o.scheduledArrival || o.scheduledDeparture), p:[o.lat, o.lon]})).filter(x => x.t);
     GF.live = !!L.realTime; GF.alerts = altList([[L.routeShortName || '', [...(L.alerts || []), ...[L.from, ...(L.intermediateStops || []), L.to].flatMap(o => o?.alerts || [])]]]); renderGFollow(); }catch(e){ if(!again && GF.trip === trip) setTimeout(() => loadGFStops(trip, true), 3000); } } // (once more, a moment later: a slow or refused answer)
 function closeGFollow(){ GF.id = null; GF.on = false; GF.stops = null; BROUTE.polys = null; BROUTE.key = ''; renderGFollow(); }
 function renderGFollow(){
@@ -4483,7 +4490,7 @@ function renderGFollow(){
   el.style.setProperty('--c', col);
   el.innerHTML = `<span class="sw" style="background:${col}"></span><div class="ft"><b>${esc({tram:'Tram', metro:'Metro', train:'Train', ferry:'Boat', bus:'Bus'}[kind] || 'Vehicle')} ${esc(v.line || '')}</b>${dest ? ' to ' + esc(dest) : ''}
     <small>${esc(opName(v.op || ''))}${opName(v.op || '') ? ' · ' : ''}${how}${occ ? ' · 👥 ' + occ : ''}${late != null && late >= 1 ? ` · <span class="late">${late} min late</span>` : late != null && late <= -1 ? ` · ${-late} min early` : ''}</small>
-    ${next.length ? `<ol>${next.map(x => `<li><span>${esc(x.name)}</span><time>${hhmm(x.t)}${x.s && x.t - x.s >= 60000 ? ` <span class="late">+${Math.round((x.t - x.s)/60000)}</span>` : ''}</time></li>`).join('')}</ol>` : GF.trip && GF.stops === null && String(v.id).startsWith('tf:') ? '<small>Loading its stops…</small>' : ''}${altHtml(GF.alerts)}</div>
+    ${next.length ? `<ol>${next.map(x => `<li><span>${esc(x.name)}</span><time>${hhmm(x.t, GF.tz)}${x.s && x.t - x.s >= 60000 ? ` <span class="late">+${Math.round((x.t - x.s)/60000)}</span>` : ''}</time></li>`).join('')}</ol>${GF.tz ? `<small>${T('Local times')} · ${hhmm(Date.now(), GF.tz)} ${T('there now')}</small>` : ''}` : GF.trip && GF.stops === null && String(v.id).startsWith('tf:') ? '<small>Loading its stops…</small>' : ''}${altHtml(GF.alerts)}</div>
     <div class="gfb"><button type="button" id="gfOn" aria-pressed="${GF.on}">${GF.on ? 'Following' : 'Follow'}</button><button type="button" id="gfShare" aria-label="Share a link to this vehicle">Share</button><button type="button" id="gfX" aria-label="Close">✕</button></div>`;
   el.hidden = false; }
 setInterval(gfCenter, 1000); // (also when frames are few: a hidden tab, low-power mode)
@@ -4499,7 +4506,7 @@ function gpsTip(e, r, tip){
   const v = best.v, age = v.t ? Math.max(0, Math.round((Date.now() - v.t)/1000)) : null;
   if(e.type === 'click') openGFollow(best);
   if(e.type === 'click' && (vkind(v) === 'bus' || String(v.id).startsWith('tf:'))) showBusRoute(best); else if(e.type === 'click'){ BROUTE.polys = null; BROUTE.key = ''; }
-  if((v.sched || (v.est && v.id?.startsWith("tf:"))) && v.trip && !TRIPI.get(v.trip)) tripInfo(v.trip).then(() => { const t = TRIPI.get(v.trip); if(t && t.dest){ v.dest = t.dest; v.from = null; if(tip.style.display === 'block') gpsTip(e, r, tip); } }); // where it's really going
+  if((v.sched || (v.est && v.id?.startsWith("tf:"))) && v.trip && !TRIPI.get(v.trip)) tripInfo(v.trip).then(() => { const t = TRIPI.get(v.trip); if(t && t.dest){ v.dest = tidyDest(t.dest); v.from = null; if(tip.style.display === 'block') gpsTip(e, r, tip); } }); // where it's really going
   const kind = v.train ? (v.freight ? 'freight train' : 'train') : v.kind || (v.tram ? 'tram' : 'bus'), col = v.col || (v.tram ? '#7A1F3D' : opCol(v.op));
   const coach = coachOf(v);
   const ico = coach ? 'busg' : v.train ? 'rail' : v.metro ? 'metrog' : vkind(v) === 'tram' ? 'tramg' : vkind(v) === 'ferry' ? 'ferryg' : vkind(v) === 'bus' ? 'busg' : 'tube';
@@ -4858,6 +4865,23 @@ const isSwitch = m => ['tube','overground','elizabeth','dlr','bike','rail','rive
 const modeOn = m => isSwitch(m) ? !MODES_OFF.has(m) : !GPS_OFF.has(m);
 // Explore in alphabetical order: regions, the countries in each, the cities in each (accents sorted as letters)
 { const by = (a, b) => a.name.localeCompare(b.name, undefined, {sensitivity:'base'}); CATALOG.sort(by); for(const ct of CATALOG){ ct.countries.sort(by); for(const co of ct.countries) co.cities.sort(by); } }
+// the rest of the world (cities/world.json, made by cities/world_places.py): every city with a drawn network joins its
+// country here, and every city over 100,000 people and every country can be searched for ('Singapore' found only a garden in Camden)
+const WORLD = {cities:[], countries:{}};
+setTimeout(() => fetch('cities/world.json').then(x => x.json()).then(j => { WORLD.countries = j.countries; WORLD.cities = j.cities.map(([name, la, lo, pop, cc, k, own]) => ({name, at:[la, lo, 13], pop, cc, k, own:own || ''}));
+  const flagOf = cc => String.fromCodePoint(...[...cc.toUpperCase()].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65)), byFlag = new Map(); for(const ct of CATALOG) for(const co of ct.countries) byFlag.set(co.flag, co);
+  for(const c of WORLD.cities){ if(!c.k) continue; const f = flagOf(c.cc), C = WORLD.countries[c.cc]; let co = byFlag.get(f);
+    if(!co){ co = {name:C[0], flag:f, cities:[]}; byFlag.set(f, co); let ct = CATALOG.find(x => x.name === C[1]) || CATALOG.find(x => x.name.includes(C[1])); if(!ct) CATALOG.push(ct = {name:C[1], countries:[]}); ct.countries.push(co); }
+    if(co.cities.some(x => x.at[2] > 7 && dist(x.at, c.at) < 25000)) continue;
+    co.cities.push({name:c.name, at:c.at, live:'map', modes:[...(/r/.test(c.k) ? [['train', 'Trains']] : []), ...(/m/.test(c.k) ? [['metro', 'Metro']] : []), ...(/t/.test(c.k) ? [['tram', 'Trams']] : []), ['bus', 'Buses']], note:'Every line is on the map. Vehicles run on them where the city publishes its timetable.'}); }
+  const by = (a, b) => a.name.localeCompare(b.name, undefined, {sensitivity:'base'}); CATALOG.sort(by); for(const ct of CATALOG){ ct.countries.sort(by); for(const co of ct.countries) co.cities.sort(by); }
+  if(!$('explore').hidden){ const h = cityHere() || []; EX.path = h.slice(0, EX.path.length); renderExplore(); } }).catch(() => {}), 1500);
+const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function worldSearch(text, have){ const q = fold(text); if(q.length < 2) return []; const c = map.getCenter(), here = c ? [c.lat(), c.lng()] : null, out = [];
+  for(const [cc, [name, , la, lo]] of Object.entries(WORLD.countries)){ const n = fold(name); if((n === q || (q.length >= 4 && n.startsWith(q))) && !have.some(h => h.ci.name === name)) out.push({placeHit:true, ci:{name, at:[la, lo, 6], modes:[], note:''}, country:'Country', exact:n === q, w:n === q ? 3e9 : 1e8}); }
+  for(const x of WORLD.cities){ const n = fold(x.name), ex = n === q || x.own === text.trim(); if(!ex && !(n.startsWith(q) && (q.length >= 3 || x.pop > 3e6)) && !(q.length >= 4 && n.includes(' ' + q))) continue; if(have.some(h => dist(h.ci.at, x.at) < 25000) || here && dist(here, x.at) < 8000 && map.getZoom() >= 11) continue;
+    out.push({placeHit:true, ci:x, country:(WORLD.countries[x.cc] || [''])[0], exact:ex, w:(ex ? 4e9 : 0) + x.pop + (x.k ? 3e6 : 0)}); }
+  return out.sort((a, b) => b.w - a.w).filter((x, i, L) => !(x.country === 'Country' && L.some(y => y !== x && y.ci.name === x.ci.name))).slice(0, 3); }
 function renderExplore(){
   const box = $('explore'); if(box.hidden) return;
   const [a, b, c] = EX.path, ct = CATALOG[a], co = ct && ct.countries[b], ci = co && co.cities[c];
@@ -4865,12 +4889,12 @@ function renderExplore(){
   if(ct) crumbs.push(`› <button type="button" data-ex="${a}">${esc(ct.name)}</button>`);
   if(co) crumbs.push(`› <button type="button" data-ex="${a},${b}">${co.flag} ${esc(co.name)}</button>`);
   if(ci) crumbs.push(`› <b>${esc(ci.name)}</b>`);
-  const dot = l => `<span class="live ${l === 'now' ? '' : 'soon'}"></span>`;
+  const dot = l => `<span class="live ${l === 'now' || l === 'map' ? '' : 'soon'}"></span>`;
   let body;
   if(ci) body = `<h3>${dot(ci.live)}${esc(ci.name)}</h3><div class="opts">${ci.modes.map(([m, n]) => `<button type="button" data-mode-x="${m}" aria-pressed="${modeOn(m)}">${esc(n)}</button>`).join('')}</div>
-    <p>${ci.live === 'now' ? 'Live now. ' : 'Coming soon. '}${esc(ci.note || '')}</p>`;
-  else if(co) body = `<div class="list">${co.cities.map((x, k) => `<button type="button" data-ex="${a},${b},${k}"><span>${dot(x.live)}${esc(x.name)}</span><small>${x.live === 'now' ? 'live now' : 'coming soon'}</small></button>`).join('')}</div>`;
-  else if(ct) body = `<div class="list">${ct.countries.map((x, j) => `<button type="button" data-ex="${a},${j}"><span>${x.flag} ${esc(x.name)}</span><small>${x.cities.filter(y => y.live === 'now').length ? x.cities.filter(y => y.live === 'now').length + ' live' : 'coming soon'}</small></button>`).join('')}</div>`;
+    <p>${ci.live === 'now' ? 'Live now. ' : ci.live === 'map' ? '' : 'Coming soon. '}${esc(ci.note || '')}</p>`;
+  else if(co) body = `<div class="list">${co.cities.map((x, k) => `<button type="button" data-ex="${a},${b},${k}"><span>${dot(x.live)}${esc(x.name)}</span><small>${x.live === 'now' ? 'live now' : x.live === 'map' ? 'on the map' : 'coming soon'}</small></button>`).join('')}</div>`;
+  else if(ct) body = `<div class="list">${ct.countries.map((x, j) => `<button type="button" data-ex="${a},${j}"><span>${x.flag} ${esc(x.name)}</span><small>${x.cities.filter(y => y.live === 'now').length ? x.cities.filter(y => y.live === 'now').length + ' live' : x.cities.length + (x.cities.length === 1 ? ' city' : ' cities')}</small></button>`).join('')}</div>`;
   else body = `<div class="list">${CATALOG.map((x, i) => `<button type="button" data-ex="${i}"><span>${esc(x.name)}</span><small>${x.countries.length} ${x.countries.length === 1 ? 'country' : 'countries'}</small></button>`).join('')}</div>`;
   box.innerHTML = `<div class="crumb">${crumbs.join(' ')}<button type="button" class="x" data-ex-close aria-label="Close">✕</button></div>${body}`;
 }
@@ -5290,8 +5314,9 @@ function spellFix(text, away){ const q = text.trim().toLowerCase(); if(q.length 
 $('q').addEventListener('input', () => { const away = document.body.classList.contains('away'); let qv = $('q').value, L = searchLines(qv), S = away ? searchCityStations(qv) : searchStations(qv);
   if(!L.length && !S.length){ const f = spellFix(qv, away); if(f){ qv = f; S = away ? searchCityStations(f) : searchStations(f); } } // (a slip of the keyboard: what it was probably meant to be)
   // a line first only when its name is what was typed ('Victoria', 'Jubilee', '172'); else the stations ('Waterloo': the station, then the Waterloo & City line)
-  const P = searchPlaces(qv), LX = L.filter(x => x.exact), LO = L.filter(x => !x.exact).slice(0, 2), NR = away || L.length + S.length >= 6 ? [] : searchNrElsewhere(qv, S);
-  SR.items = [...P, ...LX, ...[...S, ...NR].slice(0, Math.max(3, 8 - P.length - LX.length - LO.length)), ...LO].slice(0, 8); SR.sel = SR.items.length ? 0 : -1;
+  const P0 = searchPlaces(qv), P = [...P0, ...worldSearch($('q').value, P0)].sort((a, b) => b.exact - a.exact).slice(0, 4), LX = L.filter(x => x.exact), LO = L.filter(x => !x.exact).slice(0, 2), NR = away || L.length + S.length >= 6 ? [] : searchNrElsewhere(qv, S);
+  const PX = P.filter(x => x.ci.pop === undefined && x.country !== 'Country' || !S.length && !LX.length || x.exact && (x.country === 'Country' || x.ci.pop > 1e6)), PY = P.filter(x => !PX.includes(x)); /* (Richmond, Victoria: the stations here before the cities in Virginia and Mexico) */
+  SR.items = [...PX, ...LX, ...[...S, ...NR].slice(0, Math.max(3, 8 - P.length - LX.length - LO.length)), ...LO, ...PY].slice(0, 8); SR.sel = SR.items.length ? 0 : -1;
   if(GEO.q === $('q').value.trim()) mergeGeo(); else renderResults(); geoSearch($('q').value); });
 // any stop, street or place in Europe (Transitous' search, nearest first): after what's on this map, so typing
 // 'Gare de Lyon' or 'Dam' works from anywhere
@@ -5301,7 +5326,7 @@ function geoSearch(text){ clearTimeout(GEO.t); const q = text.trim(); if(q.lengt
     try{ const j = await (await fetch(`${TRS()}/api/v1/geocode?text=${encodeURIComponent(q)}${c ? `&place=${c.lat().toFixed(1)},${c.lng().toFixed(1)}` : ''}`, {signal:AbortSignal.timeout(8000)})).json();
       if($('q').value.trim() !== q) return; GEO.q = q;
       const tc = n => n.length > 4 && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : n; // ('PADDINGTON UND' → 'Paddington Und')
-      GEO.items = (Array.isArray(j) ? j : []).filter(x => x && x.name && isFinite(x.lat) && isFinite(x.lon) && (!c || dist([c.lat(), c.lng()], [x.lat, x.lon]) < 1500e3)).slice(0, 8).map(x => ({geoHit:true, type:x.type, name:tc(x.name), id:x.id, lat:x.lat, lon:x.lon, modes:x.modes || [],
+      GEO.items = (Array.isArray(j) ? j : []).filter(x => x && x.name && isFinite(x.lat) && isFinite(x.lon) && (!c || dist([c.lat(), c.lng()], [x.lat, x.lon]) < 1500e3 || x.type === 'STOP')).slice(0, 8).map(x => ({geoHit:true, type:x.type, name:tc(x.name), id:x.id, lat:x.lat, lon:x.lon, modes:x.modes || [],
         area:[...new Set((x.areas || []).map(a => a.name).filter(n => n && n !== x.name))].slice(-2).reverse().join(', ')}));
       mergeGeo(); }catch(e){} }, 350); }
 function mergeGeo(){ const local = SR.items.filter(x => !x.geoHit), names = new Set(local.map(x => String(x.name || x.st?.[1] || x.ci?.name || '').toLowerCase()));

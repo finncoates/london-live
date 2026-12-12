@@ -96,7 +96,8 @@ def ref_of(t):
     return (t.get('ref:en') or n or r)[:40]
 P = []
 for x in load(os.path.join(B, 'places.json'))['elements']:
-    t = x['tags']; pop = re.sub(r'\D', '', t.get('population', '') or '')[:9]; en = t.get('name:en', '').split(';')[0]; P.append((x['lat'], x['lon'], int(pop or 0)*(4 if t.get('capital') in ('yes', '2') else 1), en or name_of(t)))
+    t = x['tags']; pop = re.sub(r'\D', '', t.get('population', '') or '')[:9]; en = t.get('name:en', '').split(';')[0]
+    if en != 'New Taipei': P.append((x['lat'], x['lon'], int(pop or 0)*(4 if t.get('capital') in ('yes', '2') else 1), en or name_of(t)))
 def km(a, b, c, d): return math.hypot((a-c)*111.3, (b-d)*111.3*math.cos(math.radians(a)))
 def city(la, lo):
     n = [(p, km(la, lo, p[0], p[1])) for p in P if abs(p[0]-la) < 1 and abs(p[1]-lo) < 1.6]
@@ -135,10 +136,19 @@ for (cla, clo, name), L in sorted(C.items(), key=lambda a: str(a[0])):
         ref, kind = ref_of(t), KIND[t['route']]
         if not ref: continue
         k = (ref, kind); n_by[k] = n_by.get(k, 0) + 1; c = hexcol(t.get('colour') or t.get('color'))
-        if n_by[k] > 2:
-            g = cov[k]; new = sum(1 for p in ps for q in p if (round(q[0]*3000), round(q[1]*2000)) not in g)
-            if new < max(5, 0.1*sum(len(p) for p in ps)): continue
-        for p in ps: cov.setdefault(k, set()).update((round(q[0]*3000), round(q[1]*2000)) for q in p)
+        sm = lambda P: [q for u, v in zip(P, P[1:]) for q in cells(u, v, 40)]; cg = lambda q: (round(q[0]*1500), round(q[1]*1500*math.cos(math.radians(q[0])))) # ~75 m
+        if n_by[k] > 2: # a third variant or more (a branch, a short working, a loop's other half): only the stretches not drawn yet
+            g = cov[k]; new = []
+            for p in ps:
+                p = [q for u, v in zip(p, p[1:]) for q in cells(u, v, 40)[:-1]] + [tuple(p[-1])]; F = [not any((i + a, j + c) in g for a in (-1, 0, 1) for c in (-1, 0, 1)) for i, j in map(cg, p)]; i = 0
+                while i < len(p):
+                    if not F[i]: i += 1; continue
+                    j = i
+                    while j + 1 < len(p) and (F[j + 1] or any(F[j + 1:j + 5])): j += 1
+                    if j - i >= 6: new.append(p[max(0, i - 6):j + 7]) # (with the ~240 m each side that bring it to the line drawn)
+                    i = j + 1
+            ps = [x for x in new if len(x) > 1 and sum(km(*u, *v) for u, v in zip(x, x[1:])) > 0.3]
+        for p in ps: cov.setdefault(k, set()).update(cg(q) for q in sm(p))
         for p in ps: lines.append({'name': ref, 'kind': kind, 'col': c, 'pts': [list(q) for q in rdp(p)]})
         st = [s for s in ss if s[1].startswith('stop')] or [s for s in ss if s[1].startswith('platform') or s[1] == 'station'] or [s for s in ss if s[1] in ('', 'member')]
         for i, _, la, lo, tg in st:

@@ -7149,7 +7149,7 @@
 "id": "xw-manila",
 "name": "Manila",
 "box": [
-14.445,
+14.441,
 120.923,
 14.71,
 121.171
@@ -7541,7 +7541,7 @@
 "box": [
 22.195,
 113.886,
-22.555,
+22.568,
 114.325
 ],
 "url": "cities/xw-hong-kong.json",
@@ -8076,18 +8076,18 @@
 ]
 },
 {
-"id": "xw-new-taipei",
-"name": "New Taipei",
+"id": "xw-taoyuan",
+"name": "Taoyuan",
 "box": [
 24.896,
 121.152,
 25.131,
 121.564
 ],
-"url": "cities/xw-new-taipei.json",
+"url": "cities/xw-taoyuan.json",
 "ctr": [
-25.012,
-121.466
+24.993,
+121.301
 ]
 },
 {
@@ -10419,7 +10419,7 @@
 "id": "xw-toyohashi",
 "name": "Toyohashi",
 "box": [
-34.723,
+34.719,
 137.333,
 34.808,
 137.479
@@ -11261,7 +11261,7 @@
 "box": [
 37.427,
 126.711,
-37.925,
+37.924,
 127.784
 ],
 "url": "cities/xw-namyangju.json",
@@ -12747,7 +12747,7 @@
 41.555,
 -87.673,
 41.924,
--86.817
+-86.818
 ],
 "url": "cities/xw-gary.json",
 "ctr": [
@@ -14336,7 +14336,7 @@
 "box": [
 48.158,
 37.937,
-48.378,
+48.377,
 38.281
 ],
 "url": "cities/xw-horlivka.json",
