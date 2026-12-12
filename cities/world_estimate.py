@@ -22,8 +22,10 @@ SMALL = {'sarajevo'}
 TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (10, 12, 15)}, # Western, Central, Harbour, Trans-Harbour (the Uran line's train or two an hour left out)
           'xw-buenos-aires': {'LM': (12, 15, 20), 'LGR': (15, 20, 30), 'LGR6': (12, 15, 20), 'LGR9': (15, 20, 30), 'LBS': (20, 20, 30)}, # Mitre, Roca and its branches, Belgrano Sur
           'xw-santiago': {'MTN': (6, 10, 15)},
+          'xw-sandton': {'North-South Commuter Line': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Airport Line': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
           'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters
 # Metros known to run far more often than a city of their size usually does (a Moscow train is 90 seconds behind the last at the peak)
+VFAST = {'xw-sandton': 26, 'xw-johannesburg': 24} # express railways: metres a second between stations (the Gautrain: Hatfield to Park in 42 minutes)
 FAST = {'xw-moscow': (2, 3, 4), 'xw-saint-petersburg': (3, 4, 5)} # Tren Nos # a tram network proper in a town under 300,000
 NOT = {'ESFECO', 'Dois Irmãos', 'Paula Mattos', 'Aeromovel', 'T1', 'T14'} # Rio's rack railway and heritage trams, a theme park's ride, Hanoi's lines not yet open (the names only where they are: see NOTC; Delhi's 4 is the Vaishali branch, which its real timetable runs as line 3)
 NOTC = {'4': 'Delhi', 'ESFECO': 'Rio de Janeiro', 'Dois Irmãos': 'Rio de Janeiro', 'Paula Mattos': 'Rio de Janeiro', 'Aeromovel': 'Jakarta', 'T1': 'Hanoi', 'T14': 'Hanoi'}
@@ -57,7 +59,7 @@ def proj(P, c, q): # the nearest point of the line to q: metres off, metres alon
     return best
 def starts(hw, phase): # start times through the day: peak, daytime, evening headways (minutes)
     out = []; t = 6*3600 + phase
-    while t <= 23*3600:
+    while t <= (hw[3] if len(hw) > 3 else 23)*3600: # (a fourth number: the hour of the last train, where it is well before 11 pm)
         out.append(int(t)); h = t/3600; t += 60*(hw[0] if 7 <= h < 9.5 or 17 <= h < 19.5 else hw[2] if h >= 21 else hw[1])
     return out
 only = set(sys.argv[1:]); tot = collections.Counter(); today = datetime.date.today()
@@ -81,7 +83,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
         if g is None:
             try: g = G[k] = [cc, '', pop, probe(*ctr)]; json.dump(G, open(os.path.join(B, 'gaps.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             except Exception as x: print(city, 'probe failed', str(x)[:60]); continue
-    else: ctr = centre(e); c = near(e); g = G.get(f'{c[0]}|{c[4]}'); cc, pop = c[4], c[3]
+    else: ctr = centre(e); c = near(e); g = G.get(f'{c[0]}|{c[4]}') or (city in TRAINS and [c[4], '', c[3], {}] or None); cc, pop = c[4], c[3] # (a town not probed, with a railway named in TRAINS: Sandton)
     if S0 and had: # (run again: last time's estimates out first)
         keep = [i for i, p in enumerate(S0['patterns']) if 'e' not in p]; m = {o: n for n, o in enumerate(keep)}
         if 'listsD' in S0: S0 = None
@@ -104,6 +106,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
             else: hw = kind == 'metro' and FAST.get(city) or ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
             v, dwell, minL = (11.5, 25, 4000) if kind == 'metro' else (14, 30, 8000) if kind == 'train' else (6.5, 20, 3000)
             if SLOW.search(name) and kind != 'train': hw, v = (10, 12, 15), 16
+            if kind == 'train' and city in VFAST: v = VFAST[city]
             for l in sorted(V, key=lambda l: -len(l['pts'])):
                 Pm, cum, k = along(l['pts'])
                 if cum[-1] < minL: continue
@@ -122,7 +125,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
                 st.sort(); stops = []
                 for s in st:
                     if not stops or s[0] - stops[-1][0] > 250: stops.append(s)
-                if len(stops) < 4: continue
+                if len(stops) < (3 if kind == 'train' else 4): continue
                 for seq in (stops, [(stops[-1][0] - s[0], s[1], s[2]) for s in reversed(stops)]):
                     off = [0]
                     for a, b in zip(seq, seq[1:]): off.append(off[-1] + int((b[0]-a[0])/v) + dwell)

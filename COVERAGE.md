@@ -154,4 +154,6 @@ Estimates also run on a few suburban railways as busy as a metro that publish no
 Central, Harbour and Trans-Harbour lines, Buenos Aires's Mitre, Roca and Belgrano Sur lines, Santiago's Tren Nos, and
 Madrid's metro line 3 (missing from Metro de Madrid's last open timetable). Their frequencies are set by hand in
 `cities/world_estimate.py` (TRAINS, FORCE). Moscow's Central Circle and Diameters run the same way, and Moscow's and
-St Petersburg's metros at their own, much higher, frequencies (FAST).
+St Petersburg's metros at their own, much higher, frequencies (FAST). The Gautrain (Johannesburg, Sandton, Pretoria) runs as an
+estimate too, at its published frequency and until its last train at about 8.30 pm; South Africa's Metrorail is left
+as lines only, being too irregular to estimate honestly.
