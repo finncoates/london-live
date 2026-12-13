@@ -26,6 +26,7 @@ const PLACES = [
   ['Bordeaux', '44.84,-0.57,14', (s, t) => !/Bordeaux/.test(t) ? 'title ' + t : s.cityLines < 5 ? `only ${s.cityLines} lines` : offTrack(s)],
   ['Zürich', '47.377,8.54,14', (s, t) => /Z.R/.test(t) || !/Z.rich/.test(t) ? 'title ' + t : s.cityLines < 10 ? `only ${s.cityLines} lines` : null],
   ['Lisbon', '38.72,-9.14,14', (s, t) => !/Lisbo/.test(t) ? 'title ' + t : s.cityLines < 5 ? `only ${s.cityLines} lines` : null],
+  ['Helsinki', '60.1710,24.9414,14', (s, t) => !/Helsinki/.test(t) ? 'title ' + t : s.cityLines < 40 ? `only ${s.cityLines} lines` : null], // (a hand-built city with a world-build file beside it: it once kept 3 lines of 83)
   ['Tokyo', '35.6896,139.7005,16', (s, t) => !/Tokyo/.test(t) ? 'title ' + t : s.cityLines < 100 ? `only ${s.cityLines} lines` : null], // (zoomed in at Shinjuku: its tracks, and trains routed on them)
 ];
 // noise that isn't the page's fault: the relay only answers the live site, favicons, missing optional tiles

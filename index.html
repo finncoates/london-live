@@ -2777,8 +2777,8 @@ async function loadCityLines(p){
   // every network whose area holds the view, together (Rouen's and the Seine ferries'; Nicosia's inside Larnaca's
   // buses' area): named after the one whose middle is nearest (else the smallest area, as before)
   const hits = CITYL.list.filter(x => x.box(p)), was = CITYL.cur; let c = null;
-  if(hits.length){ const main = hits.filter(x => x.ctr).sort((a, b) => dist(p, a.ctr) - dist(p, b.ctr))[0], first = hits[0], lead = main && main.id && (!first.ctr || dist(p, main.ctr) + 3000 < dist(p, first.ctr)) ? main : first;
-    const more = hits.filter(x => x !== lead && x.id && x.urls.length), key = [lead.id || lead.name, ...more.map(x => x.id)].join('|');
+  if(hits.length){ const main = hits.filter(x => x.ctr).sort((a, b) => dist(p, a.ctr) - dist(p, b.ctr))[0], first = hits[0], lead = main && main.id && !(!first.ctr && first.name === main.name) && (!first.ctr || dist(p, main.ctr) + 3000 < dist(p, first.ctr)) ? main : first;
+    const more = hits.filter(x => x !== lead && (x.id || x === first) && x.urls.length) /* (and the hand-built one, which has no id: Helsinki's, Oslo's and Bergen's own lines vanished when the world build added a small file of the rest beside them, 12 Dec 2026) */, key = [lead.id || lead.name, ...more.map(x => x.id || x.name)].join('|');
     c = !more.length ? lead : (CITYL.mix ||= new Map()).get(key) || CITYL.mix.set(key, Object.assign(Object.create(lead), {urls:[...new Set([...lead.urls, ...more.flatMap(x => x.urls)])]})).get(key); }
   CITYL.cur = c || null; if(!c) return;
   if(c !== was && c.bus) setTimeout(() => { TTV.busy || refreshTT(); }, 50); // just arrived in a city with a bus map: fetch its buses now, not at the next minute
@@ -2917,7 +2917,8 @@ function jaen(n){ if(!n) return n; n = String(n);
   if(/[ぁ-ヿ一-鿿가-힣]/.test(n)){ if(!JAEN.m.size) return n; n = n.trim(); const b = n.replace(/\s*[（(][^）)]*[）)]$/, ''), c = b.length > 2 ? b.replace(/(車站|火车站|站|駅|역)$/, '') : b;
     const v = JAEN.m.get(n) || JAEN.m.get(b) || JAEN.m.get(c); if(!v) return n; if(typeof v === 'string') return v;
     let best = v[0], bd = Infinity; try{ const q = map.getCenter(); for(const o of v){ const d = Math.hypot(o[1] - q.lat(), o[2] - q.lng()); if(d < bd){ bd = d; best = o; } } }catch(e){} return best[0]; }
-  return /[Ͱ-ϿЀ-ӿა-ჿ]/.test(n) ? latin(n) : n; }
+  if(/[Ͱ-ϿЀ-ӿა-ჿ]/.test(n)) return latin(n);
+  return n.length > 3 && n === n.toLowerCase() && /[a-z]{3}/.test(n) ? n.replace(/(^|[\s(\/-]|\.(?=[a-zà-ÿ]{3}))([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase()).replace(/ (Di|Da|Del|Della|Dei|Al|Alla)(?= )/g, w => w.toLowerCase()) : n; } /* (Milan's names come all in small letters: 'rho fieramilano') */
 // Cyrillic, Greek and Georgian names letter for letter into Latin ones (7,400 stations from Moscow to Athens were in their own script only, and every bus destination in Kyiv and Sofia). Ukrainian's г is h and и is y, Bulgarian's щ is sht: by the name's own letters, else by where the map is
 const TL_CYR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',і:'i',ї:'yi',є:'ye',ґ:'g',ў:'w',ә:'a',ғ:'gh',қ:'q',ң:'ng',ө:'o',ұ:'u',ү:'u',һ:'h',ј:'j',љ:'lj',њ:'nj',ћ:'c',ђ:'dj',џ:'dz',ѓ:'gj',ќ:'kj',ѕ:'dz'},
   TL_GRK = {α:'a',β:'v',γ:'g',δ:'d',ε:'e',ζ:'z',η:'i',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',ς:'s',τ:'t',υ:'y',φ:'f',χ:'ch',ψ:'ps',ω:'o'},
@@ -2952,7 +2953,7 @@ function cityStationAt(x, y, rad0){
 }
 // its card: lines in their colours, and live departures where a free source exists
 // a destination in capitals (many French timetables: 'TAILLAN LA BOETIE') in ordinary case: 'Taillan la Boetie'
-const tcase = t => !t || t !== t.toUpperCase() || !/\p{Lu}{3}/u.test(t) ? t : t.toLowerCase().replace(/\u0307/g, '') /* (Turkish İ lower-cases to i and a loose dot: 'Di̇ki̇mevi̇') */.replace(/(^|[\s'’(/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+const tcase = t => !t || t !== t.toUpperCase() || !/\p{Lu}{4}/u.test(t) ? t /* (four capitals or more: Warsaw's FSO is an acronym) */ : t.toLowerCase().replace(/\u0307/g, '') /* (Turkish İ lower-cases to i and a loose dot: 'Di̇ki̇mevi̇') */.replace(/(^|[\s'’(/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
   .replace(/ (De|Du|Des|La|Le|Les|Et|Sur|Sous|En|Aux|Au|D'|L')(?= )/g, w => w.toLowerCase()).replace(/ ([DL])['’]/g, (m, a) => ' ' + a.toLowerCase() + "'").replace(/\b(Sncf|Ter|Tgv|Zi|Za|Zac|Chu|Ch|Iut|Cc)\b/g, w => w.toUpperCase());
 // operators' notices (works, diversions, closed stops) that Transitous passes on with departures and trips: one per
 // notice, with the lines it touches; a tap opens its full text
@@ -3025,8 +3026,7 @@ async function openCityStation(hit){
         if(typeof railOn === 'function' && railOn()){ const arr = (await railArrivals(st[0])).filter(a => !a.cancelled);
           rows = arr.map(a => { const l = BY[a.lineId]; return {when:now + a.timeToStation*1000, cat:'Trains', html:row(l ? ink(l.colour) : '#5D6670', a.destinationName, (l ? l.name : 'National Rail') + (a.platformName ? ' · ' + a.platformName : ''), Math.round(a.timeToStation/60))}; }); }
         else note = 'Live National Rail departures switch on once the rail data key is added to the relay. The station and its lines are shown now.';
-      } else if(/helsinki\.json/.test(url)) note = 'Live departures for HSL metro and trams need a free HSL key; the vehicles on the map are live.';
-      else { // anywhere else (France's cities and SNCF stations…): the stops here and their departures from Transitous, live where the network shares it
+      } else { // anywhere else (Helsinki; France's cities and SNCF stations…): the stops here and their departures from Transitous, live where the network shares it
         const tsBoard = async () => {
         const g = await (await fetch(`${TRS()}/api/v1/reverse-geocode?place=${st[2]},${st[3]}&type=STOP`, {signal:AbortSignal.timeout(10000)})).json();
         const w0 = stRaw(st[1]).toLowerCase() /* (as the timetable writes it) */.split(/[\s'-]+/).find(x => x.length > 2) || '', here0 = [st[2], st[3]];
@@ -3850,7 +3850,7 @@ const TTV = {tiles:new Map(), busy:false, at:0, n:0};
 const TRIPI = new Map();
 async function tripInfo(trip){ if(!trip || TRIPI.has(trip)) return; TRIPI.set(trip, null);
   try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(), L = j.legs?.[0];
-    if(L) TRIPI.set(trip, {dest:L.headsign || L.tripTo?.name || L.to?.name || ''}); if(TRIPI.size > 300) TRIPI.delete(TRIPI.keys().next().value); }catch(e){ TRIPI.delete(trip); } }
+    if(L) TRIPI.set(trip, {dest:legDest(L)}); if(TRIPI.size > 300) TRIPI.delete(TRIPI.keys().next().value); }catch(e){ TRIPI.delete(trip); } }
 const TT_OP = {Eurostar:'ES', 'NI Railways':'NI', LNER:'GR', EMR:'EM', 'East Midlands Railway':'EM', Avanti:'VT', 'Avanti West Coast':'VT', CrossCountry:'XC', XC:'XC', Northern:'NT', TransPennine:'TP', 'TransPennine Express':'TP', TPE:'TP', ScotRail:'SR', Southern:'SN', Thameslink:'TL', SWR:'SW', 'South Western Railway':'SW', Southeastern:'SE', GWR:'GW', 'Great Western Railway':'GW', c2c:'CC', 'Greater Anglia':'LE', 'Great Northern':'GN', Chiltern:'CH', 'Chiltern Railways':'CH', 'Grand Central':'GC', 'Hull Trains':'HT', TfW:'AW', 'Transport for Wales':'AW', WMR:'LM', 'West Midlands Railway':'LM', LNR:'LM', 'London Northwestern Railway':'LM', Merseyrail:'ME', Lumo:'LD', 'Caledonian Sleeper':'CS', 'Heathrow Express':'HX', 'Gatwick Express':'GX', 'Island Line':'IL', 'Night Riviera':'GW'};
 const TT_NAME = {ES:'Eurostar', GR:'LNER', EM:'East Midlands Railway', VT:'Avanti West Coast', XC:'CrossCountry', NT:'Northern', TP:'TransPennine Express', SR:'ScotRail', SN:'Southern', TL:'Thameslink', SW:'South Western Railway', SE:'Southeastern', GW:'Great Western Railway', CC:'c2c', LE:'Greater Anglia', GN:'Great Northern', CH:'Chiltern Railways', GC:'Grand Central', HT:'Hull Trains', AW:'Transport for Wales', LM:'West Midlands Railway', ME:'Merseyrail', LD:'Lumo', CS:'Caledonian Sleeper', HX:'Heathrow Express', GX:'Gatwick Express', IL:'Island Line', NI:'NI Railways'};
 const TT_TFL = /elizabeth|overground|liberty|lioness|mildmay|suffragette|weaver|windrush|^dlr$|docklands light|^XR\d|tramlink|london trams/i; // run by TfL: shown live by the TfL engine (Transitous files the DLR as regional rail, and the Elizabeth line's trains by their XR numbers)
@@ -4035,7 +4035,9 @@ const SHINK = {のぞみ:'Nozomi', ひかり:'Hikari', こだま:'Kodama', は�
 const ttName = (n, trip) => { if(/^ME[ABC]1?$/.test(n || '')) return n.slice(2); const sk = /^([\u3041-\u3096]+)(\d+)号$/.exec(n || ''); if(sk && SHINK[sk[1]]) return SHINK[sk[1]] + ' ' + sk[2];
   return trip && /^[A-Z]{2,3}\b/.test(n || '') ? (trip.includes('_au-vic-Transport-Victoria-metro-trains_') ? codeName(n, MELN) : /_ca-on-(Metrolinx-|UP-Express_)/.test(trip) ? GON[n] || n : n) : trip && /_tr-ankara_/.test(trip) ? String(n || '').replace(/-[DG]$/, '') /* (Ankara's 'M1-D', 'M1-G': one line, its two directions) */ : n; };
 const ttMode = (m, trip, name) => trip.includes('_kr-korea_BR_') ? 'BUS' /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ : /TRAM/.test(m) && trip.includes('_my-ktmb_') ? 'SUBURBAN' /* (Malaysia's KTM Komuter trains, coded as trams) */ : /TRAM/.test(m) && name === 'BRT' && trip.includes('_my-rail-kl_') ? 'BUS' /* (Kuala Lumpur's Sunway busway) */ : m;
-const headTidy = (h, to) => { h = (h || '').trim(); if(h.includes(';')) h = h.split(';').pop().trim(); /* (Bangkok's 'สยาม;Siam': the Latin half) */
+const missionCode = (h, to) => /^[A-Z]{4}\d{0,2}$/.test(h || '') && to && !/^[A-Z]{4}$/.test(to); /* (Paris's RER trains go by a code, 'ZEMA': the place they end at, Saint-Germain-en-Laye, says more) */
+const legDest = L => { const to = L.tripTo?.name || L.to?.name || ''; return missionCode(L.headsign, to) ? to : L.headsign || to; };
+const headTidy = (h, to) => { h = (h || '').trim(); if(missionCode(h, to)) h = to; h = h.replace(/ T-bana$|(?<!central|union) station$/, ''); /* (Stockholm's 'Akalla T-bana', 'Kungsängen station') */ if(h.includes(';')) h = h.split(';').pop().trim(); /* (Bangkok's 'สยาม;Siam': the Latin half) */
   let tag = '', m = /^\(\S+\s+([\x20-\x7e]+)\)\s*(.+)$/.exec(h); if(m){ tag = m[1].trim(); h = m[2]; } /* (Tokyo's '(快速 Rapid) 高尾 Takao': 'Takao (Rapid)') */
   m = /^[^\x00-\x7f]\S*\s+([\x20-\x7e\u0100-\u017f]+)$/.exec(h); if(m) h = m[1];
   m = /\stowards\s+(.+)$/i.exec(h); if(m) h = m[1]; /* (Toronto's 'West - 505 Dundas towards Dundas West Station') */
@@ -4552,7 +4554,7 @@ async function showBusRoute(g){
       // (a trip with no route shape, only its stops joined up: along its drawn line, or a bus along the streets, hop by hop)
       const lv = g.v, lk = vkind(lv), own = (j.legs || []).map((L, i) => { const st = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean), q = polys[i]; if(!q || q.length > st.length*2.5 || st.length < 2) return q;
         return st.slice(1).flatMap((b, k) => { const A = [st[k].lat, st[k].lon], B = [b.lat, b.lon]; return (lk === 'bus' ? busRoute(A, B) : cityPath(lk, lv.line, A, B)) || [A, B]; }); }).filter(q => q && q.length > 1);
-      if(polys.length && BROUTE.key === key){ BROUTE.polys = own.length ? own : polys; if(!TRIPI.get(v.trip) && j.legs?.[0]) TRIPI.set(v.trip, {dest:tidyDest(j.legs[0].headsign || j.legs[0].tripTo?.name || j.legs[0].to?.name || '')}); } }catch(e){} }
+      if(polys.length && BROUTE.key === key){ BROUTE.polys = own.length ? own : polys; if(!TRIPI.get(v.trip) && j.legs?.[0]) TRIPI.set(v.trip, {dest:tidyDest(legDest(j.legs[0]))}); } }catch(e){} }
 }
 // an encoded polyline at any precision (Transitous' trip shapes: 6 or 7 decimals) → [[lat, lon], …]
 function decodePolyP(str, prec){ const f = 10 ** prec, out = []; let i = 0, la = 0, lo = 0;
@@ -4588,7 +4590,7 @@ function schedStops(v){ const m = /^sch:(?:(\d+)\.)?(\d+):(\d+)$/.exec(String(v.
   const now = Date.now(); return {tz:S.tz, stops:pt.stops.map((q, k) => ({name:pt._nm[k], t:now + (pt.off[k] - el)*1000, s:0, p:q, nt:!!pt.e /* (an estimated train: where it calls, not made-up times) */})).filter(x => x.name)}; }
 async function loadGFStops(trip, again){
   try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(); if(GF.trip !== trip) return;
-    const L = j.legs?.[0]; if(!L) return; GF.dest = tidyDest(L.headsign || L.to?.name || ''); GF.tz = awayTz(L.from?.tz) ? L.from.tz : null;
+    const L = j.legs?.[0]; if(!L) return; GF.dest = tidyDest(legDest(L)); GF.tz = awayTz(L.from?.tz) ? L.from.tz : null;
     GF.stops = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean).map(o => ({name:tidyStop(o.name), t:Date.parse(o.arrival || o.departure), s:Date.parse(o.scheduledArrival || o.scheduledDeparture), p:[o.lat, o.lon]})).filter(x => x.t);
     GF.live = !!L.realTime; GF.alerts = altList([[L.routeShortName || '', [...(L.alerts || []), ...[L.from, ...(L.intermediateStops || []), L.to].flatMap(o => o?.alerts || [])]]]); renderGFollow(); }catch(e){ if(!again && GF.trip === trip) setTimeout(() => loadGFStops(trip, true), 3000); } } // (once more, a moment later: a slow or refused answer)
 function closeGFollow(){ GF.id = null; GF.on = false; GF.stops = null; BROUTE.polys = null; BROUTE.key = ''; renderGFollow(); }
