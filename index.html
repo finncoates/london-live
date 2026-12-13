@@ -2952,7 +2952,7 @@ function cityStationAt(x, y, rad0){
 }
 // its card: lines in their colours, and live departures where a free source exists
 // a destination in capitals (many French timetables: 'TAILLAN LA BOETIE') in ordinary case: 'Taillan la Boetie'
-const tcase = t => !t || t !== t.toUpperCase() || !/\p{Lu}{3}/u.test(t) ? t : t.toLowerCase().replace(/(^|[\s'’(/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+const tcase = t => !t || t !== t.toUpperCase() || !/\p{Lu}{3}/u.test(t) ? t : t.toLowerCase().replace(/\u0307/g, '') /* (Turkish İ lower-cases to i and a loose dot: 'Di̇ki̇mevi̇') */.replace(/(^|[\s'’(/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
   .replace(/ (De|Du|Des|La|Le|Les|Et|Sur|Sous|En|Aux|Au|D'|L')(?= )/g, w => w.toLowerCase()).replace(/ ([DL])['’]/g, (m, a) => ' ' + a.toLowerCase() + "'").replace(/\b(Sncf|Ter|Tgv|Zi|Za|Zac|Chu|Ch|Iut|Cc)\b/g, w => w.toUpperCase());
 // operators' notices (works, diversions, closed stops) that Transitous passes on with departures and trips: one per
 // notice, with the lines it touches; a tap opens its full text
@@ -4033,12 +4033,13 @@ const MELN = {ALM:'Alamein', BEG:'Belgrave', CBE:'Cranbourne', CCL:'City Circle'
 const codeName = (n, T) => String(n || '').split(/\s*=>?\s*/).map(x => T[x] || x).join('–');
 const SHINK = {のぞみ:'Nozomi', ひかり:'Hikari', こだま:'Kodama', はやぶさ:'Hayabusa', はやて:'Hayate', やまびこ:'Yamabiko', なすの:'Nasuno', つばさ:'Tsubasa', こまち:'Komachi', とき:'Toki', たにがわ:'Tanigawa', かがやき:'Kagayaki', はくたか:'Hakutaka', あさま:'Asama', つるぎ:'Tsurugi', みずほ:'Mizuho', さくら:'Sakura', つばめ:'Tsubame'}; /* (the Shinkansen's services, in Latin letters: 'のぞみ61号' is Nozomi 61) */
 const ttName = (n, trip) => { if(/^ME[ABC]1?$/.test(n || '')) return n.slice(2); const sk = /^([\u3041-\u3096]+)(\d+)号$/.exec(n || ''); if(sk && SHINK[sk[1]]) return SHINK[sk[1]] + ' ' + sk[2];
-  return trip && /^[A-Z]{2,3}\b/.test(n || '') ? (trip.includes('_au-vic-Transport-Victoria-metro-trains_') ? codeName(n, MELN) : /_ca-on-(Metrolinx-|UP-Express_)/.test(trip) ? GON[n] || n : n) : n; };
+  return trip && /^[A-Z]{2,3}\b/.test(n || '') ? (trip.includes('_au-vic-Transport-Victoria-metro-trains_') ? codeName(n, MELN) : /_ca-on-(Metrolinx-|UP-Express_)/.test(trip) ? GON[n] || n : n) : trip && /_tr-ankara_/.test(trip) ? String(n || '').replace(/-[DG]$/, '') /* (Ankara's 'M1-D', 'M1-G': one line, its two directions) */ : n; };
 const ttMode = (m, trip, name) => trip.includes('_kr-korea_BR_') ? 'BUS' /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ : /TRAM/.test(m) && trip.includes('_my-ktmb_') ? 'SUBURBAN' /* (Malaysia's KTM Komuter trains, coded as trams) */ : /TRAM/.test(m) && name === 'BRT' && trip.includes('_my-rail-kl_') ? 'BUS' /* (Kuala Lumpur's Sunway busway) */ : m;
 const headTidy = (h, to) => { h = (h || '').trim(); if(h.includes(';')) h = h.split(';').pop().trim(); /* (Bangkok's 'สยาม;Siam': the Latin half) */
   let tag = '', m = /^\(\S+\s+([\x20-\x7e]+)\)\s*(.+)$/.exec(h); if(m){ tag = m[1].trim(); h = m[2]; } /* (Tokyo's '(快速 Rapid) 高尾 Takao': 'Takao (Rapid)') */
   m = /^[^\x00-\x7f]\S*\s+([\x20-\x7e\u0100-\u017f]+)$/.exec(h); if(m) h = m[1];
   m = /\stowards\s+(.+)$/i.exec(h); if(m) h = m[1]; /* (Toronto's 'West - 505 Dundas towards Dundas West Station') */
+  { const k = h.lastIndexOf('-'), zz = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z]/g, ''); if(k > 2 && zz(to).length > 2 && zz(h.slice(k + 1)).length > 2 && zz(to).startsWith(zz(h.slice(k + 1)).slice(0, 5)) && !zz(to).startsWith(zz(h).slice(0, 5))) h = h.slice(k + 1).trim(); } /* (Ankara's 'AŞTİ-DİKİMEVİ' is the route's two ends: the one it is going to) */
   m = /^(?:from\s+)?.+?\s+to\s+(.+)$/i.exec(h); { const z = t => (t || '').toLowerCase().replace(/[^a-z]/g, ''); if(m && z(to).length > 3 && z(m[1]).startsWith(z(to).slice(0, 5))) h = m[1]; } /* (Singapore's 'TUAS LINK to PASIR RIS', Kuala Lumpur's 'From Gombak to Putra Heights': where it is going) */
   return jaen(h).normalize('NFD').replace(/\u0304/g, '').normalize('NFC') /* (no long-vowel marks: 'Keiō' and 'Keio' are one place, from two timetables) */ + (tag && !/^local$/i.test(tag) ? ' (' + tag + ')' : ''); };
 const lineCore = n => { const t = String(n || '').toUpperCase().replace(/LINE|LÍNEA|LINEA|LINHA|LIGNE|METRO|MRT|LRT|BTS|호선|号线|號線|线|線/g, ' '), d = /\d+/.exec(t); return d ? d[0] : t.replace(/[^\p{L}]/gu, '').replace(/^L(?=.)|(?<=..)L$/g, ''); };
