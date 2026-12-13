@@ -5149,7 +5149,7 @@ function applyRegion(){
     else { let st = null, sd = 2500; for(const x of RAIL.stations){ if(Math.abs(x[2] - p[0]) > 0.03) continue; const d = dist(p, [x[2], x[3]]); if(d < sd){ sd = d; st = x; } } // else the town of the nearest railway station
       if(st) $('ttl').textContent = st[1].replace(/\s*\(.*\)$/, '').replace(/\s+(Central|General|Parkway|Interchange|International|Priory|Paragon|Exchange|Junction|High Street|Town|City|Low Level|High Level|(North|South|East|West)( Street)?)$/i, '') + ' live'; } }
   { const p = [c.lat(), c.lng()], rc = away && railC(p); // France, the Netherlands, Belgium: the city in view, else the nearest station's town, else the country
-    if(rc){ const named = CITYL.cur && CITYL.cur.id && CITYL.cur.box(p) ? (/^n-/.test(CITYL.cur.id) ? townName(CITYL.cur.name) : CITYL.cur.name) : null;
+    if(rc){ const named = CITYL.cur && CITYL.cur.id && CITYL.cur.box(p) && !(/^bs-/.test(CITYL.cur.id) && CITYL.cur.ctr && map.getZoom() >= 11 && dist(p, CITYL.cur.ctr) > 12000) /* (one timetable for a whole region, Friuli's: Udine is not 'Trieste') */ ? (/^n-/.test(CITYL.cur.id) ? townName(CITYL.cur.name) : CITYL.cur.name) : null;
       if(map.getZoom() < 9) $('ttl').textContent = rc.name ? rc.name + ' live' : worldName(p) ? worldName(p) + ' live' : 'Live map';
       else if(named) $('ttl').textContent = named + ' live';
       else if(map.getZoom() >= 11 && rc === WRAIL && bigCity(p)) $('ttl').textContent = bigCity(p) + ' live'; /* (the city, not its nearest station: Abidjan was 'Plateau', Dakar 'Colobane') */

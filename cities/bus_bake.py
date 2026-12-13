@@ -106,6 +106,13 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     SH = {}
     for s, v in shp.items():
         v.sort(); p = [xy(a, b) for _, a, b in v]; SH[s] = [q for i, q in enumerate(p) if not i or q != p[i-1]]
+    # shapes that only join the stops with straight lines (Gqeberha, the BAS.MY towns) are no road shapes: none at all, and the page finds the streets
+    us = collections.Counter(); cr = collections.Counter()
+    for t, rows in seq.items():
+        sh = T[t][3]
+        if not SH.get(sh) or sh in us: continue
+        Q = [xy(*X[r[1]][:2]) for r in rows]; us[sh] = 1; cr[sh] = len(SH[sh]) < 1.6*len(Q) and sum(any(abs(g[0]-x[0]) < 33 and abs(g[1]-x[1]) < 33 for x in Q) for g in SH[sh]) > 0.8*len(SH[sh])
+    if us and sum(cr.values()) > 0.6*len(us): SH = {}
     pix, pats, shapes, by, stix, stations, calls = {}, [], [], collections.defaultdict(list), {}, [], collections.defaultdict(dict); bad = guess = 0
     for t, rows in seq.items():
         rows.sort(); rid, sid, head, sh = T[t]
@@ -147,6 +154,11 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     if guess > len(pats)/2: note = (note + ', ' if note else '') + 'departures from the timetable, the way on estimated'
     num = lambda n: (0, int(re.match(r'\d+', n[0]).group()), n[0]) if re.match(r'\d', n[0]) else (1, 0, n[0])
     for i, k in stix.items(): stations[k][4] = [list(x) for x in sorted(calls[i], key=num)]
+    # a feed with its weekday trips missing (Fortaleza, Skopje, the BAS.MY towns: the weekend's alone): those days run as its fullest day, and the cards say so
+    size = {r: sum(len(by.get(x, ())) for x in r) for r in set(run.values())}; dow = lambda ds: datetime.datetime.strptime(ds, '%Y%m%d').weekday(); full = max(size, key=size.get)
+    void = {w for w in range(6) if sum(not size[r] for ds, r in run.items() if dow(ds) == w) > 0.7*max(1, sum(dow(ds) == w for ds in run))}
+    if size[full] and {0, 1, 2, 3, 4} <= void:
+        run = {ds: full if dow(ds) in void and not size[r] else r for ds, r in run.items()}; note = (note + ', ' if note else '') + 'weekend timetable every day (no weekday one published)'
     D, lists, ix = {}, [], {}
     for ds, r in run.items():
         if r not in ix:

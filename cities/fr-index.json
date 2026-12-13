@@ -18087,25 +18087,6 @@
 ]
 },
 {
-"id": "bs-fortaleza",
-"name": "Fortaleza",
-"box": [
--3.904,
--38.666,
--3.673,
--38.409
-],
-"url": "cities/bs-fortaleza.json",
-"ctr": [
--3.73,
--38.52
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-cali",
 "name": "Cali",
 "box": [
@@ -18273,74 +18254,6 @@
 ]
 },
 {
-"id": "bs-seremban",
-"name": "Seremban",
-"box": [
-2.443,
-101.678,
-2.882,
-102.266
-],
-"url": "cities/bs-seremban.json",
-"ctr": [
-2.73,
-101.94
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
-"id": "bs-seremban-b",
-"name": "Seremban",
-"box": [
-2.392,
-101.756,
-3.026,
-102.426
-],
-"url": "cities/bs-seremban-b.json",
-"ctr": [
-2.73,
-101.94
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
-"id": "bs-alor-setar",
-"name": "Alor Setar",
-"box": [
-6.095,
-100.093,
-6.691,
-100.488
-],
-"url": "cities/bs-alor-setar.json",
-"ctr": [
-6.12,
-100.37
-]
-},
-{
-"id": "bs-sungai-petani",
-"name": "Sungai Petani",
-"box": [
-5.548,
-100.25,
-6.297,
-100.643
-],
-"url": "cities/bs-sungai-petani.json",
-"ctr": [
-5.65,
-100.49
-]
-},
-{
 "id": "bs-malacca",
 "name": "Malacca",
 "box": [
@@ -18357,51 +18270,6 @@
 "bus": [
 "#4E6E9E",
 "#97A6BF"
-]
-},
-{
-"id": "bs-kota-bharu",
-"name": "Kota Bharu",
-"box": [
-4.926,
-101.818,
-6.245,
-102.611
-],
-"url": "cities/bs-kota-bharu.json",
-"ctr": [
-6.13,
-102.24
-]
-},
-{
-"id": "bs-kuala-terengganu",
-"name": "Kuala Terengganu",
-"box": [
-5.043,
-102.921,
-5.545,
-103.242
-],
-"url": "cities/bs-kuala-terengganu.json",
-"ctr": [
-5.33,
-103.14
-]
-},
-{
-"id": "bs-kuching",
-"name": "Kuching",
-"box": [
-1.147,
-110.149,
-1.686,
-110.605
-],
-"url": "cities/bs-kuching.json",
-"ctr": [
-1.55,
-110.35
 ]
 },
 {
@@ -18527,25 +18395,6 @@
 "ctr": [
 19.29,
 -99.65
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
-"id": "bs-skopje",
-"name": "Skopje",
-"box": [
-41.843,
-21.189,
-42.135,
-21.766
-],
-"url": "cities/bs-skopje.json",
-"ctr": [
-41.996,
-21.43
 ],
 "bus": [
 "#4E6E9E",
@@ -19953,25 +19802,6 @@
 ]
 },
 {
-"id": "bs-yurihonjo",
-"name": "Yurihonjo",
-"box": [
-39.18,
-139.859,
-39.749,
-140.605
-],
-"url": "cities/bs-yurihonjo.json",
-"ctr": [
-39.365,
-140.058
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-towada",
 "name": "Towada",
 "box": [
@@ -20307,6 +20137,379 @@
 "bus": [
 "#4E6E9E",
 "#97A6BF"
+]
+},
+{
+"id": "bs-ladot",
+"name": "Los Angeles",
+"box": [
+33.702,
+-118.86,
+34.327,
+-118.128
+],
+"url": "cities/bs-ladot.json",
+"ctr": [
+34.05,
+-118.25
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-hubli",
+"name": "Hubli",
+"box": [
+15.207,
+74.861,
+15.59,
+75.267
+],
+"url": "cities/bs-hubli.json",
+"ctr": [
+15.35,
+75.14
+]
+},
+{
+"id": "bs-bakersfield",
+"name": "Bakersfield",
+"box": [
+35.242,
+-119.185,
+35.458,
+-118.883
+],
+"url": "cities/bs-bakersfield.json",
+"ctr": [
+35.373,
+-119.019
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-st-catharines",
+"name": "St. Catharines",
+"box": [
+42.866,
+-79.32,
+43.243,
+-78.901
+],
+"url": "cities/bs-st-catharines.json",
+"ctr": [
+43.159,
+-79.247
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-bridgeport",
+"name": "Bridgeport",
+"box": [
+41.093,
+-73.441,
+41.339,
+-73.01
+],
+"url": "cities/bs-bridgeport.json",
+"ctr": [
+41.179,
+-73.19
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-pasadena",
+"name": "Pasadena",
+"box": [
+34.083,
+-118.229,
+34.219,
+-118.033
+],
+"url": "cities/bs-pasadena.json",
+"ctr": [
+34.147,
+-118.144
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-culver-city",
+"name": "Los Angeles",
+"box": [
+33.923,
+-118.505,
+34.092,
+-118.332
+],
+"url": "cities/bs-culver-city.json",
+"ctr": [
+34.0,
+-118.4
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-gary",
+"name": "Gary",
+"box": [
+41.419,
+-87.562,
+41.718,
+-87.183
+],
+"url": "cities/bs-gary.json",
+"ctr": [
+41.59,
+-87.34
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sendai",
+"name": "Sendai",
+"box": [
+38.164,
+140.593,
+38.397,
+141.022
+],
+"url": "cities/bs-sendai.json",
+"ctr": [
+38.26,
+140.88
+]
+},
+{
+"id": "bs-gqeberha",
+"name": "Gqeberha",
+"box": [
+-34.032,
+25.331,
+-33.702,
+25.706
+],
+"url": "cities/bs-gqeberha.json",
+"ctr": [
+-33.958,
+25.6
+]
+},
+{
+"id": "bs-seremban",
+"name": "Seremban",
+"box": [
+2.443,
+101.678,
+2.882,
+102.266
+],
+"url": "cities/bs-seremban.json",
+"ctr": [
+2.73,
+101.94
+]
+},
+{
+"id": "bs-seremban-b",
+"name": "Seremban",
+"box": [
+2.392,
+101.756,
+3.026,
+102.426
+],
+"url": "cities/bs-seremban-b.json",
+"ctr": [
+2.73,
+101.94
+]
+},
+{
+"id": "bs-yurihonjo",
+"name": "Yurihonjo",
+"box": [
+39.18,
+139.859,
+39.749,
+140.605
+],
+"url": "cities/bs-yurihonjo.json",
+"ctr": [
+39.365,
+140.058
+]
+},
+{
+"id": "bs-bogor",
+"name": "Bogor",
+"box": [
+-6.688,
+106.692,
+-6.502,
+106.892
+],
+"url": "cities/bs-bogor.json",
+"ctr": [
+-6.595,
+106.8
+]
+},
+{
+"id": "bs-trieste",
+"name": "Trieste",
+"box": [
+45.57,
+12.421,
+46.563,
+13.876
+],
+"url": "cities/bs-trieste.json",
+"ctr": [
+45.65,
+13.777
+]
+},
+{
+"id": "bs-norwalk-ca",
+"name": "Los Angeles",
+"box": [
+33.836,
+-118.174,
+34.102,
+-117.927
+],
+"url": "cities/bs-norwalk-ca.json",
+"ctr": [
+33.92,
+-118.08
+]
+},
+{
+"id": "bs-alor-setar",
+"name": "Alor Setar",
+"box": [
+6.095,
+100.093,
+6.691,
+100.488
+],
+"url": "cities/bs-alor-setar.json",
+"ctr": [
+6.12,
+100.37
+]
+},
+{
+"id": "bs-kota-bharu",
+"name": "Kota Bharu",
+"box": [
+4.926,
+101.818,
+6.245,
+102.611
+],
+"url": "cities/bs-kota-bharu.json",
+"ctr": [
+6.13,
+102.24
+]
+},
+{
+"id": "bs-kuala-terengganu",
+"name": "Kuala Terengganu",
+"box": [
+5.043,
+102.921,
+5.545,
+103.242
+],
+"url": "cities/bs-kuala-terengganu.json",
+"ctr": [
+5.33,
+103.14
+]
+},
+{
+"id": "bs-kuching",
+"name": "Kuching",
+"box": [
+1.147,
+110.149,
+1.686,
+110.605
+],
+"url": "cities/bs-kuching.json",
+"ctr": [
+1.55,
+110.35
+]
+},
+{
+"id": "bs-sungai-petani",
+"name": "Sungai Petani",
+"box": [
+5.548,
+100.25,
+6.297,
+100.643
+],
+"url": "cities/bs-sungai-petani.json",
+"ctr": [
+5.65,
+100.49
+]
+},
+{
+"id": "bs-fortaleza",
+"name": "Fortaleza",
+"box": [
+-3.904,
+-38.666,
+-3.673,
+-38.409
+],
+"url": "cities/bs-fortaleza.json",
+"ctr": [
+-3.73,
+-38.52
+]
+},
+{
+"id": "bs-skopje",
+"name": "Skopje",
+"box": [
+41.843,
+21.189,
+42.135,
+21.766
+],
+"url": "cities/bs-skopje.json",
+"ctr": [
+41.996,
+21.43
 ]
 }
 ]

@@ -908,5 +908,137 @@
 41.456,
 -82.712
 ]
+],
+"ladot": [
+"Los Angeles",
+"LADOT DASH and Commuter Express",
+"mdb-1210",
+"America/Los_Angeles",
+[
+34.05,
+-118.25
+]
+],
+"sendai": [
+"Sendai",
+"Sendai City Bus",
+"odpt-SendaiMunicipal-bus_realtime_information",
+"Asia/Tokyo",
+[
+38.26,
+140.88
+]
+],
+"gqeberha": [
+"Gqeberha",
+"Algoa Bus Company",
+"mdb-3133",
+"Africa/Johannesburg",
+[
+-33.958,
+25.6
+]
+],
+"hubli": [
+"Hubli",
+"Hubli-Dharwad BRTS and NWKRTC",
+"mdb-3141",
+"Asia/Kolkata",
+[
+15.35,
+75.14
+]
+],
+"bakersfield": [
+"Bakersfield",
+"Golden Empire Transit",
+"mdb-46",
+"America/Los_Angeles",
+[
+35.373,
+-119.019
+]
+],
+"trieste": [
+"Trieste",
+"TPL FVG",
+"mdb-3566",
+"Europe/Rome",
+[
+45.65,
+13.777
+],
+"TPL FVG"
+],
+"st-catharines": [
+"St. Catharines",
+"Niagara Region Transit",
+"tld-859",
+"America/Toronto",
+[
+43.159,
+-79.247
+]
+],
+"bridgeport": [
+"Bridgeport",
+"Greater Bridgeport Transit",
+"mdb-530",
+"America/New_York",
+[
+41.179,
+-73.19
+]
+],
+"pasadena": [
+"Pasadena",
+"Pasadena Transit",
+"mdb-41",
+"America/Los_Angeles",
+[
+34.147,
+-118.144
+]
+],
+"culver-city": [
+"Los Angeles",
+"Culver CityBus",
+"mdb-3639",
+"America/Los_Angeles",
+[
+34.0,
+-118.4
+]
+],
+"norwalk-ca": [
+"Los Angeles",
+"Norwalk Transit",
+"tld-881",
+"America/Los_Angeles",
+[
+33.92,
+-118.08
+],
+"Norwalk Transit System"
+],
+"gary": [
+"Gary",
+"Gary Public Transportation",
+"tld-4129",
+"America/Chicago",
+[
+41.59,
+-87.34
+]
+],
+"bogor": [
+"Bogor",
+"Bogor angkot",
+"mdb-1229",
+"Asia/Jakarta",
+[
+-6.595,
+106.8
+]
 ]
 }
