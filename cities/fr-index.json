@@ -16369,5 +16369,1171 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "sub-l-hospitalet-de-llobregat",
+"name": "l'Hospitalet de Llobregat",
+"box": [
+41.541,
+0.603,
+41.774,
+2.044
+],
+"url": "cities/sub-l-hospitalet-de-llobregat.json"
+},
+{
+"id": "sub-alcala-de-henares",
+"name": "Alcalá de Henares",
+"box": [
+40.418,
+-3.712,
+40.664,
+-3.153
+],
+"url": "cities/sub-alcala-de-henares.json"
+},
+{
+"id": "sub-alicante",
+"name": "Alicante",
+"box": [
+38.325,
+-0.562,
+38.416,
+-0.466
+],
+"url": "cities/sub-alicante.json"
+},
+{
+"id": "sub-athens",
+"name": "Athens",
+"box": [
+37.888,
+23.538,
+38.484,
+23.975
+],
+"url": "cities/sub-athens.json"
+},
+{
+"id": "sub-aviles",
+"name": "Avilés",
+"box": [
+43.468,
+-6.182,
+43.606,
+-5.646
+],
+"url": "cities/sub-aviles.json"
+},
+{
+"id": "sub-badalona",
+"name": "Badalona",
+"box": [
+41.281,
+1.991,
+41.792,
+2.799
+],
+"url": "cities/sub-badalona.json"
+},
+{
+"id": "sub-barcelona",
+"name": "Barcelona",
+"box": [
+41.259,
+1.897,
+41.619,
+2.322
+],
+"url": "cities/sub-barcelona.json"
+},
+{
+"id": "sub-bari",
+"name": "Bari",
+"box": [
+41.096,
+16.748,
+41.156,
+16.899
+],
+"url": "cities/sub-bari.json"
+},
+{
+"id": "sub-basel",
+"name": "Basel",
+"box": [
+47.332,
+7.472,
+47.726,
+8.093
+],
+"url": "cities/sub-basel.json"
+},
+{
+"id": "sub-bern",
+"name": "Bern",
+"box": [
+46.581,
+6.876,
+47.224,
+7.814
+],
+"url": "cities/sub-bern.json"
+},
+{
+"id": "sub-biel-bienne",
+"name": "Biel/Bienne",
+"box": [
+47.055,
+7.275,
+47.158,
+7.402
+],
+"url": "cities/sub-biel-bienne.json"
+},
+{
+"id": "sub-bielsko-biala",
+"name": "Bielsko-Biala",
+"box": [
+49.473,
+18.86,
+49.524,
+19.007
+],
+"url": "cities/sub-bielsko-biala.json"
+},
+{
+"id": "sub-bilbao",
+"name": "Bilbao",
+"box": [
+43.17,
+-3.227,
+43.295,
+-2.896
+],
+"url": "cities/sub-bilbao.json"
+},
+{
+"id": "sub-bologna",
+"name": "Bologna",
+"box": [
+44.136,
+10.9,
+45.004,
+11.837
+],
+"url": "cities/sub-bologna.json"
+},
+{
+"id": "sub-bonn",
+"name": "Bonn",
+"box": [
+50.539,
+6.683,
+50.975,
+7.687
+],
+"url": "cities/sub-bonn.json"
+},
+{
+"id": "sub-bratislava",
+"name": "Bratislava",
+"box": [
+47.975,
+16.93,
+48.682,
+17.753
+],
+"url": "cities/sub-bratislava.json"
+},
+{
+"id": "sub-bremen",
+"name": "Bremen",
+"box": [
+52.77,
+8.002,
+53.587,
+9.267
+],
+"url": "cities/sub-bremen.json"
+},
+{
+"id": "sub-brno",
+"name": "Brno",
+"box": [
+48.734,
+15.772,
+49.653,
+17.601
+],
+"url": "cities/sub-brno.json"
+},
+{
+"id": "sub-budapest",
+"name": "Budapest",
+"box": [
+46.875,
+18.363,
+47.847,
+20.205
+],
+"url": "cities/sub-budapest.json"
+},
+{
+"id": "sub-cologne",
+"name": "Cologne",
+"box": [
+50.74,
+6.453,
+50.975,
+7.687
+],
+"url": "cities/sub-cologne.json"
+},
+{
+"id": "sub-dortmund",
+"name": "Dortmund",
+"box": [
+51.432,
+6.986,
+51.599,
+7.489
+],
+"url": "cities/sub-dortmund.json"
+},
+{
+"id": "sub-dresden",
+"name": "Dresden",
+"box": [
+50.855,
+13.431,
+51.294,
+14.265
+],
+"url": "cities/sub-dresden.json"
+},
+{
+"id": "sub-dusseldorf",
+"name": "Dusseldorf",
+"box": [
+50.92,
+6.644,
+51.472,
+7.155
+],
+"url": "cities/sub-dusseldorf.json"
+},
+{
+"id": "sub-elx-elche",
+"name": "Elx / Elche",
+"box": [
+37.951,
+-1.161,
+38.37,
+-0.466
+],
+"url": "cities/sub-elx-elche.json"
+},
+{
+"id": "sub-erlangen",
+"name": "Erlangen",
+"box": [
+49.422,
+10.87,
+49.921,
+11.465
+],
+"url": "cities/sub-erlangen.json"
+},
+{
+"id": "sub-essen",
+"name": "Essen",
+"box": [
+51.141,
+6.742,
+51.758,
+7.49
+],
+"url": "cities/sub-essen.json"
+},
+{
+"id": "sub-frankfurt",
+"name": "Frankfurt",
+"box": [
+49.813,
+8.213,
+50.353,
+8.96
+],
+"url": "cities/sub-frankfurt.json"
+},
+{
+"id": "sub-freiburg-im-breisgau",
+"name": "Freiburg im Breisgau",
+"box": [
+47.784,
+7.559,
+48.192,
+8.534
+],
+"url": "cities/sub-freiburg-im-breisgau.json"
+},
+{
+"id": "sub-frosinone",
+"name": "Frosinone",
+"box": [
+41.457,
+12.472,
+41.92,
+13.862
+],
+"url": "cities/sub-frosinone.json"
+},
+{
+"id": "sub-furth",
+"name": "Fürth",
+"box": [
+49.422,
+10.558,
+49.597,
+11.112
+],
+"url": "cities/sub-furth.json"
+},
+{
+"id": "sub-gdansk",
+"name": "Gdansk",
+"box": [
+54.327,
+18.417,
+54.57,
+18.675
+],
+"url": "cities/sub-gdansk.json"
+},
+{
+"id": "sub-gdynia",
+"name": "Gdynia",
+"box": [
+54.327,
+18.199,
+54.626,
+18.675
+],
+"url": "cities/sub-gdynia.json"
+},
+{
+"id": "sub-geneva",
+"name": "Geneva",
+"box": [
+45.882,
+5.794,
+46.418,
+6.731
+],
+"url": "cities/sub-geneva.json"
+},
+{
+"id": "sub-girona",
+"name": "Girona",
+"box": [
+41.344,
+2.071,
+42.445,
+3.191
+],
+"url": "cities/sub-girona.json"
+},
+{
+"id": "sub-graz",
+"name": "Graz",
+"box": [
+46.69,
+14.412,
+47.628,
+16.044
+],
+"url": "cities/sub-graz.json"
+},
+{
+"id": "sub-gyor",
+"name": "Gyor",
+"box": [
+47.565,
+17.605,
+47.77,
+18.423
+],
+"url": "cities/sub-gyor.json"
+},
+{
+"id": "sub-halle-saale",
+"name": "Halle (Saale)",
+"box": [
+51.426,
+11.52,
+51.643,
+12.346
+],
+"url": "cities/sub-halle-saale.json"
+},
+{
+"id": "sub-hamburg",
+"name": "Hamburg",
+"box": [
+53.576,
+9.859,
+54.096,
+10.047
+],
+"url": "cities/sub-hamburg.json"
+},
+{
+"id": "sub-hanover",
+"name": "Hanover",
+"box": [
+51.693,
+8.711,
+52.665,
+10.093
+],
+"url": "cities/sub-hanover.json"
+},
+{
+"id": "sub-heidelberg",
+"name": "Heidelberg",
+"box": [
+49.104,
+8.319,
+49.502,
+9.132
+],
+"url": "cities/sub-heidelberg.json"
+},
+{
+"id": "sub-innsbruck",
+"name": "Innsbruck",
+"box": [
+46.983,
+10.827,
+47.602,
+12.196
+],
+"url": "cities/sub-innsbruck.json"
+},
+{
+"id": "sub-jerez",
+"name": "Jerez",
+"box": [
+36.437,
+-6.317,
+36.771,
+-6.036
+],
+"url": "cities/sub-jerez.json"
+},
+{
+"id": "sub-kalisz",
+"name": "Kalisz",
+"box": [
+51.576,
+16.874,
+52.422,
+19.574
+],
+"url": "cities/sub-kalisz.json"
+},
+{
+"id": "sub-karlovy-vary",
+"name": "Karlovy Vary",
+"box": [
+49.716,
+12.35,
+50.265,
+13.42
+],
+"url": "cities/sub-karlovy-vary.json"
+},
+{
+"id": "sub-karlsruhe",
+"name": "Karlsruhe",
+"box": [
+48.614,
+8.035,
+49.246,
+8.805
+],
+"url": "cities/sub-karlsruhe.json"
+},
+{
+"id": "sub-katowice",
+"name": "Katowice",
+"box": [
+50.088,
+18.647,
+50.387,
+19.295
+],
+"url": "cities/sub-katowice.json"
+},
+{
+"id": "sub-kecskemet",
+"name": "Kecskemét",
+"box": [
+46.833,
+19.203,
+47.321,
+20.205
+],
+"url": "cities/sub-kecskemet.json"
+},
+{
+"id": "sub-klagenfurt",
+"name": "Klagenfurt",
+"box": [
+46.511,
+13.346,
+46.974,
+14.892
+],
+"url": "cities/sub-klagenfurt.json"
+},
+{
+"id": "sub-krakow",
+"name": "Kraków",
+"box": [
+49.939,
+19.17,
+50.591,
+20.126
+],
+"url": "cities/sub-krakow.json"
+},
+{
+"id": "sub-kyiv",
+"name": "Kyiv",
+"box": [
+50.383,
+30.359,
+50.52,
+30.677
+],
+"url": "cities/sub-kyiv.json"
+},
+{
+"id": "sub-karntner-linien",
+"name": "Kärntner Linien",
+"box": [
+46.713,
+12.741,
+46.853,
+13.518
+],
+"url": "cities/sub-karntner-linien.json"
+},
+{
+"id": "sub-latina",
+"name": "Latina",
+"box": [
+41.234,
+12.472,
+41.921,
+13.751
+],
+"url": "cities/sub-latina.json"
+},
+{
+"id": "sub-lausanne",
+"name": "Lausanne",
+"box": [
+46.229,
+6.184,
+46.945,
+7.184
+],
+"url": "cities/sub-lausanne.json"
+},
+{
+"id": "sub-legnica",
+"name": "Legnica",
+"box": [
+51.078,
+14.942,
+51.968,
+17.068
+],
+"url": "cities/sub-legnica.json"
+},
+{
+"id": "sub-leipzig",
+"name": "Leipzig",
+"box": [
+50.679,
+11.932,
+51.888,
+13.277
+],
+"url": "cities/sub-leipzig.json"
+},
+{
+"id": "sub-linz",
+"name": "Linz",
+"box": [
+47.887,
+13.986,
+48.376,
+14.554
+],
+"url": "cities/sub-linz.json"
+},
+{
+"id": "sub-liege",
+"name": "Liège",
+"box": [
+50.575,
+5.426,
+50.718,
+5.656
+],
+"url": "cities/sub-liege.json"
+},
+{
+"id": "sub-lleida",
+"name": "Lleida",
+"box": [
+41.594,
+0.603,
+41.696,
+1.305
+],
+"url": "cities/sub-lleida.json"
+},
+{
+"id": "sub-lublin",
+"name": "Lublin",
+"box": [
+51.203,
+22.54,
+51.273,
+22.746
+],
+"url": "cities/sub-lublin.json"
+},
+{
+"id": "sub-lucerne",
+"name": "Lucerne",
+"box": [
+46.796,
+8.068,
+47.216,
+8.684
+],
+"url": "cities/sub-lucerne.json"
+},
+{
+"id": "sub-ludwigshafen-am-rhein",
+"name": "Ludwigshafen am Rhein",
+"box": [
+49.142,
+8.439,
+49.499,
+8.61
+],
+"url": "cities/sub-ludwigshafen-am-rhein.json"
+},
+{
+"id": "sub-madrid",
+"name": "Madrid",
+"box": [
+40.356,
+-4.301,
+40.758,
+-3.153
+],
+"url": "cities/sub-madrid.json"
+},
+{
+"id": "sub-magdeburg",
+"name": "Magdeburg",
+"box": [
+51.978,
+11.594,
+53.023,
+11.898
+],
+"url": "cities/sub-magdeburg.json"
+},
+{
+"id": "sub-mannheim",
+"name": "Mannheim",
+"box": [
+48.974,
+7.307,
+50.09,
+9.452
+],
+"url": "cities/sub-mannheim.json"
+},
+{
+"id": "sub-maribor",
+"name": "Maribor",
+"box": [
+46.679,
+15.598,
+46.754,
+16.023
+],
+"url": "cities/sub-maribor.json"
+},
+{
+"id": "sub-megara",
+"name": "Megara",
+"box": [
+37.889,
+22.705,
+38.115,
+23.766
+],
+"url": "cities/sub-megara.json"
+},
+{
+"id": "sub-milan",
+"name": "Milan",
+"box": [
+45.168,
+8.595,
+45.688,
+9.619
+],
+"url": "cities/sub-milan.json"
+},
+{
+"id": "sub-monza",
+"name": "Monza",
+"box": [
+45.439,
+8.759,
+45.876,
+9.619
+],
+"url": "cities/sub-monza.json"
+},
+{
+"id": "sub-munich",
+"name": "Munich",
+"box": [
+47.864,
+11.007,
+48.434,
+11.999
+],
+"url": "cities/sub-munich.json"
+},
+{
+"id": "sub-malaga",
+"name": "Málaga",
+"box": [
+36.522,
+-4.654,
+36.735,
+-4.397
+],
+"url": "cities/sub-malaga.json"
+},
+{
+"id": "sub-nuremberg",
+"name": "Nuremberg",
+"box": [
+49.222,
+10.936,
+49.737,
+11.585
+],
+"url": "cities/sub-nuremberg.json"
+},
+{
+"id": "sub-oldenburg",
+"name": "Oldenburg",
+"box": [
+53.032,
+7.973,
+53.539,
+8.843
+],
+"url": "cities/sub-oldenburg.json"
+},
+{
+"id": "sub-ostrava",
+"name": "Ostrava",
+"box": [
+49.455,
+17.582,
+50.009,
+18.79
+],
+"url": "cities/sub-ostrava.json"
+},
+{
+"id": "sub-oviedo-uvieu",
+"name": "Oviedo / Uviéu",
+"box": [
+43.266,
+-6.143,
+43.573,
+-5.616
+],
+"url": "cities/sub-oviedo-uvieu.json"
+},
+{
+"id": "sub-pilsen",
+"name": "Pilsen",
+"box": [
+49.234,
+12.895,
+50.12,
+13.947
+],
+"url": "cities/sub-pilsen.json"
+},
+{
+"id": "sub-prague",
+"name": "Prague",
+"box": [
+49.394,
+13.703,
+50.473,
+15.245
+],
+"url": "cities/sub-prague.json"
+},
+{
+"id": "sub-pecs",
+"name": "Pécs",
+"box": [
+46.348,
+18.117,
+46.919,
+18.643
+],
+"url": "cities/sub-pecs.json"
+},
+{
+"id": "sub-radom",
+"name": "Radom",
+"box": [
+51.077,
+20.003,
+51.567,
+20.91
+],
+"url": "cities/sub-radom.json"
+},
+{
+"id": "sub-rennes",
+"name": "Rennes",
+"box": [
+47.975,
+-1.702,
+48.203,
+0.222
+],
+"url": "cities/sub-rennes.json"
+},
+{
+"id": "sub-reus",
+"name": "Reus",
+"box": [
+41.09,
+1.06,
+41.326,
+1.283
+],
+"url": "cities/sub-reus.json"
+},
+{
+"id": "sub-rome",
+"name": "Rome",
+"box": [
+41.4,
+12.222,
+42.458,
+13.457
+],
+"url": "cities/sub-rome.json"
+},
+{
+"id": "sub-rostock",
+"name": "Rostock",
+"box": [
+53.774,
+12.035,
+54.197,
+12.384
+],
+"url": "cities/sub-rostock.json"
+},
+{
+"id": "sub-salzburg",
+"name": "Salzburg",
+"box": [
+47.263,
+12.032,
+48.064,
+13.294
+],
+"url": "cities/sub-salzburg.json"
+},
+{
+"id": "sub-sant-boi-de-llobregat",
+"name": "Sant Boi de Llobregat",
+"box": [
+41.166,
+1.495,
+41.423,
+2.224
+],
+"url": "cities/sub-sant-boi-de-llobregat.json"
+},
+{
+"id": "sub-segovia",
+"name": "Segovia",
+"box": [
+40.717,
+-4.096,
+40.843,
+-3.933
+],
+"url": "cities/sub-segovia.json"
+},
+{
+"id": "sub-seville",
+"name": "Seville",
+"box": [
+37.318,
+-6.04,
+37.465,
+-5.904
+],
+"url": "cities/sub-seville.json"
+},
+{
+"id": "sub-skierniewice",
+"name": "Skierniewice",
+"box": [
+51.641,
+19.295,
+52.272,
+21.082
+],
+"url": "cities/sub-skierniewice.json"
+},
+{
+"id": "sub-st-gallen",
+"name": "St. Gallen",
+"box": [
+46.679,
+8.785,
+47.588,
+9.947
+],
+"url": "cities/sub-st-gallen.json"
+},
+{
+"id": "sub-stuttgart",
+"name": "Stuttgart",
+"box": [
+48.574,
+8.833,
+48.97,
+9.556
+],
+"url": "cities/sub-stuttgart.json"
+},
+{
+"id": "sub-szolnok",
+"name": "Szolnok",
+"box": [
+47.151,
+19.642,
+47.683,
+20.205
+],
+"url": "cities/sub-szolnok.json"
+},
+{
+"id": "sub-szekesfehervar",
+"name": "Székesfehérvár",
+"box": [
+46.348,
+17.528,
+47.769,
+19.072
+],
+"url": "cities/sub-szekesfehervar.json"
+},
+{
+"id": "sub-tallinn",
+"name": "Tallinn",
+"box": [
+59.056,
+24.032,
+59.461,
+25.645
+],
+"url": "cities/sub-tallinn.json"
+},
+{
+"id": "sub-tarragona",
+"name": "Tarragona",
+"box": [
+41.068,
+1.116,
+41.294,
+1.63
+],
+"url": "cities/sub-tarragona.json"
+},
+{
+"id": "sub-tatabanya",
+"name": "Tatabánya",
+"box": [
+47.427,
+17.605,
+47.798,
+19.061
+],
+"url": "cities/sub-tatabanya.json"
+},
+{
+"id": "sub-terrassa",
+"name": "Terrassa",
+"box": [
+41.166,
+1.495,
+41.753,
+2.219
+],
+"url": "cities/sub-terrassa.json"
+},
+{
+"id": "sub-turin",
+"name": "Turin",
+"box": [
+44.528,
+6.68,
+45.441,
+8.238
+],
+"url": "cities/sub-turin.json"
+},
+{
+"id": "sub-valencia",
+"name": "Valencia",
+"box": [
+38.858,
+-1.232,
+40.008,
+-0.022
+],
+"url": "cities/sub-valencia.json"
+},
+{
+"id": "sub-vienna",
+"name": "Vienna",
+"box": [
+47.791,
+15.597,
+48.882,
+17.036
+],
+"url": "cities/sub-vienna.json"
+},
+{
+"id": "sub-wabrzych",
+"name": "Wałbrzych",
+"box": [
+50.376,
+15.901,
+51.123,
+17.068
+],
+"url": "cities/sub-wabrzych.json"
+},
+{
+"id": "sub-winterthur",
+"name": "Winterthur",
+"box": [
+47.154,
+8.486,
+47.721,
+9.43
+],
+"url": "cities/sub-winterthur.json"
+},
+{
+"id": "sub-wrocaw",
+"name": "Wrocław",
+"box": [
+50.077,
+16.116,
+51.721,
+17.545
+],
+"url": "cities/sub-wrocaw.json"
+},
+{
+"id": "sub-zaragoza",
+"name": "Zaragoza",
+"box": [
+41.612,
+-1.053,
+41.744,
+-0.836
+],
+"url": "cities/sub-zaragoza.json"
+},
+{
+"id": "sub-zlin",
+"name": "Zlín",
+"box": [
+48.947,
+17.227,
+49.0,
+17.347
+],
+"url": "cities/sub-zlin.json"
+},
+{
+"id": "sub-zurich",
+"name": "Zurich",
+"box": [
+46.905,
+7.877,
+47.766,
+9.117
+],
+"url": "cities/sub-zurich.json"
+},
+{
+"id": "sub-odz",
+"name": "Łódź",
+"box": [
+51.326,
+18.684,
+52.573,
+21.185
+],
+"url": "cities/sub-odz.json"
+},
+{
+"id": "sub-zilina",
+"name": "Žilina",
+"box": [
+49.07,
+18.505,
+49.544,
+19.121
+],
+"url": "cities/sub-zilina.json"
 }
 ]

@@ -2777,7 +2777,7 @@ async function loadCityLines(p){
   // every network whose area holds the view, together (Rouen's and the Seine ferries'; Nicosia's inside Larnaca's
   // buses' area): named after the one whose middle is nearest (else the smallest area, as before)
   const hits = CITYL.list.filter(x => x.box(p)), was = CITYL.cur; let c = null;
-  if(hits.length){ const main = hits.filter(x => x.ctr).sort((a, b) => dist(p, a.ctr) - dist(p, b.ctr))[0], first = hits[0], lead = main && main.id && !(!first.ctr && first.name === main.name) && (!first.ctr || dist(p, main.ctr) + 3000 < dist(p, first.ctr)) ? main : first;
+  if(hits.length){ const own = hits.filter(x => !/^sub-/.test(x.id || '')) /* (a file of S-Bahn lines alone, cities/eu_suburban.py, is drawn with a city's own: it never names the place or stands in for it) */, H = own.length ? own : hits, main = H.filter(x => x.ctr).sort((a, b) => dist(p, a.ctr) - dist(p, b.ctr))[0], first = H[0], lead = main && main.id && !(!first.ctr && first.name === main.name) && (!first.ctr || dist(p, main.ctr) + 3000 < dist(p, first.ctr)) ? main : first;
     const more = hits.filter(x => x !== lead && (x.id || x === first) && x.urls.length) /* (and the hand-built one, which has no id: Helsinki's, Oslo's and Bergen's own lines vanished when the world build added a small file of the rest beside them, 12 Dec 2026) */, key = [lead.id || lead.name, ...more.map(x => x.id || x.name)].join('|');
     c = !more.length ? lead : (CITYL.mix ||= new Map()).get(key) || CITYL.mix.set(key, Object.assign(Object.create(lead), {urls:[...new Set([...lead.urls, ...more.flatMap(x => x.urls)])]})).get(key); }
   CITYL.cur = c || null; if(!c) return;
@@ -2791,7 +2791,24 @@ async function loadCityLines(p){
         for(let k = 0; k <= n; k++){ const q = CELL(a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n); let g = grid.get(q); if(!g) grid.set(q, g = new Set()); g.add(li*100000 + i); } } });
       d.grid = grid; d.url = url; d.dupRail = /helsinki\.json/.test(url); d.tramMain = /\/[a-z]{2}-[^/]*\.json$/.test(url) && !d.lines.some(l => l.kind === 'metro'); CITYL.data.set(url, d); }
     catch(e){ CITYL.data.delete(url); console.warn('city lines', e.message); setTimeout(() => { const c = map.getCenter(); if(c) loadCityLines([c.lat(), c.lng()]); }, 6000); } }));
+  subStations(c.urls);
 }
+// a station the S-Bahn lines' file (cities/sub-*) and the city's own both have is one station, with all its lines: Munich's
+// Marienplatz was two, one for the U-Bahn and one for the S-Bahn (a tram stop of the same name outside stays its own)
+const stKey = n => String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/\b(hauptbahnhof|hbf|hb|bahnhof|bhf|bf|station|[us])\b/g, w => /^h/.test(w) ? 'hbf' : '').replace(/[^\p{L}\p{N}]+/gu, ''); /* (a station's name for comparing: no accents, no 'Hbf', 'Bahnhof', '(U)') */
+const sameStn = (a, b) => a === b || Math.min(a.length, b.length) >= 3 && (a.endsWith(b) || b.endsWith(a)); /* ('München Marienplatz' and 'Marienplatz') */
+function subStations(urls){ const D = urls.map(u => CITYL.data.get(u)).filter(Boolean),
+    rail = o => (o[4] || []).some(x => x[2] === 'metro' || x[2] === 'train');
+  for(const d of D){ if(!/\/sub-/.test(d.url) || d.joined >= D.length) continue; d.joined = D.length;
+    const B = D.filter((x, i) => x !== d && (!/\/sub-/.test(x.url) || i < D.indexOf(d))).flatMap(x => x.stations || []).filter(rail).map(o => [o, stKey(o[1])]);
+    d.stations = (d.stations || []).filter(st => { const n = stKey(st[1]); let hit = null, hd = 400;
+      for(const [o, m] of B){ if(Math.abs(o[2] - st[2]) > 0.004) continue; const q = dist([o[2], o[3]], [st[2], st[3]]); if(q < hd && sameStn(m, n)){ hd = q; hit = o; } }
+      if(!hit) return true; for(const x of st[4]) if(!hit[4].some(y => y[0] === x[0] && y[2] === x[2])) hit[4].push(x); return false; }); }
+  }
+// a national railway's station dot: the lines of the city's own station of that name there, so its card shows S1, S2…, not only 'Trains'
+function gareLines(x){ const k = stKey(x[1]), L = new Map();
+  for(const d of cityData()) for(const o of d.stations || []){ if(Math.abs(o[2] - x[2]) > 0.004 || !(o[4] || []).some(q => q[2] === 'train')) continue; const q = dist([o[2], o[3]], [x[2], x[3]]); if(q < 400 && sameStn(k, stKey(o[1]))) for(const l of o[4]) if(!L.has(l[2] + l[0])) L.set(l[2] + l[0], l); }
+  return L.size ? [...L.values()].sort((a, b) => String(a[0]).localeCompare(String(b[0]), 'en', {numeric:true})) : [['Trains', '#5D6670', 'train']]; }
 const lineKey = n => String(n).toLowerCase().replace(/\s+line$/, '').trim();
 // where lines share track they are drawn side by side: the screen offset (px) of a vehicle's own line there, so it sits on its lane
 const LANE_C = new Map();
@@ -5371,10 +5388,10 @@ function searchCityStations(text){
   if(typeof nrOn === 'function' && nrOn()) for(const [crs, n, la, lo] of RAIL.stations){ const k = n.toLowerCase(); if(k.startsWith(q) || (q.length >= 4 && k.includes(q)) || crs.toLowerCase() === q)
     out.push({cityHit:true, st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], d:{url:'nr'}, score:crs.toLowerCase() === q ? -1 : k.startsWith(q) ? 0 : 1}); }
   { const c0 = map.getCenter(), rc = c0 && railC([c0.lat(), c0.lng()]); if(rc && rc.list) for(const [uic, n, la, lo] of rc.list){ const k = n.toLowerCase(); // France: SNCF's stations
-    if(k.startsWith(q) || (q.length >= 4 && k.includes(q))) out.push({cityHit:true, st:[uic, n, la, lo, [['Trains', '#5D6670', 'train']]], d:{url:'frgare'}, score:k.startsWith(q) ? 0.5 : 1.5}); } }
+    if(k.startsWith(q) || (q.length >= 4 && k.includes(q))) out.push({cityHit:true, st:[uic, n, la, lo, gareLines([uic, n, la, lo])], d:{url:'frgare'}, score:k.startsWith(q) ? 0.5 : 1.5}); } }
   const c = map.getCenter(), here = c ? [c.lat(), c.lng()] : [0, 0]; // same match: the nearer one first
   out.sort((a, b) => a.score - b.score || (dist(here, [a.st[2], a.st[3]]) > 60000) - (dist(here, [b.st[2], b.st[3]]) > 60000) || b.st[4].length - a.st[4].length);
-  const kept = []; for(const x of out){ if(kept.some(k => stName(k.st[1]).toLowerCase() === stName(x.st[1]).toLowerCase() && dist([k.st[2], k.st[3]], [x.st[2], x.st[3]]) < 400)) continue; kept.push(x); } // one entry per station (two timetables can both list it)
+  const kept = []; for(const x of out){ if(kept.some(k => dist([k.st[2], k.st[3]], [x.st[2], x.st[3]]) < 400 && (stName(k.st[1]).toLowerCase() === stName(x.st[1]).toLowerCase() || (x.d.url === 'frgare' || k.d.url === 'frgare') && k.st[4].some(q => q[2] === 'train') && sameStn(stKey(k.st[1]), stKey(x.st[1]))))) continue; kept.push(x); } // one entry per station (two timetables can both list it)
   return kept.slice(0, 6);
 }
 function pickResult(x){ if(!x) return;
@@ -5746,7 +5763,7 @@ map.addListener('click', ev => { if(!ev.pixel) return; const {x, y} = ev.pixel, 
   if(document.body.classList.contains('away')){ const cs = cityStationAt(x, y); if(cs) return openCityStation(cs); const us = ukStopAt(x, y); if(us) return openUKStop(us);
     const mc = map.getCenter(), rc = mc && railC([mc.lat(), mc.lng()]); if(rc && rc.list && PV.z >= 12 && SHOW_ST && !STOPS_OFF.has('train')){ let bd = coarse ? 14 : 10, best = null; // France: an SNCF station's dot
       for(const s0 of rc.list){ const c = scr(s0.slice(2, 4)); if(Math.abs(c.x - x) > bd || Math.abs(c.y - y) > bd) continue; const k = Math.hypot(c.x - x, c.y - y); if(k < bd){ bd = k; best = s0; } }
-      if(best) return openCityStation({st:[best[0], best[1], best[2], best[3], [['Trains', '#5D6670', 'train']]], src:rc.op, url:'frgare'}); } }
+      if(best) return openCityStation({st:[best[0], best[1], best[2], best[3], gareLines(best)], src:rc.op, url:'frgare'}); } }
   else if(document.body.classList.contains('edge')){ const us = ukStopAt(x, y); if(us) return openUKStop(us); } // Watford, Epping…: their bus stops // abroad: the city's stations first
   const onDot = stationAt(x, y, coarse ? 12 : 8); if(onDot) return goStation(onDot);
   if(nrLondon() && PV.z >= 13 && SHOW_ST && !STOPS_OFF.has('train')){ let bd = coarse ? 14 : 9, best = null; for(const x0 of nrOnlyStations()){ const c = scr([x0[2], x0[3]]), k = Math.hypot(c.x - x, c.y - y); if(k < bd){ bd = k; best = x0; } }
