@@ -18619,5 +18619,1694 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "bs-columbus-metra",
+"name": "Columbus",
+"box": [
+32.351,
+-85.03,
+32.586,
+-84.83
+],
+"url": "cities/bs-columbus-metra.json",
+"ctr": [
+32.472,
+-84.954
+]
+},
+{
+"id": "bs-yuma",
+"name": "Yuma",
+"box": [
+32.459,
+-115.599,
+32.808,
+-114.102
+],
+"url": "cities/bs-yuma.json",
+"ctr": [
+32.684,
+-114.633
+]
+},
+{
+"id": "bs-reynosa",
+"name": "Reynosa",
+"box": [
+26.12,
+-98.311,
+26.33,
+-98.163
+],
+"url": "cities/bs-reynosa.json",
+"ctr": [
+26.093,
+-98.278
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-oklahoma-city-citylink-edmon",
+"name": "Oklahoma City",
+"box": [
+35.443,
+-97.557,
+35.696,
+-97.387
+],
+"url": "cities/bs-oklahoma-city-citylink-edmon.json",
+"ctr": [
+35.473,
+-97.517
+]
+},
+{
+"id": "bs-kagoshima",
+"name": "Kagoshima",
+"box": [
+31.282,
+130.384,
+31.773,
+130.642
+],
+"url": "cities/bs-kagoshima.json",
+"ctr": [
+31.597,
+130.557
+]
+},
+{
+"id": "bs-fresno-kings-area-rur",
+"name": "Fresno",
+"box": [
+35.977,
+-120.176,
+36.656,
+-119.501
+],
+"url": "cities/bs-fresno-kings-area-rur.json",
+"ctr": [
+36.323,
+-119.666
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-okazaki",
+"name": "Okazaki",
+"box": [
+34.773,
+136.979,
+34.981,
+137.204
+],
+"url": "cities/bs-okazaki.json",
+"ctr": [
+34.955,
+137.174
+]
+},
+{
+"id": "bs-takasaki-joshin-bus",
+"name": "Takasaki",
+"box": [
+36.242,
+138.939,
+36.42,
+139.112
+],
+"url": "cities/bs-takasaki-joshin-bus.json",
+"ctr": [
+36.322,
+139.003
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-takasaki-alllines",
+"name": "Takasaki",
+"box": [
+36.301,
+138.721,
+36.874,
+139.274
+],
+"url": "cities/bs-takasaki-alllines.json",
+"ctr": [
+36.322,
+139.003
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-new-orleans-jet",
+"name": "New Orleans",
+"box": [
+29.824,
+-90.31,
+30.064,
+-89.98
+],
+"url": "cities/bs-new-orleans-jet.json",
+"ctr": [
+29.957,
+-90.063
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-plovdiv",
+"name": "Plovdiv",
+"box": [
+42.076,
+24.643,
+42.207,
+24.84
+],
+"url": "cities/bs-plovdiv.json",
+"ctr": [
+42.142,
+24.75
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-maebashi",
+"name": "Maebashi",
+"box": [
+36.244,
+139.013,
+36.478,
+139.223
+],
+"url": "cities/bs-maebashi.json",
+"ctr": [
+36.389,
+139.063
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lexington",
+"name": "Lexington",
+"box": [
+37.944,
+-84.605,
+38.124,
+-84.379
+],
+"url": "cities/bs-lexington.json",
+"ctr": [
+38.046,
+-84.497
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-greensboro",
+"name": "Greensboro",
+"box": [
+35.641,
+-80.285,
+36.14,
+-79.013
+],
+"url": "cities/bs-greensboro.json",
+"ctr": [
+36.073,
+-79.792
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-greensboro-greensboro-tra",
+"name": "Greensboro",
+"box": [
+35.974,
+-79.949,
+36.171,
+-79.7
+],
+"url": "cities/bs-greensboro-greensboro-tra.json",
+"ctr": [
+36.073,
+-79.792
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lincoln",
+"name": "Lincoln",
+"box": [
+40.699,
+-96.827,
+40.901,
+-96.564
+],
+"url": "cities/bs-lincoln.json",
+"ctr": [
+40.809,
+-96.708
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sincelejo",
+"name": "Sincelejo",
+"box": [
+9.249,
+-75.453,
+9.345,
+-75.328
+],
+"url": "cities/bs-sincelejo.json",
+"ctr": [
+9.297,
+-75.393
+]
+},
+{
+"id": "bs-aomori-alllines",
+"name": "Aomori",
+"box": [
+40.68,
+140.54,
+40.886,
+140.899
+],
+"url": "cities/bs-aomori-alllines.json",
+"ctr": [
+40.822,
+140.747
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-toledo",
+"name": "Toledo",
+"box": [
+41.546,
+-83.743,
+41.752,
+-83.439
+],
+"url": "cities/bs-toledo.json",
+"ctr": [
+41.653,
+-83.538
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-oaxaca-city",
+"name": "Oaxaca City",
+"box": [
+16.967,
+-96.813,
+17.163,
+-96.64
+],
+"url": "cities/bs-oaxaca-city.json",
+"ctr": [
+17.061,
+-96.725
+]
+},
+{
+"id": "bs-winston-salem",
+"name": "Winston-Salem",
+"box": [
+36.013,
+-80.377,
+36.209,
+-80.127
+],
+"url": "cities/bs-winston-salem.json",
+"ctr": [
+36.1,
+-80.244
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-fort-wayne",
+"name": "Fort Wayne",
+"box": [
+40.983,
+-85.259,
+41.208,
+-84.995
+],
+"url": "cities/bs-fort-wayne.json",
+"ctr": [
+41.08,
+-85.139
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-baton-rouge",
+"name": "Baton Rouge",
+"box": [
+30.325,
+-91.229,
+30.616,
+-90.968
+],
+"url": "cities/bs-baton-rouge.json",
+"ctr": [
+30.449,
+-91.187
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-victorville",
+"name": "Victorville",
+"box": [
+34.366,
+-117.561,
+35.287,
+-116.642
+],
+"url": "cities/bs-victorville.json",
+"ctr": [
+34.514,
+-117.293
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-ota",
+"name": "Ota",
+"box": [
+36.224,
+139.231,
+36.386,
+139.458
+],
+"url": "cities/bs-ota.json",
+"ctr": [
+36.291,
+139.375
+]
+},
+{
+"id": "bs-huntsville",
+"name": "Huntsville",
+"box": [
+34.583,
+-86.718,
+34.823,
+-86.499
+],
+"url": "cities/bs-huntsville.json",
+"ctr": [
+34.73,
+-86.586
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-montgomery",
+"name": "Montgomery",
+"box": [
+32.271,
+-86.439,
+32.459,
+-86.096
+],
+"url": "cities/bs-montgomery.json",
+"ctr": [
+32.378,
+-86.309
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-barrie",
+"name": "Barrie",
+"box": [
+44.293,
+-79.774,
+44.447,
+-79.574
+],
+"url": "cities/bs-barrie.json",
+"ctr": [
+44.389,
+-79.69
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-barrie-simcoe-county",
+"name": "Barrie",
+"box": [
+44.049,
+-80.257,
+44.783,
+-79.39
+],
+"url": "cities/bs-barrie-simcoe-county.json",
+"ctr": [
+44.389,
+-79.69
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-tallahassee",
+"name": "Tallahassee",
+"box": [
+30.352,
+-84.4,
+30.541,
+-84.177
+],
+"url": "cities/bs-tallahassee.json",
+"ctr": [
+30.438,
+-84.281
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-burgas",
+"name": "Burgas",
+"box": [
+42.415,
+27.328,
+42.657,
+27.566
+],
+"url": "cities/bs-burgas.json",
+"ctr": [
+42.494,
+27.472
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-shreveport",
+"name": "Shreveport",
+"box": [
+32.366,
+-93.914,
+32.583,
+-93.633
+],
+"url": "cities/bs-shreveport.json",
+"ctr": [
+32.514,
+-93.748
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-mobile",
+"name": "Mobile",
+"box": [
+30.568,
+-88.231,
+30.767,
+-88.0
+],
+"url": "cities/bs-mobile.json",
+"ctr": [
+30.691,
+-88.044
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-modena",
+"name": "Modena",
+"box": [
+44.161,
+10.491,
+44.947,
+11.242
+],
+"url": "cities/bs-modena.json",
+"ctr": [
+44.646,
+10.926
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-moreno-valley",
+"name": "Moreno Valley",
+"box": [
+33.883,
+-117.292,
+34.087,
+-116.771
+],
+"url": "cities/bs-moreno-valley.json",
+"ctr": [
+33.938,
+-117.231
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-townsville",
+"name": "Townsville",
+"box": [
+-19.411,
+146.613,
+-19.166,
+146.874
+],
+"url": "cities/bs-townsville.json",
+"ctr": [
+-19.257,
+146.824
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-angra-dos-reis",
+"name": "Angra dos Reis",
+"box": [
+-23.071,
+-44.578,
+-22.852,
+-44.135
+],
+"url": "cities/bs-angra-dos-reis.json",
+"ctr": [
+-23.006,
+-44.316
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-vapi",
+"name": "Vapi",
+"box": [
+20.3,
+72.838,
+20.466,
+73.018
+],
+"url": "cities/bs-vapi.json",
+"ctr": [
+20.372,
+72.917
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-ube",
+"name": "Ube",
+"box": [
+33.911,
+131.043,
+34.286,
+131.396
+],
+"url": "cities/bs-ube.json",
+"ctr": [
+33.952,
+131.247
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-miyakonojo",
+"name": "Miyakonojo",
+"box": [
+31.513,
+130.84,
+31.805,
+131.152
+],
+"url": "cities/bs-miyakonojo.json",
+"ctr": [
+31.72,
+131.061
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-charleston",
+"name": "Charleston",
+"box": [
+32.679,
+-80.139,
+32.994,
+-79.755
+],
+"url": "cities/bs-charleston.json",
+"ctr": [
+32.788,
+-79.94
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-charleston-tricounty-link",
+"name": "Charleston",
+"box": [
+32.546,
+-80.6,
+33.435,
+-79.471
+],
+"url": "cities/bs-charleston-tricounty-link.json",
+"ctr": [
+32.788,
+-79.94
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-dayton",
+"name": "Dayton",
+"box": [
+39.598,
+-84.351,
+39.921,
+-84.065
+],
+"url": "cities/bs-dayton.json",
+"ctr": [
+39.759,
+-84.192
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-cape-coral",
+"name": "Cape Coral",
+"box": [
+26.301,
+-82.048,
+26.739,
+-81.558
+],
+"url": "cities/bs-cape-coral.json",
+"ctr": [
+26.563,
+-81.944
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jackson",
+"name": "Jackson",
+"box": [
+32.224,
+-90.306,
+32.428,
+-90.106
+],
+"url": "cities/bs-jackson.json",
+"ctr": [
+32.3,
+-90.183
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-macon",
+"name": "Macon",
+"box": [
+32.752,
+-83.8,
+32.943,
+-83.522
+],
+"url": "cities/bs-macon.json",
+"ctr": [
+32.841,
+-83.632
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-stara-zagora",
+"name": "Stara Zagora",
+"box": [
+42.305,
+25.353,
+42.528,
+25.859
+],
+"url": "cities/bs-stara-zagora.json",
+"ctr": [
+42.425,
+25.626
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-rockford",
+"name": "Rockford",
+"box": [
+42.178,
+-89.19,
+42.394,
+-88.91
+],
+"url": "cities/bs-rockford.json",
+"ctr": [
+42.271,
+-89.094
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-syracuse",
+"name": "Syracuse",
+"box": [
+42.559,
+-76.625,
+43.491,
+-75.162
+],
+"url": "cities/bs-syracuse.json",
+"ctr": [
+43.048,
+-76.147
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-greeley",
+"name": "Greeley",
+"box": [
+40.347,
+-105.119,
+40.554,
+-104.638
+],
+"url": "cities/bs-greeley.json",
+"ctr": [
+40.414,
+-104.714
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-fort-collins",
+"name": "Fort Collins",
+"box": [
+39.994,
+-105.292,
+40.64,
+-104.971
+],
+"url": "cities/bs-fort-collins.json",
+"ctr": [
+40.587,
+-105.077
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-savannah",
+"name": "Savannah",
+"box": [
+31.943,
+-81.308,
+32.205,
+-80.936
+],
+"url": "cities/bs-savannah.json",
+"ctr": [
+32.079,
+-81.092
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kelowna",
+"name": "Penticton",
+"box": [
+49.002,
+-119.87,
+49.858,
+-119.429
+],
+"url": "cities/bs-kelowna.json",
+"ctr": [
+49.486,
+-119.585
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kelowna-bctransit",
+"name": "Kelowna",
+"box": [
+49.725,
+-119.806,
+50.085,
+-119.315
+],
+"url": "cities/bs-kelowna-bctransit.json",
+"ctr": [
+49.888,
+-119.496
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-torrance",
+"name": "Torrance",
+"box": [
+33.693,
+-118.458,
+33.847,
+-118.248
+],
+"url": "cities/bs-torrance.json",
+"ctr": [
+33.837,
+-118.341
+]
+},
+{
+"id": "bs-torrance-gtrans",
+"name": "Torrance",
+"box": [
+33.76,
+-118.418,
+33.961,
+-118.187
+],
+"url": "cities/bs-torrance-gtrans.json",
+"ctr": [
+33.837,
+-118.341
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-trois-rivieres",
+"name": "Trois-Rivières",
+"box": [
+46.255,
+-72.713,
+46.449,
+-72.454
+],
+"url": "cities/bs-trois-rivieres.json",
+"ctr": [
+46.343,
+-72.543
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-cedar-rapids",
+"name": "Cedar Rapids",
+"box": [
+41.861,
+-91.787,
+42.08,
+-91.529
+],
+"url": "cities/bs-cedar-rapids.json",
+"ctr": [
+41.976,
+-91.67
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-midland",
+"name": "Midland",
+"box": [
+31.803,
+-102.443,
+32.065,
+-102.02
+],
+"url": "cities/bs-midland.json",
+"ctr": [
+31.997,
+-102.078
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lewisville",
+"name": "Lewisville",
+"box": [
+33.153,
+-97.213,
+33.281,
+-97.047
+],
+"url": "cities/bs-lewisville.json",
+"ctr": [
+33.046,
+-96.994
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-visalia",
+"name": "Visalia",
+"box": [
+35.741,
+-119.482,
+36.611,
+-118.86
+],
+"url": "cities/bs-visalia.json",
+"ctr": [
+36.33,
+-119.292
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-athens-athens-clarke",
+"name": "Athens",
+"box": [
+33.882,
+-83.498,
+34.033,
+-83.271
+],
+"url": "cities/bs-athens-athens-clarke.json",
+"ctr": [
+33.96,
+-83.376
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-palm-bay",
+"name": "Palm Bay",
+"box": [
+27.942,
+-80.899,
+28.728,
+-80.538
+],
+"url": "cities/bs-palm-bay.json",
+"ctr": [
+27.995,
+-80.637
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-west-palm-beach",
+"name": "West Palm Beach",
+"box": [
+26.31,
+-80.724,
+26.929,
+-79.999
+],
+"url": "cities/bs-west-palm-beach.json",
+"ctr": [
+26.715,
+-80.053
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-evansville",
+"name": "Evansville",
+"box": [
+37.914,
+-87.709,
+38.051,
+-87.423
+],
+"url": "cities/bs-evansville.json",
+"ctr": [
+37.971,
+-87.572
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lowell",
+"name": "Lowell",
+"box": [
+42.468,
+-71.487,
+42.716,
+-71.142
+],
+"url": "cities/bs-lowell.json",
+"ctr": [
+42.641,
+-71.308
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lowell-meva",
+"name": "Lowell",
+"box": [
+42.614,
+-71.341,
+42.885,
+-70.819
+],
+"url": "cities/bs-lowell-meva.json",
+"ctr": [
+42.641,
+-71.308
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-pueblo",
+"name": "Pueblo",
+"box": [
+38.189,
+-104.711,
+38.349,
+-104.523
+],
+"url": "cities/bs-pueblo.json",
+"ctr": [
+38.264,
+-104.614
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-bend",
+"name": "Bend",
+"box": [
+43.962,
+-121.701,
+44.794,
+-121.08
+],
+"url": "cities/bs-bend.json",
+"ctr": [
+44.058,
+-121.315
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-bradenton",
+"name": "Bradenton",
+"box": [
+27.319,
+-82.773,
+27.596,
+-82.442
+],
+"url": "cities/bs-bradenton.json",
+"ctr": [
+27.771,
+-82.634
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-big-bear-lake",
+"name": "Big Bear Lake",
+"box": [
+34.074,
+-117.35,
+34.3,
+-116.757
+],
+"url": "cities/bs-big-bear-lake.json",
+"ctr": [
+34.243,
+-116.915
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-palm-springs",
+"name": "Palm Springs",
+"box": [
+33.51,
+-116.595,
+33.998,
+-115.9
+],
+"url": "cities/bs-palm-springs.json",
+"ctr": [
+33.752,
+-116.391
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-yurihonjo",
+"name": "Yurihonjo",
+"box": [
+39.18,
+139.859,
+39.749,
+140.605
+],
+"url": "cities/bs-yurihonjo.json",
+"ctr": [
+39.365,
+140.058
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-towada",
+"name": "Towada",
+"box": [
+40.478,
+140.705,
+40.92,
+141.539
+],
+"url": "cities/bs-towada.json",
+"ctr": [
+40.676,
+141.221
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-hitachinaka",
+"name": "Hitachinaka",
+"box": [
+36.31,
+140.449,
+36.477,
+140.658
+],
+"url": "cities/bs-hitachinaka.json",
+"ctr": [
+36.366,
+140.473
+]
+},
+{
+"id": "bs-aomori",
+"name": "Aomori",
+"box": [
+40.723,
+140.62,
+40.967,
+140.901
+],
+"url": "cities/bs-aomori.json",
+"ctr": [
+40.822,
+140.747
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-manchester",
+"name": "Manchester",
+"box": [
+42.738,
+-71.552,
+43.076,
+-71.175
+],
+"url": "cities/bs-manchester.json",
+"ctr": [
+42.996,
+-71.455
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-st-george",
+"name": "St. George",
+"box": [
+37.043,
+-113.717,
+37.2,
+-113.451
+],
+"url": "cities/bs-st-george.json",
+"ctr": [
+37.108,
+-113.583
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-high-point",
+"name": "High Point",
+"box": [
+35.892,
+-80.081,
+36.028,
+-79.898
+],
+"url": "cities/bs-high-point.json",
+"ctr": [
+35.956,
+-80.005
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-south-bend",
+"name": "South Bend",
+"box": [
+41.206,
+-86.289,
+41.765,
+-85.764
+],
+"url": "cities/bs-south-bend.json",
+"ctr": [
+41.683,
+-86.25
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-south-bend-tld-7019",
+"name": "South Bend",
+"box": [
+41.598,
+-86.37,
+41.772,
+-85.956
+],
+"url": "cities/bs-south-bend-tld-7019.json",
+"ctr": [
+41.683,
+-86.25
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-norman",
+"name": "Norman",
+"box": [
+35.153,
+-97.506,
+35.24,
+-97.396
+],
+"url": "cities/bs-norman.json",
+"ctr": [
+35.223,
+-97.439
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-piacenza",
+"name": "Piacenza",
+"box": [
+44.579,
+9.289,
+45.138,
+10.062
+],
+"url": "cities/bs-piacenza.json",
+"ctr": [
+45.053,
+9.695
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-davenport",
+"name": "Davenport",
+"box": [
+41.398,
+-90.648,
+41.558,
+-90.327
+],
+"url": "cities/bs-davenport.json",
+"ctr": [
+41.523,
+-90.576
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-davenport-mdb-2304",
+"name": "Davenport",
+"box": [
+41.476,
+-90.672,
+41.62,
+-90.482
+],
+"url": "cities/bs-davenport-mdb-2304.json",
+"ctr": [
+41.523,
+-90.576
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-saint-jean-sur-richelieu",
+"name": "Saint-Jean-sur-Richelieu",
+"box": [
+45.245,
+-73.422,
+45.411,
+-73.19
+],
+"url": "cities/bs-saint-jean-sur-richelieu.json",
+"ctr": [
+45.306,
+-73.253
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nelson",
+"name": "Nelson",
+"box": [
+49.044,
+-117.94,
+50.185,
+-116.865
+],
+"url": "cities/bs-nelson.json",
+"ctr": [
+49.495,
+-117.29
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-galveston",
+"name": "Galveston",
+"box": [
+29.228,
+-94.892,
+29.35,
+-94.73
+],
+"url": "cities/bs-galveston.json",
+"ctr": [
+29.306,
+-94.793
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-la-crosse",
+"name": "La Crosse",
+"box": [
+43.732,
+-91.353,
+43.914,
+-91.145
+],
+"url": "cities/bs-la-crosse.json",
+"ctr": [
+43.812,
+-91.251
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sandusky",
+"name": "Sandusky",
+"box": [
+41.355,
+-82.791,
+41.49,
+-82.599
+],
+"url": "cities/bs-sandusky.json",
+"ctr": [
+41.456,
+-82.712
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-miskolc",
+"name": "Miskolc",
+"box": [
+48.025,
+20.539,
+48.167,
+20.898
+],
+"url": "cities/bs-miskolc.json",
+"ctr": [
+48.103,
+20.79
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]

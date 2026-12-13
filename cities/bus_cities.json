@@ -1,0 +1,912 @@
+{
+"columbus-metra": [
+"Columbus",
+"METRA",
+"ntd-40024",
+"America/New_York",
+[
+32.472,
+-84.954
+]
+],
+"yuma": [
+"Yuma",
+"YCAT",
+"mdb-17",
+"America/Phoenix",
+[
+32.684,
+-114.633
+]
+],
+"reynosa": [
+"Reynosa",
+"Metro McAllen",
+"ntd-60099",
+"America/Chicago",
+[
+26.093,
+-98.278
+]
+],
+"oklahoma-city-citylink-edmon": [
+"Oklahoma City",
+"Citylink Edmond",
+"ntd-60118",
+"America/Chicago",
+[
+35.473,
+-97.517
+]
+],
+"kagoshima": [
+"Kagoshima",
+"Kagoshima community buses",
+"jbda-kagoshimacity-aibus",
+"Asia/Tokyo",
+[
+31.597,
+130.557
+]
+],
+"fresno-kings-area-rur": [
+"Fresno",
+"Kings Area Rural Transit",
+"mdb-2204",
+"America/Los_Angeles",
+[
+36.323,
+-119.666
+]
+],
+"okazaki": [
+"Okazaki",
+"Meitetsu Tobu Kotsu",
+"jbda-nishiocity-meitestu_tobu",
+"Asia/Tokyo",
+[
+34.955,
+137.174
+]
+],
+"takasaki-joshin-bus": [
+"Takasaki",
+"Joshin Kanko Bus",
+"odpt-JoshinKankoBus-AllLines",
+"Asia/Tokyo",
+[
+36.322,
+139.003
+]
+],
+"takasaki-alllines": [
+"Takasaki",
+"Kan-etsu Kotsu",
+"odpt-Kan_etsuTransportation-AllLines",
+"Asia/Tokyo",
+[
+36.322,
+139.003
+]
+],
+"new-orleans-jet": [
+"New Orleans",
+"JET",
+"tld-3390",
+"America/Chicago",
+[
+29.957,
+-90.063
+]
+],
+"plovdiv": [
+"Plovdiv",
+"Plovdiv city transport",
+"mdb-3607",
+"Europe/Sofia",
+[
+42.142,
+24.75
+]
+],
+"maebashi": [
+"Maebashi",
+"Nagai Unyu",
+"jbda-nagai-unyu-Nagaibus",
+"Asia/Tokyo",
+[
+36.389,
+139.063
+]
+],
+"lexington": [
+"Lexington",
+"Lextran",
+"mdb-2067",
+"America/New_York",
+[
+38.046,
+-84.497
+]
+],
+"greensboro": [
+"Greensboro",
+"PART",
+"mdb-373",
+"America/New_York",
+[
+36.073,
+-79.792
+]
+],
+"greensboro-greensboro-tra": [
+"Greensboro",
+"Greensboro Transit Agency",
+"mdb-615",
+"America/New_York",
+[
+36.073,
+-79.792
+]
+],
+"lincoln": [
+"Lincoln",
+"StarTran",
+"mdb-2269",
+"America/Chicago",
+[
+40.809,
+-96.708
+]
+],
+"sincelejo": [
+"Sincelejo",
+"Metro Sabanas",
+"mdb-2407",
+"America/Bogota",
+[
+9.297,
+-75.393
+]
+],
+"aomori-alllines": [
+"Aomori",
+"Aomori city contract buses",
+"odpt-UrbanDevelopment_AomoriCity-AllLines",
+"Asia/Tokyo",
+[
+40.822,
+140.747
+]
+],
+"toledo": [
+"Toledo",
+"Toledo Area Regional Transit Authority",
+"tld-1716_1",
+"America/New_York",
+[
+41.653,
+-83.538
+]
+],
+"oaxaca-city": [
+"Oaxaca City",
+"TUCDOSA",
+"mdb-2033",
+"America/Mexico_City",
+[
+17.061,
+-96.725
+]
+],
+"winston-salem": [
+"Winston-Salem",
+"Winston Salem Transit",
+"mdb-3479",
+"America/New_York",
+[
+36.1,
+-80.244
+]
+],
+"fort-wayne": [
+"Fort Wayne",
+"Citilink",
+"mdb-2266",
+"America/Indiana/Indianapolis",
+[
+41.08,
+-85.139
+]
+],
+"baton-rouge": [
+"Baton Rouge",
+"Baton Rouge Area Capital Transit System",
+"mdb-2065",
+"America/Chicago",
+[
+30.449,
+-91.187
+]
+],
+"victorville": [
+"Victorville",
+"Victor Valley Transit Authority",
+"mdb-99",
+"America/Los_Angeles",
+[
+34.514,
+-117.293
+]
+],
+"ota": [
+"Ota",
+"Ota city buses",
+"jbda-gunma-otacity-ootacitybus",
+"Asia/Tokyo",
+[
+36.291,
+139.375
+]
+],
+"huntsville": [
+"Huntsville",
+"Huntsville Transit",
+"mdb-2081",
+"America/Chicago",
+[
+34.73,
+-86.586
+]
+],
+"montgomery": [
+"Montgomery",
+"Montgomery Transit",
+"mdb-338",
+"America/Chicago",
+[
+32.378,
+-86.309
+]
+],
+"barrie": [
+"Barrie",
+"Barrie Transit",
+"mdb-3",
+"America/New_York",
+[
+44.389,
+-79.69
+]
+],
+"barrie-simcoe-county": [
+"Barrie",
+"Simcoe County Linx",
+"tld-4742",
+"America/Toronto",
+[
+44.389,
+-79.69
+]
+],
+"tallahassee": [
+"Tallahassee",
+"StarMetro",
+"mdb-344",
+"America/New_York",
+[
+30.438,
+-84.281
+]
+],
+"burgas": [
+"Burgas",
+"Burgasbus",
+"mdb-3613",
+"Europe/Sofia",
+[
+42.494,
+27.472
+]
+],
+"shreveport": [
+"Shreveport",
+"Shreveport and Bossier City, Louisiana",
+"mdb-1060",
+"America/Chicago",
+[
+32.514,
+-93.748
+]
+],
+"mobile": [
+"Mobile",
+"The Wave",
+"tld-6773",
+"America/Chicago",
+[
+30.691,
+-88.044
+]
+],
+"modena": [
+"Modena",
+"SETA S.p.A.",
+"mdb-3554",
+"Europe/Rome",
+[
+44.646,
+10.926
+]
+],
+"moreno-valley": [
+"Moreno Valley",
+"Beaumont Transit",
+"mdb-106",
+"America/Los_Angeles",
+[
+33.938,
+-117.231
+]
+],
+"townsville": [
+"Townsville",
+"Kinetic (Townsville)",
+"mdb-677",
+"Australia/Brisbane",
+[
+-19.257,
+146.824
+]
+],
+"angra-dos-reis": [
+"Angra dos Reis",
+"Viação Senhor do Bonfim",
+"mdb-2632",
+"America/Sao_Paulo",
+[
+-23.006,
+-44.316
+]
+],
+"vapi": [
+"Vapi",
+"Vapi City Bus Service",
+"mdb-3426",
+"Asia/Kolkata",
+[
+20.372,
+72.917
+]
+],
+"ube": [
+"Ube",
+"Sentetsu Bus",
+"jbda-sentetsu-Sentetsubus",
+"Asia/Tokyo",
+[
+33.952,
+131.247
+]
+],
+"miyakonojo": [
+"Miyakonojo",
+"Soo community buses",
+"jbda-soocity-soo_omoiyari",
+"Asia/Tokyo",
+[
+31.72,
+131.061
+]
+],
+"charleston": [
+"Charleston",
+"Charleston Area Regional Transportation Authority",
+"mdb-352",
+"America/New_York",
+[
+32.788,
+-79.94
+]
+],
+"charleston-tricounty-link": [
+"Charleston",
+"TriCounty Link",
+"ntd-40206",
+"America/New_York",
+[
+32.788,
+-79.94
+]
+],
+"dayton": [
+"Dayton",
+"Greater Dayton RTA",
+"mdb-403",
+"America/New_York",
+[
+39.759,
+-84.192
+]
+],
+"cape-coral": [
+"Cape Coral",
+"LeeTran",
+"mdb-324",
+"America/New_York",
+[
+26.563,
+-81.944
+]
+],
+"jackson": [
+"Jackson",
+"JTRAN",
+"mdb-2652",
+"America/Chicago",
+[
+32.3,
+-90.183
+]
+],
+"macon": [
+"Macon",
+"Macon-Bibb Co Transit Authority",
+"tld-7846",
+"America/New_York",
+[
+32.841,
+-83.632
+]
+],
+"stara-zagora": [
+"Stara Zagora",
+"Stara Zagora",
+"mdb-3604",
+"Europe/Sofia",
+[
+42.425,
+25.626
+]
+],
+"rockford": [
+"Rockford",
+"Rockford Mass Transit District",
+"mdb-2019",
+"America/Chicago",
+[
+42.271,
+-89.094
+]
+],
+"syracuse": [
+"Syracuse",
+"Centro",
+"mdb-534",
+"America/New_York",
+[
+43.048,
+-76.147
+]
+],
+"greeley": [
+"Greeley",
+"Gallop",
+"mdb-2076",
+"America/Denver",
+[
+40.414,
+-104.714
+]
+],
+"fort-collins": [
+"Fort Collins",
+"Transfort",
+"mdb-3521",
+"America/Denver",
+[
+40.587,
+-105.077
+]
+],
+"savannah": [
+"Savannah",
+"Chatham Area Transit",
+"mdb-2080",
+"America/New_York",
+[
+32.079,
+-81.092
+]
+],
+"kelowna": [
+"Penticton",
+"BC Transit",
+"mdb-2532",
+"America/Vancouver",
+[
+49.486,
+-119.585
+]
+],
+"kelowna-bctransit": [
+"Kelowna",
+"BC Transit",
+"mdb-2555",
+"America/Vancouver",
+[
+49.888,
+-119.496
+]
+],
+"miskolc": [
+"Miskolc",
+"MVK Zrt. (Miskolc)",
+"tld-883",
+"Europe/Budapest",
+[
+48.103,
+20.79
+]
+],
+"torrance": [
+"Torrance",
+"Palos Verdes Peninsula Transit Authority",
+"mdb-35",
+"America/Los_Angeles",
+[
+33.837,
+-118.341
+]
+],
+"torrance-gtrans": [
+"Torrance",
+"GTrans",
+"mdb-2270",
+"America/Los_Angeles",
+[
+33.837,
+-118.341
+]
+],
+"trois-rivieres": [
+"Trois-Rivières",
+"Société de Transport de Trois-Rivières",
+"tld-6712",
+"America/Toronto",
+[
+46.343,
+-72.543
+]
+],
+"cedar-rapids": [
+"Cedar Rapids",
+"Cedar Rapids Transit",
+"mdb-198",
+"America/Chicago",
+[
+41.976,
+-91.67
+]
+],
+"midland": [
+"Midland",
+"EZ Rider",
+"mdb-2634",
+"America/Chicago",
+[
+31.997,
+-102.078
+]
+],
+"lewisville": [
+"Lewisville",
+"Denton County Transportation Authority",
+"mdb-151",
+"America/Chicago",
+[
+33.046,
+-96.994
+]
+],
+"visalia": [
+"Visalia",
+"Tulare County Regional Transit Agency",
+"mdb-646",
+"America/Los_Angeles",
+[
+36.33,
+-119.292
+]
+],
+"athens-athens-clarke": [
+"Athens",
+"Athens Clarke County Transit",
+"tld-4777",
+"America/New_York",
+[
+33.96,
+-83.376
+]
+],
+"palm-bay": [
+"Palm Bay",
+"Space Coast Area Transit",
+"mdb-348",
+"America/New_York",
+[
+27.995,
+-80.637
+]
+],
+"west-palm-beach": [
+"West Palm Beach",
+"Palm Tran",
+"mdb-332",
+"America/New_York",
+[
+26.715,
+-80.053
+]
+],
+"evansville": [
+"Evansville",
+"METS",
+"ntd-50043",
+"America/Chicago",
+[
+37.971,
+-87.572
+]
+],
+"lowell": [
+"Lowell",
+"Lowell Regional Transit Authority",
+"mdb-444",
+"America/New_York",
+[
+42.641,
+-71.308
+]
+],
+"lowell-meva": [
+"Lowell",
+"MEVA",
+"mdb-445",
+"America/New_York",
+[
+42.641,
+-71.308
+]
+],
+"pueblo": [
+"Pueblo",
+"Pueblo Transit",
+"mdb-1232",
+"America/Denver",
+[
+38.264,
+-104.614
+]
+],
+"bend": [
+"Bend",
+"Cascades East Transit (CET)",
+"tld-170",
+"America/Los_Angeles",
+[
+44.058,
+-121.315
+]
+],
+"bradenton": [
+"Bradenton",
+"Manatee County Area Transit",
+"mdb-2258",
+"America/New_York",
+[
+27.771,
+-82.634
+]
+],
+"big-bear-lake": [
+"Big Bear Lake",
+"Mountain Transit",
+"mdb-107",
+"America/Los_Angeles",
+[
+34.243,
+-116.915
+]
+],
+"palm-springs": [
+"Palm Springs",
+"SunLine",
+"tld-461",
+"America/Los_Angeles",
+[
+33.752,
+-116.391
+]
+],
+"yurihonjo": [
+"Yurihonjo",
+"Ugo Kotsu",
+"jbda-ugokotsu-ugokotsu_honjo",
+"Asia/Tokyo",
+[
+39.365,
+140.058
+]
+],
+"towada": [
+"Towada",
+"Towada Kanko Dentetsu",
+"jbda-towadakankodentetsu-toutetsu",
+"Asia/Tokyo",
+[
+40.676,
+141.221
+]
+],
+"hitachinaka": [
+"Hitachinaka",
+"Hitachinaka Smile Aozora Bus",
+"jbda-hitachinakacity-Hitachinaka-smileaozorabus",
+"Asia/Tokyo",
+[
+36.366,
+140.473
+]
+],
+"aomori": [
+"Aomori",
+"Aomori City Bus",
+"odpt-AomoriCity-AllLines",
+"Asia/Tokyo",
+[
+40.822,
+140.747
+]
+],
+"manchester": [
+"Manchester",
+"Manchester Transit Authority",
+"mdb-3432",
+"America/New_York",
+[
+42.996,
+-71.455
+]
+],
+"st-george": [
+"St. George",
+"SunTran Utah",
+"mdb-111",
+"America/Denver",
+[
+37.108,
+-113.583
+]
+],
+"high-point": [
+"High Point",
+"High Point Transit System",
+"tld-4135",
+"America/New_York",
+[
+35.956,
+-80.005
+]
+],
+"south-bend": [
+"South Bend",
+"Interurban Trolley",
+"mdb-571",
+"America/New_York",
+[
+41.683,
+-86.25
+]
+],
+"south-bend-tld-7019": [
+"South Bend",
+"Transpo",
+"tld-7019",
+"America/Indiana/Indianapolis",
+[
+41.683,
+-86.25
+]
+],
+"norman": [
+"Norman",
+"Campus Area Rapid Transit (CART)",
+"mdb-182",
+"America/Chicago",
+[
+35.223,
+-97.439
+]
+],
+"piacenza": [
+"Piacenza",
+"SETA S.p.A.",
+"mdb-3560",
+"Europe/Rome",
+[
+45.053,
+9.695
+]
+],
+"davenport": [
+"Davenport",
+"MetroLINK",
+"mdb-201",
+"America/New_York",
+[
+41.523,
+-90.576
+]
+],
+"davenport-mdb-2304": [
+"Davenport",
+"Citibus",
+"mdb-2304",
+"America/Chicago",
+[
+41.523,
+-90.576
+]
+],
+"saint-jean-sur-richelieu": [
+"Saint-Jean-sur-Richelieu",
+"Ville de Saint-Jean-sur-Richelieu",
+"tld-5630",
+"America/Toronto",
+[
+45.306,
+-73.253
+]
+],
+"nelson": [
+"Nelson",
+"BC Transit",
+"mdb-2579",
+"America/Vancouver",
+[
+49.495,
+-117.29
+]
+],
+"galveston": [
+"Galveston",
+"Island Transit",
+"mdb-2861",
+"America/Chicago",
+[
+29.306,
+-94.793
+]
+],
+"la-crosse": [
+"La Crosse",
+"Municipal Transit Utility",
+"ntd-50004",
+"America/Chicago",
+[
+43.812,
+-91.251
+]
+],
+"sandusky": [
+"Sandusky",
+"Sandusky Transit System",
+"tld-1213_1",
+"America/New_York",
+[
+41.456,
+-82.712
+]
+]
+}

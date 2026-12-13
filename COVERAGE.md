@@ -217,3 +217,10 @@ Later the same day: Curitiba (only departures are published: the way on is estim
 Toluca and the State of Mexico, Skopje, Cuenca, Ibagué, Wichita, Nagasaki, Takasaki, Colombo's new metro buses, seven
 Malaysian towns' BAS.MY buses, and La Paz's eleven cable car lines (one cabin drawn every 3 minutes).
 `cities/bus_gaps.py` lists the cities that have an open timetable and no buses yet.
+
+**Los Angeles and the work list (13 Dec 2026, evening).** LA Metro's 114 bus lines and Santa Monica's Big Blue Bus; then
+91 more networks found by `cities/bus_batch.py` (kept in `cities/bus_cities.json`): mostly mid-sized American and
+Canadian cities (Syracuse, Dayton, Toledo, Lexington, Baton Rouge, Charleston, West Palm Beach, Fort Wayne, Lincoln,
+Kelowna, Trois-Rivières, Barrie…), and Plovdiv, Burgas, Stara Zagora, Miskolc (its trams too), Modena, Piacenza,
+Oaxaca, Townsville, Vapi, Aomori, Maebashi and other Japanese towns. About 20 of these timetables are past their dates;
+the cards say so.

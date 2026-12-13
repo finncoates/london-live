@@ -23,6 +23,6 @@ for k, (cc, pop, la, lo, buses, F) in sorted(G.items(), key=lambda a: -a[1][1]):
             elif re.search(r'universit|college|shuttle|airport|daytrip|flixbus|greyhound|intercity|amtrak', nm, re.I): why = nm
         except Exception as e: why = str(e)[:60]
         if why: no[f] = why; print('-', k, f, why, flush=True); os.path.exists(z) and os.remove(z); continue
-        slug = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', k.split('|')[0]).encode('ascii', 'ignore').decode().lower()).strip('-'); s = slug if slug not in K else f'{slug}-{f[-4:]}'; used.add(f)
+        slug = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', k.split('|')[0]).encode('ascii', 'ignore').decode().lower()).strip('-'); s = slug if slug not in K and f" '{slug}': (" not in open(os.path.join(H, 'bus_cities.py'), encoding='utf-8').read() else slug + '-' + re.sub(r'[^a-z0-9]+', '-', f.lower())[-24:].strip('-'); used.add(f)
         K[s] = [k.split('|')[0], nm[:60], f, ag[0]['agency_timezone'].strip(), [round(la if abs(la-mla) + abs(lo-mlo) < .4 else mla, 3), round(lo if abs(la-mla) + abs(lo-mlo) < .4 else mlo, 3)]]; os.replace(z, os.path.join(Z, s + '.zip')); print('+', s, K[s], len(rt), 'routes', wk, 'trips', end, flush=True)
     json.dump(K, open(T, 'w', encoding='utf-8'), ensure_ascii=False, indent=0); json.dump(no, open(NO, 'w', encoding='utf-8'), ensure_ascii=False)

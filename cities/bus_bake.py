@@ -5,8 +5,8 @@
 # their place in stations, off: seconds after leaving, sh, si: its road shape and each stop's point on it}]; sched.shapes
 # (encoded polylines, every stop a point of it); sched.days {date: list}; sched.listsD (starts: gaps in base 36).
 import zipfile, csv, io, json, collections, datetime, math, os, re
-KIND = {**{t: 'bus' for t in ('3', '11', '800', '1500', '1501', '1505')}, **{str(t): 'bus' for t in range(700, 717)}, '4': 'ferry', '1000': 'ferry', '1200': 'ferry', '6': 'cable', '1300': 'cable'}
-COL = {'bus': None, 'ferry': '#00A0E2', 'cable': '#E6007E'}
+KIND = {**{t: 'bus' for t in ('3', '11', '800', '1500', '1501', '1505')}, **{str(t): 'bus' for t in range(700, 717)}, '4': 'ferry', '1000': 'ferry', '1200': 'ferry', '6': 'cable', '1300': 'cable', '0': 'tram', '900': 'tram'}
+COL = {'bus': None, 'ferry': '#00A0E2', 'cable': '#E6007E', 'tram': '#00985F'}
 def tos(t): h, m, s = t.strip().split(':'); return int(h)*3600 + int(m)*60 + int(s)
 def b36(n):
     a = '0123456789abcdefghijklmnopqrstuvwxyz'; o = ''
