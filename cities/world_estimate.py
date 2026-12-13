@@ -23,6 +23,7 @@ SMALL = {'sarajevo'}
 TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (10, 12, 15)}, # Western, Central, Harbour, Trans-Harbour (the Uran line's train or two an hour left out)
           'xw-buenos-aires': {'LM': (12, 15, 20), 'LGR': (15, 20, 30), 'LGR6': (12, 15, 20), 'LGR9': (15, 20, 30), 'LBS': (20, 20, 30)}, # Mitre, Roca and its branches, Belgrano Sur
           'xw-santiago': {'MTN': (6, 10, 15)},
+          'xw-rio-de-janeiro': {'Deodoro': (10, 15, 20), 'Belford Roxo': (25, 30, 40), 'Saracuruna': (20, 25, 30)}, # SuperVia's lines as drawn (Santa Cruz's and Japeri's trains, beyond Deodoro, are not)
           'xw-sandton': {'North-South Commuter Line': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Airport Line': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
           'istanbul': {'Marmaray': (15, 15, 20)}, # Halkalı to Gebze every 15 minutes, as TCDD publishes (the Ataköy to Pendik short runs in between left out)
           'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters

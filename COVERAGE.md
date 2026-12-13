@@ -159,7 +159,8 @@ estimate too, at its published frequency and until its last train at about 8.30 
 as lines only, being too irregular to estimate honestly. Istanbul's Marmaray (Halkalı to Gebze, 43 stations, from
 OpenStreetMap's route) is drawn in `tr-istanbul.json` and estimated at its published train every 15 minutes. Hong Kong's
 trams (not in the shared timetable, though the rest of Hong Kong is) are estimated too, a tram every 4 minutes on each
-of four routes (FORCE, TRAMHW), which gives one every minute or so along the island's shared track.
+of four routes (FORCE, TRAMHW), which gives one every minute or so along the island's shared track. Rio's SuperVia
+suburban trains run as estimates on the three lines drawn (Deodoro, Belford Roxo, Saracuruna).
 
 **Stand-in timetables.** Toronto's subway is baked into `ca-toronto-ttc.json` from the TTC's own open timetable
 (`cities/world_sched.py`, FB): the shared timetable drops the TTC for about a week whenever a new one is published
