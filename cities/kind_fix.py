@@ -92,3 +92,10 @@ for p in glob.glob(os.path.join(H, 'xw-*.json')):
         if h: h[4] += [x for x in s[4] if not any(y[0] == x[0] and y[2] == x[2] for y in h[4])]; continue
         N.setdefault(m.lower(), []).append(s); out.append(s)
     if n: print(os.path.basename(p), len(d['stations']), '->', len(out), 'stations'); d['stations'] = out; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Rotterdam's metro stations its timetable calls 'Onbekend' (unknown)
+p = os.path.join(H, 'nl-nl-rotterdam.json'); N = {'stoparea:617462': 'Hoek van Holland Strand', 'stoparea:617474': 'Maassluis Centrum', 'stoparea:617493': 'Steendijkpolder', 'stoparea:617504': 'Vlaardingen Centrum', 'stoparea:650321': 'Rotterdam Centraal'}
+if os.path.exists(p):
+    d = json.load(open(p, encoding='utf-8')); n = 0
+    for s in d['stations']:
+        if s[1] == 'Onbekend' and s[0] in N: s[1] = N[s[0]]; n += 1
+    if n: json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('rotterdam', n, 'stations named')

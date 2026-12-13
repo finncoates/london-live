@@ -209,3 +209,7 @@ in the browser. Kinshasa's survey has no weekend service.
 
 `cities/kind_fix.py` (run after `osm_world_lines.py build`) counts light metros as metros, drops lines that aren't built
 (Hanoi 1, 2 and 14, Dhaka 5, Mumbai 11) and names Macau.
+
+**Bus routes in the new bus cities (13 Dec 2026).** `cities/bs_net.py` adds the streets their buses use to the bus map
+(`cities/busnet/`), each street once: about 30,000 km in 34 cities. Mumbai, Chennai, Ahmedabad, Rajkot, Cali and
+Casablanca have no (or too few) road shapes, so only their buses and stops are drawn. Run it after `bus_cities.py`.
