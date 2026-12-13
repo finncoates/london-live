@@ -17539,5 +17539,20 @@
 19.121
 ],
 "url": "cities/sub-zilina.json"
+},
+{
+"id": "xw-macau",
+"name": "Macau",
+"box": [
+22.1,
+113.525,
+22.218,
+113.61
+],
+"url": "cities/xw-zhuhai.json",
+"ctr": [
+22.18,
+113.55
+]
 }
 ]
