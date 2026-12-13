@@ -15,7 +15,7 @@ DAILY = {'xw-delhi', 'xw-gurgaon', 'xw-noida', 'xw-ghaziabad', 'xw-chennai'}
 ROUTES = {'xw-chennai': 'CMRL-'} # only these routes of the feed (Chennai's suburban trains are in the shared timetable already: they ran twice)
 STALE = {'xw-chennai', 'xw-buenos-aires'} # a service past its dates still runs to its weekly pattern, and the map says which year's timetable it is (Chennai's metro's is from 2021, the same two lines as now; Buenos Aires' underground's too, its six lines every few minutes)
 TYPES = {'ca-toronto-ttc': {'1'}} # only these kinds of route (Toronto: the subway; its streetcars and buses are live)
-CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
+CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$', 'xw-dubai': r' Metro Station( \d)?$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
 FB = {'ca-toronto-ttc'} # a stand-in: the shared timetable has this network, with gaps (Toronto's starts a week late each time a new one is published); the page runs these trains only while the shared one has none
 RAIL = {'0', '1', '2', '5', '7', '12', '100', '106', '109', '400', '401', '402', '403', '405', '900'}
 MDB = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encoding='utf-8'))}

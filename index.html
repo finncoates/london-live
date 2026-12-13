@@ -2786,6 +2786,7 @@ async function loadCityLines(p){
     try{ const d = await (await fetch(url, {signal:AbortSignal.timeout(15000)})).json(), grid = new Map();
       { const T = /xw-melbourne\.json/.test(url) ? MELN : /ca-go\.json/.test(url) ? GON : null, hk = /xw-hong-kong\.json/.test(url), kd = hk ? 'tram' : 'train', f = T ? n => codeName(n, T) : hk ? n => String(n).replace(/^Hong Kong Tramways (.+) to (\S+).*$/, (m, a, b) => a + '–' + ({Kenne:'Kennedy Town', Sheun:'Sheung Wan', Shek:'Shek Tong Tsui', Happy:'Happy Valley'}[b] || b)) : null;
         if(f){ for(const l of d.lines) if(l.kind === kd) l.name = f(l.name); for(const o of d.stations || []) for(const x of o[4] || []) if(x[2] === kd) x[0] = f(x[0]); for(const q of d.sched?.patterns || []) if(q.kind === kd) q.line = f(q.line); } } /* (lines drawn under their operators' codes, or names cut short ('Hong Kong Tramways Shau Kei Wan to Kenne'): named as riders know them, their trains and timetables alike) */
+      if(/\/jp-/.test(url)) jaenLoad('jp');
       d.lines.forEach((l, li) => { for(let i = 1; i < l.pts.length; i++){ const a = l.pts[i-1], b = l.pts[i], n = Math.max(1, Math.ceil(dist(a, b)/80));
         for(let k = 0; k <= n; k++){ const q = CELL(a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n); let g = grid.get(q); if(!g) grid.set(q, g = new Set()); g.add(li*100000 + i); } } });
       d.grid = grid; d.url = url; d.dupRail = /helsinki\.json/.test(url); d.tramMain = /\/[a-z]{2}-[^/]*\.json$/.test(url) && !d.lines.some(l => l.kind === 'metro'); CITYL.data.set(url, d); }
@@ -2909,7 +2910,14 @@ function drawLineSet(ctx, d){
       ctx.fillStyle = dark ? '#eee' : '#1b1c1f'; ctx.fillText(stName(st[1]), c.x + rr + 4, c.y); ctx.lineWidth = Math.max(1.5, W*0.3); } }
 }
 const showSt = (d, st) => st[4].some(l => !STOPS_OFF.has(l[2])) && !(d.dupRail && st[4].every(l => l[2] === 'train'));
-const stName = n => String(n).replace(/\s*\[[^\]]*\]$/, '').replace(/ \((Berlin|Helsinki|Helsingfors|Manchester Metrolink)\)$/, '').replace(/ Bhf\b/, '').replace(/ (0\d|T\d)$/, '').trim(); // Gdańsk's platform numbers (Śródmieście SKM 01) off the name
+// Japan's and Taiwan's station names in Latin letters (cities/names-jp.json, names-tw.json: OpenStreetMap's English names, a name read two ways by where it is: 日本橋 is Nihombashi in Tokyo, Nippombashi in Osaka). Loaded when such a place is in view; Nagoya's, Fukuoka's and Sapporo's stations and every destination there were in Japanese only
+const JAEN = {m:new Map(), on:{}};
+function jaenLoad(cc){ if(JAEN.on[cc]) return; JAEN.on[cc] = 1; fetch('cities/names-' + cc + '.json').then(r => r.json()).then(j => { for(const k in j) JAEN.m.set(k, j[k]); }).catch(() => { JAEN.on[cc] = 0; }); }
+function jaen(n){ if(!JAEN.m.size || !n || !/[\u3041-\u30ff\u4e00-\u9fff]/.test(n)) return n; n = String(n).trim(); const b = n.replace(/\s*[（(][^）)]*[）)]$/, ''), c = b.length > 2 ? b.replace(/(車站|站|駅)$/, '') : b;
+  const v = JAEN.m.get(n) || JAEN.m.get(b) || JAEN.m.get(c); if(!v) return n; if(typeof v === 'string') return v;
+  let best = v[0], bd = Infinity; try{ const q = map.getCenter(); for(const o of v){ const d = Math.hypot(o[1] - q.lat(), o[2] - q.lng()); if(d < bd){ bd = d; best = o; } } }catch(e){} return best[0]; }
+const stName = n => jaen(stRaw(n));
+const stRaw = n => String(n).replace(/\s*\[[^\]]*\]$/, '').replace(/ \((Berlin|Helsinki|Helsingfors|Manchester Metrolink)\)$/, '').replace(/ Bhf\b/, '').replace(/ (0\d|T\d)$/, '').trim(); // Gdańsk's platform numbers (Śródmieście SKM 01) off the name
 // departures grouped by kind (train, metro, tram, bus…), soonest first, a few of each
 function depGroups(rows, per = 4){
   { const soon = rows.filter(r => !(r.when - Date.now() > 12*3600e3)); if(soon.length) rows = soon; } /* (a board is about now: Vienna's Stephansplatz listed Monday morning's buses on a Saturday evening, '2020 min') */
@@ -3006,16 +3014,19 @@ async function openCityStation(hit){
       else { // anywhere else (France's cities and SNCF stations…): the stops here and their departures from Transitous, live where the network shares it
         const tsBoard = async () => {
         const g = await (await fetch(`${TRS()}/api/v1/reverse-geocode?place=${st[2]},${st[3]}&type=STOP`, {signal:AbortSignal.timeout(10000)})).json();
-        const w0 = stName(st[1]).toLowerCase().split(/[\s'-]+/).find(x => x.length > 2) || '', here0 = [st[2], st[3]];
+        const w0 = stRaw(st[1]).toLowerCase() /* (as the timetable writes it) */.split(/[\s'-]+/).find(x => x.length > 2) || '', here0 = [st[2], st[3]];
         const near = (Array.isArray(g) ? g : []).filter(x => x.type === 'STOP' && dist([x.lat, x.lon], here0) < 350)
           .sort((a, b) => b.name.toLowerCase().includes(w0) - a.name.toLowerCase().includes(w0) || dist([a.lat, a.lon], here0) - dist([b.lat, b.lon], here0)).slice(0, 3);
         const js = await Promise.all(near.map(x => fetch(TRS() + '/api/v5/stoptimes?n=30&stopId=' + encodeURIComponent(x.id), {signal:AbortSignal.timeout(10000)}).then(r => r.json()).catch(() => ({}))));
         const seen = new Set(); rows = [];
-        const jpT = js.some(j => (j.stopTimes || []).some(x => (x.tripId || '').includes('_jp-tokyo-rail_'))), lnTidy = (n, x) => /^\d{7,}$/.test(n) /* (seven digits or more: India's trains are known by their five) */ ? (st[4].find(q => q[1] && x.routeColor && q[1].toLowerCase() === '#' + x.routeColor.toLowerCase()) || [''])[0] /* (a train the timetable knows only by a number: the line of its colour here, or no name) */ : n.replace(/^서울\s?(\d)호선$/, '$1');
+        const jpT = js.some(j => (j.stopTimes || []).some(x => (x.tripId || '').includes('_jp-tokyo-rail_'))), lnTidy = (n, x) => { n = n.replace(/^서울\s?(\d)호선$/, '$1'); if(st[4].some(q => q[0] === n)) return n; { const tw = {紅線:'R', 橘線:'O', 板南線:'BL', 淡水信義線:'R', 松山新店線:'G', 中和新蘆線:'O', 文湖線:'BR', 環狀線:'Y'}[n]; if(tw && st[4].some(q => q[0] === tw)) return tw; } /* (Taiwan's metro lines by the letters on their signs) */ const rgb = h => { const v = parseInt(String(h).replace('#', ''), 16); return [v >> 16, v >> 8 & 255, v & 255]; };
+          if((!n || /^\d{7,}$/.test(n) || /[\u3041-\u30ff\u4e00-\u9fff]/.test(n)) && x.routeColor && !/BUS|COACH/.test(x.mode || '')){ const c = rgb(x.routeColor), near = st[4].filter(q => q[1] && q[2] !== 'bus' && Math.hypot(...rgb(q[1]).map((v, i) => v - c[i])) < 45); if(near.length === 1) return near[0][0]; } /* (a line the timetable gives no name, a bare number or one not in Latin letters: the station's line of that colour. Sapporo's 東西線 is the 'T' on its signs, Kaohsiung's 紅線 the 'R') */
+          return /^\d{7,}$/.test(n) /* (seven digits or more: India's trains are known by their five) */ ? '' : n; };
         for(const j of js) for(const x of j.stopTimes || []){ const pl = x.place || {}, when = Date.parse(pl.departure || pl.arrival); if(!when || pl.cancelled || x.cancelled) continue;
           if(jpT && (x.tripId || '').includes('_jp-japan-rail_') && /^\d{5,}$/.test(x.displayName || '')) continue; /* (Tokyo Station listed the Yamanote line twice: once as 'JY', once from the nationwide timetable as '10640454') */
           const key = (x.routeShortName || '') + '|' + (x.headsign || '').toLowerCase() + '|' + Math.round(when/60000); if(seen.has(key)) continue; seen.add(key); // one row per departure (a network can be in two timetables)
-          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = !x.routeShortName && /^\d+$/.test(x.displayName || '') && /^[\x20-\x7e]{2,24}$/.test(x.routeLongName || '') ? x.routeLongName /* (a train known by its number, Metro-North's '6344': its line, 'New Haven', as the signs say) */ : lnTidy(ttName(x.routeShortName || x.displayName || '', x.tripId), x), l = st[4].find(q => q[0] === ln), k = kind0(ttMode(x.mode || '', x.tripId || '', ln)), hd = headTidy(x.headsign || x.tripTo?.name || '', x.tripTo?.name);
+          const sch = Date.parse(pl.scheduledDeparture || pl.scheduledArrival || ''), late = sch ? Math.round((when - sch)/60000) : 0, ln = !x.routeShortName && /^\d+$/.test(x.displayName || '') && /^[\x20-\x7e]{2,24}$/.test(x.routeLongName || '') ? x.routeLongName /* (a train known by its number, Metro-North's '6344': its line, 'New Haven', as the signs say) */ : lnTidy(ttName(x.routeShortName || x.displayName || '', x.tripId), x), l = st[4].find(q => q[0] === ln), k = l && /^(metro|tram|train)$/.test(l[2]) ? l[2] /* (as the station's own line is drawn: Nagoya's subway was listed under Trains) */ : kind0(ttMode(x.mode || '', x.tripId || '', ln)), hd = headTidy(x.headsign || x.tripTo?.name || '', x.tripTo?.name);
+          { const k2 = ln + '|' + hd.toLowerCase() + '|' + Math.round(when/60000); if(seen.has(k2)) continue; seen.add(k2); }
           rows.push({when, key:ln + '|' + hd.toLowerCase(), cat:{tram:'Trams', metro:'Metro', train:'Trains', bus:'Buses', ferry:'Boats'}[k] || 'Other',
             html:row(l && l[1] || (k === 'bus' && CITYL.cur?.bus ? CITYL.cur.bus[0] : x.routeColor ? inkA('#' + x.routeColor.toLowerCase()) : '#5D6670'), tcase(hd), (ln ? ln + ' · ' : '') + (x.realTime ? (late >= 2 ? late + ' min late' : 'live') : 'timetable'), Math.max(0, Math.round((when - now)/60000)))}); }
         alerts = altList(js.flatMap(j => (j.stopTimes || []).flatMap(x => [['', x.place?.alerts], [x.routeShortName || x.displayName || '', x.alerts]]))); // (a notice on the stop itself isn't about the lines that happen to call there)
@@ -3854,7 +3865,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2], s[8]); { const m0 = ttMode(s[0], s[8], s[2]); if(m0 !== s[0]){ s[0] = m0; if(m0 === 'BUS' && !modes.includes('bus')) continue; } } if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2], s[8]); if(!JAEN.on.jp && s[8].includes('_jp-')) jaenLoad('jp'); else if(!JAEN.on.tw && s[8].includes('_tw-')) jaenLoad('tw'); { const m0 = ttMode(s[0], s[8], s[2]); if(m0 !== s[0]){ s[0] = m0; if(m0 === 'BUS' && !modes.includes('bus')) continue; } } if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
@@ -4013,7 +4024,7 @@ const headTidy = (h, to) => { h = (h || '').trim(); if(h.includes(';')) h = h.sp
   m = /^[^\x00-\x7f]\S*\s+([\x20-\x7e\u0100-\u017f]+)$/.exec(h); if(m) h = m[1];
   m = /\stowards\s+(.+)$/i.exec(h); if(m) h = m[1]; /* (Toronto's 'West - 505 Dundas towards Dundas West Station') */
   m = /^(?:from\s+)?.+?\s+to\s+(.+)$/i.exec(h); { const z = t => (t || '').toLowerCase().replace(/[^a-z]/g, ''); if(m && z(to).length > 3 && z(m[1]).startsWith(z(to).slice(0, 5))) h = m[1]; } /* (Singapore's 'TUAS LINK to PASIR RIS', Kuala Lumpur's 'From Gombak to Putra Heights': where it is going) */
-  return h + (tag && !/^local$/i.test(tag) ? ' (' + tag + ')' : ''); };
+  return jaen(h).normalize('NFD').replace(/\u0304/g, '').normalize('NFC') /* (no long-vowel marks: 'Keiō' and 'Keio' are one place, from two timetables) */ + (tag && !/^local$/i.test(tag) ? ' (' + tag + ')' : ''); };
 const lineCore = n => { const t = String(n || '').toUpperCase().replace(/LINE|LÍNEA|LINEA|LINHA|LIGNE|METRO|MRT|LRT|BTS|호선|号线|號線|线|線/g, ' '), d = /\d+/.exec(t); return d ? d[0] : t.replace(/[^\p{L}]/gu, '').replace(/^L(?=.)|(?<=..)L$/g, ''); };
 function linesAt(P, r){ TTV.linesAtC ||= new Map(); const k = P[0].toFixed(4) + ',' + P[1].toFixed(4) + '|' + cityData().length + (CITYL.cur?.id || ''); let m = TTV.linesAtC.get(k); if(m) return m; m = new Map();
   const ci = Math.floor(P[0]*1000), cj = Math.floor(P[1]*500); for(const d of cityData()) for(let i = -2; i <= 2; i++) for(let j = -2; j <= 2; j++){ const g = d.grid.get(CELLK(ci+i, cj+j)); if(!g) continue;
@@ -4540,7 +4551,7 @@ const GF = {id:null, on:false, stops:null, trip:null, dest:''};
 const hhmm = (t, tz) => { try{ return new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', timeZone:tz || undefined}); }catch(e){ return new Date(t).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); } };
 const awayTz = tz => { try{ return !!tz && hhmm(0, tz) + hhmm(1.8e12, tz) !== hhmm(0) + hhmm(1.8e12); }catch(e){ return false; } }; // (a place whose clocks differ from yours)
 // names in capitals in easy letters ('DHOBY GHAUT' → 'Dhoby Ghaut'); a headsign that names both ends: where it is going
-const tidyStop = n => { n = String(n || ''); return n.length > 4 && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s\-/(.])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(^|\s)([IVXivx]{2,6})(?=\s|$)/g, (m, a, b) => a + b.toUpperCase()) : n; };
+const tidyStop = n => { n = jaen(String(n || '')); return n.length > 4 && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s\-/(.])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(^|\s)([IVXivx]{2,6})(?=\s|$)/g, (m, a, b) => a + b.toUpperCase()) : n; };
 const tidyDest = d => { d = String(d || ''); const m = /^(.{3,}?)\s+(?:to|→|->)\s+(.{3,})$/i.exec(d); return tidyStop(m ? m[2] : d); };
 function gfVehicle(){ if(!GF.id) return null; for(const g of GPS.list.values()) if(g.v.id === GF.id) return g;
   // gone from the data (a timetable stretch ended, a live id changed): the same line's vehicle where it was takes over
@@ -4567,7 +4578,7 @@ function closeGFollow(){ GF.id = null; GF.on = false; GF.stops = null; BROUTE.po
 function renderGFollow(){
   const el = $('gfollow'); if(!el) return; if(!GF.id){ el.hidden = true; el.innerHTML = ''; return; }
   const g = gfVehicle(); if(!g){ if(++GF.lost > 6){ closeGFollow(); return; } return; } GF.lost = 0; // (gone for a while: out of view, or its trip has ended)
-  const v = g.v, now = Date.now(), col = v.col || (v.tram ? '#7A1F3D' : opCol(v.op)), kind = vkind(v), dest = GF.dest || v.dest || '';
+  const v = g.v, now = Date.now(), col = v.col || (v.tram ? '#7A1F3D' : opCol(v.op)), kind = vkind(v), dest = jaen(GF.dest || v.dest || '');
   // the next stops up to its destination (Transitous can send the vehicle's whole day of trips, looping back past it)
   const up = (GF.stops || []).filter(x => x.t >= now - 20000), di = dest ? up.findIndex(x => x.name && (x.name === dest || dest.startsWith(x.name) || x.name.startsWith(dest))) : -1;
   const next = (di >= 0 ? up.slice(0, di + 1) : up).slice(0, 6), late = next[0] && next[0].s ? Math.round((next[0].t - next[0].s)/60000) : null;
@@ -4598,7 +4609,7 @@ function gpsTip(e, r, tip, keep){ /* (keep: the card of that vehicle again, with
   const coach = coachOf(v);
   const ico = coach ? 'busg' : v.train ? 'rail' : v.metro ? 'metrog' : vkind(v) === 'tram' ? 'tramg' : vkind(v) === 'ferry' ? 'ferryg' : vkind(v) === 'bus' ? 'busg' : 'tube';
   tip.innerHTML = coach ? `<div class="tt-h">${symbol('busg', coach[1], 20)}<b>${esc(coach[0])} coach${v.line ? ' ' + esc(v.line) : ''}</b></div>${v.dest ? `<div>To <b>${esc(coachDest(v.dest))}</b></div>` : ''}<div class="tt-m">long-distance coach${age != null ? ` · position ${age < 90 ? age + ' s' : Math.round(age/60) + ' min'} ago` : ''}</div>` : `<div class="tt-h">${symbol(ico, col, 20)}<b>${v.line ? esc(v.line) + ' ' + ((v.train && /\d/.test(v.line)) || new RegExp(kind + 's?$', 'i').test(v.line) ? '' : kind) : kind.replace(/^./, c => c.toUpperCase())}</b></div>
-    ${!v.line && !v.dest && kind === 'bus' ? '<div>Not in service (no route right now)</div>' : ''}${v.dest ? `<div>${v.from ? esc(v.from) + ' → ' : 'To '}<b>${esc(tidyStop(v.dest))}</b></div>` : ''}${v.next && v.next !== v.dest ? `<div>Next stop ${esc(v.next)}</div>` : ''}${v.speed != null ? `<div>${Math.round(v.speed)} km/h${v.late != null ? ` · ${v.late <= -90 ? Math.round(-v.late/60) + ' min late' : v.late >= 90 ? Math.round(v.late/60) + ' min early' : 'on time'}` : ''}</div>` : ''}
+    ${!v.line && !v.dest && kind === 'bus' ? '<div>Not in service (no route right now)</div>' : ''}${v.dest ? `<div>${v.from ? esc(jaen(v.from)) + ' → ' : 'To '}<b>${esc(tidyStop(v.dest))}</b></div>` : ''}${v.next && v.next !== v.dest ? `<div>Next stop ${esc(v.next)}</div>` : ''}${v.speed != null ? `<div>${Math.round(v.speed)} km/h${v.late != null ? ` · ${v.late <= -90 ? Math.round(-v.late/60) + ' min late' : v.late >= 90 ? Math.round(v.late/60) + ' min early' : 'on time'}` : ''}</div>` : ''}
     <div class="tt-m">${[esc(opName(v.op || '')), v.guess ? `estimated: a train about every ${v.guess} min (no timetable is published here)` : v.sched ? 'position from the timetable (no live feed)' : v.est ? 'position from live timings' : '', age != null && !v.guess ? `position ${age < 90 ? age + ' s' : Math.round(age/60) + ' min'} ago` : ''].filter(Boolean).join(' · ')}</div>`;
   tip.style.display = 'block';
   tip.style.left = Math.max(8, Math.min(innerWidth - 258, e.clientX + 14)) + 'px'; tip.style.top = Math.max(8, Math.min(innerHeight - 150, e.clientY + 14)) + 'px';
@@ -5318,8 +5329,8 @@ const lineResult = (s, i) => `<li role="option" data-i="${i}" class="${i===SR.se
   <span class="dots">${symbol(s.mode === 'bus' ? 'tube' : s.mode === 'train' || s.mode === 'rail' ? 'rail' : 'tube', s.col, 18)}</span>
   <span><b>${esc(s.mode === 'bus' ? (s.coach ? (s.op || 'Coach') + ' ' : 'Bus ') + s.name : s.name + (/line|^dlr$|bus$|ferry|car$|^trams$/i.test(s.name) || s.city ? '' : ' line'))}</b><small>${s.live ? (s.coach ? 'Long-distance coach · show where its coaches are' : esc(s.op || '') + ' · show its buses live') : 'Show the route and its ' + ({bus:'buses', river:'boats', cable:'cabins', tram:'trams', ferry:'boats'}[s.mode] || 'trains') + ' live'}</small></span></li>`;
 function searchCityStations(text){
-  const q = text.trim().toLowerCase(); if(q.length < 2) return []; const out = [];
-  for(const d of cityData()) for(const st of d.stations || []){ const n = stName(st[1]).toLowerCase(); if(n.startsWith(q) || (q.length >= 3 && n.includes(q))) out.push({cityHit:true, st, d, score:n.startsWith(q) ? 0 : 1}); }
+  const q = text.trim().toLowerCase(); if(q.length < 2 && !/[\u3041-\u30ff\u4e00-\u9fff]/.test(q)) return []; const out = [];
+  for(const d of cityData()) for(const st of d.stations || []){ const n = stName(st[1]).toLowerCase(), n0 = stRaw(st[1]).toLowerCase(); /* (in its own script too: 栄 as well as Sakae) */ if(n.startsWith(q) || (q.length >= 3 && n.includes(q)) || (n0 !== n && n0.startsWith(q))) out.push({cityHit:true, st, d, score:n.startsWith(q) || n0.startsWith(q) ? 0 : 1}); }
   if(typeof nrOn === 'function' && nrOn()) for(const [crs, n, la, lo] of RAIL.stations){ const k = n.toLowerCase(); if(k.startsWith(q) || (q.length >= 4 && k.includes(q)) || crs.toLowerCase() === q)
     out.push({cityHit:true, st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], d:{url:'nr'}, score:crs.toLowerCase() === q ? -1 : k.startsWith(q) ? 0 : 1}); }
   { const c0 = map.getCenter(), rc = c0 && railC([c0.lat(), c0.lng()]); if(rc && rc.list) for(const [uic, n, la, lo] of rc.list){ const k = n.toLowerCase(); // France: SNCF's stations

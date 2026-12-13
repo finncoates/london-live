@@ -166,3 +166,8 @@ suburban trains run as estimates on the three lines drawn (Deodoro, Belford Roxo
 (`cities/world_sched.py`, FB): the shared timetable drops the TTC for about a week whenever a new one is published
 before its start date. The page runs these trains, and lists them on boards, only while the shared timetable has
 none of that line.
+
+**Names in Latin letters.** Japan's and Taiwan's station names and destinations are shown in English from
+`cities/names-jp.json` (8,500 names) and `cities/names-tw.json`, built from OpenStreetMap's `name:en` of railway stations
+(QLever; long-vowel marks dropped; a name read two ways is chosen by where the map is). The page loads them only when
+such a place is in view. Korean and mainland Chinese destinations are still in their own script.
