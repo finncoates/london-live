@@ -162,6 +162,10 @@ trams (not in the shared timetable, though the rest of Hong Kong is) are estimat
 of four routes (FORCE, TRAMHW), which gives one every minute or so along the island's shared track. Rio's SuperVia
 suburban trains run as estimates on the three lines drawn (Deodoro, Belford Roxo, Saracuruna).
 
+**US streetcars and light rail.** New Orleans, Tampa (and its airport's SkyConnect), Oklahoma City and Buffalo are not in
+the shared timetable: their rail lines run from the operators' own open timetables, baked by `cities/world_sched.py`.
+Their buses are still missing.
+
 **Stand-in timetables.** Toronto's subway is baked into `ca-toronto-ttc.json` from the TTC's own open timetable
 (`cities/world_sched.py`, FB): the shared timetable drops the TTC for about a week whenever a new one is published
 before its start date. The page runs these trains, and lists them on boards, only while the shared timetable has

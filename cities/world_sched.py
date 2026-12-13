@@ -10,12 +10,14 @@ MH = 'https://modahub.petakpeta.com/gtfs/'
 SRC = {'xw-jakarta': ('Asia/Jakarta', ['mdb-3723', 'mdb-3724', 'mdb-3693']), 'xw-palembang': ('Asia/Jakarta', ['mdb-3642']), 'xw-bengaluru': ('Asia/Kolkata', ['mdb-3634']), 'xw-casablanca': ('Africa/Casablanca', ['mdb-3462']),
        'xw-delhi': ('Asia/Kolkata', ['mdb-3668']), 'xw-noida': ('Asia/Kolkata', ['mdb-3668']), 'xw-gurgaon': ('Asia/Kolkata', ['mdb-3668']), 'xw-ghaziabad': ('Asia/Kolkata', ['mdb-3668']), 'xw-mexico-city': ('America/Mexico_City', ['mdb-1830']), 'xw-dubai': ('Asia/Dubai', ['mdb-3359']), 'xw-chennai': ('Asia/Kolkata', ['mdb-3360']),
        'xw-kochi-2': ('Asia/Kolkata', ['tld-1031']), 'xw-guadalajara': ('America/Mexico_City', ['mdb-3632']), 'xw-recife': ('America/Recife', ['mdb-3704']), 'xw-fortaleza': ('America/Fortaleza', ['mdb-2367']),
-       'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398']), 'xw-buenos-aires': ('America/Argentina/Buenos_Aires', ['mdb-6']), 'xw-hyderabad': ('Asia/Kolkata', ['mdb-2457']), 'ca-toronto-ttc': ('America/Toronto', ['mdb-732'])}
+       'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398']), 'xw-buenos-aires': ('America/Argentina/Buenos_Aires', ['mdb-6']), 'xw-hyderabad': ('Asia/Kolkata', ['mdb-2457']), 'ca-toronto-ttc': ('America/Toronto', ['mdb-732']),
+       'xw-new-orleans': ('America/Chicago', ['ntd-60032']), 'xw-buffalo': ('America/New_York', ['tld-6748']), 'xw-tampa': ('America/New_York', ['mdb-325']), 'xw-oklahoma-city': ('America/Chicago', ['mdb-2062'])} # (Atlanta's and Miami's rail is in the shared timetable; Little Rock's and Milwaukee's operators publish none with trams in)
 DAILY = {'xw-delhi', 'xw-gurgaon', 'xw-noida', 'xw-ghaziabad', 'xw-chennai'}
 ROUTES = {'xw-chennai': 'CMRL-'} # only these routes of the feed (Chennai's suburban trains are in the shared timetable already: they ran twice)
 STALE = {'xw-chennai', 'xw-buenos-aires'} # a service past its dates still runs to its weekly pattern, and the map says which year's timetable it is (Chennai's metro's is from 2021, the same two lines as now; Buenos Aires' underground's too, its six lines every few minutes)
 TYPES = {'ca-toronto-ttc': {'1'}} # only these kinds of route (Toronto: the subway; its streetcars and buses are live)
-CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$', 'xw-dubai': r' Metro Station( \d)?$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
+CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$', 'xw-dubai': r' Metro Station( \d)?$', 'xw-tampa': r' Station( #\d+)?$', 'xw-buffalo': r' Station$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
+PLAIN = {'ca-toronto-ttc'} # its plain week, whatever dates the feed covers
 FB = {'ca-toronto-ttc'} # a stand-in: the shared timetable has this network, with gaps (Toronto's starts a week late each time a new one is published); the page runs these trains only while the shared one has none
 RAIL = {'0', '1', '2', '5', '7', '12', '100', '106', '109', '400', '401', '402', '403', '405', '900'}
 MDB = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encoding='utf-8'))}
@@ -57,7 +59,7 @@ def bake(i, lines, P, W, city=''): # this feed's patterns into P, its trips into
         if best is None or n > best[0]: best = (n, r)
         if n == 7: break
     run = best[1]
-    if city in FB: run = {k: {c['service_id'] for c in cal if c[wd[k]].strip() == '1' and c['service_id'] in use} for k in range(7)} # (a stand-in runs to the plain week, not to the holiday days its feed happens to cover)
+    if city in PLAIN: run = {k: {c['service_id'] for c in cal if c[wd[k]].strip() == '1' and c['service_id'] in use} for k in range(7)} # (a stand-in runs to the plain week, not to the holiday days its feed happens to cover)
     old = str(last.year) if (today - last).days > 365 else None # (more than a year past its dates: the map says which year's timetable it is)
     if city in STALE:
         for c in cal:
