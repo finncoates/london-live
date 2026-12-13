@@ -82,9 +82,13 @@ for i, (n, c) in {'xw-guadalupe': ('Monterrey', [25.67, -100.31]), 'xw-saint-lou
 json.dump(ix, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 # Buenos Aires's Belgrano Norte stations are mapped once a platform, 'Del Viso a Retiro' and 'Del Viso a Villa Rosa': one station
 import re
-p = os.path.join(H, 'xw-buenos-aires.json'); d = json.load(open(p, encoding='utf-8')); N, out, n = {}, [], 0
-for s in d['stations']:
-    m = re.sub(r' a (Retiro|Villa Rosa|Grand Bourg|Boulogne|Del Viso)$', '', s[1]); n += m != s[1]; s[1] = m; h = next((o for o in N.get(m.lower(), []) if abs(o[2] - s[2]) < .004 and abs(o[3] - s[3]) < .005), None)
-    if h: h[4] += [x for x in s[4] if not any(y[0] == x[0] and y[2] == x[2] for y in h[4])]; continue
-    N.setdefault(m.lower(), []).append(s); out.append(s)
-if n: print('buenos aires', len(d['stations']), '->', len(out), 'stations'); d['stations'] = out; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+import glob
+for p in glob.glob(os.path.join(H, 'xw-*.json')):
+    t = open(p, encoding='utf-8').read()
+    if ' a Retiro"' not in t: continue
+    d = json.loads(t); N, out, n = {}, [], 0
+    for s in d['stations']:
+        m = re.sub(r' a (Retiro|Villa Rosa|Grand Bourg|Boulogne|Del Viso)$', '', s[1]); n += m != s[1]; s[1] = m; h = next((o for o in N.get(m.lower(), []) if abs(o[2] - s[2]) < .004 and abs(o[3] - s[3]) < .005), None)
+        if h: h[4] += [x for x in s[4] if not any(y[0] == x[0] and y[2] == x[2] for y in h[4])]; continue
+        N.setdefault(m.lower(), []).append(s); out.append(s)
+    if n: print(os.path.basename(p), len(d['stations']), '->', len(out), 'stations'); d['stations'] = out; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

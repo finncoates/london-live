@@ -17681,7 +17681,7 @@
 "box": [
 39.83,
 -83.192,
-40.167,
+40.165,
 -82.775
 ],
 "url": "cities/bs-columbus.json",
@@ -17727,7 +17727,7 @@
 41.158,
 -96.188,
 41.356,
--95.803
+-95.804
 ],
 "url": "cities/bs-omaha.json",
 "ctr": [
@@ -17808,6 +17808,336 @@
 "ctr": [
 52.133,
 -106.67
+]
+},
+{
+"id": "bs-mumbai",
+"name": "Mumbai",
+"box": [
+18.88,
+72.747,
+19.498,
+73.227
+],
+"url": "cities/bs-mumbai.json",
+"ctr": [
+19.0,
+72.85
+]
+},
+{
+"id": "bs-chennai",
+"name": "Chennai",
+"box": [
+12.666,
+79.85,
+13.465,
+80.354
+],
+"url": "cities/bs-chennai.json",
+"ctr": [
+13.08,
+80.27
+]
+},
+{
+"id": "bs-pune",
+"name": "Pune",
+"box": [
+18.206,
+73.48,
+18.86,
+74.412
+],
+"url": "cities/bs-pune.json",
+"ctr": [
+18.52,
+73.85
+]
+},
+{
+"id": "bs-ahmedabad",
+"name": "Ahmedabad",
+"box": [
+22.822,
+72.306,
+23.283,
+72.832
+],
+"url": "cities/bs-ahmedabad.json",
+"ctr": [
+23.02,
+72.57
+]
+},
+{
+"id": "bs-rajkot",
+"name": "Rajkot",
+"box": [
+22.123,
+70.637,
+22.404,
+70.951
+],
+"url": "cities/bs-rajkot.json",
+"ctr": [
+22.3,
+70.8
+]
+},
+{
+"id": "bs-kochi",
+"name": "Kochi",
+"box": [
+9.791,
+76.15,
+10.217,
+76.513
+],
+"url": "cities/bs-kochi.json",
+"ctr": [
+9.97,
+76.28
+]
+},
+{
+"id": "bs-athens",
+"name": "Athens",
+"box": [
+37.777,
+23.458,
+38.206,
+24.044
+],
+"url": "cities/bs-athens.json",
+"ctr": [
+37.98,
+23.73
+]
+},
+{
+"id": "bs-izmir",
+"name": "İzmir",
+"box": [
+37.98,
+26.374,
+39.273,
+28.184
+],
+"url": "cities/bs-izmir.json",
+"ctr": [
+38.42,
+27.14
+]
+},
+{
+"id": "bs-dubai",
+"name": "Dubai",
+"box": [
+24.77,
+55.008,
+25.355,
+56.152
+],
+"url": "cities/bs-dubai.json",
+"ctr": [
+25.2,
+55.27
+]
+},
+{
+"id": "bs-casablanca",
+"name": "Casablanca",
+"box": [
+33.356,
+-7.886,
+33.73,
+-7.308
+],
+"url": "cities/bs-casablanca.json",
+"ctr": [
+33.59,
+-7.61
+]
+},
+{
+"id": "bs-mexico-city",
+"name": "Mexico City",
+"box": [
+19.168,
+-99.325,
+19.587,
+-98.952
+],
+"url": "cities/bs-mexico-city.json",
+"ctr": [
+19.43,
+-99.13
+]
+},
+{
+"id": "bs-guatemala-city",
+"name": "Guatemala City",
+"box": [
+14.54,
+-90.6,
+14.689,
+-90.442
+],
+"url": "cities/bs-guatemala-city.json",
+"ctr": [
+14.63,
+-90.51
+]
+},
+{
+"id": "bs-fortaleza",
+"name": "Fortaleza",
+"box": [
+-3.904,
+-38.666,
+-3.673,
+-38.409
+],
+"url": "cities/bs-fortaleza.json",
+"ctr": [
+-3.73,
+-38.52
+]
+},
+{
+"id": "bs-cali",
+"name": "Cali",
+"box": [
+3.285,
+-76.61,
+3.524,
+-76.426
+],
+"url": "cities/bs-cali.json",
+"ctr": [
+3.44,
+-76.52
+]
+},
+{
+"id": "bs-porto-alegre",
+"name": "Porto Alegre",
+"box": [
+-30.253,
+-51.299,
+-29.949,
+-51.023
+],
+"url": "cities/bs-porto-alegre.json",
+"ctr": [
+-30.03,
+-51.22
+]
+},
+{
+"id": "bs-aguascalientes",
+"name": "Aguascalientes",
+"box": [
+21.776,
+-102.405,
+22.02,
+-102.181
+],
+"url": "cities/bs-aguascalientes.json",
+"ctr": [
+21.88,
+-102.29
+]
+},
+{
+"id": "bs-merida",
+"name": "Mérida",
+"box": [
+20.656,
+-89.768,
+21.178,
+-88.111
+],
+"url": "cities/bs-merida.json",
+"ctr": [
+20.97,
+-89.62
+]
+},
+{
+"id": "bs-kinshasa",
+"name": "Kinshasa",
+"box": [
+-4.472,
+15.19,
+-4.084,
+15.6
+],
+"url": "cities/bs-kinshasa.json",
+"ctr": [
+-4.33,
+15.31
+]
+},
+{
+"id": "bs-kigali",
+"name": "Kigali",
+"box": [
+-2.051,
+29.943,
+-1.858,
+30.251
+],
+"url": "cities/bs-kigali.json",
+"ctr": [
+-1.95,
+30.06
+]
+},
+{
+"id": "bs-kampala",
+"name": "Kampala",
+"box": [
+0.092,
+32.427,
+0.478,
+32.753
+],
+"url": "cities/bs-kampala.json",
+"ctr": [
+0.31,
+32.58
+]
+},
+{
+"id": "bs-freetown",
+"name": "Freetown",
+"box": [
+8.299,
+-13.325,
+8.523,
+-13.031
+],
+"url": "cities/bs-freetown.json",
+"ctr": [
+8.48,
+-13.23
+]
+},
+{
+"id": "bs-delhi",
+"name": "Delhi",
+"box": [
+28.43,
+76.835,
+28.907,
+77.4
+],
+"url": "cities/bs-delhi.json",
+"ctr": [
+28.632,
+77.22
 ]
 }
 ]

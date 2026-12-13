@@ -1,0 +1,151 @@
+# A city's buses (trolleybuses, minibuses, ferries) from its operator's GTFS timetable into one compact file the page runs
+# them from, with their stops: for the big cities the shared timetable hasn't got (bus_cities.py calls it).
+#   bake(zip, out, op, tz, col, note, live, days=75, sundays=()) -> a line saying what was made
+# The file: stations [[id, name, lat, lon, [[line, colour, kind], …]], …]; sched.patterns [{line, col, kind, dest, s: stops by
+# their place in stations, off: seconds after leaving, sh, si: its road shape and each stop's point on it}]; sched.shapes
+# (encoded polylines, every stop a point of it); sched.days {date: list}; sched.listsD (starts: gaps in base 36).
+import zipfile, csv, io, json, collections, datetime, math, os, re
+KIND = {**{t: 'bus' for t in ('3', '11', '800', '1500', '1501', '1505')}, **{str(t): 'bus' for t in range(700, 717)}, '4': 'ferry', '1000': 'ferry', '1200': 'ferry', '6': 'cable', '1300': 'cable'}
+COL = {'bus': None, 'ferry': '#00A0E2', 'cable': '#E6007E'}
+def tos(t): h, m, s = t.strip().split(':'); return int(h)*3600 + int(m)*60 + int(s)
+def b36(n):
+    a = '0123456789abcdefghijklmnopqrstuvwxyz'; o = ''
+    while True:
+        n, r = divmod(n, 36); o = a[r] + o
+        if not n: return o
+def enc(pts):
+    out, pl, po = [], 0, 0
+    for la, lo in pts:
+        a, o = int(round(la*1e5)), int(round(lo*1e5))
+        for v in (a - pl, o - po):
+            v = ~(v << 1) if v < 0 else v << 1
+            while v >= 0x20: out.append(chr((0x20 | (v & 0x1f)) + 63)); v >>= 5
+            out.append(chr(v + 63))
+        pl, po = a, o
+    return ''.join(out)
+def rdp(P, tol):
+    if len(P) < 3: return P
+    keep = [False]*len(P); keep[0] = keep[-1] = True; st = [(0, len(P) - 1)]
+    while st:
+        a, b = st.pop(); ax, ay = P[a]; dx, dy = P[b][0] - ax, P[b][1] - ay; L = math.hypot(dx, dy); best, bi = tol, -1
+        for i in range(a + 1, b):
+            px, py = P[i][0] - ax, P[i][1] - ay; d = abs(px*dy - py*dx)/L if L else math.hypot(px, py)
+            if d > best: best, bi = d, i
+        if bi > 0: keep[bi] = True; st += [(a, bi), (bi, b)]
+    return [p for p, f in zip(P, keep) if f]
+def dest_of(h, line): # where it is going, as a sign says it: not '10 East Broad', 'to Downtown' or 'Inbound'
+    h = re.sub(r'^' + re.escape(line) + r'\s*[-–:]?\s+(?=\S)', '', (h or '').strip()); h = re.sub(r'^(to|towards?)\s+(the\s+)?(?=\S)', '', h, flags=re.I)
+    return '' if re.fullmatch(r'(in|out)bound|loop|north|south|east|west|up|down|ida|volta|vuelta|\d*', h, re.I) else h
+def along(S, stops): # each stop's place on the shape, in order, and the shape with those points in it
+    cum = [0.0]
+    for a, b in zip(S, S[1:]): cum.append(cum[-1] + math.hypot(a[0]-b[0], a[1]-b[1]))
+    out, i0, u0 = [], 0, 0.0
+    for n, p in enumerate(stops):
+        hop = math.hypot(p[0]-stops[n-1][0], p[1]-stops[n-1][1]) if n else 3000; lim = cum[i0] + u0 + 3*hop + 600; best = None
+        for i in range(i0, len(S) - 1):
+            if cum[i] > lim and best: break
+            a, b = S[i], S[i+1]; dx, dy = b[0]-a[0], b[1]-a[1]; L2 = dx*dx + dy*dy; t = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2)) if L2 else 0
+            if i == i0: t = max(t, min(1, u0/(math.sqrt(L2) or 1)))
+            x, y = a[0] + dx*t, a[1] + dy*t; d = math.hypot(p[0]-x, p[1]-y)
+            if best is None or d < best[0] - 1: best = (d, i, t*math.sqrt(L2), (x, y))
+        if best is None or best[0] > 250: return None # (the shape isn't this run's)
+        out.append(best); i0, u0 = best[1], best[2]
+    Q, si = [], []
+    for n, (d, i, u, q) in enumerate(out):
+        if n:
+            pd, pi, pu, pq = out[n-1]; seg = rdp([pq] + S[pi+1:i+1] + [q], 7.0); Q += seg[1:]
+        else: Q = [q]
+        si.append(len(Q) - 1)
+    return Q, si
+def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None):
+    z = zipfile.ZipFile(zf); names = z.namelist(); rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig')) if n in names else []
+    cal = {c['service_id']: c for c in rd('calendar.txt')}; exc = collections.defaultdict(dict)
+    for c in rd('calendar_dates.txt'): exc[c['date'].strip()][c['service_id']] = c['exception_type'].strip()
+    WD = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']; today = datetime.date.today(); run = {}; wk = datetime.timedelta(days=7); day = lambda x: datetime.datetime.strptime(x.strip(), '%Y%m%d').date()
+    cnt = collections.Counter(t['service_id'] for t in rd('trips.txt')); C2 = {s: (day(c['start_date']), day(c['end_date']), [c[w].strip() == '1' for w in WD]) for s, c in cal.items()}
+    def on(dt): # the services of a day
+        r = {s for s, (a, b, w) in C2.items() if a <= dt <= b and w[dt.weekday()]}
+        for s, e in exc.get(dt.strftime('%Y%m%d'), {}).items(): (r.add if e == '1' else r.discard)(s)
+        return r
+    # the last (and first) week that has most of the timetable: parts of it can run on alone (Mexico City's ended in 2025 but for one line)
+    E = {b for a, b, w in C2.values()} | {day(d) for d, e in exc.items() if '1' in e.values()}; B = {a for a, b, w in C2.values()} | {day(d) for d, e in exc.items() if '1' in e.values()}
+    full = {d: sum(cnt[s] for k in range(7) for s in on(d - k*datetime.timedelta(days=1))) for d in E}; top = max(full.values()); last = max(d for d, n in full.items() if n >= 0.6*top)
+    fb = {d: sum(cnt[s] for k in range(7) for s in on(d + k*datetime.timedelta(days=1))) for d in B}; tb = max(fb.values()); first = min(d for d, n in fb.items() if n >= 0.6*tb)
+    for k in range(days):
+        dt = real = today + datetime.timedelta(days=k); ds0 = dt.strftime('%Y%m%d')
+        if ds0 in sundays: dt -= datetime.timedelta(days=(dt.weekday() + 1) % 7)
+        if dt > last: dt -= wk*(((dt - last).days + 6)//7)
+        if dt < first: dt += wk*(((first - dt).days + 6)//7)
+        run[ds0] = frozenset(on(dt) | (on(real) if dt > last or real > last else set()))
+    ended, starts = (today - last).days > 14, first > today
+    if not note and (ended or starts): note = f'timetable that ended {last:%b %Y}' if ended else f'timetable from {first:%b %Y}'
+    used = set().union(*run.values())
+    R = {}
+    for r in rd('routes.txt'):
+        k = KIND.get(r['route_type'].strip()); n = (r.get('route_short_name') or '').strip() or (r.get('route_long_name') or '').strip()
+        n = re.sub(r'(?<=[\dA-Z)])\s*(?:UP|DOWN|DN)$', '', n).replace('(+)', '+') # (Delhi's '858UP': the 858, one way)
+        if k in kinds and not (drop and re.search(drop, n)): R[r['route_id']] = (n[:40], k)
+    T = {t['trip_id']: (t['route_id'], t['service_id'], t.get('trip_headsign') or '', t.get('shape_id') or '') for t in rd('trips.txt') if t['route_id'] in R and t['service_id'] in used}
+    X = {}
+    for s in rd('stops.txt'):
+        try: X[s['stop_id']] = (round(float(s['stop_lat']), 5), round(float(s['stop_lon']), 5), (s.get('stop_name') or '').strip())
+        except (ValueError, TypeError): pass
+    seq = collections.defaultdict(list)
+    for s in rd('stop_times.txt'):
+        t = s['trip_id']
+        if t in T and s['stop_id'] in X:
+            a = s['arrival_time'] or s['departure_time']; seq[t].append((int(s['stop_sequence']), s['stop_id'], tos(a) if a and a.strip() else None))
+    F = collections.defaultdict(list)
+    for f in rd('frequencies.txt'):
+        if f['trip_id'] in T: F[f['trip_id']].append((tos(f['start_time']), tos(f['end_time']), max(60, int(float(f['headway_secs'])))))
+    want = {T[t][3] for t in seq if T[t][3]}; shp = collections.defaultdict(list)
+    for s in rd('shapes.txt'):
+        if s['shape_id'] in want: shp[s['shape_id']].append((int(float(s['shape_pt_sequence'])), float(s['shape_pt_lat']), float(s['shape_pt_lon'])))
+    if not X: return 'no stops'
+    la0 = sorted(v[0] for v in X.values())[len(X)//2]; kx = 111320*math.cos(math.radians(la0)); xy = lambda la, lo: (lo*kx, la*111320)
+    SH = {}
+    for s, v in shp.items():
+        v.sort(); p = [xy(a, b) for _, a, b in v]; SH[s] = [q for i, q in enumerate(p) if not i or q != p[i-1]]
+    pix, pats, shapes, by, stix, stations, calls = {}, [], [], collections.defaultdict(list), {}, [], collections.defaultdict(dict); bad = 0
+    for t, rows in seq.items():
+        rows.sort(); rid, sid, head, sh = T[t]
+        if rows[0][2] is None or rows[-1][2] is None or len(rows) < 2: bad += 1; continue
+        ss = tuple(r[1] for r in rows); key = (rid, ss); t0 = rows[0][2]
+        if key not in pix:
+            off = [None if r[2] is None else r[2] - t0 for r in rows] # (times given only at the timing points: shared out by distance between them)
+            P = [xy(*X[i][:2]) for i in ss]; i = 0
+            while i < len(off):
+                if off[i] is None:
+                    j = next(q for q in range(i, len(off)) if off[q] is not None); D = [0.0]
+                    for q in range(i - 1, j): D.append(D[-1] + math.hypot(P[q][0]-P[q+1][0], P[q][1]-P[q+1][1]))
+                    for q in range(i, j): off[q] = round(off[i-1] + (off[j] - off[i-1])*(D[q-i+1]/(D[-1] or 1)))
+                    i = j
+                i += 1
+            for i in range(1, len(off)): off[i] = max(off[i], off[i-1])
+            if off[-1] <= 0: bad += 1; pix[key] = None; continue
+            line, kind = R[rid]; c = COL[kind] or col
+            for i in ss:
+                if i not in stix: stix[i] = len(stations); stations.append([i if len(i) < 12 else str(len(stations)), X[i][2], *X[i][:2], []])
+                calls[i][(line, c, kind)] = 1
+            p = {'line': line, 'col': c, 'kind': kind, 'dest': dest_of(head, line) or X[ss[-1]][2], 's': [stix[i] for i in ss], 'off': off}
+            S = SH.get(sh); a = along(S, P) if S and len(S) > 1 else None
+            if a: p['sh'] = len(shapes); p['si'] = a[1]; shapes.append(enc([(y/111320, x/kx) for x, y in a[0]]))
+            pix[key] = len(pats); pats.append(p)
+        pi = pix[key]
+        if pi is None: continue
+        if t in F: by[sid] += [(pi, x) for a, b, h in F[t] for x in range(a, b, h)]
+        else: by[sid].append((pi, t0))
+    num = lambda n: (0, int(re.match(r'\d+', n[0]).group()), n[0]) if re.match(r'\d', n[0]) else (1, 0, n[0])
+    for i, k in stix.items(): stations[k][4] = [list(x) for x in sorted(calls[i], key=num)]
+    D, lists, ix = {}, [], {}
+    for ds, r in run.items():
+        if r not in ix:
+            g = collections.defaultdict(set)
+            for s in r:
+                for pi, x in by.get(s, ()): g[pi].add(x)
+            ix[r] = len(lists); lists.append({str(pi): ','.join(b36(x - (v[i-1] if i else 0)) for i, x in enumerate(v)) for pi, ts in sorted(g.items()) for v in [sorted(ts)]})
+        D[ds] = ix[r]
+    d = {'lines': [], 'stations': stations, 'op': op, 'sched': {'patterns': pats, 'shapes': shapes, 'days': D, 'listsD': lists, 'tz': tz, **({'note': note} if note else {}), **({'live': live} if live else {})}}
+    json.dump(d, open(outf, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    n = [sum(v.count(',') + 1 for v in L.values()) for L in lists]
+    return (note + ': ' if note else '') + f'{len(R)} routes, {len(pats)} patterns, {len(shapes)} on their streets, {len(stations)} stops, {max(n, default=0)} trips a day, {bad} trips unusable, {os.path.getsize(outf)//1024} KB'

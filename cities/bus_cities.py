@@ -1,9 +1,10 @@
 # City buses the shared timetable (Transitous) hasn't got, from each operator's own open timetable (Mobility Database's
 # mirror): one file a city, cities/bs-<city>.json, with its stops, and its entry in fr-index.json. The page runs the buses
-# along their road shapes and the stops' boards from it (gtfs_sched_bus.py).
+# along their road shapes and the stops' boards from it (bus_bake.py).
 #   python cities/bus_cities.py [city …]
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, json, subprocess, urllib.request, zipfile, csv, io, datetime
+import os, json, urllib.request, zipfile, csv, io
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bus_bake import bake
 H = os.path.dirname(os.path.abspath(__file__)); Z = os.path.join(H, '.build', 'buses'); os.makedirs(Z, exist_ok=True)
 C = { # id: (name, operator, feed, zone, middle[, its live network in index.html, which these give way to])
  'new-orleans': ('New Orleans', 'RTA New Orleans', 'ntd-60032', 'America/Chicago', [29.955, -90.07]),
@@ -24,30 +25,45 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'hartford': ('Hartford', 'CTtransit', 'mdb-553', 'America/New_York', [41.764, -72.685], 'Connecticut Transit'),
  'anchorage': ('Anchorage', 'People Mover', 'mdb-225', 'America/Anchorage', [61.217, -149.9]),
  'saskatoon': ('Saskatoon', 'Saskatoon Transit', 'mdb-3503', 'America/Regina', [52.133, -106.67]),
+ 'delhi': ('Delhi', 'Delhi buses', 'mdb-3666', 'Asia/Kolkata', [28.632, 77.22]),
+ 'mumbai': ('Mumbai', 'BEST and KDMT', 'mdb-3138', 'Asia/Kolkata', [19.0, 72.85]),
+ 'chennai': ('Chennai', 'MTC Chennai', 'mdb-3360', 'Asia/Kolkata', [13.08, 80.27]),
+ 'pune': ('Pune', 'PMPML', 'mdb-3137', 'Asia/Kolkata', [18.52, 73.85]),
+ 'ahmedabad': ('Ahmedabad', 'AMTS and Janmarg', 'mdb-3131', 'Asia/Kolkata', [23.02, 72.57]),
+ 'rajkot': ('Rajkot', 'Rajkot Rajpath', 'mdb-3142', 'Asia/Kolkata', [22.3, 70.8]),
+ 'kochi': ('Kochi', 'Kochi buses and boats', 'mdb-1835', 'Asia/Kolkata', [9.97, 76.28]),
+ 'athens': ('Athens', 'OASA', 'mdb-3220', 'Europe/Athens', [37.98, 23.73]),
+ 'izmir': ('İzmir', 'ESHOT', 'mdb-1823', 'Europe/Istanbul', [38.42, 27.14]),
+ 'dubai': ('Dubai', 'RTA Dubai', 'mdb-3359', 'Asia/Dubai', [25.2, 55.27]),
+ 'casablanca': ('Casablanca', 'Casabus', 'mdb-3463', 'Africa/Casablanca', [33.59, -7.61]),
+ 'mexico-city': ('Mexico City', 'Metrobús, RTP, trolleybuses and corridors', 'mdb-1830', 'America/Mexico_City', [19.43, -99.13]),
+ 'guatemala-city': ('Guatemala City', 'Transmetro and TuBus', 'mdb-3702', 'America/Guatemala', [14.63, -90.51]),
+ 'fortaleza': ('Fortaleza', 'Etufor', 'mdb-3692', 'America/Fortaleza', [-3.73, -38.52]),
+ 'cali': ('Cali', 'MIO', 'mdb-3356', 'America/Bogota', [3.44, -76.52]),
+ 'porto-alegre': ('Porto Alegre', 'EPTC', 'mdb-7', 'America/Sao_Paulo', [-30.03, -51.22]),
+ 'aguascalientes': ('Aguascalientes', 'YoVoy', 'mdb-3111', 'America/Mexico_City', [21.88, -102.29]),
+ 'merida': ('Mérida', 'Va y Ven', 'mdb-3650', 'America/Merida', [20.97, -89.62]),
+ 'kinshasa': ('Kinshasa', 'Kinshasa buses and taxis', 'mdb-1964', 'Africa/Kinshasa', [-4.33, 15.31]),
+ 'kigali': ('Kigali', 'Kigali buses', 'mdb-1961', 'Africa/Kigali', [-1.95, 30.06]),
+ 'kampala': ('Kampala', 'Kampala taxis and buses', 'mdb-1813', 'Africa/Kampala', [0.31, 32.58]),
+ # Douala's (mdb-2077) is a survey with each route run once: no timetable to run
+ 'freetown': ('Freetown', 'Freetown poda-podas and buses', 'mdb-1812', 'Africa/Freetown', [8.48, -13.23]),
 }
 IX = os.path.join(H, 'fr-index.json')
-def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a folder), and the dates it is for
+def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a folder)
     with zipfile.ZipFile(z) as a: n = {os.path.basename(i): a.read(i) for i in a.namelist() if not i.endswith('/')}
     if 'routes.txt' not in n:
         n = {k[:-4] + '.txt': v for k, v in n.items() if k.endswith('.csv')}
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as a:
             for k, v in n.items(): a.writestr(k, v)
-    R = lambda f: list(csv.DictReader(io.StringIO(n[f].decode('utf-8-sig')))) if f in n else []
-    D = [x for c in R('calendar.txt') for x in (c['start_date'], c['end_date'])] + [c['date'] for c in R('calendar_dates.txt') if c['exception_type'].strip() == '1']
-    return min(D), max(D)
-def note(z): # a timetable past its dates, or before them, says so on the buses' cards
-    a, b = (datetime.datetime.strptime(x.strip(), '%Y%m%d') for x in tidy(z)); t = datetime.datetime.today()
-    return f"timetable that ended {b:%b %Y}" if (t - b).days > 14 else f"timetable from {a:%b %Y}" if a > t else ''
 for k in sys.argv[1:] or C:
     name, op, feed, tz, ctr, *live = C[k]; z = os.path.join(Z, k + '.zip'); out = os.path.join(H, f'bs-{k}.json')
     try:
         if not os.path.exists(z):
             with urllib.request.urlopen(urllib.request.Request(feed if feed.startswith('http') else f'https://files.mobilitydatabase.org/{feed}/latest.zip', headers={'User-Agent': 'london-live-map/1.0'}), timeout=120) as r: b = r.read()
             open(z, 'wb').write(b)
-        nt = note(z); r = subprocess.run([sys.executable, '-I', os.path.join(H, 'gtfs_sched_bus.py'), z, out, op, tz, '#4E6E9E'], capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'PLAIN': '1', 'DAYS': '75', 'STOPS': '1', 'SUNDAYS': '20261225,20270101', 'NOTE': nt, 'LIVE': live[0] if live else ''})
-        print(k, nt, (r.stdout.strip() or r.stderr[-300:])); 
-        if r.returncode: continue
-        d = json.load(open(out, encoding='utf-8')); S = d['stations']; n = {x: len(d['sched']['listsD'][d['sched']['days'][x]]) for x in ('20261214', '20261219', '20261220') if x in d['sched']['days']}; print('   patterns running Mon, Sat, Sun:', n)
+        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
+        d = json.load(open(out, encoding='utf-8')); S = d['stations']; n = {x: len(d['sched']['listsD'][d['sched']['days'][x]]) for x in ('20261214', '20261219', '20261220') if x in d['sched']['days']}
         la, lo = sorted(s[2] for s in S), sorted(s[3] for s in S); q = lambda v, f: v[int((len(v) - 1)*f)]
         box = [round(q(la, .01) - .03, 3), round(q(lo, .01) - .04, 3), round(q(la, .99) + .03, 3), round(q(lo, .99) + .04, 3)]
         ix = [e for e in json.load(open(IX, encoding='utf-8')) if e['id'] != 'bs-' + k]; ix.append({'id': 'bs-' + k, 'name': name, 'box': box, 'url': f'cities/bs-{k}.json', 'ctr': ctr}); json.dump(ix, open(IX, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

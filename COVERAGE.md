@@ -200,6 +200,12 @@ Birmingham's and Fresno's timetables have run out (October and November 2026) an
 their weekly pattern is used and the cards say so. Providence and Connecticut show their live buses instead where the
 live feed has most of them. Milwaukee is missing: the only open copy ended in August 2025, and the operator's own page
 asks for its terms to be accepted first. Run it again about monthly.
+The same day: **Delhi, Mumbai, Chennai, Pune, Ahmedabad, Rajkot, Kochi, Athens, İzmir, Dubai, Casablanca, Mexico City
+(Metrobús, RTP, trolleybuses, corridors), Guatemala City, Fortaleza, Cali, Porto Alegre, Aguascalientes, Mérida,
+Kinshasa, Kigali, Kampala and Freetown**, packed small by `cities/bus_bake.py` (Delhi's 80,000 runs a day are 1.1 MB to
+load). Many of these timetables are past their dates, the African ones surveys of 2018 to 2022: the cards say when each
+ended. Mumbai, Chennai, Ahmedabad, Rajkot and Cali publish no road shapes: their buses find their way along the streets
+in the browser. Kinshasa's survey has no weekend service.
 
 `cities/kind_fix.py` (run after `osm_world_lines.py build`) counts light metros as metros, drops lines that aren't built
 (Hanoi 1, 2 and 14, Dhaka 5, Mumbai 11) and names Macau.
