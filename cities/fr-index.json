@@ -18553,21 +18553,6 @@
 ]
 },
 {
-"id": "bs-curitiba",
-"name": "Curitiba",
-"box": [
--25.631,
--49.406,
--25.328,
--49.158
-],
-"url": "cities/bs-curitiba.json",
-"ctr": [
--25.43,
--49.27
-]
-},
-{
 "id": "bs-la-paz",
 "name": "La Paz",
 "box": [
@@ -18580,6 +18565,21 @@
 "ctr": [
 -16.5,
 -68.14
+]
+},
+{
+"id": "bs-curitiba",
+"name": "Curitiba",
+"box": [
+-25.631,
+-49.406,
+-25.328,
+-49.158
+],
+"url": "cities/bs-curitiba.json",
+"ctr": [
+-25.43,
+-49.27
 ]
 }
 ]

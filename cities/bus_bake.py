@@ -88,7 +88,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     T = {t['trip_id']: (t['route_id'], t['service_id'], t.get('trip_headsign') or '', t.get('shape_id') or '') for t in rd('trips.txt') if t['route_id'] in R and t['service_id'] in used}
     X = {}
     for s in rd('stops.txt'):
-        try: X[s['stop_id']] = (round(float(s['stop_lat']), 5), round(float(s['stop_lon']), 5), (s.get('stop_name') or '').strip())
+        try: X[s['stop_id']] = (round(float(s['stop_lat']), 5), round(float(s['stop_lon']), 5), re.sub(r'(,\s*\d+)?\s+- [^-]*, .*\b\d{5}-\d{3}$', '', (s.get('stop_name') or '').strip())) # (Curitiba's stops carry a whole postal address)
         except (ValueError, TypeError): pass
     seq = collections.defaultdict(list)
     for s in rd('stop_times.txt'):
