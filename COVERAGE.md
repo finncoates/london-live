@@ -170,4 +170,5 @@ none of that line.
 **Names in Latin letters.** Japan's and Taiwan's station names and destinations are shown in English from
 `cities/names-jp.json` (8,500 names) and `cities/names-tw.json`, built from OpenStreetMap's `name:en` of railway stations
 (QLever; long-vowel marks dropped; a name read two ways is chosen by where the map is). The page loads them only when
-such a place is in view. Korean and mainland Chinese destinations are still in their own script.
+such a place is in view. Korea's (`names-kr.json`) and mainland China's (`names-cn.json`) railway stations likewise;
+bus destinations there (depots, crossroads) are still in their own script.

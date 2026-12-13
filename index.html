@@ -2913,7 +2913,7 @@ const showSt = (d, st) => st[4].some(l => !STOPS_OFF.has(l[2])) && !(d.dupRail &
 // Japan's and Taiwan's station names in Latin letters (cities/names-jp.json, names-tw.json: OpenStreetMap's English names, a name read two ways by where it is: 日本橋 is Nihombashi in Tokyo, Nippombashi in Osaka). Loaded when such a place is in view; Nagoya's, Fukuoka's and Sapporo's stations and every destination there were in Japanese only
 const JAEN = {m:new Map(), on:{}};
 function jaenLoad(cc){ if(JAEN.on[cc]) return; JAEN.on[cc] = 1; fetch('cities/names-' + cc + '.json').then(r => r.json()).then(j => { for(const k in j) JAEN.m.set(k, j[k]); }).catch(() => { JAEN.on[cc] = 0; }); }
-function jaen(n){ if(!JAEN.m.size || !n || !/[\u3041-\u30ff\u4e00-\u9fff]/.test(n)) return n; n = String(n).trim(); const b = n.replace(/\s*[（(][^）)]*[）)]$/, ''), c = b.length > 2 ? b.replace(/(車站|站|駅)$/, '') : b;
+function jaen(n){ if(!JAEN.m.size || !n || !/[\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/.test(n)) return n; n = String(n).trim(); const b = n.replace(/\s*[（(][^）)]*[）)]$/, ''), c = b.length > 2 ? b.replace(/(車站|火车站|站|駅|역)$/, '') : b;
   const v = JAEN.m.get(n) || JAEN.m.get(b) || JAEN.m.get(c); if(!v) return n; if(typeof v === 'string') return v;
   let best = v[0], bd = Infinity; try{ const q = map.getCenter(); for(const o of v){ const d = Math.hypot(o[1] - q.lat(), o[2] - q.lng()); if(d < bd){ bd = d; best = o; } } }catch(e){} return best[0]; }
 const stName = n => jaen(stRaw(n));
@@ -3865,7 +3865,7 @@ async function refreshTT(){ if(document.hidden) return;
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
         const TN = new Set(cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram' && /[A-Za-z]/.test(l.name)).map(l => String(l.name))); /* (Lisbon's 28E and 15E are trams its timetable calls buses: on their tram lines, as trams) */
-        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2], s[8]); if(!JAEN.on.jp && s[8].includes('_jp-')) jaenLoad('jp'); else if(!JAEN.on.tw && s[8].includes('_tw-')) jaenLoad('tw'); { const m0 = ttMode(s[0], s[8], s[2]); if(m0 !== s[0]){ s[0] = m0; if(m0 === 'BUS' && !modes.includes('bus')) continue; } } if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
+        for(const s of r?.vehicles || []) if(s[9] && s[6] > now){ if(s[8].includes('_jp-Toei-Train_')) continue; /* (Toei's own timetable: every train of it is in Tokyo's too, under the line's code) */ s[2] = ttName(s[2], s[8]); { const cc = /_(jp|tw|kr|cn)-/.exec(s[8]); if(cc && !JAEN.on[cc[1]]) jaenLoad(cc[1]); } /* (Korea's and mainland China's too: names-kr.json, names-cn.json) */ { const m0 = ttMode(s[0], s[8], s[2]); if(m0 !== s[0]){ s[0] = m0; if(m0 === 'BUS' && !modes.includes('bus')) continue; } } if(TN.size && /BUS/.test(s[0]) && TN.has(String(s[2]))) s[0] = 'TRAM'; const k = s[8] + '|' + s[5];
           // one stretch of one journey twice, at different times (one tile's answer is newer than its neighbour's, with a
           // delay in it): the newer kept, else the train flipped between the two, RER and Transilien ~100 m at a time
           const ft = s[8] + '|' + s[3][0] + '|' + s[4][0], o = TTV.byFT.get(ft);
