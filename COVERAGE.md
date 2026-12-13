@@ -191,3 +191,15 @@ elektrichkas and Lisbon's and Porto's Urbanos are not drawn as lines of their ow
 they run from STCP's own timetable (dadosabertos.cm-porto.pt, CC0). It covers 26 October to 26 November 2026 and is
 carried on week by week (`PLAIN=1` in `cities/gtfs_sched_bus.py`); the cards say 'autumn 2026 timetable'. The live
 buses take over once the feed has half of them again.
+
+**City buses from the operators' own timetables (13 Dec 2026).** Where the shared timetable has no local buses,
+`cities/bus_cities.py` bakes them from the operator's open feed (`cities/bs-*.json`: routes along the streets, stops,
+boards): New Orleans, Tampa, St Petersburg (Florida), Oklahoma City, Tulsa, Buffalo, Birmingham (Alabama), Jacksonville,
+Columbus, Fresno, Boise, Omaha, Des Moines, Providence, Hartford and the rest of Connecticut, Anchorage, Saskatoon.
+Birmingham's and Fresno's timetables have run out (October and November 2026) and Saskatoon's starts in January 2027:
+their weekly pattern is used and the cards say so. Providence and Connecticut show their live buses instead where the
+live feed has most of them. Milwaukee is missing: the only open copy ended in August 2025, and the operator's own page
+asks for its terms to be accepted first. Run it again about monthly.
+
+`cities/kind_fix.py` (run after `osm_world_lines.py build`) counts light metros as metros, drops lines that aren't built
+(Hanoi 1, 2 and 14, Dhaka 5, Mumbai 11) and names Macau.

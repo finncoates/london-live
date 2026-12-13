@@ -6,7 +6,7 @@
 # time), SUNDAYS=20261225,20270101 the holidays run as a Sunday; NOTE='autumn 2026 timetable' says so on the cards; LIVE='STCP (Porto)'
 # is the live network (index.html) these buses give way to, once it has most of them.
 import sys as _s; _s.stdout.reconfigure(encoding='utf-8', errors='replace')
-import sys, zipfile, csv, io, json, collections, datetime, math, os
+import re, sys, zipfile, csv, io, json, collections, datetime, math, os
 zf, outf, OP, TZ, COL = sys.argv[1:6]
 z = zipfile.ZipFile(zf); rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig'))
 tos = lambda t: (lambda h, m, s: int(h)*3600 + int(m)*60 + int(s))(*t.strip().split(':'))
@@ -44,6 +44,8 @@ FREQ = collections.defaultdict(list)  # a template trip run every headway betwee
 if 'frequencies.txt' in z.namelist() and os.environ.get('IGNORE_FREQ') != '1':  # (IGNORE_FREQ=1: EMT's rows only describe each real trip's hour; its trips have their own times)
     for f in rd('frequencies.txt'):
         if f['trip_id'] in trips: FREQ[f['trip_id']].append((tos(f['start_time']), tos(f['end_time']), max(60, int(f['headway_secs']))))
+def dest_of(h, line): # where it is going, as a sign says it: not '10 East Broad', 'to Downtown' or 'Inbound'
+    h = re.sub(r'^' + re.escape(line) + r'\s*[-–:]?\s+(?=\S)', '', h.strip()); h = re.sub(r'^(to|towards?)\s+(the\s+)?(?=\S)', '', h, flags=re.I); return '' if re.fullmatch(r'(in|out)bound|loop|north|south|east|west', h, re.I) else h
 shape_ix, shapes, pat_ix, patterns, by_service = {}, [], {}, [], collections.defaultdict(list)
 for tid, rows in seq.items():
     rows.sort(); rid, sid, head, sh = trips[tid]; t0 = rows[0][2]; ss = tuple(r[1] for r in rows)
@@ -61,7 +63,7 @@ for tid, rows in seq.items():
                     if d < best: best, bj = d, k
                 si.append(bj); j = bj
         pat_ix[key] = len(patterns)
-        patterns.append({'line': routes[rid], 'col': COL, 'kind': 'bus', 'dest': head or stops[rows[-1][1]][2], 'stops': [list(stops[r[1]][:2]) for r in rows],
+        patterns.append({'line': routes[rid], 'col': COL, 'kind': 'bus', 'dest': dest_of(head, str(routes[rid])) or stops[rows[-1][1]][2], 'stops': [list(stops[r[1]][:2]) for r in rows],
                          'off': [r[2] - t0 for r in rows], **({'sh': S, 'si': si} if S is not None else {})})
     if tid in FREQ: by_service[sid] += [[pat_ix[key], t] for (a, b, h) in FREQ[tid] for t in range(a, b, h)]
     else: by_service[sid].append([pat_ix[key], t0])
@@ -70,12 +72,13 @@ exc = collections.defaultdict(dict)
 if 'calendar_dates.txt' in z.namelist():
     for c in rd('calendar_dates.txt'): exc[c['date']][c['service_id']] = c['exception_type']
 days, lists, ix = {}, [], {}; today = datetime.date.today()
-LAST = max([*exc, *(c['end_date'] for c in cal.values())], default='0'); SUN = set(os.environ.get('SUNDAYS', '').split(','))
+LAST = max([*exc, *(c['end_date'] for c in cal.values())], default='0'); FIRST = min([*exc, *(c['start_date'] for c in cal.values())], default='0'); SUN = set(os.environ.get('SUNDAYS', '').split(','))
 for k in range(int(os.environ.get('DAYS', '21'))):
     dt = today + datetime.timedelta(days=k); ds0 = dt.strftime('%Y%m%d')
     if os.environ.get('PLAIN') == '1':
         if ds0 in SUN: dt -= datetime.timedelta(days=(dt.weekday() + 1) % 7)
         while dt.strftime('%Y%m%d') > LAST: dt -= datetime.timedelta(days=7)
+        while dt.strftime('%Y%m%d') < FIRST: dt += datetime.timedelta(days=7) # (published before it starts, and the one before it gone: Saskatoon)
     ds = dt.strftime('%Y%m%d'); wd = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'][dt.weekday()]
     run = {sid for sid, c in cal.items() if c['start_date'] <= ds <= c['end_date'] and c[wd] == '1'}
     for sid, e in exc.get(ds, {}).items():
@@ -96,5 +99,11 @@ for L in lists:
     for pi, t in L: g[pi].append(t)
     listsD.append({str(pi): ','.join(b36(t - (ts[i-1] if i else 0)) for i, t in enumerate(sorted(ts))) for pi, ts in g.items() for ts in [sorted(ts)]})
 d = {'lines': [], 'stations': [], 'op': OP, 'sched': {'patterns': patterns, 'shapes': shapes, 'days': days, 'listsD': listsD, 'tz': TZ, **{k.lower(): os.environ[k] for k in ('NOTE', 'LIVE') if os.environ.get(k)}}}
+if os.environ.get('STOPS') == '1':  # its stops too, with the routes that call there (a stop's two sides 20 m apart are two stops)
+    R = collections.defaultdict(dict)
+    for key, pi in pat_ix.items():
+        for i in key[1]: R[i][routes[key[0]]] = 1
+    num = lambda n: (0, int(n), '') if n.isdigit() else (1, 0, n)
+    d['stations'] = [[i, stops[i][2], *stops[i][:2], [[n, COL, 'bus'] for n in sorted(L, key=num)]] for i, L in R.items()]
 json.dump(d, open(outf, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(patterns), 'patterns', len(shapes), 'shapes', [len(l) for l in lists], 'lists', os.path.getsize(outf)//1024, 'KB')

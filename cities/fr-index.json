@@ -17554,5 +17554,260 @@
 22.18,
 113.55
 ]
+},
+{
+"id": "bs-new-orleans",
+"name": "New Orleans",
+"box": [
+29.877,
+-90.197,
+30.089,
+-89.882
+],
+"url": "cities/bs-new-orleans.json",
+"ctr": [
+29.955,
+-90.07
+]
+},
+{
+"id": "bs-tampa",
+"name": "Tampa",
+"box": [
+27.697,
+-82.623,
+28.141,
+-82.246
+],
+"url": "cities/bs-tampa.json",
+"ctr": [
+27.95,
+-82.457
+]
+},
+{
+"id": "bs-st-petersburg-fl",
+"name": "St Petersburg",
+"box": [
+27.682,
+-82.887,
+28.171,
+-82.576
+],
+"url": "cities/bs-st-petersburg-fl.json",
+"ctr": [
+27.77,
+-82.64
+]
+},
+{
+"id": "bs-oklahoma-city",
+"name": "Oklahoma City",
+"box": [
+35.167,
+-97.691,
+35.689,
+-97.313
+],
+"url": "cities/bs-oklahoma-city.json",
+"ctr": [
+35.468,
+-97.516
+]
+},
+{
+"id": "bs-tulsa",
+"name": "Tulsa",
+"box": [
+35.997,
+-96.135,
+36.258,
+-95.787
+],
+"url": "cities/bs-tulsa.json",
+"ctr": [
+36.154,
+-95.99
+]
+},
+{
+"id": "bs-buffalo",
+"name": "Buffalo",
+"box": [
+42.609,
+-79.099,
+43.166,
+-78.63
+],
+"url": "cities/bs-buffalo.json",
+"ctr": [
+42.886,
+-78.878
+]
+},
+{
+"id": "bs-birmingham-al",
+"name": "Birmingham",
+"box": [
+33.346,
+-87.029,
+33.676,
+-86.645
+],
+"url": "cities/bs-birmingham-al.json",
+"ctr": [
+33.52,
+-86.81
+]
+},
+{
+"id": "bs-jacksonville",
+"name": "Jacksonville",
+"box": [
+30.038,
+-81.869,
+30.469,
+-81.351
+],
+"url": "cities/bs-jacksonville.json",
+"ctr": [
+30.33,
+-81.66
+]
+},
+{
+"id": "bs-columbus",
+"name": "Columbus",
+"box": [
+39.83,
+-83.192,
+40.167,
+-82.775
+],
+"url": "cities/bs-columbus.json",
+"ctr": [
+39.961,
+-83.0
+]
+},
+{
+"id": "bs-fresno",
+"name": "Fresno",
+"box": [
+36.66,
+-119.93,
+36.893,
+-119.655
+],
+"url": "cities/bs-fresno.json",
+"ctr": [
+36.737,
+-119.787
+]
+},
+{
+"id": "bs-boise",
+"name": "Boise",
+"box": [
+43.538,
+-116.716,
+43.699,
+-116.109
+],
+"url": "cities/bs-boise.json",
+"ctr": [
+43.615,
+-116.202
+]
+},
+{
+"id": "bs-omaha",
+"name": "Omaha",
+"box": [
+41.158,
+-96.188,
+41.356,
+-95.803
+],
+"url": "cities/bs-omaha.json",
+"ctr": [
+41.257,
+-95.934
+]
+},
+{
+"id": "bs-des-moines",
+"name": "Des Moines",
+"box": [
+41.485,
+-93.849,
+41.762,
+-93.485
+],
+"url": "cities/bs-des-moines.json",
+"ctr": [
+41.586,
+-93.625
+]
+},
+{
+"id": "bs-providence",
+"name": "Providence",
+"box": [
+41.369,
+-71.708,
+42.037,
+-71.212
+],
+"url": "cities/bs-providence.json",
+"ctr": [
+41.824,
+-71.413
+]
+},
+{
+"id": "bs-hartford",
+"name": "Hartford",
+"box": [
+40.996,
+-73.664,
+41.948,
+-72.445
+],
+"url": "cities/bs-hartford.json",
+"ctr": [
+41.764,
+-72.685
+]
+},
+{
+"id": "bs-anchorage",
+"name": "Anchorage",
+"box": [
+61.09,
+-149.992,
+61.326,
+-149.548
+],
+"url": "cities/bs-anchorage.json",
+"ctr": [
+61.217,
+-149.9
+]
+},
+{
+"id": "bs-saskatoon",
+"name": "Saskatoon",
+"box": [
+52.054,
+-106.79,
+52.225,
+-106.508
+],
+"url": "cities/bs-saskatoon.json",
+"ctr": [
+52.133,
+-106.67
+]
 }
 ]
