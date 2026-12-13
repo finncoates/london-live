@@ -18271,5 +18271,315 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "bs-seremban",
+"name": "Seremban",
+"box": [
+2.443,
+101.678,
+2.882,
+102.266
+],
+"url": "cities/bs-seremban.json",
+"ctr": [
+2.73,
+101.94
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-seremban-b",
+"name": "Seremban",
+"box": [
+2.392,
+101.756,
+3.026,
+102.426
+],
+"url": "cities/bs-seremban-b.json",
+"ctr": [
+2.73,
+101.94
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-alor-setar",
+"name": "Alor Setar",
+"box": [
+6.095,
+100.093,
+6.691,
+100.488
+],
+"url": "cities/bs-alor-setar.json",
+"ctr": [
+6.12,
+100.37
+]
+},
+{
+"id": "bs-sungai-petani",
+"name": "Sungai Petani",
+"box": [
+5.548,
+100.25,
+6.297,
+100.643
+],
+"url": "cities/bs-sungai-petani.json",
+"ctr": [
+5.65,
+100.49
+]
+},
+{
+"id": "bs-malacca",
+"name": "Malacca",
+"box": [
+2.158,
+102.086,
+2.495,
+102.565
+],
+"url": "cities/bs-malacca.json",
+"ctr": [
+2.2,
+102.25
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kota-bharu",
+"name": "Kota Bharu",
+"box": [
+4.926,
+101.818,
+6.245,
+102.611
+],
+"url": "cities/bs-kota-bharu.json",
+"ctr": [
+6.13,
+102.24
+]
+},
+{
+"id": "bs-kuala-terengganu",
+"name": "Kuala Terengganu",
+"box": [
+5.043,
+102.921,
+5.545,
+103.242
+],
+"url": "cities/bs-kuala-terengganu.json",
+"ctr": [
+5.33,
+103.14
+]
+},
+{
+"id": "bs-kuching",
+"name": "Kuching",
+"box": [
+1.147,
+110.149,
+1.686,
+110.605
+],
+"url": "cities/bs-kuching.json",
+"ctr": [
+1.55,
+110.35
+]
+},
+{
+"id": "bs-ibague",
+"name": "Ibagué",
+"box": [
+4.342,
+-75.308,
+4.492,
+-75.085
+],
+"url": "cities/bs-ibague.json",
+"ctr": [
+4.44,
+-75.23
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-cuenca",
+"name": "Cuenca",
+"box": [
+-2.974,
+-79.115,
+-2.78,
+-78.889
+],
+"url": "cities/bs-cuenca.json",
+"ctr": [
+-2.9,
+-79.0
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-wichita",
+"name": "Wichita",
+"box": [
+37.578,
+-97.484,
+37.779,
+-97.168
+],
+"url": "cities/bs-wichita.json",
+"ctr": [
+37.688,
+-97.336
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nagasaki",
+"name": "Nagasaki",
+"box": [
+32.701,
+129.799,
+33.007,
+130.24
+],
+"url": "cities/bs-nagasaki.json",
+"ctr": [
+32.75,
+129.87
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-takasaki",
+"name": "Takasaki",
+"box": [
+36.27,
+138.967,
+36.424,
+139.251
+],
+"url": "cities/bs-takasaki.json",
+"ctr": [
+36.32,
+139.01
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-colombo",
+"name": "Colombo",
+"box": [
+6.692,
+79.807,
+7.109,
+80.029
+],
+"url": "cities/bs-colombo.json",
+"ctr": [
+6.93,
+79.85
+]
+},
+{
+"id": "bs-mexico-state",
+"name": "Toluca",
+"box": [
+18.76,
+-99.829,
+19.576,
+-99.278
+],
+"url": "cities/bs-mexico-state.json",
+"ctr": [
+19.29,
+-99.65
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-skopje",
+"name": "Skopje",
+"box": [
+41.843,
+21.189,
+42.135,
+21.766
+],
+"url": "cities/bs-skopje.json",
+"ctr": [
+41.996,
+21.43
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-curitiba",
+"name": "Curitiba",
+"box": [
+-25.631,
+-49.406,
+-25.328,
+-49.158
+],
+"url": "cities/bs-curitiba.json",
+"ctr": [
+-25.43,
+-49.27
+]
+},
+{
+"id": "bs-la-paz",
+"name": "La Paz",
+"box": [
+-16.568,
+-68.25,
+-16.455,
+-68.061
+],
+"url": "cities/bs-la-paz.json",
+"ctr": [
+-16.5,
+-68.14
+]
 }
 ]

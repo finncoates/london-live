@@ -28,12 +28,13 @@ def rdp(P, tol):
             if d > best: best, bi = d, i
         if bi > 0: keep[bi] = True; st += [(a, bi), (bi, b)]
     return [p for p, f in zip(P, keep) if f]
+if __name__ != '__main__': raise SystemExit
 done = []
 for f in sorted(glob.glob(os.path.join(H, 'bs-*.json'))):
     k = os.path.basename(f)[3:-5]
     if len(sys.argv) > 1 and k not in sys.argv[1:]: continue
     d = json.load(open(f, encoding='utf-8')); S = d['sched']; P = [p for p in S['patterns'] if p['kind'] == 'bus']; sh = [S['shapes'][p['sh']] for p in P if 'sh' in p]
-    if len(sh) < 0.8*len(P): print(k, 'no road shapes'); continue
+    if not P or len(sh) < 0.8*len(P): print(k, 'no road shapes'); continue
     la0 = sorted(s[2] for s in d['stations'])[len(d['stations'])//2]; kx = 111320*math.cos(math.radians(la0)); R = 14.0; G = collections.defaultdict(list); cell = lambda x, y: (int(x//25), int(y//25))
     def add(a, b): # a drawn piece, in every cell it passes
         n = max(1, int(math.hypot(b[0]-a[0], b[1]-a[1])/12))

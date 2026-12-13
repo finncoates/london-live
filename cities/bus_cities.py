@@ -48,6 +48,24 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'kampala': ('Kampala', 'Kampala taxis and buses', 'mdb-1813', 'Africa/Kampala', [0.31, 32.58]),
  # Douala's (mdb-2077) is a survey with each route run once: no timetable to run
  'freetown': ('Freetown', 'Freetown poda-podas and buses', 'mdb-1812', 'Africa/Freetown', [8.48, -13.23]),
+ 'curitiba': ('Curitiba', 'URBS', 'mdb-3225', 'America/Sao_Paulo', [-25.43, -49.27]),
+ 'mexico-state': ('Toluca', 'State of Mexico buses', 'mdb-2865', 'America/Mexico_City', [19.29, -99.65]),
+ 'seremban': ('Seremban', 'BAS.MY Seremban', 'mdb-3162', 'Asia/Kuala_Lumpur', [2.73, 101.94]),
+ 'seremban-b': ('Seremban', 'BAS.MY Seremban', 'mdb-3163', 'Asia/Kuala_Lumpur', [2.73, 101.94]),
+ 'alor-setar': ('Alor Setar', 'BAS.MY Kangar and Alor Setar', 'mdb-3157', 'Asia/Kuala_Lumpur', [6.12, 100.37]),
+ 'sungai-petani': ('Sungai Petani', 'BAS.MY Alor Setar', 'mdb-3158', 'Asia/Kuala_Lumpur', [5.65, 100.49]),
+ 'malacca': ('Malacca', 'BAS.MY Melaka', 'mdb-3164', 'Asia/Kuala_Lumpur', [2.2, 102.25]),
+ 'kota-bharu': ('Kota Bharu', 'BAS.MY Kota Bharu', 'mdb-3159', 'Asia/Kuala_Lumpur', [6.13, 102.24]),
+ 'kuala-terengganu': ('Kuala Terengganu', 'BAS.MY Kuala Terengganu', 'mdb-3160', 'Asia/Kuala_Lumpur', [5.33, 103.14]),
+ 'kuching': ('Kuching', 'BAS.MY Kuching', 'mdb-3166', 'Asia/Kuala_Lumpur', [1.55, 110.35]),
+ 'ibague': ('Ibagué', 'SETP Ibagué', 'mdb-3188', 'America/Bogota', [4.44, -75.23]),
+ 'cuenca': ('Cuenca', 'Cuenca buses', 'mdb-3631', 'America/Guayaquil', [-2.9, -79.0]),
+ 'skopje': ('Skopje', 'JSP Skopje', 'mdb-3045', 'Europe/Skopje', [41.996, 21.43]),
+ 'wichita': ('Wichita', 'Wichita Transit', 'tld-395', 'America/Chicago', [37.688, -97.336]),
+ 'nagasaki': ('Nagasaki', 'Nagasaki Kenei Bus', 'jbda-keneibus-nagasaki-kenei-bus', 'Asia/Tokyo', [32.75, 129.87]),
+ 'takasaki': ('Takasaki', 'Gunma Chuo Bus', 'odpt-GunmachuoBus-AllLines', 'Asia/Tokyo', [36.32, 139.01]),
+ 'colombo': ('Colombo', 'Lanka Metro Transit', 'mdb-3490', 'Asia/Colombo', [6.93, 79.85]),
+ 'la-paz': ('La Paz', 'Mi Teleférico', 'mdb-3491', 'America/La_Paz', [-16.5, -68.14]),
 }
 IX = os.path.join(H, 'fr-index.json')
 def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a folder)
@@ -62,7 +80,7 @@ for k in sys.argv[1:] or C:
         if not os.path.exists(z):
             with urllib.request.urlopen(urllib.request.Request(feed if feed.startswith('http') else f'https://files.mobilitydatabase.org/{feed}/latest.zip', headers={'User-Agent': 'london-live-map/1.0'}), timeout=120) as r: b = r.read()
             open(z, 'wb').write(b)
-        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
+        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', kinds=('bus', 'ferry', 'cable') if k == 'la-paz' else ('bus', 'ferry'), thin=500 if k == 'mexico-state' else 0, note='one cabin drawn every 3 minutes' if k == 'la-paz' else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
         d = json.load(open(out, encoding='utf-8')); S = d['stations']; n = {x: len(d['sched']['listsD'][d['sched']['days'][x]]) for x in ('20261214', '20261219', '20261220') if x in d['sched']['days']}
         la, lo = sorted(s[2] for s in S), sorted(s[3] for s in S); q = lambda v, f: v[int((len(v) - 1)*f)]
         box = [round(q(la, .01) - .03, 3), round(q(lo, .01) - .04, 3), round(q(la, .99) + .03, 3), round(q(lo, .99) + .04, 3)]

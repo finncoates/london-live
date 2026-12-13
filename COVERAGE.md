@@ -213,3 +213,7 @@ in the browser. Kinshasa's survey has no weekend service.
 **Bus routes in the new bus cities (13 Dec 2026).** `cities/bs_net.py` adds the streets their buses use to the bus map
 (`cities/busnet/`), each street once: about 30,000 km in 34 cities. Mumbai, Chennai, Ahmedabad, Rajkot, Cali and
 Casablanca have no (or too few) road shapes, so only their buses and stops are drawn. Run it after `bus_cities.py`.
+Later the same day: Curitiba (only departures are published: the way on is estimated at 18 km/h, and the cards say so),
+Toluca and the State of Mexico, Skopje, Cuenca, Ibagué, Wichita, Nagasaki, Takasaki, Colombo's new metro buses, seven
+Malaysian towns' BAS.MY buses, and La Paz's eleven cable car lines (one cabin drawn every 3 minutes).
+`cities/bus_gaps.py` lists the cities that have an open timetable and no buses yet.
