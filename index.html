@@ -439,6 +439,13 @@ button.lnk{border:0;background:none;padding:0;color:var(--acc);font-weight:600;f
     <span id="lkHint">Point your phone at the ground. Lines drawn from GPS and compass, so they can be a few metres out: use ⟲ ⟳ to line them up with a station you can see.</span></div>
 </div>
 <script>
+// A file of ours that arrives empty (13 Dec 2026: one of GitHub Pages' servers had lost 2% of the site, the list of Britain's
+// stations among them, and not one train ran): asked for again past the caches, then from the repository itself.
+const RAWS = 'https://raw.githubusercontent.com/finncoates/london-live/main/';
+{ const f0 = window.fetch.bind(window), empty = r => r.ok && r.headers.get('content-length') === '0';
+  window.fetch = async (u, o) => { const r = await f0(u, o); if(typeof u !== 'string' || /^https?:/.test(u) || !empty(r)) return r;
+    const a = new URL(u, location.href); for(const x of [a.origin + a.pathname + '?again=' + Date.now(), RAWS + a.pathname.replace(/^\/(london-live\/)?/, '')]){ try{ const q = await f0(x, {cache:'reload', signal:AbortSignal.timeout(15000)}); if(q.ok && !empty(q)) return q; }catch(e){} }
+    return r; }; }
 (async () => {
 const Q = new URLSearchParams(location.search);
 window.T ||= s => s; window.LANG ||= 'en'; const T = window.T, LANG = window.LANG; // (i18n.js not loaded, blocked or offline: English, never a broken page)

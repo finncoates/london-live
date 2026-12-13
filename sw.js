@@ -9,10 +9,20 @@ self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c =>
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![SHELL, DATA, TILES].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const trim = async name => { const c = await caches.open(name), ks = await c.keys(); for(let i = 0; i < ks.length - LIMIT[name]; i++) await c.delete(ks[i]); };
 let trimT = 0;
+// A file of ours that arrives empty (13 Dec 2026: one of GitHub Pages' servers had lost 2% of the site, the list of Britain's
+// stations among them, and not one train ran): asked for again past the caches, then from the repository itself.
+const RAWS = 'https://raw.githubusercontent.com/finncoates/london-live/main/';
+const empty = r => r && r.ok && r.headers.get('content-length') === '0';
+async function whole(req){
+  const r = await fetch(req); if(!empty(r)) return r;
+  const u = new URL(req.url); if(u.origin !== location.origin) return r;
+  for(const x of [u.origin + u.pathname + '?again=' + Date.now(), RAWS + u.pathname.replace(/^\/(london-live\/)?/, '')]){ try{ const q = await fetch(x, {cache:'reload'}); if(q.ok && !empty(q)) return q; }catch(err){} }
+  return r;
+}
 function swr(e, name){
   e.respondWith(caches.open(name).then(async c => {
-    const hit = await c.match(e.request);
-    const net = fetch(e.request).then(r => { if(r.ok || r.type === 'opaque'){ c.put(e.request, r.clone()); if(Date.now() - trimT > 30000){ trimT = Date.now(); trim(name); } } return r; });
+    let hit = await c.match(e.request); if(empty(hit)) hit = undefined;
+    const net = whole(e.request).then(r => { if(r.ok && !empty(r) || r.type === 'opaque'){ c.put(e.request, r.clone()); if(Date.now() - trimT > 30000){ trimT = Date.now(); trim(name); } } return r; });
     if(hit){ e.waitUntil(net.catch(() => {})); return hit; }
     return net; }));
 }
@@ -24,7 +34,7 @@ self.addEventListener('fetch', e => {
     if(/\/cities\/.+\.json$|\/tube-depths\.json$/.test(u.pathname)) return swr(e, DATA);
     if(/\.(png|svg|ico)$/.test(u.pathname)) return swr(e, DATA);
     // the page and code: newest when online
-    e.respondWith(fetch(e.request).then(r => { if(r.ok){ const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); } return r; })
+    e.respondWith((e.request.mode === 'navigate' ? fetch(e.request) : whole(e.request)).then(r => { if(r.ok && !empty(r)){ const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); } return r; })
       .catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || caches.match('./'))));
     return; }
   // the street map: its tiles, style, fonts and icons (OpenFreeMap), and the map library from its CDN
