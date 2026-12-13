@@ -58,6 +58,20 @@ try {
     const problem = errs.find(e => e.startsWith('script')) || why || errs[0];
     console.log(`${problem ? 'FAIL' : 'ok  '} ${name.padEnd(9)} ${((Date.now() - t0)/1000).toFixed(0).padStart(3)} s  ${s ? `lines ${s.cityLines} · TfL ${s.tfl} · files ${s.cityFiles}${s.offLine ? ` · timetable on line ${s.offLine.n - s.offLine.of}/${s.offLine.n}` : ''}${fps != null ? ` · ${fps.toFixed(0)} fps` : ''}` : ''}${problem ? '  ← ' + problem : ''}`);
     await page.close(); if(!problem) break; if(attempt === 2) bad++; else console.log('     (trying again)'); }
+  // a stop's board must list the departures the timetable sends (a duplicate check once dropped every row that needed no
+  // tidying: boards from Cairo to Paris said 'no departures' for two hours, 13 Dec 2026). Paris's Gare de Lyon, tapped as a
+  // person would; no answer from the timetable service is not the page's fault.
+  if(!bad){ const page = await browser.newPage(); await page.setViewport({width: 1200, height: 800});
+    await page.goto(`http://127.0.0.1:${PORT}/?view=48.8443,2.3744,16`, {waitUntil: 'domcontentloaded', timeout: 60000}); await new Promise(r => setTimeout(r, 12000));
+    const at = await page.evaluate(() => { const m = window.__map, b = m.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), R = m.getDiv().getBoundingClientRect(), y = l => Math.log(Math.tan(Math.PI/4 + l*Math.PI/360));
+      return [(2.3744 - sw.lng())/(ne.lng() - sw.lng())*R.width + R.left, (y(ne.lat()) - y(48.8443))/(y(ne.lat()) - y(sw.lat()))*R.height + R.top]; }).catch(() => null);
+    let open = false; if(at) for(const r of [0, 22, 44, 70]){ for(let k = 0; k < (r ? 8 : 1) && !open; k++){ await page.mouse.click(at[0] + r*Math.cos(k*Math.PI/4), at[1] + r*Math.sin(k*Math.PI/4)); await new Promise(r => setTimeout(r, 700));
+        open = await page.evaluate(() => { const e = document.getElementById('station'); return !!e && !e.hidden; }); if(!open) await page.keyboard.press('Escape'); } if(open) break; }
+    await new Promise(r => setTimeout(r, 9000)); const st = open ? await page.evaluate(() => window.__board || null) : null;
+    if(!open || !st) console.log('ok   board      (no station opened at the tap, or no answer: not checked)');
+    else if(st.in > 3 && st.out < st.in*0.7){ console.log(`FAIL board      a stop's board kept ${st.out} of the ${st.in} departures the timetable sent`); bad++; }
+    else console.log(`ok   board      ${st.out} of ${st.in} departures kept`);
+    await page.close(); }
 } finally { await browser.close(); srv.kill(); }
 if(bad){ console.log(`\n${bad} place(s) failed: not pushing. (Skip once with: git push --no-verify)`); process.exit(1); }
 console.log('smoke test passed');
