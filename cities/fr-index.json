@@ -7886,7 +7886,7 @@
 },
 {
 "id": "xw-guadalupe",
-"name": "Guadalupe",
+"name": "Monterrey",
 "box": [
 25.626,
 -100.419,
@@ -7895,8 +7895,8 @@
 ],
 "url": "cities/xw-guadalupe.json",
 "ctr": [
-25.675,
--100.215
+25.67,
+-100.31
 ]
 },
 {
@@ -11246,7 +11246,7 @@
 },
 {
 "id": "xw-saint-louis",
-"name": "Saint Louis",
+"name": "St. Louis",
 "box": [
 38.469,
 -90.415,
@@ -11255,8 +11255,8 @@
 ],
 "url": "cities/xw-saint-louis.json",
 "ctr": [
-38.625,
--90.19
+38.63,
+-90.2
 ]
 },
 {
@@ -11891,7 +11891,7 @@
 },
 {
 "id": "xw-bogota",
-"name": "Bogota",
+"name": "Bogotá",
 "box": [
 4.549,
 -74.284,

@@ -61,11 +61,11 @@ if any(l['name'] == 'B;K' for l in d['lines']):  # Kintetsu's trains through the
     d['stations'] = [s for s in d['stations'] if s[4]]; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('osaka: B;K dropped')
 # Lines in OpenStreetMap as running that aren't: still being built or only planned (Hanoi 1, 2 and 14, Dhaka's line 5, Mumbai's
 # line 11), or closed (Tashkent's trams, 2016)
-DROP = {'xw-hanoi': 'T1 T2 T14', 'xw-dhaka': 'MRT Line 5', 'xw-mumbai': 'Mumbai Metro Line 11', 'xw-tashkent': 'tram|17'}
+DROP = {'xw-bogota': 'Línea 1|Línea 2|Línea 3', 'xw-hanoi': 'T1 T2 T14', 'xw-dhaka': 'MRT Line 5', 'xw-mumbai': 'Mumbai Metro Line 11', 'xw-tashkent': 'tram|17'}
 for f, v in DROP.items():
     p = os.path.join(H, f + '.json')
     if not os.path.exists(p): continue
-    d = json.load(open(p, encoding='utf-8')); out = (lambda n, k: n in v.split()) if f == 'xw-hanoi' else (lambda n, k: f'{k}|{n}' == v or n == v); n = len(d['lines'])
+    d = json.load(open(p, encoding='utf-8')); out = (lambda n, k: n in v.split()) if f == 'xw-hanoi' else (lambda n, k: n in v.split('|')) if f == 'xw-bogota' else (lambda n, k: f'{k}|{n}' == v or n == v); n = len(d['lines'])
     d['lines'] = [l for l in d['lines'] if not out(l['name'], l['kind'])]
     for s in d['stations']: s[4] = [x for x in s[4] if not out(x[0], x[2])]
     d['stations'] = [s for s in d['stations'] if s[4]]
@@ -75,3 +75,16 @@ for f, v in DROP.items():
 p = os.path.join(H, 'fr-index.json'); ix = json.load(open(p, encoding='utf-8'))
 if not any(e['id'] == 'xw-macau' for e in ix):
     ix.append({'id': 'xw-macau', 'name': 'Macau', 'box': [22.1, 113.525, 22.218, 113.61], 'url': 'cities/xw-zhuhai.json', 'ctr': [22.18, 113.55]}); json.dump(ix, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# a city known by its bigger neighbour's name in OpenStreetMap's places, or spelled out
+for i, (n, c) in {'xw-guadalupe': ('Monterrey', [25.67, -100.31]), 'xw-saint-louis': ('St. Louis', [38.63, -90.2]), 'xw-bogota': ('Bogotá', None)}.items():
+    for e in ix:
+        if e['id'] == i: e['name'] = n; e['ctr'] = c or e['ctr']
+json.dump(ix, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# Buenos Aires's Belgrano Norte stations are mapped once a platform, 'Del Viso a Retiro' and 'Del Viso a Villa Rosa': one station
+import re
+p = os.path.join(H, 'xw-buenos-aires.json'); d = json.load(open(p, encoding='utf-8')); N, out, n = {}, [], 0
+for s in d['stations']:
+    m = re.sub(r' a (Retiro|Villa Rosa|Grand Bourg|Boulogne|Del Viso)$', '', s[1]); n += m != s[1]; s[1] = m; h = next((o for o in N.get(m.lower(), []) if abs(o[2] - s[2]) < .004 and abs(o[3] - s[3]) < .005), None)
+    if h: h[4] += [x for x in s[4] if not any(y[0] == x[0] and y[2] == x[2] for y in h[4])]; continue
+    N.setdefault(m.lower(), []).append(s); out.append(s)
+if n: print('buenos aires', len(d['stations']), '->', len(out), 'stations'); d['stations'] = out; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
