@@ -2,6 +2,9 @@
 # and stop list (its running times from a typical trip), each with its own road shape (the feed's shapes.txt, thinned
 # and polyline-encoded), and every trip's start time per service day. The page moves each bus along its shape.
 #   python -I cities/gtfs_sched_bus.py feed.zip out.json "EMT Madrid" Europe/Madrid "#4E6E9E"
+# PLAIN=1 carries a feed on past its last date, each day as the last such weekday in it (Porto's STCP publishes a month at a
+# time), SUNDAYS=20261225,20270101 the holidays run as a Sunday; NOTE='autumn 2026 timetable' says so on the cards; LIVE='STCP (Porto)'
+# is the live network (index.html) these buses give way to, once it has most of them.
 import sys as _s; _s.stdout.reconfigure(encoding='utf-8', errors='replace')
 import sys, zipfile, csv, io, json, collections, datetime, math, os
 zf, outf, OP, TZ, COL = sys.argv[1:6]
@@ -67,15 +70,20 @@ exc = collections.defaultdict(dict)
 if 'calendar_dates.txt' in z.namelist():
     for c in rd('calendar_dates.txt'): exc[c['date']][c['service_id']] = c['exception_type']
 days, lists, ix = {}, [], {}; today = datetime.date.today()
-for k in range(21):
-    dt = today + datetime.timedelta(days=k); ds = dt.strftime('%Y%m%d'); wd = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'][dt.weekday()]
+LAST = max([*exc, *(c['end_date'] for c in cal.values())], default='0'); SUN = set(os.environ.get('SUNDAYS', '').split(','))
+for k in range(int(os.environ.get('DAYS', '21'))):
+    dt = today + datetime.timedelta(days=k); ds0 = dt.strftime('%Y%m%d')
+    if os.environ.get('PLAIN') == '1':
+        if ds0 in SUN: dt -= datetime.timedelta(days=(dt.weekday() + 1) % 7)
+        while dt.strftime('%Y%m%d') > LAST: dt -= datetime.timedelta(days=7)
+    ds = dt.strftime('%Y%m%d'); wd = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'][dt.weekday()]
     run = {sid for sid, c in cal.items() if c['start_date'] <= ds <= c['end_date'] and c[wd] == '1'}
     for sid, e in exc.get(ds, {}).items():
         if e == '1': run.add(sid)
         elif e == '2': run.discard(sid)
     v = sorted(x for sid in run if sid in by_service for x in by_service[sid]); kk = json.dumps(v)
     if kk not in ix: ix[kk] = len(lists); lists.append(v)
-    days[ds] = ix[kk]
+    days[ds0] = ix[kk]
 # each day's start times, compact: per pattern its first time then the gaps, base 36 (the page unpacks them once)
 def b36(n):
     a = '0123456789abcdefghijklmnopqrstuvwxyz'; o = ''
@@ -87,6 +95,6 @@ for L in lists:
     g = collections.defaultdict(list)
     for pi, t in L: g[pi].append(t)
     listsD.append({str(pi): ','.join(b36(t - (ts[i-1] if i else 0)) for i, t in enumerate(sorted(ts))) for pi, ts in g.items() for ts in [sorted(ts)]})
-d = {'lines': [], 'stations': [], 'op': OP, 'sched': {'patterns': patterns, 'shapes': shapes, 'days': days, 'listsD': listsD, 'tz': TZ}}
+d = {'lines': [], 'stations': [], 'op': OP, 'sched': {'patterns': patterns, 'shapes': shapes, 'days': days, 'listsD': listsD, 'tz': TZ, **{k.lower(): os.environ[k] for k in ('NOTE', 'LIVE') if os.environ.get(k)}}}
 json.dump(d, open(outf, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(patterns), 'patterns', len(shapes), 'shapes', [len(l) for l in lists], 'lists', os.path.getsize(outf)//1024, 'KB')

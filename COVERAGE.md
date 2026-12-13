@@ -179,3 +179,15 @@ bus destinations there (depots, crossroads) are still in their own script. Cyril
 (Russia, Ukraine, Bulgaria, Belarus, Kazakhstan, Athens, Tbilisi) are put into Latin letters by the page itself, letter
 for letter (`latin()`), for stations, destinations and line names alike. Arabic, Hebrew, Persian and Thai names with no
 English form in OpenStreetMap stay as they are.
+
+**Europe's S-Bahn lines (13 Dec 2026).** The suburban railway lines of 106 city areas (Munich S1–S8, Zürich's 26,
+Vienna, Frankfurt, Stuttgart, Milan, Prague, Cologne, Turin, Rome's FL lines, Barcelona's Rodalies…) are drawn in their
+own colours from OpenStreetMap (`cities/eu_suburban.py` → `cities/sub-*.json`), where a city's own file had none; their
+trains come from the shared timetable as before. Run it again after `osm_world_lines.py`. Networks whose lines have no
+colour in OpenStreetMap (Ostrava, Plzeň, Bratislava) are in one plain colour; Slovakia's numbered Os trains, Russia's
+elektrichkas and Lisbon's and Porto's Urbanos are not drawn as lines of their own.
+
+**Porto's STCP buses (13 Dec 2026).** The shared timetable has none and the city's live feed was sending 2 buses, so
+they run from STCP's own timetable (dadosabertos.cm-porto.pt, CC0). It covers 26 October to 26 November 2026 and is
+carried on week by week (`PLAIN=1` in `cities/gtfs_sched_bus.py`); the cards say 'autumn 2026 timetable'. The live
+buses take over once the feed has half of them again.
