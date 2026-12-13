@@ -18581,5 +18581,43 @@
 -25.43,
 -49.27
 ]
+},
+{
+"id": "bs-los-angeles",
+"name": "Los Angeles",
+"box": [
+33.729,
+-118.73,
+34.326,
+-117.991
+],
+"url": "cities/bs-los-angeles.json",
+"ctr": [
+34.05,
+-118.25
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-santa-monica",
+"name": "Los Angeles",
+"box": [
+33.925,
+-118.573,
+34.095,
+-118.209
+],
+"url": "cities/bs-santa-monica.json",
+"ctr": [
+34.02,
+-118.48
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]

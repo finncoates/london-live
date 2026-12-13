@@ -65,8 +65,12 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'nagasaki': ('Nagasaki', 'Nagasaki Kenei Bus', 'jbda-keneibus-nagasaki-kenei-bus', 'Asia/Tokyo', [32.75, 129.87]),
  'takasaki': ('Takasaki', 'Gunma Chuo Bus', 'odpt-GunmachuoBus-AllLines', 'Asia/Tokyo', [36.32, 139.01]),
  'colombo': ('Colombo', 'Lanka Metro Transit', 'mdb-3490', 'Asia/Colombo', [6.93, 79.85]),
+ 'los-angeles': ('Los Angeles', 'LA Metro', 'mdb-29', 'America/Los_Angeles', [34.05, -118.25]),
+ 'santa-monica': ('Los Angeles', 'Big Blue Bus', 'mdb-37', 'America/Los_Angeles', [34.02, -118.48]),
  'la-paz': ('La Paz', 'Mi Teleférico', 'mdb-3491', 'America/La_Paz', [-16.5, -68.14]),
 }
+J = os.path.join(H, 'bus_cities.json') # (and those the work list's run found: bus_batch.py)
+if os.path.exists(J): C.update({k: tuple(v) for k, v in json.load(open(J, encoding='utf-8')).items() if k not in C})
 IX = os.path.join(H, 'fr-index.json')
 def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a folder)
     with zipfile.ZipFile(z) as a: n = {os.path.basename(i): a.read(i) for i in a.namelist() if not i.endswith('/')}

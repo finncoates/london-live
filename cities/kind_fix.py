@@ -99,3 +99,7 @@ if os.path.exists(p):
     for s in d['stations']:
         if s[1] == 'Onbekend' and s[0] in N: s[1] = N[s[0]]; n += 1
     if n: json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('rotterdam', n, 'stations named')
+# British Columbia's capital is mapped as a smaller city than its suburb Saanich, and was called by its name
+p = os.path.join(H, 'world.json'); d = json.load(open(p, encoding='utf-8'))
+for c in d['cities']:
+    if c[0] == 'Saanich': c[:3] = ['Victoria', 48.4284, -123.3656]; json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('Saanich is Victoria')
