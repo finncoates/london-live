@@ -171,4 +171,7 @@ none of that line.
 `cities/names-jp.json` (8,500 names) and `cities/names-tw.json`, built from OpenStreetMap's `name:en` of railway stations
 (QLever; long-vowel marks dropped; a name read two ways is chosen by where the map is). The page loads them only when
 such a place is in view. Korea's (`names-kr.json`) and mainland China's (`names-cn.json`) railway stations likewise;
-bus destinations there (depots, crossroads) are still in their own script.
+bus destinations there (depots, crossroads) are still in their own script. Cyrillic, Greek and Georgian names
+(Russia, Ukraine, Bulgaria, Belarus, Kazakhstan, Athens, Tbilisi) are put into Latin letters by the page itself, letter
+for letter (`latin()`), for stations, destinations and line names alike. Arabic, Hebrew, Persian and Thai names with no
+English form in OpenStreetMap stay as they are.
