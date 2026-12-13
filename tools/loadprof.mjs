@@ -1,7 +1,7 @@
 // What a place downloads in its first N seconds, grouped by kind: node tools/loadprof.mjs "lat,lon,z" [seconds] [base url]
 import puppeteer from 'puppeteer-core';
 const [view, secs = 20, base = 'https://finncoates.github.io/london-live/'] = process.argv.slice(2);
-const b = await puppeteer.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:'new'});
+const b = await puppeteer.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:'new', args:['--disable-component-update', '--disable-background-networking']});
 const p = await b.newPage(); await p.setViewport({width:1200, height:800}); const c = await p.createCDPSession(); await c.send('Network.enable'); await c.send('Network.setCacheDisabled', {cacheDisabled:true});
 const reqs = new Map(); const t0 = Date.now();
 c.on('Network.responseReceived', e => reqs.set(e.requestId, {url:e.response.url, t:Date.now() - t0, bytes:0}));

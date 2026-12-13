@@ -39,7 +39,7 @@ for(const f of ['rail/darwin/server.mjs', 'rail/darwin/rt.mjs', 'rail/worker.js'
   if(r.status){ console.log('FAIL ' + f + ' does not parse: ' + (r.stderr || '').split(String.fromCharCode(10)).find(l => /Error/.test(l))); process.exit(1); } }
 const srv = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {cwd: ROOT, stdio: 'ignore'});
 await new Promise(r => setTimeout(r, 1200));
-const browser = await puppeteer.launch({executablePath: browserPath, headless: 'new', args: ['--no-first-run', '--window-size=1200,800', ...(process.platform === 'win32' ? [] : ['--no-sandbox'])]});
+const browser = await puppeteer.launch({executablePath: browserPath, headless: 'new', args: ['--disable-component-update', '--disable-background-networking', '--no-first-run', '--window-size=1200,800', ...(process.platform === 'win32' ? [] : ['--no-sandbox'])]});
 let bad = 0;
 try {
   for(const [name, view, check] of PLACES) for(let attempt = 1; attempt <= 2; attempt++){ // a failure is tried once more before it counts (a slow tile, a busy relay)

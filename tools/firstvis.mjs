@@ -1,7 +1,7 @@
 // when a place first shows its vehicles: node tools/firstvis.mjs "lat,lon,z" [base]
 import puppeteer from 'puppeteer-core';
 const [view, base = 'https://finncoates.github.io/london-live/'] = process.argv.slice(2);
-const b = await puppeteer.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:'new'});
+const b = await puppeteer.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:'new', args:['--disable-component-update', '--disable-background-networking']});
 const p = await b.newPage(); await p.setViewport({width:1200, height:800}); const t0 = Date.now();
 await p.goto(base + '?view=' + view, {waitUntil:'domcontentloaded', timeout:90000}); const dcl = Date.now() - t0; let lines = null, veh = null;
 for(let k = 0; k < 120 && veh == null; k++){ await new Promise(r => setTimeout(r, 250));
