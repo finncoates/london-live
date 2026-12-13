@@ -4349,7 +4349,7 @@ function liveThin(best, now){
   if(now - (TTV.thinAt || 0) < 10000) return; TTV.thinAt = now; const thin = TTV.thin ||= new Set(), due = new Map();
   const L = LIVE_ABROAD.filter(x => now - (TTV.live?.get(x[0])?.at || 0) < 120000); if(!L.length){ thin.clear(); return; }
   for(const [trip, {s}] of best) for(const x of L) if((x[5] || /BUS/).test(s[0]) && x[4].test(trip)){ const k = x[0] + '|' + kind0(s[0]); due.set(k, (due.get(k) || 0) + 1); }
-  for(const [k, n] of due){ const i = k.lastIndexOf('|'), got = TTV.live.get(k.slice(0, i)).by?.[k.slice(i + 1)] || 0; if(n >= 8 && got < n*0.3) thin.add(k); else if(got >= n*0.5 || n < 8 && got) thin.delete(k); }
+  for(const [k, n] of due){ const i = k.lastIndexOf('|'), by = TTV.live.get(k.slice(0, i)).by || {}, kd = k.slice(i + 1), got = by[kd] || kd === 'train' && by.metro || 0; /* (Toei's trains run through to Keisei: 'train' in the timetable, live as its metro) */ if(n >= 8 && got < n*0.3) thin.add(k); else if(got >= n*0.5 || n < 8 && got) thin.delete(k); }
 }
 function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().lat(), map.getCenter().lng()])) return; busStreets(); const now = Date.now(), seen = new Set();
   const liveKinds = new Set(); for(const [k, g] of GPS.list) if(k.startsWith('la:')) liveKinds.add(g.v.kind || 'bus'); // what the city's live feed actually has (Amsterdam's has no metro, Rotterdam's does)
