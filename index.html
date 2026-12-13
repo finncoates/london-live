@@ -446,6 +446,11 @@ const RAWS = 'https://raw.githubusercontent.com/finncoates/london-live/main/';
   window.fetch = async (u, o) => { const r = await f0(u, o); if(typeof u !== 'string' || /^https?:/.test(u) || !empty(r)) return r;
     const a = new URL(u, location.href); for(const x of [RAWS + a.pathname.replace(/^\/(london-live\/)?/, ''), a.origin + a.pathname + '?again=' + Date.now()]){ try{ const q = await f0(x, {cache:'reload', signal:AbortSignal.timeout(15000)}); if(q.ok && !empty(q)) return q; }catch(e){} }
     return r; }; }
+// the small map tiles, a block of them to a file (cities/pack.py): cityTile('nr', '514_-1') gives that tile, or null where there is none
+const PACK = {stops:4, tracks:4, nr:4, stn:4, busnet:3}, PACKS = new Map();
+function cityTile(kind, key){ const i = key.indexOf('_', 1), g = PACK[kind], k = kind + '/' + Math.floor(key.slice(0, i)/g) + '_' + Math.floor(key.slice(i + 1)/g); let p = PACKS.get(k);
+  if(!p){ p = fetch('cities/pk/' + k + '.json', {signal:AbortSignal.timeout(25000)}).then(r => { if(r.ok) return r.json(); if(r.status === 404) return {}; throw new Error('HTTP ' + r.status); }); PACKS.set(k, p); p.catch(() => PACKS.delete(k)); if(PACKS.size > 80) PACKS.delete(PACKS.keys().next().value); }
+  return p.then(o => o[key] ?? null); }
 (async () => {
 const Q = new URLSearchParams(location.search);
 window.T ||= s => s; window.LANG ||= 'en'; const T = window.T, LANG = window.LANG; // (i18n.js not loaded, blocked or offline: English, never a broken page)
@@ -1445,7 +1450,7 @@ const TRK = {sq:new Map(), Z:15, lines:new Set(), lineBox:[51.2, -0.65, 51.8, 0.
   shareBoxes:[[54.85, -1.75, 55.10, -1.30], [53.33, -1.55, 53.46, -1.28]], shareCol:{'tw-metro':'#E8A800', supertram:'#7A3E9D'}}; // lines: TfL lines whose tracks are known (drawn on them, not on the map's line, from zoom 15; inside lineBox)
 const trkHere = () => !document.body.classList.contains('abroad') && !MODES_OFF.has('rail') || nrLondon(); // Britain (its tracks: cities/tracks/)
 function trkSquare(i, j){ const k = i*4096 + j; let v = TRK.sq.get(k); // (a number, not a string: asked thousands of times a frame)
-  if(v === undefined){ TRK.sq.set(k, null); fetch('cities/tracks/' + i + '_' + j + '.json').then(r => r.ok ? r.json() : []).then(L => TRK.sq.set(k, (L || []).map(([d, pts, kd = 'r', ln, cl]) => { if(ln) for(const x of ln) TRK.lines.add(x);
+  if(v === undefined){ TRK.sq.set(k, null); cityTile('tracks', i + '_' + j).then(L => TRK.sq.set(k, (L || []).map(([d, pts, kd = 'r', ln, cl]) => { if(ln) for(const x of ln) TRK.lines.add(x);
       let a = 90, b = -90, c = 180, e = -180; for(const q of pts){ if(q[0] < a) a = q[0]; if(q[0] > b) b = q[0]; if(q[1] < c) c = q[1]; if(q[1] > e) e = q[1]; } return trkEdge({d, pts, bb:[a, b, c, e], kind:kd[0], tun:kd[1] === 't', lines:ln || null, cols:cl || null}); }))) /* (cols, abroad: each line's colour there, Tokyo's line codes) */
       .catch(() => setTimeout(() => { if(TRK.sq.get(k) === null) TRK.sq.delete(k); }, 6000)); return null; }
   return v; }
@@ -3485,7 +3490,7 @@ function drawBusNet(ctx){
   const ldn = regionOf([c.lat(), c.lng()]) === 'london';
   for(const t of busnetTiles()){
     if(ldn && !BUSNET.tiles.has(t)){ const [a, b] = t.split('_').map(Number); if([[a, b], [a + 1, b], [a, b + 1], [a + 1, b + 1]].every(([y, x]) => inGreaterLondon([y/10, x/10]))) { BUSNET.tiles.set(t, []); continue; } } // deep inside London: TfL's routes, no tile
-    if(!BUSNET.tiles.has(t)){ BUSNET.tiles.set(t, null); fetch('cities/busnet/' + t + '.json', {signal:AbortSignal.timeout(10000)}).then(r => r.ok ? r.json() : []).then(j => { BUSNET.tiles.set(t, j); }).catch(() => tileAgain(BUSNET.tiles, t)); continue; }
+    if(!BUSNET.tiles.has(t)){ BUSNET.tiles.set(t, null); cityTile('busnet', t).then(j => { BUSNET.tiles.set(t, j || []); }).catch(() => tileAgain(BUSNET.tiles, t)); continue; }
     const polys = BUSNET.tiles.get(t); if(!polys || !polys.length) continue;
     const key = t + '@' + zc + ':' + ORG.id; let path = BUSNET.path.get(key);
     if(!path){ path = new Path2D(); for(const poly of polys) poly.forEach((q, i) => { const w = wl(q, zc, O); i ? path.lineTo(w[0], w[1]) : path.moveTo(w[0], w[1]); }); BUSNET.path.set(key, path); if(BUSNET.path.size > 200) BUSNET.path.delete(BUSNET.path.keys().next().value); }
@@ -3751,14 +3756,14 @@ const worldRailAt = p => !(p[0] > 49.8 && p[0] < 61 && p[1] > -8.6 && p[1] < 1.9
 const railC = p => p && (RAILC.find(c => c.test(p)) || (worldRailAt(p) ? WRAIL : null)) || null;
 function worldStations(){ const c = map.getCenter(); if(!c || map.getZoom() < 10 || railC([c.lat(), c.lng()]) !== WRAIL) return; const b = map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast();
   for(let la = Math.floor(sw.lat() - 0.1); la <= Math.floor(ne.lat() + 0.1); la++) for(let lo = Math.floor(sw.lng() - 0.1); lo <= Math.floor(ne.lng() + 0.1); lo++){ const k = la + '_' + lo; if(WRAIL.sq.has(k)) continue;
-    if(WRAIL.sq.size > 40){ WRAIL.sq.clear(); WRAIL.list = []; } WRAIL.sq.set(k, 1); fetch('cities/stn/' + k + '.json').then(x => x.ok ? x.json() : []).then(j => { const have = new Set(WRAIL.list.map(x => x[0])); WRAIL.list = WRAIL.list.concat(j.filter(x => !have.has(x[0]))); SDOTS = null; linesSig = ''; }).catch(() => WRAIL.sq.delete(k)); } }
+    if(WRAIL.sq.size > 40){ WRAIL.sq.clear(); WRAIL.list = []; } WRAIL.sq.set(k, 1); cityTile('stn', k).then(j => { j ||= []; const have = new Set(WRAIL.list.map(x => x[0])); WRAIL.list = WRAIL.list.concat(j.filter(x => !have.has(x[0]))); SDOTS = null; linesSig = ''; }).catch(() => WRAIL.sq.delete(k)); } }
 setTimeout(() => { map.addListener('idle', worldStations); worldStations(); }, 1200);
 const europeWide = () => { const c = map.getCenter(); return c.lat() > 34 && c.lat() < 72 && c.lng() > -25 && c.lng() < 50; }; // (zoomed out near Europe: its own overview too)
 function nrPolysets(z){ const polysets = []; // the National Rail map tiles for the view (fetched as needed)
   if(z < 9){ { const c = map.getCenter(); if(c && railC([c.lat(), c.lng()]) === WRAIL){ if(NRNET.world) polysets.push(['world', NRNET.world]); else if(NRNET.world === undefined){ NRNET.world = null; fetch('cities/nr/world.json').then(r => r.json()).then(j => { NRNET.world = j; NRNET.n++; }).catch(() => { NRNET.world = undefined; }); } if(!europeWide()) return polysets; } } if(!NRNET.all){ if(!NRNET.loading){ NRNET.loading = true; fetch('cities/nr/all.json').then(r => r.json()).then(j => { NRNET.all = j; NRNET.n++; }).catch(() => { NRNET.loading = false; }); } return polysets; } polysets.push(['all', NRNET.all]); }
   else { const b = map.getBounds(); if(!b) return polysets; const sw = b.getSouthWest(), ne = b.getNorthEast();
     for(let la = Math.floor(sw.lat()*2); la <= Math.floor(ne.lat()*2); la++) for(let lo = Math.floor(sw.lng()*2); lo <= Math.floor(ne.lng()*2); lo++){ const t = la + '_' + lo;
-      if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
+      if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); cityTile('nr', t).then(j => { NRNET.tiles.set(t, j || []); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
       const ps = NRNET.tiles.get(t); if(ps && ps.length) polysets.push([t, ps]); } }
   if(nrPolysets.es && polysets.length) polysets.push(['es', nrPolysets.es]); // Eurostar's lines abroad
   return polysets; }
@@ -3851,7 +3856,7 @@ function nrAddTile(t, ps){
 function nrTiles(A, B){ // the map tiles between two stations: true once all are here (fetches the missing ones)
   let ok = true; const la0 = Math.floor(Math.min(A[0], B[0])*2), la1 = Math.floor(Math.max(A[0], B[0])*2), lo0 = Math.floor(Math.min(A[1], B[1])*2), lo1 = Math.floor(Math.max(A[1], B[1])*2);
   for(let la = la0; la <= la1; la++) for(let lo = lo0; lo <= lo1; lo++){ const t = la + '_' + lo;
-    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); }
+    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); cityTile('nr', t).then(j => { NRNET.tiles.set(t, j || []); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); }
     const ps = NRNET.tiles.get(t); if(ps == null) ok = false; else nrAddTile(t, ps); }
   return ok; }
 // shortest way along the track between two graph points (A*), not much longer than the straight line -> points, or null
@@ -4100,7 +4105,7 @@ const MELN = {ALM:'Alamein', BEG:'Belgrave', CBE:'Cranbourne', CCL:'City Circle'
   GON = {LW:'Lakeshore West', LE:'Lakeshore East', KI:'Kitchener', BR:'Barrie', ST:'Stouffville', MI:'Milton', RH:'Richmond Hill', UP:'UP Express'}; /* (Melbourne's and Toronto's trains come under their operators' codes, 'ALM', 'CBE => WGS', 'LW': the names on the signs, on the lines and on the trains alike) */
 const codeName = (n, T) => String(n || '').split(/\s*=>?\s*/).map(x => T[x] || x).join('–');
 const SHINK = {のぞみ:'Nozomi', ひかり:'Hikari', こだま:'Kodama', はやぶさ:'Hayabusa', はやて:'Hayate', やまびこ:'Yamabiko', なすの:'Nasuno', つばさ:'Tsubasa', こまち:'Komachi', とき:'Toki', たにがわ:'Tanigawa', かがやき:'Kagayaki', はくたか:'Hakutaka', あさま:'Asama', つるぎ:'Tsurugi', みずほ:'Mizuho', さくら:'Sakura', つばめ:'Tsubame'}; /* (the Shinkansen's services, in Latin letters: 'のぞみ61号' is Nozomi 61) */
-const ttName = (n, trip) => { { const m = /^([A-Z]{1,4} ?\d{1,3}[A-Z]?) \(\d{2,6}\)$/.exec(n || ''); if(m) return m[1]; if((n === 'MLR' || n === 'MLB') && trip && trip.includes('_us-mo-Metro-')) return n === 'MLR' ? 'Red' : 'Blue'; if(/^EST \d+$/.test(n || '')) return 'Eurostar' + n.slice(3); } /* (Germany's 'RB25 (10526)': the line, without the train's number) */ if(/^ME[ABC]1?$/.test(n || '')) return n.slice(2); const sk = /^([\u3041-\u3096]+)(\d+)号$/.exec(n || ''); if(sk && SHINK[sk[1]]) return SHINK[sk[1]] + ' ' + sk[2];
+const ttName = (n, trip) => { { const m = /^([A-Z]{1,4} ?\d{1,3}[A-Z]?) \(\d{2,6}\)$/.exec(n || ''); if(m) return m[1]; if((n === 'MLR' || n === 'MLB') && trip && trip.includes('_us-mo-Metro-')) return n === 'MLR' ? 'Red' : 'Blue'; if(/^EST \d+$/.test(n || '')) return 'Eurostar' + n.slice(3); } /* (Germany's 'RB25 (10526)': the line, without the train's number) */ if(/^ME[ABC]1?$/.test(n || '')) return n.slice(2); { const m = /^(?:METRÔ|CPTM) L(\d+)$/.exec(n || ''); if(m) return m[1]; } /* (São Paulo's 'METRÔ L4': line 4) */ const sk = /^([\u3041-\u3096]+)(\d+)号$/.exec(n || ''); if(sk && SHINK[sk[1]]) return SHINK[sk[1]] + ' ' + sk[2];
   return trip && /^[A-Z]{2,3}\b/.test(n || '') ? (trip.includes('_au-vic-Transport-Victoria-metro-trains_') ? codeName(n, MELN) : /_ca-on-(Metrolinx-|UP-Express_)/.test(trip) ? GON[n] || n : n) : trip && /_tr-ankara_/.test(trip) ? String(n || '').replace(/-[DG]$/, '') /* (Ankara's 'M1-D', 'M1-G': one line, its two directions) */ : n; };
 const ttMode = (m, trip, name) => /RAIL/.test(m) && trip.includes('_us-mo-Metro-stlouis_') ? 'TRAM' /* (St. Louis's MetroLink, coded as a railway) */ : trip.includes('_kr-korea_BR_') ? 'BUS' /* (Korea's timetable gives its city buses the code for trams: 1,500 of them in the middle of Seoul) */ : /TRAM/.test(m) && trip.includes('_my-ktmb_') ? 'SUBURBAN' /* (Malaysia's KTM Komuter trains, coded as trams) */ : /TRAM/.test(m) && name === 'BRT' && trip.includes('_my-rail-kl_') ? 'BUS' /* (Kuala Lumpur's Sunway busway) */ : m;
 const missionCode = (h, to) => /^[A-Z]{4}\d{0,2}$/.test(h || '') && to && !/^[A-Z]{4}$/.test(to); /* (Paris's RER trains go by a code, 'ZEMA': the place they end at, Saint-Germain-en-Laye, says more) */
@@ -4185,7 +4190,7 @@ function ttSnap0(kind, name, p){
     for(const pts of L.multi || []) look(pts, 300); if(best) return best; }
   if(kind !== 'train' || !railC(p) || typeof NRNET === 'undefined') return null;
   for(const dl of [-1, 0, 1]) for(const dn of [-1, 0, 1]){ const t = (Math.floor(p[0]*2) + dl) + '_' + (Math.floor(p[1]*2) + dn);
-    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); fetch('cities/nr/' + t + '.json').then(r => r.ok ? r.json() : []).then(j => { NRNET.tiles.set(t, j); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
+    if(!NRNET.tiles.has(t)){ NRNET.tiles.set(t, null); cityTile('nr', t).then(j => { NRNET.tiles.set(t, j || []); NRNET.n++; }).catch(() => tileAgain(NRNET.tiles, t)); continue; }
     for(const pts of NRNET.tiles.get(t) || []) look(pts, 2500); }
   return best; }
 const TT_DWELL = {train:40000, metro:20000, tram:15000}; /* ms: a stop's dwell where the timetable gives none (buses and boats: as given) */
@@ -4595,7 +4600,7 @@ function ukStopTiles(){ const b = map.getBounds(); if(!b) return []; const sw = 
   for(let la = Math.floor(sw.lat()*20); la <= Math.floor(ne.lat()*20); la++) for(let lo = Math.floor(sw.lng()*20); lo <= Math.floor(ne.lng()*20); lo++) out.push(la + '_' + lo);
   return out.length > 16 ? [] : out; }
 function ukStopsHere(){ const out = []; if(!PV || PV.z < 16 || stopsOff()) return out; // (PV: not before the map's first frame)
-  for(const t of ukStopTiles()){ if(!UKST.tiles.has(t)){ UKST.tiles.set(t, null); fetch('cities/stops/' + t + '.json').then(r => r.ok ? r.json() : null).then(j => { UKST.tiles.set(t, j); }).catch(() => UKST.tiles.set(t, false)); continue; }
+  for(const t of ukStopTiles()){ if(!UKST.tiles.has(t)){ UKST.tiles.set(t, null); cityTile('stops', t).then(j => { UKST.tiles.set(t, j); }).catch(() => UKST.tiles.set(t, false)); continue; }
     const d = UKST.tiles.get(t); if(d) for(const st of d.stops) out.push([st, d]); }
   return out; }
 function drawUKStops(ctx){
@@ -5422,7 +5427,7 @@ function stationIndex(){
 }
 const SR = {items:[], sel:-1};
 let CARD = null; // the stop or station card that's open (for ☆ Save and Share)
-function searchStations(text){
+function searchStations(text){ text = noStn(text.trim().toLowerCase());
   if(!STATIONS || STATIONS.length < 50) STATIONS = stationIndex();
   const q = text.toLowerCase().replace(/['’.]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').replace(/\bst\b/g, 'st').trim(); if(!q) return [];
   const q2 = q.replace(/^london /, ''), score = s => s.key.startsWith(q) || q2 !== q && s.key === q2 ? 0 : s.key.startsWith(q2) && q2 !== q ? 0.5 : s.key.split(' ').some(w => w.startsWith(q)) ? 1 : s.key.includes(q) ? 2 : 9; // ('london bridge': its key is 'bridge', as 'London Victoria' is 'victoria')
@@ -5451,11 +5456,12 @@ function searchLines(text){
 const lineResult = (s, i) => `<li role="option" data-i="${i}" class="${i===SR.sel?'on':''}" aria-selected="${i===SR.sel}">
   <span class="dots">${symbol(s.mode === 'bus' ? 'tube' : s.mode === 'train' || s.mode === 'rail' ? 'rail' : 'tube', s.col, 18)}</span>
   <span><b>${esc(s.mode === 'bus' ? (s.coach ? (s.op || 'Coach') + ' ' : 'Bus ') + s.name : s.name + (/line|^dlr$|bus$|ferry|car$|^trams$/i.test(s.name) || s.city ? '' : ' line'))}</b><small>${s.live ? (s.coach ? 'Long-distance coach · show where its coaches are' : esc(s.op || '') + ' · show its buses live') : 'Show the route and its ' + ({bus:'buses', river:'boats', cable:'cabins', tram:'trams', ferry:'boats'}[s.mode] || 'trains') + ' live'}</small></span></li>`;
+const noStn = q => q.replace(/\s+(?:train |railway |rail |metro |tube |underground )?(?:station|stn|gare|bahnhof)$/, ''); /* ('Leeds station' is Leeds) */
 function searchCityStations(text){
-  const q = text.trim().toLowerCase(); if(q.length < 2 && !/[\u3041-\u30ff\u4e00-\u9fff]/.test(q)) return []; const out = [];
+  const q0 = text.trim().toLowerCase(), q = q0.length > 10 ? noStn(q0) : q0; if(q.length < 2 && !/[\u3041-\u30ff\u4e00-\u9fff]/.test(q)) return []; const out = [];
   for(const d of cityData()) for(const st of d.stations || []){ const n = stName(st[1]).toLowerCase(), n0 = stRaw(st[1]).toLowerCase(); /* (in its own script too: 栄 as well as Sakae) */ if(n.startsWith(q) || (q.length >= 3 && n.includes(q)) || (n0 !== n && n0.startsWith(q))) out.push({cityHit:true, st, d, score:n.startsWith(q) || n0.startsWith(q) ? 0 : 1}); }
   if(typeof nrOn === 'function' && nrOn()) for(const [crs, n, la, lo] of RAIL.stations){ const k = n.toLowerCase(); if(k.startsWith(q) || (q.length >= 4 && k.includes(q)) || crs.toLowerCase() === q)
-    out.push({cityHit:true, st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], d:{url:'nr'}, score:crs.toLowerCase() === q ? -1 : k.startsWith(q) ? 0 : 1}); }
+    out.push({cityHit:true, st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], d:{url:'nr'}, score:crs.toLowerCase() === q || k === q ? -1 : k.startsWith(q) ? 0 : 1}); }
   { const c0 = map.getCenter(), rc = c0 && railC([c0.lat(), c0.lng()]); if(rc && rc.list) for(const [uic, n, la, lo] of rc.list){ const k = n.toLowerCase(); // France: SNCF's stations
     if(k.startsWith(q) || (q.length >= 4 && k.includes(q))) out.push({cityHit:true, st:[uic, n, la, lo, gareLines([uic, n, la, lo])], d:{url:'frgare'}, score:k.startsWith(q) ? 0.5 : 1.5}); } }
   const c = map.getCenter(), here = c ? [c.lat(), c.lng()] : [0, 0]; // same match: the nearer one first
@@ -5516,7 +5522,7 @@ function renderResults(){
 }
 // in London: National Rail stations elsewhere too (e.g. 'Brighton', 'Gatwick', 'MAN'), after London's own
 function searchNrElsewhere(text, have){
-  const q = text.trim().toLowerCase(); if(q.length < 3 && !/^[a-z]{3}$/.test(q)) return []; if(!RAIL.stations){ railStations().then(() => $('q').dispatchEvent(new Event('input'))).catch(() => {}); return []; }
+  const q = noStn(text.trim().toLowerCase()); if(q.length < 3 && !/^[a-z]{3}$/.test(q)) return []; if(!RAIL.stations){ railStations().then(() => $('q').dispatchEvent(new Event('input'))).catch(() => {}); return []; }
   const names = new Set(have.map(x => (x.name || '').toLowerCase().replace(/\s+(underground|dlr|rail)? ?station$/, '')));
   const near = (la, lo) => have.some(x => x.p && dist(x.p, [la, lo]) < 500); // (London Waterloo: already there as Waterloo)
   return RAIL.stations.filter(([crs, n, la, lo]) => { const k = n.toLowerCase(); return (k.startsWith(q) || crs.toLowerCase() === q || (q.length >= 4 && k.includes(q))) && !names.has(k) && !near(la, lo); })

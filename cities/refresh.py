@@ -69,6 +69,7 @@ def main():
         run([sys.executable, '-I', os.path.join(HERE, 'fr_stops.py')])
         bad = [f for f in glob.glob(os.path.join(HERE, '*.json')) if not ok_json(f)]
         if bad: print('NOT publishing: files that do not parse:', bad); return
+        if run([sys.executable, '-I', os.path.join(HERE, 'pack.py')]).returncode: print('NOT publishing: the map tiles could not be bundled'); return
         run(['git', 'add', '-A', 'cities'])
         r = run(['git', 'commit', '-q', '-m', 'Weekly refresh: ' + ', '.join(done) + ' rebuilt from their new timetables\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'])
         if r.returncode == 0: run(['git', 'push', '-q', 'origin', 'main'])  # (the smoke test runs first, and stops a broken page)

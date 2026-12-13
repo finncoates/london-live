@@ -5,3 +5,9 @@ tools/node_modules/
 tools/shot.mjs
 inbox/*
 !inbox/README.md
+# the small map tiles: bundled in cities/pk (cities/pack.py; --unpack writes them back)
+cities/stops/
+cities/tracks/
+cities/nr/*_*.json
+cities/stn/
+cities/busnet/
