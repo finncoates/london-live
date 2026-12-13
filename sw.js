@@ -16,7 +16,7 @@ const empty = r => r && r.ok && r.headers.get('content-length') === '0';
 async function whole(req){
   const r = await fetch(req); if(!empty(r)) return r;
   const u = new URL(req.url); if(u.origin !== location.origin) return r;
-  for(const x of [u.origin + u.pathname + '?again=' + Date.now(), RAWS + u.pathname.replace(/^\/(london-live\/)?/, '')]){ try{ const q = await fetch(x, {cache:'reload'}); if(q.ok && !empty(q)) return q; }catch(err){} }
+  for(const x of [RAWS + u.pathname.replace(/^\/(london-live\/)?/, ''), u.origin + u.pathname + '?again=' + Date.now()]){ try{ const q = await fetch(x, {cache:'reload'}); if(q.ok && !empty(q)) return q; }catch(err){} }
   return r;
 }
 function swr(e, name){
