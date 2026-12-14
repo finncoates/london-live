@@ -22088,5 +22088,170 @@
 47.06,
 21.93
 ]
+},
+{
+"id": "cable-medellin",
+"name": "Medellín",
+"box": [
+6.113,
+-75.754,
+6.426,
+-75.363
+],
+"url": "cities/cable-medellin.json"
+},
+{
+"id": "cable-bogota",
+"name": "Bogotá",
+"box": [
+4.449,
+-74.32,
+4.715,
+-74.031
+],
+"url": "cities/cable-bogota.json"
+},
+{
+"id": "cable-cali",
+"name": "Cali",
+"box": [
+3.295,
+-76.704,
+3.542,
+-76.409
+],
+"url": "cities/cable-cali.json"
+},
+{
+"id": "cable-pereira",
+"name": "Pereira",
+"box": [
+4.673,
+-75.836,
+4.929,
+-75.531
+],
+"url": "cities/cable-pereira.json"
+},
+{
+"id": "cable-manizales",
+"name": "Manizales",
+"box": [
+4.926,
+-75.652,
+5.187,
+-75.367
+],
+"url": "cities/cable-manizales.json"
+},
+{
+"id": "cable-caracas",
+"name": "Caracas",
+"box": [
+10.336,
+-67.05,
+10.617,
+-66.62
+],
+"url": "cities/cable-caracas.json"
+},
+{
+"id": "cable-santo-domingo",
+"name": "Santo Domingo",
+"box": [
+18.385,
+-70.19,
+18.664,
+-69.72
+],
+"url": "cities/cable-santo-domingo.json"
+},
+{
+"id": "cable-mexico-city",
+"name": "Mexico City",
+"box": [
+19.208,
+-99.372,
+19.678,
+-98.85
+],
+"url": "cities/cable-mexico-city.json"
+},
+{
+"id": "cable-ecatepec",
+"name": "Ecatepec",
+"box": [
+19.378,
+-99.258,
+19.689,
+-98.919
+],
+"url": "cities/cable-ecatepec.json"
+},
+{
+"id": "cable-uruapan",
+"name": "Uruapan",
+"box": [
+19.277,
+-102.217,
+19.55,
+-101.882
+],
+"url": "cities/cable-uruapan.json"
+},
+{
+"id": "cable-algiers",
+"name": "Algiers",
+"box": [
+36.661,
+2.881,
+36.924,
+3.187
+],
+"url": "cities/cable-algiers.json"
+},
+{
+"id": "cable-tizi-ouzou",
+"name": "Tizi Ouzou",
+"box": [
+36.573,
+3.907,
+36.849,
+4.204
+],
+"url": "cities/cable-tizi-ouzou.json"
+},
+{
+"id": "cable-nizhny-novgorod",
+"name": "Nizhny Novgorod",
+"box": [
+56.204,
+43.899,
+56.474,
+44.201
+],
+"url": "cities/cable-nizhny-novgorod.json"
+},
+{
+"id": "cable-chongqing",
+"name": "Chongqing",
+"box": [
+29.436,
+106.439,
+29.681,
+106.73
+],
+"url": "cities/cable-chongqing.json"
+},
+{
+"id": "cable-new-york",
+"name": "New York",
+"box": [
+40.637,
+-74.104,
+40.881,
+-73.814
+],
+"url": "cities/cable-new-york.json"
 }
 ]
