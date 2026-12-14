@@ -22062,5 +22062,16 @@
 43.771,
 142.365
 ]
+},
+{
+"id": "boats-istanbul",
+"name": "Istanbul",
+"box": [
+40.75,
+28.85,
+41.2,
+29.25
+],
+"url": "cities/boats-istanbul.json"
 }
 ]
