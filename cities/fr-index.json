@@ -22268,5 +22268,1179 @@
 14.693,
 -17.447
 ]
+},
+{
+"id": "bs-hanoi",
+"name": "Hanoi",
+"box": [
+20.659,
+105.426,
+21.325,
+106.087
+],
+"url": "cities/bs-hanoi.json",
+"ctr": [
+21.028,
+105.854
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-ho-chi-minh-city",
+"name": "Ho Chi Minh City",
+"box": [
+10.503,
+106.454,
+11.025,
+106.893
+],
+"url": "cities/bs-ho-chi-minh-city.json",
+"ctr": [
+10.774,
+106.717
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-neuquen",
+"name": "Neuquén",
+"box": [
+-39.045,
+-68.468,
+-38.792,
+-67.915
+],
+"url": "cities/bs-neuquen.json",
+"ctr": [
+-38.952,
+-68.059
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-zhuhai",
+"name": "Zhuhai",
+"box": [
+21.989,
+113.146,
+22.474,
+113.639
+],
+"url": "cities/bs-zhuhai.json",
+"ctr": [
+22.274,
+113.572
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jiangmen",
+"name": "Jiangmen",
+"box": [
+22.269,
+112.533,
+22.823,
+113.317
+],
+"url": "cities/bs-jiangmen.json",
+"ctr": [
+22.582,
+113.076
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-huizhou",
+"name": "Huizhou",
+"box": [
+22.733,
+114.186,
+23.232,
+114.741
+],
+"url": "cities/bs-huizhou.json",
+"ctr": [
+23.113,
+114.413
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-dongguan",
+"name": "Dongguan",
+"box": [
+22.737,
+113.528,
+23.154,
+113.978
+],
+"url": "cities/bs-dongguan.json",
+"ctr": [
+23.018,
+113.745
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-vladivostok",
+"name": "Vladivostok",
+"box": [
+42.932,
+131.688,
+43.337,
+132.143
+],
+"url": "cities/bs-vladivostok.json",
+"ctr": [
+43.115,
+131.886
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nantong",
+"name": "Nantong",
+"box": [
+31.808,
+120.709,
+32.129,
+121.16
+],
+"url": "cities/bs-nantong.json",
+"ctr": [
+31.983,
+120.891
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-zhongshan",
+"name": "Zhongshan",
+"box": [
+22.188,
+113.181,
+22.744,
+113.659
+],
+"url": "cities/bs-zhongshan.json",
+"ctr": [
+22.52,
+113.387
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-macau",
+"name": "Macau",
+"box": [
+21.981,
+113.094,
+22.379,
+113.612
+],
+"url": "cities/bs-macau.json",
+"ctr": [
+22.19,
+113.538
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-saratov",
+"name": "Saratov",
+"box": [
+51.405,
+45.823,
+51.653,
+46.147
+],
+"url": "cities/bs-saratov.json",
+"ctr": [
+51.53,
+46.035
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-krasnoyarsk",
+"name": "Krasnoyarsk",
+"box": [
+55.934,
+92.651,
+56.148,
+93.111
+],
+"url": "cities/bs-krasnoyarsk.json",
+"ctr": [
+56.009,
+92.873
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-manila",
+"name": "Manila",
+"box": [
+14.321,
+120.903,
+14.822,
+121.123
+],
+"url": "cities/bs-manila.json",
+"ctr": [
+14.59,
+120.98
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-quezon-city",
+"name": "Quezon City",
+"box": [
+14.262,
+120.909,
+14.888,
+121.182
+],
+"url": "cities/bs-quezon-city.json",
+"ctr": [
+14.651,
+121.049
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-zhaoqing",
+"name": "Zhaoqing",
+"box": [
+22.784,
+112.23,
+23.353,
+112.846
+],
+"url": "cities/bs-zhaoqing.json",
+"ctr": [
+23.05,
+112.46
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-yangzhou",
+"name": "Yangzhou",
+"box": [
+32.228,
+119.151,
+32.619,
+119.616
+],
+"url": "cities/bs-yangzhou.json",
+"ctr": [
+32.397,
+119.408
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-gaoyou",
+"name": "Gaoyou",
+"box": [
+32.427,
+119.151,
+33.069,
+119.812
+],
+"url": "cities/bs-gaoyou.json",
+"ctr": [
+32.786,
+119.43
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-chelyabinsk",
+"name": "Chelyabinsk",
+"box": [
+55.031,
+61.132,
+55.288,
+61.654
+],
+"url": "cities/bs-chelyabinsk.json",
+"ctr": [
+55.16,
+61.403
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kaiping",
+"name": "Kaiping",
+"box": [
+22.165,
+112.442,
+22.755,
+112.942
+],
+"url": "cities/bs-kaiping.json",
+"ctr": [
+22.38,
+112.693
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lima",
+"name": "Lima",
+"box": [
+-12.208,
+-77.139,
+-11.885,
+-76.971
+],
+"url": "cities/bs-lima.json",
+"ctr": [
+-12.046,
+-77.031
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-longgang",
+"name": "Longgang",
+"box": [
+22.666,
+114.342,
+23.166,
+114.699
+],
+"url": "cities/bs-longgang.json",
+"ctr": [
+22.723,
+114.243
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-taishan",
+"name": "Taishan",
+"box": [
+21.847,
+112.407,
+22.446,
+113.118
+],
+"url": "cities/bs-taishan.json",
+"ctr": [
+22.254,
+112.788
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-buenos-aires",
+"name": "Buenos Aires",
+"box": [
+-34.841,
+-58.834,
+-34.393,
+-58.196
+],
+"url": "cities/bs-buenos-aires.json",
+"ctr": [
+-34.61,
+-58.389
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-edirne",
+"name": "Edirne",
+"box": [
+41.589,
+26.479,
+41.738,
+26.688
+],
+"url": "cities/bs-edirne.json",
+"ctr": [
+41.676,
+26.559
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-da-nang",
+"name": "Da Nang",
+"box": [
+15.923,
+108.034,
+16.16,
+108.301
+],
+"url": "cities/bs-da-nang.json",
+"ctr": [
+16.069,
+108.224
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-batumi",
+"name": "Batumi",
+"box": [
+41.578,
+41.552,
+41.748,
+41.773
+],
+"url": "cities/bs-batumi.json",
+"ctr": [
+41.651,
+41.636
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nalchik",
+"name": "Nalchik",
+"box": [
+43.399,
+43.506,
+43.552,
+43.749
+],
+"url": "cities/bs-nalchik.json",
+"ctr": [
+43.477,
+43.597
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-stary-oskol",
+"name": "Stary Oskol",
+"box": [
+51.236,
+37.717,
+51.391,
+37.995
+],
+"url": "cities/bs-stary-oskol.json",
+"ctr": [
+51.298,
+37.833
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-ipoh",
+"name": "Ipoh",
+"box": [
+4.357,
+100.925,
+4.739,
+101.2
+],
+"url": "cities/bs-ipoh.json",
+"ctr": [
+4.599,
+101.09
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-enping",
+"name": "Enping",
+"box": [
+21.902,
+112.178,
+22.414,
+112.812
+],
+"url": "cities/bs-enping.json",
+"ctr": [
+22.186,
+112.3
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-yantian",
+"name": "Yantian",
+"box": [
+22.603,
+114.183,
+22.836,
+114.727
+],
+"url": "cities/bs-yantian.json",
+"ctr": [
+22.559,
+114.232
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-dong-nai",
+"name": "Dong Nai",
+"box": [
+10.838,
+106.628,
+11.119,
+107.419
+],
+"url": "cities/bs-dong-nai.json",
+"ctr": [
+10.918,
+106.848
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-yogyakarta",
+"name": "Yogyakarta",
+"box": [
+-7.856,
+110.302,
+-7.717,
+110.512
+],
+"url": "cities/bs-yogyakarta.json",
+"ctr": [
+-7.801,
+110.365
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kunming",
+"name": "Kunming",
+"box": [
+24.845,
+102.592,
+25.15,
+102.915
+],
+"url": "cities/bs-kunming.json",
+"ctr": [
+25.04,
+102.717
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jiaxing",
+"name": "Jiaxing",
+"box": [
+30.751,
+120.739,
+31.022,
+121.034
+],
+"url": "cities/bs-jiaxing.json",
+"ctr": [
+30.747,
+120.751
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-santa-rosa",
+"name": "Santa Rosa",
+"box": [
+-36.707,
+-64.421,
+-36.554,
+-64.22
+],
+"url": "cities/bs-santa-rosa.json",
+"ctr": [
+-36.62,
+-64.291
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nouakchott",
+"name": "Nouakchott",
+"box": [
+17.962,
+-16.039,
+18.191,
+-15.855
+],
+"url": "cities/bs-nouakchott.json",
+"ctr": [
+18.079,
+-15.978
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-caloocan",
+"name": "Caloocan",
+"box": [
+14.521,
+120.874,
+14.906,
+121.063
+],
+"url": "cities/bs-caloocan.json",
+"ctr": [
+14.651,
+120.972
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-beijing",
+"name": "Beijing",
+"box": [
+39.821,
+116.054,
+40.097,
+116.648
+],
+"url": "cities/bs-beijing.json",
+"ctr": [
+39.906,
+116.391
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jiashan",
+"name": "Jiashan",
+"box": [
+30.754,
+120.782,
+31.012,
+121.047
+],
+"url": "cities/bs-jiashan.json",
+"ctr": [
+30.834,
+120.922
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jaipur",
+"name": "Jaipur",
+"box": [
+26.739,
+75.552,
+27.036,
+75.899
+],
+"url": "cities/bs-jaipur.json",
+"ctr": [
+26.916,
+75.819
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-son-tay",
+"name": "Sơn Tây",
+"box": [
+20.727,
+105.278,
+21.244,
+105.82
+],
+"url": "cities/bs-son-tay.json",
+"ctr": [
+21.139,
+105.504
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sihui",
+"name": "Sihui",
+"box": [
+23.185,
+112.562,
+23.432,
+112.805
+],
+"url": "cities/bs-sihui.json",
+"ctr": [
+23.329,
+112.728
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-haiphong",
+"name": "Haiphong",
+"box": [
+20.607,
+106.445,
+20.965,
+107.084
+],
+"url": "cities/bs-haiphong.json",
+"ctr": [
+20.883,
+106.679
+]
+},
+{
+"id": "bs-dasmarinas",
+"name": "Dasmariñas",
+"box": [
+14.155,
+120.819,
+14.649,
+121.119
+],
+"url": "cities/bs-dasmarinas.json",
+"ctr": [
+14.327,
+120.937
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-paranaque",
+"name": "Parañaque",
+"box": [
+13.924,
+120.864,
+14.584,
+121.201
+],
+"url": "cities/bs-paranaque.json",
+"ctr": [
+14.501,
+120.992
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-long-xuyen",
+"name": "Long Xuyên",
+"box": [
+9.944,
+105.09,
+10.588,
+105.826
+],
+"url": "cities/bs-long-xuyen.json",
+"ctr": [
+10.39,
+105.434
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-pushkin",
+"name": "Pushkin",
+"box": [
+59.504,
+30.019,
+59.613,
+30.176
+],
+"url": "cities/bs-pushkin.json",
+"ctr": [
+59.722,
+30.416
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-taguig",
+"name": "Taguig",
+"box": [
+14.387,
+120.98,
+14.712,
+121.12
+],
+"url": "cities/bs-taguig.json",
+"ctr": [
+14.527,
+121.075
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-ulaanbaatar",
+"name": "Ulaanbaatar",
+"box": [
+47.847,
+106.826,
+47.984,
+106.957
+],
+"url": "cities/bs-ulaanbaatar.json",
+"ctr": [
+47.919,
+106.918
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-viet-tri",
+"name": "Việt Trì",
+"box": [
+20.97,
+105.261,
+21.32,
+105.806
+],
+"url": "cities/bs-viet-tri.json",
+"ctr": [
+21.314,
+105.395
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-phu-ly",
+"name": "Phủ Lý",
+"box": [
+20.584,
+105.704,
+21.049,
+105.996
+],
+"url": "cities/bs-phu-ly.json",
+"ctr": [
+20.531,
+105.919
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-shanghai",
+"name": "Shanghai",
+"box": [
+31.061,
+121.384,
+31.26,
+121.627
+],
+"url": "cities/bs-shanghai.json",
+"ctr": [
+31.232,
+121.469
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-muntinlupa",
+"name": "Muntinlupa",
+"box": [
+14.312,
+120.941,
+14.615,
+121.105
+],
+"url": "cities/bs-muntinlupa.json",
+"ctr": [
+14.389,
+121.045
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-cuzco",
+"name": "Cuzco",
+"box": [
+-13.582,
+-72.032,
+-13.488,
+-71.855
+],
+"url": "cities/bs-cuzco.json",
+"ctr": [
+-13.517,
+-71.978
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-suqian",
+"name": "Suqian",
+"box": [
+33.848,
+118.171,
+34.091,
+118.447
+],
+"url": "cities/bs-suqian.json",
+"ctr": [
+33.965,
+118.27
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-huidong",
+"name": "Huidong",
+"box": [
+22.683,
+114.408,
+22.848,
+114.759
+],
+"url": "cities/bs-huidong.json",
+"ctr": [
+22.984,
+114.716
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-can-tho",
+"name": "Cần Thơ",
+"box": [
+9.945,
+105.391,
+10.159,
+105.833
+],
+"url": "cities/bs-can-tho.json",
+"ctr": [
+10.036,
+105.787
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-suihua",
+"name": "Suihua",
+"box": [
+46.583,
+126.918,
+46.756,
+127.048
+],
+"url": "cities/bs-suihua.json",
+"ctr": [
+46.651,
+126.963
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-rosario",
+"name": "Rosario",
+"box": [
+-32.987,
+-61.063,
+-32.854,
+-60.596
+],
+"url": "cities/bs-rosario.json",
+"ctr": [
+-32.959,
+-60.662
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-yangxi",
+"name": "Yangxi",
+"box": [
+21.492,
+111.343,
+21.8,
+111.666
+],
+"url": "cities/bs-yangxi.json",
+"ctr": [
+21.756,
+111.613
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]

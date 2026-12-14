@@ -1,0 +1,181 @@
+# City buses where nobody publishes a timetable but OpenStreetMap's volunteers have written down each route and how often it
+# runs (the route relation's "interval"): Hanoi, Ho Chi Minh City, Addis Ababa, Manila, cities in China and Russia…
+# Estimates, marked as such (the user's decision of 2026-12-12): a bus every so many minutes along the real route.
+#   python cities/osm_buses.py [city …]    -> cities/bs-<city>.json (by bus_bake.py, from a small GTFS made here) and fr-index.json
+#   then bs_net.py <cities> and pack.py, as after bus_cities.py
+# Needs .build/world/bus_int_cities.json: [[city, country, lat, lon, people, [relation ids]], …] (which cities have 10 such routes
+# and no buses in the shared timetable; made by cand.py, see the notes of 14 Dec 2026)
+import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import os, re, io, csv, json, math, time, zipfile, collections, unicodedata, datetime
+H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); Z = os.path.join(H, '.build', 'buses'); Q = os.path.join(B, 'osmbus'); os.makedirs(Z, exist_ok=True); os.makedirs(Q, exist_ok=True); sys.path.insert(0, H)
+from qlever import q as ql; from bus_bake import bake
+IX = os.path.join(H, 'fr-index.json'); slug = lambda s: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()).strip('-')
+TZ = {'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar': 'America/Argentina/Buenos_Aires', 'uz': 'Asia/Tashkent', 'kz': 'Asia/Almaty', 'by': 'Europe/Minsk', 'tr': 'Europe/Istanbul', 'eg': 'Africa/Cairo', 'sa': 'Asia/Riyadh', 'ae': 'Asia/Dubai',
+      'pk': 'Asia/Karachi', 'bd': 'Asia/Dhaka', 'vn': 'Asia/Ho_Chi_Minh', 'ph': 'Asia/Manila', 'id': 'Asia/Jakarta', 'my': 'Asia/Kuala_Lumpur', 'pe': 'America/Lima', 'ec': 'America/Guayaquil', 'co': 'America/Bogota', 'do': 'America/Santo_Domingo', 'pa': 'America/Panama', 'mx': 'America/Mexico_City',
+      'dz': 'Africa/Algiers', 'tn': 'Africa/Tunis', 'ma': 'Africa/Casablanca', 'ng': 'Africa/Lagos', 'za': 'Africa/Johannesburg', 'ge': 'Asia/Tbilisi', 'cl': 'America/Santiago', 'cu': 'America/Havana', 'et': 'Africa/Addis_Ababa', 'lk': 'Asia/Colombo', 'np': 'Asia/Kathmandu', 'iq': 'Asia/Baghdad',
+      'mo': 'Asia/Macau', 'hk': 'Asia/Hong_Kong', 'tw': 'Asia/Taipei', 'ua': 'Europe/Kyiv', 'rs': 'Europe/Belgrade', 'bg': 'Europe/Sofia', 'ro': 'Europe/Bucharest', 'al': 'Europe/Tirane', 'bo': 'America/La_Paz', 'uy': 'America/Montevideo', 'py': 'America/Asuncion', 'gt': 'America/Guatemala', 'ni': 'America/Managua', 'ba': 'Europe/Sarajevo', 'mk': 'Europe/Skopje', 'md': 'Europe/Chisinau',
+      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain'}
+def zone(cc, lo):
+    if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
+    if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
+    return TZ[cc]
+K = 111320; D = lambda p, q: math.hypot((p[0]-q[0])*K, (p[1]-q[1])*K*math.cos(math.radians(p[0])))
+un = lambda s: re.sub(r'^"|"(@\w+|\^\^.*)?$', '', s or '').replace('\\"', '"').strip(); latin = lambda s: not re.search(r'[^\x00-ɏḀ-ỿ -⁯]', s or '')
+def minutes(s): # '10', '8-12', '00:15', '15;20' -> minutes
+    v = []
+    for x in re.split(r'[;,/]|(?<=\d)\s*[-–~]\s*', s):
+        m = re.fullmatch(r'\s*(?:(\d{1,2}):)?(\d{1,3})(?::00)?\s*(?:min\w*)?\s*', x)
+        if m: v.append(int(m[1] or 0)*60 + int(m[2]))
+    v = [x for x in v if x]; n = sum(v)/len(v) if v else 0; return n if 2 <= n <= 240 else 0
+def fetch(name, ids):
+    out = []
+    for i in range(0, len(ids), 50):
+        f = os.path.join(Q, f'{name}-{i}.json')
+        if not os.path.exists(f):
+            v = 'VALUES ?r { ' + ' '.join('osmrel:' + x for x in ids[i:i+50]) + ' } '; got = []
+            for s in ('SELECT ?r ?ref ?n ?i ?o ?a ?b ?ne ?op WHERE { ' + v + '?r osmkey:interval ?i . OPTIONAL{?r osmkey:ref ?ref} OPTIONAL{?r osmkey:name ?n} OPTIONAL{?r osmkey:opening_hours ?o} OPTIONAL{?r osmkey:from ?a} OPTIONAL{?r osmkey:to ?b} OPTIONAL{?r <https://www.openstreetmap.org/wiki/Key:name:en> ?ne} OPTIONAL{?r osmkey:operator ?op} }',
+                      'SELECT ?r ?m ?role ?pos WHERE { ' + v + '?r osmrel:member ?b . ?b osmrel:member_id ?m . ?b osmrel:member_role ?role . ?b osmrel:member_pos ?pos }',
+                      'SELECT DISTINCT ?m ?w ?n ?ne WHERE { ' + v + '?r osmrel:member ?b . ?b osmrel:member_id ?m . ?m geo:hasGeometry/geo:asWKT ?w . OPTIONAL{?m osmkey:name ?n} OPTIONAL{?m <https://www.openstreetmap.org/wiki/Key:name:en> ?ne} }'):
+                for t in range(3):
+                    r = ql(s, 170)
+                    if r: break
+                    time.sleep(8)
+                if not r: raise RuntimeError('no answer')
+                got.append([l.split('\t') for l in r.split('\n')[1:] if l]); time.sleep(.5)
+            json.dump(got, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+        out.append(json.load(open(f, encoding='utf-8')))
+    return out
+def chain(ways): # the route's ways in their order, turned the right way round, roundabouts cut where the bus leaves them -> points, metres of gaps
+    P = []; gap = 0
+    for n, w in enumerate(ways):
+        nx = ways[n+1] if n + 1 < len(ways) else None
+        if w[0] == w[-1] and len(w) > 3 and P and nx:
+            c = w[:-1]; i = min(range(len(c)), key=lambda j: D(c[j], P[-1])); ends = [nx[0], nx[-1]] if nx[0] != nx[-1] else nx; o = min(range(len(c)), key=lambda j: min(D(c[j], e) for e in ends)); w = [c[(i + k) % len(c)] for k in range((o - i) % len(c) + 1)]
+        elif not P:
+            if nx and min(D(w[0], nx[0]), D(w[0], nx[-1])) < min(D(w[-1], nx[0]), D(w[-1], nx[-1])): w = w[::-1]
+        elif D(P[-1], w[-1]) < D(P[-1], w[0]): w = w[::-1]
+        if P: gap += max(0, D(P[-1], w[0]) - 5)
+        P += [p for k, p in enumerate(w) if k or not P or p != P[-1]]
+    return P, gap
+def through(ways, stops): # a route whose ways are out of order or have holes: from stop to stop along them, whatever their order (holes up to 60 m closed)
+    import heapq
+    G = collections.defaultdict(dict); ends = []
+    for w in ways:
+        ends += [w[0], w[-1]]
+        for a, b in zip(w, w[1:]):
+            if a != b: G[a][b] = G[b][a] = D(a, b)
+    cell = collections.defaultdict(list)
+    for n in list(G): cell[round(n[0]*1500), round(n[1]*1500)].append(n)
+    near = lambda p, r: [n for y in range(-r, r + 1) for x in range(-r, r + 1) for n in cell.get((round(p[0]*1500) + y, round(p[1]*1500) + x), [])]
+    for e in set(ends):
+        if len(G[e]) < 2:
+            c = [n for n in near(e, 1) if n != e and n not in G[e]]
+            if c:
+                b = min(c, key=lambda n: D(n, e))
+                if D(b, e) < 60: G[e][b] = G[b][e] = 2*D(b, e) + 1
+    P, hole, last = [], 0, None
+    for p, _ in stops:
+        c = near(p, 2); n = min(c, key=lambda x: D(x, p), default=None)
+        if n is None or D(n, p) > 90: continue
+        if last is None: P = [n]; last = n; continue
+        d = {last: 0}; pr = {}; h = [(0, last)]; lim = 3*D(last, n) + 800
+        while h:
+            k, u = heapq.heappop(h)
+            if u == n or k > lim: break
+            if k > d[u]: continue
+            for v, w in G[u].items():
+                if k + w < d.get(v, 9e9): d[v] = k + w; pr[v] = u; heapq.heappush(h, (k + w, v))
+        if n in pr or n == last:
+            q = [n]
+            while q[-1] != last: q.append(pr[q[-1]])
+            P += q[::-1][1:]
+        else: hole += D(last, n); P.append(n)
+        last = n
+    return P, hole
+def city(name, cc, la, lo, ids):
+    key = slug(name); tz = zone(cc, lo); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
+    for tags, mem, geo in fetch(key + '-' + cc, sorted(ids, key=int)):
+        W, S = {}, {}
+        for m, w, n, *ne in geo:
+            x = rid(m); c = [(round(float(b), 6), round(float(a), 6)) for a, b in re.findall(r'([-\d.]+) ([-\d.]+)', w.split('^^')[0])]; nm = un(n); e = un(ne[0]) if ne else ''
+            if c: W[x[1] + x[2]] = c; S[x[1] + x[2]] = nm if latin(nm) or not e else e
+        M = collections.defaultdict(list)
+        for r, m, role, pos in mem: x = rid(m); M[rid(r)[2]].append((int(un(pos)), x[1] + x[2], un(role)))
+        seen = set()
+        for r, ref, n, iv, oh, a, b, ne, *op in tags:
+            i = rid(r)[2]
+            if i in seen: continue
+            seen.add(i); e = minutes(un(iv)); ref = un(ref) or re.sub(r'\s*[:：].*$', '', un(n))[:12]; mm = sorted(M[i]); ops[un(op[0]) if op else ''] += 1
+            if not e: bad['interval'] += 1; continue
+            ways = [W[m] for _, m, role in mm if m[0] == 'w' and not re.match(r'stop|platform', role) and len(W.get(m, [])) > 1]
+            if len(ways) < 2: bad['no ways'] += 1; continue
+            st = []
+            for want in (r'stop', r'platform'): # the stops themselves; else the platforms beside them
+                for _, m, role in mm:
+                    if re.match(want, role) and m in W and S.get(m): st.append((W[m][0], S[m]))
+                if len(st) > 3: break
+                st = []
+            P, gap = chain(ways); L = sum(D(p, q) for p, q in zip(P, P[1:]))
+            if (gap > max(250, .05*L)) and len(st) > 3:
+                P2, g2 = through(ways, st); L2 = sum(D(p, q) for p, q in zip(P2, P2[1:]))
+                if len(P2) > 2 and g2 < .1*L2: P, gap, L = P2, g2, L2; bad['mended'] += 1
+            if L < 1500 or L > 90000 or gap > max(400, .12*L): bad['broken'] += 1; continue
+            to, fr = un(b), un(a)
+            if not st: st = [(P[0], fr or 'Start'), (P[-1], to or 'End')]
+            else:
+                cum = [0]
+                for p, q in zip(P, P[1:]): cum.append(cum[-1] + D(p, q))
+                o, i0 = [], 0
+                for p, nm in st: # in order along the way
+                    j = min(range(i0, min(len(P), i0 + max(40, len(P)//2))), key=lambda j: D(P[j], p))
+                    if D(P[j], p) < 120 and (not o or cum[j] > o[-1][2] + 60): o.append((p, nm, cum[j])); i0 = j
+                if len(o) < 3: st = [(P[0], fr or st[0][1]), (P[-1], to or st[-1][1])]
+                else: st = [(p, nm) for p, nm, _ in o]
+            h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290)
+            if h1 <= h0: h1 += 1440
+            trips.append([ref, i, P, st, L, e, h0, h1])
+    by = collections.Counter(t[0] for t in trips); more = []
+    for t in trips: # drawn one way only: the other way as well
+        if by[t[0]] == 1 and D(t[2][0], t[2][-1]) > 800: more.append([t[0], t[1] + 'b', t[2][::-1], t[3][::-1], *t[4:]])
+    trips += more; seen = collections.Counter(); keep = []
+    for t in trips: # (variants of one line: each at the interval given, but not five copies of one direction)
+        k = (t[0], round(t[2][0][0], 2), round(t[2][0][1], 2), round(t[2][-1][0], 2), round(t[2][-1][1], 2)); seen[k] += 1
+        if seen[k] == 1: keep.append(t)
+    if len(keep) < 6: print(name, 'only', len(keep), 'routes usable', dict(bad)); return None
+    T = {n: [] for n in ('agency.txt', 'routes.txt', 'trips.txt', 'stops.txt', 'stop_times.txt', 'shapes.txt', 'frequencies.txt', 'calendar.txt')}; hms = lambda s: f'{int(s)//3600:02d}:{int(s)//60%60:02d}:{int(s)%60:02d}'; sid = {}
+    T['agency.txt'] = [['agency_id', 'agency_name', 'agency_url', 'agency_timezone'], ['1', name, 'https://www.openstreetmap.org', tz]]; T['routes.txt'] = [['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type']]; T['trips.txt'] = [['route_id', 'service_id', 'trip_id', 'trip_headsign', 'shape_id']]; T['stops.txt'] = [['stop_id', 'stop_name', 'stop_lat', 'stop_lon']]
+    T['stop_times.txt'] = [['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence']]; T['shapes.txt'] = [['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence']]; T['frequencies.txt'] = [['trip_id', 'start_time', 'end_time', 'headway_secs']]; d0 = datetime.date.today() - datetime.timedelta(days=7)
+    T['calendar.txt'] = [['service_id', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'start_date', 'end_date'], ['d', *'1111111', d0.strftime('%Y%m%d'), (d0 + datetime.timedelta(days=400)).strftime('%Y%m%d')]]
+    for r in sorted({t[0] for t in keep}): T['routes.txt'].append([r, '1', r, '', '3'])
+    for n, (ref, i, P, st, L, e, h0, h1) in enumerate(keep):
+        T['trips.txt'].append([ref, 'd', i, st[-1][1], i]); cum = 0; at = 0
+        for k, (p, nm) in enumerate(st):
+            sk = (nm, round(p[0], 4), round(p[1], 4))
+            if sk not in sid: sid[sk] = str(len(sid) + 1); T['stops.txt'].append([sid[sk], nm, p[0], p[1]])
+        for k, p in enumerate(P): T['shapes.txt'].append([i, p[0], p[1], k])
+        q = [0]
+        for (p, _), (r, _) in zip(st, st[1:]): q.append(q[-1] + D(p, r))
+        dur = L/4.7 # (17 km/h, a city bus with its stops)
+        start = h0*60 + int(zlib_crc(i) % int(e*60))
+        for k, (p, nm) in enumerate(st): tt = start + round(dur*q[k]/(q[-1] or 1)); T['stop_times.txt'].append([i, hms(tt), hms(tt), sid[(nm, round(p[0], 4), round(p[1], 4))], k + 1])
+        T['frequencies.txt'].append([i, hms(start), hms(h1*60), int(e*60)])
+    zf = os.path.join(Z, f'osm-{key}.zip')
+    with zipfile.ZipFile(zf, 'w', zipfile.ZIP_DEFLATED) as a:
+        for n, v in T.items(): s = io.StringIO(); csv.writer(s).writerows(v); a.writestr(n, s.getvalue())
+    out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note='route and frequency from OpenStreetMap', live=''), dict(bad), flush=True); os.remove(zf)
+    d = json.load(open(out, encoding='utf-8')); E = {}
+    for t in keep: E[t[0]] = t[5]
+    for p in d['sched']['patterns']: p['e'] = round(E.get(p['line'], 15))
+    json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); S = d['stations']; A, O = sorted(s[2] for s in S), sorted(s[3] for s in S); qn = lambda v, f: v[int((len(v) - 1)*f)]
+    ix = [e for e in json.load(open(IX, encoding='utf-8')) if e['id'] != 'bs-' + key]; ix.append({'id': 'bs-' + key, 'name': name, 'box': [round(qn(A, .01) - .03, 3), round(qn(O, .01) - .04, 3), round(qn(A, .99) + .03, 3), round(qn(O, .99) + .04, 3)], 'url': f'cities/bs-{key}.json', 'ctr': [round(la, 3), round(lo, 3)]}); json.dump(ix, open(IX, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
+    return key
+import zlib; zlib_crc = lambda s: zlib.crc32(s.encode())
+if __name__ == '__main__':
+    C = json.load(open(os.path.join(B, 'bus_int_cities.json'), encoding='utf-8')); only = set(sys.argv[1:]); done = []
+    for name, cc, la, lo, pop, ids in C:
+        if only and slug(name) not in only: continue
+        if slug(name) in ('havana', 'new-taipei'): continue # (no fuel for most of its buses in 2026; in Taiwan's timetable already)
+        try: k = city(name, cc, la, lo, ids)
+        except Exception as e: print(name, 'failed:', repr(e)[:160], flush=True); continue
+        if k: done.append(k)
+    print(' '.join(done))
