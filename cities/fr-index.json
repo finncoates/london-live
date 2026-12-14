@@ -18501,7 +18501,7 @@
 },
 {
 "id": "bs-reynosa",
-"name": "Reynosa",
+"name": "McAllen",
 "box": [
 26.12,
 -98.311,
@@ -18510,8 +18510,8 @@
 ],
 "url": "cities/bs-reynosa.json",
 "ctr": [
-26.093,
--98.278
+26.204,
+-98.236
 ],
 "bus": [
 "#4E6E9E",
@@ -18520,7 +18520,7 @@
 },
 {
 "id": "bs-oklahoma-city-citylink-edmon",
-"name": "Oklahoma City",
+"name": "Edmond",
 "box": [
 35.443,
 -97.557,
@@ -18529,8 +18529,8 @@
 ],
 "url": "cities/bs-oklahoma-city-citylink-edmon.json",
 "ctr": [
-35.473,
--97.517
+35.653,
+-97.478
 ]
 },
 {
@@ -19085,7 +19085,7 @@
 },
 {
 "id": "bs-moreno-valley",
-"name": "Moreno Valley",
+"name": "Beaumont, California",
 "box": [
 33.883,
 -117.292,
@@ -19094,8 +19094,8 @@
 ],
 "url": "cities/bs-moreno-valley.json",
 "ctr": [
-33.938,
--117.231
+33.93,
+-116.977
 ],
 "bus": [
 "#4E6E9E",
@@ -19180,7 +19180,7 @@
 },
 {
 "id": "bs-miyakonojo",
-"name": "Miyakonojo",
+"name": "Soo",
 "box": [
 31.513,
 130.84,
@@ -19189,8 +19189,8 @@
 ],
 "url": "cities/bs-miyakonojo.json",
 "ctr": [
-31.72,
-131.061
+31.653,
+131.019
 ],
 "bus": [
 "#4E6E9E",
@@ -19218,7 +19218,7 @@
 },
 {
 "id": "bs-charleston-tricounty-link",
-"name": "Charleston",
+"name": "Summerville",
 "box": [
 32.546,
 -80.6,
@@ -19227,8 +19227,8 @@
 ],
 "url": "cities/bs-charleston-tricounty-link.json",
 "ctr": [
-32.788,
--79.94
+33.018,
+-80.176
 ],
 "bus": [
 "#4E6E9E",
@@ -19256,7 +19256,7 @@
 },
 {
 "id": "bs-cape-coral",
-"name": "Cape Coral",
+"name": "Fort Myers",
 "box": [
 26.301,
 -82.048,
@@ -19265,8 +19265,8 @@
 ],
 "url": "cities/bs-cape-coral.json",
 "ctr": [
-26.563,
--81.944
+26.64,
+-81.87
 ],
 "bus": [
 "#4E6E9E",
@@ -19465,7 +19465,7 @@
 },
 {
 "id": "bs-torrance",
-"name": "Torrance",
+"name": "Palos Verdes",
 "box": [
 33.693,
 -118.458,
@@ -19474,8 +19474,8 @@
 ],
 "url": "cities/bs-torrance.json",
 "ctr": [
-33.837,
--118.341
+33.76,
+-118.37
 ]
 },
 {
@@ -19556,7 +19556,7 @@
 },
 {
 "id": "bs-lewisville",
-"name": "Lewisville",
+"name": "Denton",
 "box": [
 33.153,
 -97.213,
@@ -19565,8 +19565,8 @@
 ],
 "url": "cities/bs-lewisville.json",
 "ctr": [
-33.046,
--96.994
+33.215,
+-97.133
 ],
 "bus": [
 "#4E6E9E",
@@ -19613,7 +19613,7 @@
 },
 {
 "id": "bs-palm-bay",
-"name": "Palm Bay",
+"name": "Melbourne, Florida",
 "box": [
 27.942,
 -80.899,
@@ -19622,8 +19622,8 @@
 ],
 "url": "cities/bs-palm-bay.json",
 "ctr": [
-27.995,
--80.637
+28.08,
+-80.61
 ],
 "bus": [
 "#4E6E9E",
@@ -19689,7 +19689,7 @@
 },
 {
 "id": "bs-lowell-meva",
-"name": "Lowell",
+"name": "Lawrence, Massachusetts",
 "box": [
 42.614,
 -71.341,
@@ -19698,8 +19698,8 @@
 ],
 "url": "cities/bs-lowell-meva.json",
 "ctr": [
-42.641,
--71.308
+42.707,
+-71.163
 ],
 "bus": [
 "#4E6E9E",
@@ -19755,8 +19755,8 @@
 ],
 "url": "cities/bs-bradenton.json",
 "ctr": [
-27.771,
--82.634
+27.498,
+-82.575
 ],
 "bus": [
 "#4E6E9E",
@@ -19913,7 +19913,7 @@
 },
 {
 "id": "bs-south-bend",
-"name": "South Bend",
+"name": "Elkhart",
 "box": [
 41.206,
 -86.289,
@@ -19922,8 +19922,8 @@
 ],
 "url": "cities/bs-south-bend.json",
 "ctr": [
-41.683,
--86.25
+41.682,
+-85.977
 ],
 "bus": [
 "#4E6E9E",
@@ -20394,7 +20394,7 @@
 },
 {
 "id": "bs-alor-setar",
-"name": "Alor Setar",
+"name": "Kangar",
 "box": [
 6.095,
 100.093,
@@ -20403,8 +20403,8 @@
 ],
 "url": "cities/bs-alor-setar.json",
 "ctr": [
-6.12,
-100.37
+6.441,
+100.198
 ]
 },
 {
@@ -20454,7 +20454,7 @@
 },
 {
 "id": "bs-sungai-petani",
-"name": "Sungai Petani",
+"name": "Alor Setar",
 "box": [
 5.548,
 100.25,
@@ -20463,8 +20463,8 @@
 ],
 "url": "cities/bs-sungai-petani.json",
 "ctr": [
-5.65,
-100.49
+6.12,
+100.37
 ]
 },
 {

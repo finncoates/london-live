@@ -3064,7 +3064,7 @@ async function openCityStation(hit){
           let k = -1; { const lim = pt.kind === 'bus' ? (st[4].every(r => r[2] === 'bus') ? 25 : 150) : st[4].some(r => r[0] === pt.line) ? 450 : 150; let bd = lim; pt.stops.forEach((q, i) => { const dd = dist(q, [st[2], st[3]]); if(dd < bd){ bd = dd; k = i; } }); } /* (a line the station is on: its platforms may be 400 m from the station's point, Sol's lines 2 and 3; any other line only right here) */
           if(k < 0 || k === pt.stops.length - 1) continue; // not here, or terminates here
           const at = t0 + pt.off[k]; if(at > sec + 5400 && at < later) later = at; if(at < sec - 30 || at > sec + 5400) continue;
-          if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, key:'e' + pi, cat:{tram:'Trams', metro:'Metro', train:'Trains', ferry:'Ferries'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(jaen(pt.dest))}<small>${esc(jaen(pt.line))} · estimate (no timetable is published here)</small></span><b>every ${pt.e} min</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
+          if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, key:'e' + pi, cat:{tram:'Trams', metro:'Metro', train:'Trains', ferry:'Ferries', cable:'Cable cars'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(jaen(pt.dest))}<small>${esc(jaen(pt.line))} · estimate (no timetable is published here)</small></span><b>every ${pt.e} min</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
           rows.push({when:now + (at - sec)*1000, key:pt.line + '|' + pt.dest, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries', bus:'Buses', train:'Trains', cable:'Cable cars'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, tcase(jaen(pt.dest)), jaen(pt.line.replace(/ Line$/, ' line')) + ' · timetable', Math.max(0, Math.round((at - sec)/60)))}); }
         const seen = new Set(); rows = rows.filter(r => { const k2 = r.html; if(seen.has(k2)) return false; seen.add(k2); return true; }).sort((a, b) => a.when - b.when).slice(0, 60); /* (soonest first before the cut: in the list's order, by when each train set off, a line's next train could fall outside it) */
         const hm = t => String(Math.floor(t/3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t/60) % 60).padStart(2, '0');
@@ -3185,7 +3185,7 @@ async function refreshGps(){ if(document.hidden) return;
   }
   for(const k of [...GPS.list.keys()]) if(k.startsWith('no:')) GPS.list.delete(k);
   if(inBoston(p) && TRAINS_ON){
-    gpsOnly('us:');
+    gpsOnly('us:', 'sch:'); schedVehicles(); // (the towns around with buses of their own: Lowell's, the Merrimack Valley's were loaded and never drawn)
     if(z < 9){ for(const k of [...GPS.list.keys()]) if(k.startsWith('us:')) GPS.list.delete(k); BUS.note = 'Boston: zoom in to see the MBTA live'; renderBusNote(); return; }
     if(GPS.busy) return; GPS.busy = true;
     try{ gpsMerge(await bostonVehicles(), 'us:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('us:')).length;

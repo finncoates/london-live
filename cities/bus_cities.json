@@ -20,23 +20,23 @@
 ]
 ],
 "reynosa": [
-"Reynosa",
+"McAllen",
 "Metro McAllen",
 "ntd-60099",
 "America/Chicago",
 [
-26.093,
--98.278
+26.204,
+-98.236
 ]
 ],
 "oklahoma-city-citylink-edmon": [
-"Oklahoma City",
+"Edmond",
 "Citylink Edmond",
 "ntd-60118",
 "America/Chicago",
 [
-35.473,
--97.517
+35.653,
+-97.478
 ]
 ],
 "kagoshima": [
@@ -340,13 +340,13 @@
 ]
 ],
 "moreno-valley": [
-"Moreno Valley",
+"Beaumont, California",
 "Beaumont Transit",
 "mdb-106",
 "America/Los_Angeles",
 [
-33.938,
--117.231
+33.93,
+-116.977
 ]
 ],
 "townsville": [
@@ -390,13 +390,13 @@
 ]
 ],
 "miyakonojo": [
-"Miyakonojo",
+"Soo",
 "Soo community buses",
 "jbda-soocity-soo_omoiyari",
 "Asia/Tokyo",
 [
-31.72,
-131.061
+31.653,
+131.019
 ]
 ],
 "charleston": [
@@ -410,13 +410,13 @@
 ]
 ],
 "charleston-tricounty-link": [
-"Charleston",
+"Summerville",
 "TriCounty Link",
 "ntd-40206",
 "America/New_York",
 [
-32.788,
--79.94
+33.018,
+-80.176
 ]
 ],
 "dayton": [
@@ -430,13 +430,13 @@
 ]
 ],
 "cape-coral": [
-"Cape Coral",
+"Fort Myers",
 "LeeTran",
 "mdb-324",
 "America/New_York",
 [
-26.563,
--81.944
+26.64,
+-81.87
 ]
 ],
 "jackson": [
@@ -550,13 +550,13 @@
 ]
 ],
 "torrance": [
-"Torrance",
+"Palos Verdes",
 "Palos Verdes Peninsula Transit Authority",
 "mdb-35",
 "America/Los_Angeles",
 [
-33.837,
--118.341
+33.76,
+-118.37
 ]
 ],
 "torrance-gtrans": [
@@ -600,13 +600,13 @@
 ]
 ],
 "lewisville": [
-"Lewisville",
+"Denton",
 "Denton County Transportation Authority",
 "mdb-151",
 "America/Chicago",
 [
-33.046,
--96.994
+33.215,
+-97.133
 ]
 ],
 "visalia": [
@@ -630,13 +630,13 @@
 ]
 ],
 "palm-bay": [
-"Palm Bay",
+"Melbourne, Florida",
 "Space Coast Area Transit",
 "mdb-348",
 "America/New_York",
 [
-27.995,
--80.637
+28.08,
+-80.61
 ]
 ],
 "west-palm-beach": [
@@ -670,13 +670,13 @@
 ]
 ],
 "lowell-meva": [
-"Lowell",
+"Lawrence, Massachusetts",
 "MEVA",
 "mdb-445",
 "America/New_York",
 [
-42.641,
--71.308
+42.707,
+-71.163
 ]
 ],
 "pueblo": [
@@ -705,8 +705,8 @@
 "mdb-2258",
 "America/New_York",
 [
-27.771,
--82.634
+27.498,
+-82.575
 ]
 ],
 "big-bear-lake": [
@@ -800,13 +800,13 @@
 ]
 ],
 "south-bend": [
-"South Bend",
+"Elkhart",
 "Interurban Trolley",
 "mdb-571",
 "America/New_York",
 [
-41.683,
--86.25
+41.682,
+-85.977
 ]
 ],
 "south-bend-tld-7019": [
