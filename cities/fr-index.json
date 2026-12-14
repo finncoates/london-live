@@ -23442,5 +23442,24 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "bs-montevideo",
+"name": "Montevideo",
+"box": [
+-34.946,
+-56.409,
+-34.705,
+-55.996
+],
+"url": "cities/bs-montevideo.json",
+"ctr": [
+-34.906,
+-56.185
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]
