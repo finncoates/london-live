@@ -16,7 +16,7 @@ TZ = {'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar'
       'pk': 'Asia/Karachi', 'bd': 'Asia/Dhaka', 'vn': 'Asia/Ho_Chi_Minh', 'ph': 'Asia/Manila', 'id': 'Asia/Jakarta', 'my': 'Asia/Kuala_Lumpur', 'pe': 'America/Lima', 'ec': 'America/Guayaquil', 'co': 'America/Bogota', 'do': 'America/Santo_Domingo', 'pa': 'America/Panama', 'mx': 'America/Mexico_City',
       'dz': 'Africa/Algiers', 'tn': 'Africa/Tunis', 'ma': 'Africa/Casablanca', 'ng': 'Africa/Lagos', 'za': 'Africa/Johannesburg', 'ge': 'Asia/Tbilisi', 'cl': 'America/Santiago', 'cu': 'America/Havana', 'et': 'Africa/Addis_Ababa', 'lk': 'Asia/Colombo', 'np': 'Asia/Kathmandu', 'iq': 'Asia/Baghdad',
       'mo': 'Asia/Macau', 'hk': 'Asia/Hong_Kong', 'tw': 'Asia/Taipei', 'ua': 'Europe/Kyiv', 'rs': 'Europe/Belgrade', 'bg': 'Europe/Sofia', 'ro': 'Europe/Bucharest', 'al': 'Europe/Tirane', 'bo': 'America/La_Paz', 'uy': 'America/Montevideo', 'py': 'America/Asuncion', 'gt': 'America/Guatemala', 'ni': 'America/Managua', 'ba': 'Europe/Sarajevo', 'mk': 'Europe/Skopje', 'md': 'Europe/Chisinau',
-      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain'}
+      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain'}
 def zone(cc, lo):
     if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
     if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
@@ -60,6 +60,14 @@ def chain(ways): # the route's ways in their order, turned the right way round, 
         if P: gap += max(0, D(P[-1], w[0]) - 5)
         P += [p for k, p in enumerate(w) if k or not P or p != P[-1]]
     return P, gap
+def whole(P, ways): # cut where the route jumps more than 250 m with no street under it (a hole in the mapping): its longest unbroken part, and how much of it that is
+    E = set(); out, cur = [], P[:1]
+    for w in ways:
+        for a, b in zip(w, w[1:]): E.add((a, b)); E.add((b, a))
+    for a, b in zip(P, P[1:]):
+        if (a, b) not in E and D(a, b) > 250: out.append(cur); cur = [b]
+        else: cur.append(b)
+    out.append(cur); L = lambda q: sum(D(x, y) for x, y in zip(q, q[1:])); best = max(out, key=L); return best, L(best)/(sum(map(L, out)) or 1)
 def through(ways, stops): # a route whose ways are out of order or have holes: from stop to stop along them, whatever their order (holes up to 60 m closed)
     import heapq
     G = collections.defaultdict(dict); ends = []
@@ -123,12 +131,17 @@ def city(name, cc, la, lo, ids):
                 if len(st) > 3: break
                 st = []
             P, gap = chain(ways); L = sum(D(p, q) for p, q in zip(P, P[1:]))
-            if (gap > max(250, .05*L)) and len(st) > 3:
-                P2, g2 = through(ways, st); L2 = sum(D(p, q) for p, q in zip(P2, P2[1:]))
-                if len(P2) > 2 and g2 < .1*L2: P, gap, L = P2, g2, L2; bad['mended'] += 1
-            if L < 1500 or L > 90000 or gap > max(400, .12*L): bad['broken'] += 1; continue
+            P, part = whole(P, ways)
+            if part < .97 and len(st) > 3:
+                P2, _ = through(ways, st)
+                if len(P2) > 2:
+                    P2, p2 = whole(P2, ways)
+                    if p2 > part and sum(D(p, q) for p, q in zip(P2, P2[1:])) > .8*sum(D(p, q) for p, q in zip(P, P[1:])): P, part = P2, p2; bad['mended'] += 1
+            L = sum(D(p, q) for p, q in zip(P, P[1:]))
+            if L < 1500 or L > 90000 or part < .5: bad['broken'] += 1; continue
+            if part < .97: bad['cut short'] += 1
             to, fr = un(b), un(a)
-            if not st: st = [(P[0], fr or 'Start'), (P[-1], to or 'End')]
+            if not st: st = [(P[0], (part > .97 and fr) or 'Unnamed stop'), (P[-1], (part > .97 and to) or 'Unnamed stop')]
             else:
                 cum = [0]
                 for p, q in zip(P, P[1:]): cum.append(cum[-1] + D(p, q))
@@ -136,7 +149,7 @@ def city(name, cc, la, lo, ids):
                 for p, nm in st: # in order along the way
                     j = min(range(i0, min(len(P), i0 + max(40, len(P)//2))), key=lambda j: D(P[j], p))
                     if D(P[j], p) < 120 and (not o or cum[j] > o[-1][2] + 60): o.append((p, nm, cum[j])); i0 = j
-                if len(o) < 3: st = [(P[0], fr or st[0][1]), (P[-1], to or st[-1][1])]
+                if len(o) < 3: st = [(P[0], (part > .97 and fr) or st[0][1]), (P[-1], (part > .97 and to) or st[-1][1])]
                 else: st = [(p, nm) for p, nm, _ in o]
             h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290) if known else (360, 1260)
             if h1 <= h0: h1 += 1440
@@ -174,6 +187,7 @@ def city(name, cc, la, lo, ids):
     for t in keep: E[t[0]] = t[5]; KN[t[0]] = t[8]
     for p in d['sched']['patterns']:
         p['e'] = round(E.get(p['line'], 20))
+        if p['dest'] == 'Unnamed stop': p['dest'] = ''
         if not KN.get(p['line']): p['a'] = 1 # (frequency assumed)
     json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); S = d['stations']; A, O = sorted(s[2] for s in S), sorted(s[3] for s in S); qn = lambda v, f: v[int((len(v) - 1)*f)]
     ix = [e for e in json.load(open(IX, encoding='utf-8')) if e['id'] != 'bs-' + key]; ix.append({'id': 'bs-' + key, 'name': name, 'box': [round(qn(A, .01) - .03, 3), round(qn(O, .01) - .04, 3), round(qn(A, .99) + .03, 3), round(qn(O, .99) + .04, 3)], 'url': f'cities/bs-{key}.json', 'ctr': [round(la, 3), round(lo, 3)]}); json.dump(ix, open(IX, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
