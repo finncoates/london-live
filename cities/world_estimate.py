@@ -25,6 +25,7 @@ TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (1
           'xw-avellaneda': {'LGR7': (12, 20, 30)}, 'xw-berazategui': {'LGR5': (15, 24, 30)}, 'xw-gregorio-de-laferrere': {'LS': (10, 15, 20)}, 'xw-isidro-casanova': {'LU': (8, 12, 15)}, 'xw-caseros': {'TC': (20, 20, 30, 22)}, # Roca to Alejandro Korn and La Plata, Sarmiento, Urquiza, the Tren de la Costa
           'xw-jose-c-paz': {'LSM': (12, 18, 25), 'LBN': (8, 12, 20)}, # San Martín, Belgrano Norte
           'xw-vina-del-mar': {'Tren Limache': (8, 12, 18, 22.5)}, 'xw-concepcion': {'L1': (20, 30, 40, 22), 'L2': (12, 20, 30, 22)}, # EFE's trains along Valparaíso's bay, and the Biotren
+          'xw-ouargla': {"Tramway d'Ouargla": (10, 12, 15, 22)}, 'xw-qingpu': {'T1': (8, 10, 15, 22), 'T2': (8, 10, 15, 22)}, 'xw-jiaxing': {'1': (8, 10, 15, 21)}, 'xw-nanjing': {'QILIN': (10, 12, 15, 22)}, 'xw-hanyang': {'T1': (8, 10, 15, 22)}, 'xw-wuchang': {'L2': (8, 10, 15, 22)}, 'xw-tianhe': {'THP1': (8, 10, 12, 22.5)}, # trams in districts the list of cities gives no population
           'xw-duque-de-caxias': {'Santa Cruz': (10, 15, 20), 'Japeri': (15, 20, 30)}, # SuperVia
           'xw-cape-town': {'Southern Line': (15, 25, 40, 19.5), 'Northern Line': (20, 30, 40, 19.5), 'Central Line': (30, 40, 60, 19.5)}, # Metrorail Western Cape (the other cities' Metrorail is still too irregular)
           'xw-shanghai': {'Suburban Railway Airport Link Line': (12, 15, 20, 22)},
