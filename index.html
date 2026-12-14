@@ -2650,6 +2650,16 @@ async function worldLive(){ // (a feed that lets browsers read it comes straight
           out.push({id:'la:' + id + ':' + v.id, line, op:name, dest:'', lat:v.lat, lon:v.lon, brg:v.brg || null, speed:v.speed > 0 ? v.speed*3.6 : null, t:v.t, occ:v.occ > 0 ? v.occ : null, kind, tram:kind === 'tram', metro:kind === 'metro', train:kind === 'train', col:c, trip:s ? s[8] : null, ttTrip:s ? s[8] : null}); } return out; },
         {test:t => { const m = pre && pre.exec(t); return !!m && (st.share >= 0.5 || st.trips.has(m[1])); }}, modes, null, null, true]); }
     if(added && inAnyLive()) refreshGps().catch(() => {}); }catch(e){ console.warn('world live', e); } }
+// one city in two live feeds (Brussels's STIB has its own and is in Belgium's national one: every metro, tram and bus was drawn twice, 14 Dec 2026):
+// where over half of the smaller feed's vehicles have a twin in the wider one (same kind and line, within 700 m), the wider one's are left out on the lines the smaller has
+const RAWNET = new Map();
+function oneNet(nm, bx, vs){ const now = Date.now(), area = b => (b[2] - b[0])*(b[3] - b[1]), key = v => (v.kind || 'bus') + '|' + String(v.line ?? '').toLowerCase(), by = new Map(); let out = vs;
+  for(const v of vs) if(v.line && v.lat != null){ const k = key(v); (by.get(k) || by.set(k, []).get(k)).push(v); } RAWNET.set(nm, {at:now, a:area(bx), by});
+  const close = (L, v, m) => !!L && L.some(x => Math.abs(x.lat - v.lat) < m/111000*1.1 && dist([x.lat, x.lon], [v.lat, v.lon]) < m);
+  for(const [o, q] of RAWNET){ if(o === nm || now - q.at > 120000) continue; const wide = q.a > area(bx) ? q : RAWNET.get(nm), small = wide === q ? RAWNET.get(nm) : q; let t = 0, n = 0;
+    for(const [k, L] of small.by) for(const v of L){ if(t >= 300) break; t++; if(close(wide.by.get(k), v, 700)) n++; } if(t < 6 || n < t*0.5) continue;
+    if(wide === q){ for(const [id, g] of [...GPS.list]) if(id.startsWith('la:') && g.v.net === o && close(small.by.get(key(g.v)), g.v, 12000)) GPS.list.delete(id); } else out = out.filter(v => !close(small.by.get(key(v)), v, 12000)); }
+  for(const v of out) v.net = nm; return out; }
 const inAnyLive = () => { const c = map.getCenter(); return !!c && LIVE_ABROAD.some(x => x[8] && c.lat() > x[1][0] && c.lat() < x[1][2] && c.lng() > x[1][1] && c.lng() < x[1][3]); };
 setTimeout(worldLive, 2500); setInterval(worldLive, 60000);
 // Tokyo's trains: each running train's live delay (JR East, Tokyo Metro, Tokyu, Seibu, Odakyu, Keio, Keisei, Sotetsu…; Mikołaj
@@ -3196,7 +3206,7 @@ async function refreshGps(){ if(document.hidden) return;
   }
   if(regionOf(p) === 'world'){ gpsOnly('tf:', 'es:', 'la:', 'sch:'); /* (sch: a city's own timetable abroad, Madrid's Metro: it was cleared here as soon as it was placed) */
     for(const [nm, bx, url0, parse, , , cc, src, pb] of LIVE_ABROAD) if((!src || RAIL.liveSrc?.has(src)) && p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3] && z >= 11 && TRAINS_ON && (!cc || inCountry(cc, p))){ // (a feed's rectangle can overlap a border: the Netherlands' covers Ghent) // a city with its own live feed (buses hidden by the Buses switch as usual)
-      try{ const url = typeof url0 === 'function' ? url0() : url0, j = pb ? await (await fetch(url, {signal:AbortSignal.timeout(15000)})).arrayBuffer() : await (await bfetch(url, {signal:AbortSignal.timeout(15000)})).json(), vs = await parse(j); gpsMerge({vehicles:vs}, 'la:');
+      try{ const url = typeof url0 === 'function' ? url0() : url0, j = pb ? await (await fetch(url, {signal:AbortSignal.timeout(15000)})).arrayBuffer() : await (await bfetch(url, {signal:AbortSignal.timeout(15000)})).json(), vs = await parse(j); gpsMerge({vehicles:oneNet(nm, bx, vs)}, 'la:');
         const kinds = [...new Set(vs.map(v => v.kind === 'tram' ? 'trams' : v.kind === 'metro' ? 'metros' : v.kind === 'ferry' ? 'boats' : v.kind === 'train' ? 'trains' : 'buses'))];
         // every live feed here counts (a city's buses and the region's coaches can both be live): each one's timetable twins are hidden
         const near = vs.filter(v => v.lat != null && dist(p, [v.lat, v.lon]) < 20000).length; // (a feed counts only with vehicles near the view: a region's learned rectangle can reach the next city, Haut-Rhin's coaches in Dijon)
@@ -5153,6 +5163,7 @@ function regionOf(p){ return inLondonView(p) ? 'london' : inFinland(p) ? 'finlan
 const inChannelIs = p => p[0] > 49.15 && p[0] < 49.75 && p[1] > -2.75 && p[1] < -2.0;
 const NO_TOWNS = [['Stavanger', 58.970, 5.733], ['Sandnes', 58.852, 5.737], ['Kristiansand', 58.146, 7.996], ['Drammen', 59.744, 10.204], ['Fredrikstad', 59.218, 10.930], ['Sarpsborg', 59.284, 11.110], ['Tønsberg', 59.267, 10.407], ['Sandefjord', 59.131, 10.217], ['Larvik', 59.054, 10.028], ['Skien', 59.209, 9.609], ['Porsgrunn', 59.141, 9.656], ['Arendal', 58.461, 8.772], ['Haugesund', 59.414, 5.268], ['Ålesund', 62.472, 6.150], ['Molde', 62.737, 7.161], ['Kristiansund', 63.110, 7.728], ['Bodø', 67.280, 14.405], ['Tromsø', 69.649, 18.955], ['Alta', 69.968, 23.272], ['Hammerfest', 70.663, 23.682], ['Narvik', 68.438, 17.427], ['Harstad', 68.798, 16.541], ['Hamar', 60.795, 11.068], ['Lillehammer', 61.115, 10.466], ['Gjøvik', 60.795, 10.692], ['Moss', 59.434, 10.658], ['Halden', 59.122, 11.388], ['Kongsberg', 59.668, 9.650], ['Steinkjer', 64.015, 11.495], ['Mo i Rana', 66.313, 14.143], ['Lillestrøm', 59.956, 11.050], ['Asker', 59.833, 10.435], ['Sandvika', 59.889, 10.523], ['Ski', 59.719, 10.835], ['Jessheim', 60.142, 11.175], ['Elverum', 60.881, 11.564], ['Førde', 61.452, 5.857], ['Florø', 61.600, 5.033], ['Kirkenes', 69.727, 30.045], ['Vadsø', 70.074, 29.750]];
 // a French network's area as a town's name: 'Angers Loire Métropole' → Angers, 'Grand Reims' → Reims, 'Caen la Mer' → Caen
+const bigNear = p => { let b = null; for(const x of WORLD.cities || []) if(Math.abs(x.at[0] - p[0]) < 0.25 && dist(p, x.at) < 25000 && (!b || x.pop > b.pop)) b = x; return b && b.name + ', ' + (WORLD.countries[b.cc] || [''])[0]; };
 const bigCity = p => { let b = null; for(const x of WORLD.cities){ if(x.pop < 150000 || Math.abs(x.at[0] - p[0]) > 0.1 || dist(p, x.at) > (x.pop > 1e6 ? 10000 : 7000)) continue; if(!b || x.pop > b.pop) b = x; } return b && b.name; };
 const townName = n => ({'Clermont': 'Clermont-Ferrand', 'Saint': n}[n = String(n).replace(/^(Grand|CA|CU|CC|M[ée]tropole)\s+/i, '').replace(/[- ](Loire|Alpes|Provence|Seine|Auvergne|Alsace|Val de|la Mer|Normandie|M[ée]tropole|M[ée]diterran[ée]e|Agglom[ée]ration|Agglo|Terres|Pays|Communaut[ée])\b.*$/i, '').replace(/\s*\(.*\)$/, '').trim()] || n);
 function applyRegion(){
@@ -5459,7 +5470,7 @@ const lineResult = (s, i) => `<li role="option" data-i="${i}" class="${i===SR.se
 const noStn = q => q.replace(/\s+(?:train |railway |rail |metro |tube |underground )?(?:station|stn|gare|bahnhof)$/, ''); /* ('Leeds station' is Leeds) */
 function searchCityStations(text){
   const q0 = text.trim().toLowerCase(), q = q0.length > 10 ? noStn(q0) : q0; if(q.length < 2 && !/[\u3041-\u30ff\u4e00-\u9fff]/.test(q)) return []; const out = [];
-  for(const d of cityData()) for(const st of d.stations || []){ const n = stName(st[1]).toLowerCase(), n0 = stRaw(st[1]).toLowerCase(); /* (in its own script too: 栄 as well as Sakae) */ if(n.startsWith(q) || (q.length >= 3 && n.includes(q)) || (n0 !== n && n0.startsWith(q))) out.push({cityHit:true, st, d, score:n.startsWith(q) || n0.startsWith(q) ? 0 : 1}); }
+  for(const d of cityData()) for(const st of d.stations || []){ const n = stName(st[1]).toLowerCase(), n0 = stRaw(st[1]).toLowerCase(); /* (in its own script too: 栄 as well as Sakae) */ if(n.startsWith(q) || (q.length >= 3 && n.includes(q)) || (n0 !== n && n0.startsWith(q))) out.push({cityHit:true, st, d, score:n === q || n0 === q ? -1 : n.startsWith(q) || n0.startsWith(q) ? 0 : 1}); }
   if(typeof nrOn === 'function' && nrOn()) for(const [crs, n, la, lo] of RAIL.stations){ const k = n.toLowerCase(); if(k.startsWith(q) || (q.length >= 4 && k.includes(q)) || crs.toLowerCase() === q)
     out.push({cityHit:true, st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], d:{url:'nr'}, score:crs.toLowerCase() === q || k === q ? -1 : k.startsWith(q) ? 0 : 1}); }
   { const c0 = map.getCenter(), rc = c0 && railC([c0.lat(), c0.lng()]); if(rc && rc.list) for(const [uic, n, la, lo] of rc.list){ const k = n.toLowerCase(); // France: SNCF's stations
@@ -5556,11 +5567,13 @@ $('q').addEventListener('input', () => { const away = document.body.classList.co
 const GEO = {t:0, q:'', items:[]};
 function geoSearch(text){ clearTimeout(GEO.t); const q = text.trim(); if(q.length < 3){ GEO.items = []; GEO.q = ''; return; }
   GEO.t = setTimeout(async () => { const c = map.getCenter();
-    try{ const j = await (await fetch(`${TRS()}/api/v1/geocode?text=${encodeURIComponent(q)}${c ? `&place=${c.lat().toFixed(1)},${c.lng().toFixed(1)}` : ''}`, {signal:AbortSignal.timeout(8000)})).json();
+    try{ const ask = (t, x) => fetch(`${TRS()}/api/v1/geocode?text=${encodeURIComponent(t)}${x}`, {signal:AbortSignal.timeout(8000)}).then(r => r.json()).catch(() => []), q1 = noStn(q.toLowerCase()), [st, all] = await Promise.all([q1 !== q.toLowerCase() && q1.length > 2 ? ask(q1, '&type=STOP') : [], ask(q, c ? `&place=${c.lat().toFixed(1)},${c.lng().toFixed(1)}` : '')]);
+      /* ('Seoul Station' anywhere on earth is a railway station before it is a restaurant in Lucerne: the stops of that name with trains first) */
+      const rail = (Array.isArray(st) ? st : []).filter(x => x && x.name && noStn(x.name.toLowerCase()).startsWith(q1) && (x.modes || []).some(m => /RAIL|SUBWAY|METRO|TRAM|SUBURBAN/.test(m))).slice(0, 4), j = [...rail, ...(Array.isArray(all) ? all : []).filter(x => !rail.some(y => y.id === x.id))];
       if($('q').value.trim() !== q) return; GEO.q = q;
       const tc = n => n.length > 4 && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : n; // ('PADDINGTON UND' → 'Paddington Und')
       GEO.items = (Array.isArray(j) ? j : []).filter(x => x && x.name && isFinite(x.lat) && isFinite(x.lon) && (!c || dist([c.lat(), c.lng()], [x.lat, x.lon]) < 1500e3 || x.type === 'STOP')).slice(0, 8).map(x => ({geoHit:true, type:x.type, name:tc(x.name), id:x.id, lat:x.lat, lon:x.lon, modes:x.modes || [],
-        area:[...new Set((x.areas || []).map(a => a.name).filter(n => n && n !== x.name))].slice(-2).reverse().join(', ')}));
+        area:(a => /[^\u0000-\u024f\u1e00-\u1eff]/.test(a) && bigNear([x.lat, x.lon]) || a)([...new Set((x.areas || []).map(a => a.name).filter(n => n && n !== x.name))].slice(-2).reverse().join(', '))})); /* ('Seoul, South Korea', not '남영동, 용산구') */
       mergeGeo(); }catch(e){} }, 350); }
 function mergeGeo(){ const local = SR.items.filter(x => !x.geoHit), names = new Set(local.map(x => String(x.name || x.st?.[1] || x.ci?.name || '').toLowerCase()));
   const seen = new Set(), geo = GEO.items.filter(g => { const k = g.name.toLowerCase() + '|' + g.area; if(names.has(g.name.toLowerCase()) || seen.has(k)) return false; seen.add(k); return true; });
