@@ -70,7 +70,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     # the last (and first) week that has most of the timetable: parts of it can run on alone (Mexico City's ended in 2025 but for one line)
     E = {b for a, b, w in C2.values()} | {day(d) for d, e in exc.items() if '1' in e.values()}; B = {a for a, b, w in C2.values()} | {day(d) for d, e in exc.items() if '1' in e.values()}
     full = {d: sum(cnt[s] for k in range(7) for s in on(d - k*datetime.timedelta(days=1))) for d in E}; top = max(full.values()); last = max(d for d, n in full.items() if n >= 0.6*top)
-    fb = {d: sum(cnt[s] for k in range(7) for s in on(d + k*datetime.timedelta(days=1))) for d in B}; tb = max(fb.values()); first = min(d for d, n in fb.items() if n >= 0.6*tb)
+    fb = {d: sum(cnt[s] for k in range(7) for s in on(d + k*datetime.timedelta(days=1))) for d in B}; tb = max(fb.values()); dayn = {d: sum(cnt[s] for s in on(d)) for d in fb}; big = [d for d, n in fb.items() if n >= 0.6*tb]; first = min([d for d in big if dayn[d] >= 0.3*max(dayn.values())] or big) # (the day itself a full one: Asahikawa's ski buses run a month before its timetable starts)
     for k in range(days):
         dt = real = today + datetime.timedelta(days=k); ds0 = dt.strftime('%Y%m%d')
         if ds0 in sundays: dt -= datetime.timedelta(days=(dt.weekday() + 1) % 7)

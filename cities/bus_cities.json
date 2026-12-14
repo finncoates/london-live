@@ -1080,5 +1080,815 @@
 34.09,
 -118.37
 ]
+],
+"long-beach": [
+"Long Beach",
+"Long Beach Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14866/google_transit.zip",
+"America/Los_Angeles",
+[
+33.769,
+-118.192
+]
+],
+"dekalb": [
+"DeKalb",
+"DeKalb Public Transit",
+"https://data.trilliumtransit.com/gtfs/cityofdekalb-il-us/cityofdekalb-il-us.zip",
+"US/Central",
+[
+41.94,
+-88.7611
+]
+],
+"college-station": [
+"College Station",
+"Texas A&M buses",
+"https://transport.tamu.edu/webFS/gtfs/google_transit.zip",
+"America/Chicago",
+[
+30.6126,
+-96.3422
+]
+],
+"taranto": [
+"Taranto",
+"Kyma Mobilità",
+"https://www.kymamobilita.it/wp-content/uploads/2022/12/google_transit.zip",
+"Europe/Rome",
+[
+40.471,
+17.243
+]
+],
+"san-marcos": [
+"San Marcos",
+"Bobcat Shuttle",
+"https://s3.amazonaws.com/etatransit.gtfs/bobcatshuttle.etaspot.net/gtfs.zip",
+"America/Chicago",
+[
+29.8901,
+-97.9413
+]
+],
+"riverside": [
+"Riverside",
+"Riverside Transit Agency",
+"https://www.riversidetransit.com/google_transit.zip",
+"America/Los_Angeles",
+[
+33.973,
+-117.373
+]
+],
+"sapporo": [
+"Sapporo",
+"Hokkaido Chuo Bus",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/dbadfccc-670e-49b9-be77-c3f346ee3160/download/hokkaido_chuo.zip",
+"Asia/Tokyo",
+[
+43.062,
+141.354
+]
+],
+"fort-lauderdale": [
+"Fort Lauderdale",
+"Broward County Transit",
+"https://www.browardcdn.org/api/public/content/5813c48c805a4851a24a52a26f6f487c",
+"America/New_York",
+[
+26.122,
+-80.143
+]
+],
+"tacoma": [
+"Tacoma",
+"Pierce Transit",
+"https://prod.piercetransit.org/GTFS/gtfs.zip",
+"America/Los_Angeles",
+[
+47.256,
+-122.442
+]
+],
+"stockton": [
+"Stockton",
+"San Joaquin Regional Transit District (RTD)",
+"https://sanjoaquinrtd.com/RTD-GTFS/RTD-GTFS.zip",
+"America/Los_Angeles",
+[
+37.958,
+-121.291
+]
+],
+"boone": [
+"Boone",
+"AppalCART",
+"https://s3.amazonaws.com/etatransit.gtfs/appalcart.etaspot.net/gtfs.zip",
+"America/New_York",
+[
+36.2145,
+-81.6753
+]
+],
+"worcester": [
+"Worcester",
+"WRTA",
+"https://gtfs.wrta.cadavl.com/WRTA/GTFS/GTFS_WRTA.zip",
+"America/New_York",
+[
+42.263,
+-71.802
+]
+],
+"colorado-springs": [
+"Colorado Springs",
+"Mountain Metro Transit",
+"https://coloradosprings.gov/document/googletransit.zip",
+"America/Denver",
+[
+38.834,
+-104.825
+]
+],
+"auburn": [
+"Auburn",
+"Tiger Transit",
+"https://s3.amazonaws.com/etatransit.gtfs/auburn.etaspot.net/gtfs.zip",
+"America/Chicago",
+[
+32.6026,
+-85.4906
+]
+],
+"alton": [
+"Alton",
+"Madison County Transit",
+"https://nextmctbus.org/gtfs",
+"America/Chicago",
+[
+38.7813,
+-90.124
+]
+],
+"fayetteville": [
+"Fayetteville",
+"Razorback Transit",
+"https://passio3.com/UofArkansas/passioTransit/gtfs/google_transit.zip",
+"America/Chicago",
+[
+36.0729,
+-94.1711
+]
+],
+"okayama": [
+"Okayama",
+"Okaden Bus",
+"https://loc.bus-vision.jp/gtfs/okaden/gtfsFeed",
+"Asia/Tokyo",
+[
+34.655,
+133.919
+]
+],
+"takamatsu": [
+"Takamatsu",
+"Kotoden Bus",
+"https://www.kotoden.co.jp/publichtm/gtfs/gtfsdata/latest/gtfs_kb.zip",
+"Asia/Tokyo",
+[
+34.343,
+134.047
+]
+],
+"oita": [
+"Oita",
+"Oita Bus",
+"https://data.bodik.jp/dataset/6b8c3167-971c-4c3c-ab84-4eae561be553/resource/9c3c2dbb-493a-40be-991d-44923919908c/download/gtfs01_oitabus.zip",
+"Asia/Tokyo",
+[
+33.239,
+131.61
+]
+],
+"oxford": [
+"Oxford",
+"Oxford University Transit",
+"https://www.outransit.com/_files/archives/00f7ca_da222b72511042ee91defff282d6a35a.zip?dn=All_Fixed_Routes-2026-05-20-18-08-04-gtfs.zip",
+"America/Chicago",
+[
+34.3656,
+-89.5324
+]
+],
+"asahikawa": [
+"Asahikawa",
+"Asahikawa Denki Kido",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/41ea2ac6-c6e4-47b2-9c1c-b482feaee17c/download/asahikawa_denki.zip",
+"Asia/Tokyo",
+[
+43.771,
+142.365
+]
+],
+"kushiro": [
+"Kushiro",
+"Kushiro Bus",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/dd2557d2-39f9-4e03-8703-117c64eaabe2/download/kushiro_bus.zip",
+"Asia/Tokyo",
+[
+42.985,
+144.382
+]
+],
+"wakayama": [
+"Wakayama",
+"Wakayama Bus",
+"https://loc.bus-vision.jp/gtfs/wakayama/gtfsFeed",
+"Asia/Tokyo",
+[
+34.234,
+135.178
+]
+],
+"toyohashi": [
+"Toyohashi",
+"Toyotetsu Bus",
+"https://loc.bus-vision.jp/gtfs/toyotetsu/gtfsFeed",
+"Asia/Tokyo",
+[
+34.769,
+137.392
+]
+],
+"akita": [
+"Akita",
+"Akita Chuo Kotsu",
+"https://ajt-mobusta-gtfs.mcapps.jp/static/52/latest.zip",
+"Asia/Tokyo",
+[
+39.72,
+140.103
+]
+],
+"asahikawa-2": [
+"Asahikawa",
+"Dohoku Bus",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/a89a7707-f346-45e7-8f98-0da0f3332531/download/dohoku_bus.zip",
+"Asia/Tokyo",
+[
+43.771,
+142.365
+]
+],
+"fukuyama": [
+"Fukuyama",
+"Tomotetsu Bus",
+"https://bus-vision.jp/gtfs_v2/tomotetsubus/gtfsFeed",
+"Asia/Tokyo",
+[
+34.486,
+133.362
+]
+],
+"starkville": [
+"Starkville",
+"Starkville-MSU Area Rapid Transit",
+"https://www.smart.msstate.edu/gtfs-data/download",
+"America/Chicago",
+[
+33.4578,
+-88.817
+]
+],
+"rochester": [
+"Rochester",
+"Rochester Public Transit",
+"https://gtfs.rpt.cadavl.com/RPT/GTFS/GTFS_RPT.zip",
+"America/Chicago",
+[
+44.023,
+-92.463
+]
+],
+"lakeland": [
+"Lakeland",
+"Citrus Connection",
+"https://www.ccbusinfo.com/InfoPoint/gtfs-zip.ashx",
+"America/New_York",
+[
+28.04,
+-81.95
+]
+],
+"frisco": [
+"Frisco",
+"Summit Stage",
+"https://data.trilliumtransit.com/gtfs/summitstage-co-us/summitstage-co-us.zip",
+"America/Denver",
+[
+39.5663,
+-106.0553
+]
+],
+"nagaoka": [
+"Nagaoka",
+"Echigo Kotsu",
+"https://bus-vision.jp/gtfs_v2/nagaoka/gtfsFeed",
+"Asia/Tokyo",
+[
+37.447,
+138.851
+]
+],
+"erie": [
+"Erie",
+"EMTA",
+"https://emta.availtec.com/InfoPoint/gtfs-zip.ashx",
+"America/New_York",
+[
+42.109,
+-80.0778
+]
+],
+"sapporo-2": [
+"Sapporo",
+"Jotetsu Bus",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/fef98fef-6fe2-472f-bde3-9d4f0a509a4a/download/joutetsu.zip",
+"Asia/Tokyo",
+[
+43.062,
+141.354
+]
+],
+"charlottesville": [
+"Charlottesville",
+"Charlottesville Area Transit",
+"https://s3.amazonaws.com/etatransit.gtfs/catpublic.etaspot.net/gtfs.zip",
+"America/New_York",
+[
+38.0327,
+-78.4863
+]
+],
+"amarillo": [
+"Amarillo",
+"Amarillo City Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/12076/ACT_GTFS_24.zip",
+"America/Chicago",
+[
+35.207,
+-101.837
+]
+],
+"vail": [
+"Vail",
+"Vail Transit",
+"https://data.trilliumtransit.com/gtfs/vailtransit-co-us/vailtransit-co-us.zip",
+"America/Denver",
+[
+39.6409,
+-106.3732
+]
+],
+"st-joseph": [
+"St. Joseph",
+"St Joseph Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11982/google_transit.zip",
+"America/Chicago",
+[
+39.7674,
+-94.8178
+]
+],
+"daytona-beach": [
+"Daytona Beach",
+"Votran",
+"https://realtimevotran.availtec.com/InfoPoint/gtfs-zip.ashx",
+"America/New_York",
+[
+29.2013,
+-81.0333
+]
+],
+"asheville": [
+"Asheville",
+"Asheville Rides Transit",
+"https://data.trilliumtransit.com/gtfs/asheville-nc-us/asheville-nc-us.zip",
+"America/New_York",
+[
+35.5852,
+-82.547
+]
+],
+"columbia": [
+"Columbia",
+"GoCOMO",
+"https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/gtfs.zip",
+"America/Chicago",
+[
+38.952,
+-92.334
+]
+],
+"lawton": [
+"Lawton",
+"Lawton Area Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11612/google_transit.zip",
+"America/Chicago",
+[
+34.609,
+-98.4134
+]
+],
+"yuba-city": [
+"Yuba City",
+"Yuba-Sutter Transit Authority",
+"https://passio3.com/yubasutter/passioTransit/gtfs/google_transit.zip",
+"America/Los_Angeles",
+[
+39.1306,
+-121.5925
+]
+],
+"kitami": [
+"Kitami",
+"Kitami Bus",
+"https://drive.google.com/uc?export=view&id=13MQ00Oq6pJgHpB2jz5nG1iay0fEyXpAj",
+"Asia/Tokyo",
+[
+43.803,
+143.895
+]
+],
+"charleston-2": [
+"Charleston",
+"Kanawha Valley Regional Transportation Authority",
+"https://gtfs.krt.cadavl.com/KRT/GTFS/GTFS_KRT.zip",
+"America/New_York",
+[
+38.36,
+-81.64
+]
+],
+"sioux-falls": [
+"Sioux Falls",
+"Sioux Area Metro",
+"https://s3.amazonaws.com/etatransit.gtfs/siouxareametro.etaspot.net/gtfs.zip",
+"America/Chicago",
+[
+43.548,
+-96.729
+]
+],
+"jackson-2": [
+"Jackson",
+"Jackson Transit Authority",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11658/jta_tn_gtfs.zip",
+"America/Chicago",
+[
+35.6319,
+-88.8193
+]
+],
+"pensacola": [
+"Pensacola",
+"Escambia County Area Transit (ECAT)",
+"https://passio3.com/ecat/passioTransit/gtfs/google_transit.zip",
+"America/Chicago",
+[
+30.4467,
+-87.2417
+]
+],
+"okayama-2": [
+"Okayama",
+"Ryobi Bus",
+"https://loc.bus-vision.jp/gtfs/ryobi/gtfsFeed",
+"Asia/Tokyo",
+[
+34.655,
+133.919
+]
+],
+"grand-forks": [
+"Grand Forks",
+"Cities Area Transit - Grand Forks",
+"https://catprowler.org/gtfs",
+"America/Chicago",
+[
+47.9201,
+-97.0605
+]
+],
+"kankakee": [
+"Kankakee",
+"River Valley Metro Mass Transit District",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13076/Transit.zip",
+"America/Chicago",
+[
+41.1315,
+-87.8617
+]
+],
+"breckenridge": [
+"Breckenridge",
+"Breck Free Ride",
+"https://mybreckfreeride.com/gtfs",
+"America/Denver",
+[
+39.4817,
+-106.0461
+]
+],
+"hyannis": [
+"Hyannis",
+"Cape Cod Regional Transit Authority",
+"https://data.trilliumtransit.com/gtfs/capecod-ma-us/capecod-ma-us.zip",
+"America/New_York",
+[
+41.6906,
+-70.2948
+]
+],
+"jackson-3": [
+"Jackson",
+"Jackson Area Transportation Authority",
+"https://myride.mijata.org/gtfs/google_transit.zip",
+"America/New_York",
+[
+42.2481,
+-84.4085
+]
+],
+"wheeling": [
+"Wheeling",
+"Ohio Valley/Eastern Ohio Regional Transportation A",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13736/OVRTAFeed.zip",
+"America/New_York",
+[
+40.0704,
+-80.7212
+]
+],
+"fukuyama-2": [
+"Fukuyama",
+"Ikasa Bus",
+"https://bus-vision.jp/gtfs_v2/ikasabus/gtfsFeed",
+"Asia/Tokyo",
+[
+34.486,
+133.362
+]
+],
+"mankato": [
+"Mankato",
+"Mankato Transit System",
+"https://content.mankatomn.gov/transit/gtfs.zip",
+"America/Chicago",
+[
+44.1631,
+-93.9894
+]
+],
+"new-port-richey": [
+"New Port Richey",
+"GoPasco",
+"https://gopasco.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+"America/New_York",
+[
+28.2585,
+-82.6743
+]
+],
+"marion": [
+"Marion",
+"City of Marion Transportation",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11856/MTS_Upload.zip",
+"America/New_York",
+[
+40.5541,
+-85.6635
+]
+],
+"centralia": [
+"Centralia",
+"South Central Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11388/SCT-GTFS.zip",
+"America/Chicago",
+[
+38.314,
+-88.9614
+]
+],
+"casper": [
+"Casper",
+"Casper Area Transit",
+"https://passio3.com/casper/passioTransit/gtfs/google_transit.zip",
+"America/Denver",
+[
+42.8456,
+-106.3209
+]
+],
+"lafayette": [
+"Lafayette",
+"LaFayette Transit System",
+"https://lts.syncromatics.com/gtfs",
+"America/Chicago",
+[
+30.226,
+-92.018
+]
+],
+"mammoth-lakes": [
+"Mammoth Lakes",
+"Eastern Sierra Transit Authority",
+"https://data.trilliumtransit.com/gtfs/easternsierra-ca-us/easternsierra-ca-us.zip",
+"America/Los_Angeles",
+[
+37.6408,
+-118.982
+]
+],
+"snowmass-village": [
+"Snowmass Village",
+"Snowmass",
+"https://data.trilliumtransit.com/gtfs/snowmassvillagetransportation-co-us/snowmassvillagetransportation-co-us.zip",
+"America/Denver",
+[
+39.2133,
+-106.9411
+]
+],
+"fitchburg": [
+"Fitchburg",
+"Montachusett Regional Transit Authority",
+"https://data.trilliumtransit.com/gtfs/montachusett-ma-us/montachusett-ma-us.zip",
+"America/New_York",
+[
+42.569,
+-71.7935
+]
+],
+"naha": [
+"Naha",
+"Toyo Bus",
+"https://api3.ottop.org/download/gtfs/ooXuXei4op7y/2360001015810",
+"Asia/Tokyo",
+[
+26.212,
+127.679
+]
+],
+"richmond": [
+"Richmond",
+"Roseview Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11554/rvt_gtfs.zip",
+"America/Chicago",
+[
+39.8299,
+-84.8892
+]
+],
+"quincy": [
+"Quincy",
+"Quincy Transit Lines",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13050/qtl_il_gtf.zip",
+"America/Chicago",
+[
+39.9336,
+-91.3934
+]
+],
+"okayama-3": [
+"Okayama",
+"Uno Bus",
+"https://api-public.odpt.org/api/v4/files/odpt/UnoBus/AllLines.zip?date=current",
+"Asia/Tokyo",
+[
+34.655,
+133.919
+]
+],
+"athens-2": [
+"Athens",
+"Athens Public Transit",
+"https://passio3.com/athenstransit/passioTransit/gtfs/google_transit.zip",
+"America/New_York",
+[
+39.3321,
+-82.1048
+]
+],
+"ketchikan": [
+"Ketchikan",
+"Ketchikan buses",
+"https://data.trilliumtransit.com/gtfs/kgb-ak-us/kgb-ak-us.zip",
+"America/Juneau",
+[
+55.352,
+-131.6773
+]
+],
+"kutchan": [
+"Kutchan",
+"Kutchan town bus",
+"https://ckan.hoda.jp/dataset/24d1dd70-5395-4d6b-b41f-0d83e8eabdb9/resource/bd408ce3-8910-48bc-bf4c-1135cac7070a/download/kutchancho_com.zip",
+"Asia/Tokyo",
+[
+42.8901,
+140.7477
+]
+],
+"tsuruga": [
+"Tsuruga",
+"Tsuruga city bus",
+"https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/tsuruga_bus.zip",
+"Asia/Tokyo",
+[
+35.6441,
+136.0652
+]
+],
+"florence": [
+"Florence",
+"Pee Dee Regional Transportation Authority",
+"https://s3.amazonaws.com/etatransit.gtfs/pdtransit.etaspot.net/gtfs.zip",
+"America/New_York",
+[
+34.205,
+-79.7693
+]
+],
+"crested-butte": [
+"Crested Butte",
+"Mountain Express",
+"https://mjcaction.com/MJC_GTFS_Public/MountainExpress_google_transit.zip",
+"America/Denver",
+[
+38.8942,
+-106.9699
+]
+],
+"alexandria": [
+"Alexandria",
+"City of Alexandria - ATRANS",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11288/atrans_gtfs.zip",
+"America/Chicago",
+[
+31.3021,
+-92.4508
+]
+],
+"ponce": [
+"Ponce",
+"Sistema Integrado de Transportación del Sur (SITRA",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13098/Sitras_GTFSModificado.zip",
+"America/Puerto_Rico",
+[
+18.012,
+-66.614
+]
+],
+"port-saint-lucie": [
+"Port Saint Lucie",
+"St Lucie County Area Regional Transit (ART)",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/7851/2337GTFS41199.zip",
+"America/New_York",
+[
+27.294,
+-80.35
+]
+],
+"owensboro": [
+"Owensboro",
+"Owensboro Transit",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13511/OTSGTFS.zip",
+"America/Chicago",
+[
+37.7591,
+-87.1151
+]
+],
+"nashua": [
+"Nashua",
+"Nashua Transit System",
+"https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11685/Nashua_Transit_System_GTFS.zip",
+"America/New_York",
+[
+42.753,
+-71.4751
+]
+],
+"sioux-city": [
+"Sioux City",
+"Sioux City Transit System",
+"https://data.trilliumtransit.com/gtfs/siouxcity-ia-us/siouxcity-ia-us.zip",
+"America/Chicago",
+[
+42.5003,
+-96.3997
+]
 ]
 }
