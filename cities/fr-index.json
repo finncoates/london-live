@@ -22253,5 +22253,20 @@
 -73.814
 ],
 "url": "cities/cable-new-york.json"
+},
+{
+"id": "dakar",
+"name": "Dakar",
+"box": [
+14.573,
+-17.542,
+14.865,
+-16.964
+],
+"url": "cities/sn-dakar.json",
+"ctr": [
+14.693,
+-17.447
+]
 }
 ]
