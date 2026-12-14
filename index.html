@@ -3111,7 +3111,7 @@ async function openCityStation(hit){
         const w0 = stRaw(st[1]).toLowerCase() /* (as the timetable writes it) */.split(/[\s'-]+/).find(x => x.length > 2) || '', here0 = [st[2], st[3]];
         const near = (Array.isArray(g) ? g : []).filter(x => x.type === 'STOP' && dist([x.lat, x.lon], here0) < 350)
           .map(x => [x, (bare(x.name) === bare(stRaw(st[1])) ? 4 : 0) + (st[4].some(q => q[2] === 'train') && (x.modes || []).some(m => /RAIL|LONG_DISTANCE|SUBURBAN/.test(m)) ? 2 : 0) + (x.name.toLowerCase().includes(w0) ? 1 : 0), dist([x.lat, x.lon], here0)]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]).slice(0, 3); /* (the station itself first: Zürich HB's three nearest stops are all trams' with 'Zürich' in their names, and its board had no trains) */
-        const js = await Promise.all(near.map(x => fetch(TRS() + '/api/v5/stoptimes?n=30&stopId=' + encodeURIComponent(x.id), {signal:AbortSignal.timeout(10000)}).then(r => r.json()).catch(() => ({}))));
+        const js = await Promise.all(near.map(x => trFetch('/api/v5/stoptimes?n=30&stopId=' + encodeURIComponent(x.id), {signal:AbortSignal.timeout(10000)}).then(r => r.json()).catch(() => ({}))));
         const seen = new Set(), town = new Set((Array.isArray(g) ? g : []).map(x => /^([^,]{2,30}), /.exec(x.name || '')?.[1]).filter(Boolean)), feedC = new Map(); rows = []; let nIn = 0;
         for(const j of js) for(const x of j.stopTimes || []){ const c = ((x.tripId || '').split('_')[2] || '').slice(0, 2); feedC.set(c, (feedC.get(c) || 0) + 1); } const homeC = [...feedC].sort((a, b) => b[1] - a[1])[0]?.[0], trainsAt = [];
         const jpT = js.some(j => (j.stopTimes || []).some(x => (x.tripId || '').includes('_jp-tokyo-rail_'))), lnTidy = (n, x) => { n = n.replace(/^서울\s?(\d)호선$/, '$1').replace(/^(?:METRÔ|CPTM) L(\d+)$/, '$1') /* (São Paulo's 'METRÔ L3' is the 3 on its map) */; if(st[4].some(q => q[0] === n)) return n; { const tw = {紅線:'R', 橘線:'O', 板南線:'BL', 淡水信義線:'R', 松山新店線:'G', 中和新蘆線:'O', 文湖線:'BR', 環狀線:'Y'}[n]; if(tw && st[4].some(q => q[0] === tw)) return tw; } /* (Taiwan's metro lines by the letters on their signs) */ const rgb = h => { const v = parseInt(String(h).replace('#', ''), 16); return [v >> 16, v >> 8 & 255, v & 255]; };
@@ -3933,7 +3933,7 @@ const TTV = {tiles:new Map(), busy:false, at:0, n:0};
 // a timetable vehicle's whole trip, fetched when it's tapped (Transitous): where it's going (headsign) rather than its next stop
 const TRIPI = new Map();
 async function tripInfo(trip){ if(!trip || TRIPI.has(trip)) return; TRIPI.set(trip, null);
-  try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(), L = j.legs?.[0];
+  try{ const j = await (await trFetch('/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(), L = j.legs?.[0];
     if(L) TRIPI.set(trip, {dest:legDest(L)}); if(TRIPI.size > 300) TRIPI.delete(TRIPI.keys().next().value); }catch(e){ TRIPI.delete(trip); } }
 const TT_OP = {Eurostar:'ES', 'NI Railways':'NI', LNER:'GR', EMR:'EM', 'East Midlands Railway':'EM', Avanti:'VT', 'Avanti West Coast':'VT', CrossCountry:'XC', XC:'XC', Northern:'NT', TransPennine:'TP', 'TransPennine Express':'TP', TPE:'TP', ScotRail:'SR', Southern:'SN', Thameslink:'TL', SWR:'SW', 'South Western Railway':'SW', Southeastern:'SE', GWR:'GW', 'Great Western Railway':'GW', c2c:'CC', 'Greater Anglia':'LE', 'Great Northern':'GN', Chiltern:'CH', 'Chiltern Railways':'CH', 'Grand Central':'GC', 'Hull Trains':'HT', TfW:'AW', 'Transport for Wales':'AW', WMR:'LM', 'West Midlands Railway':'LM', LNR:'LM', 'London Northwestern Railway':'LM', Merseyrail:'ME', Lumo:'LD', 'Caledonian Sleeper':'CS', 'Heathrow Express':'HX', 'Gatwick Express':'GX', 'Island Line':'IL', 'Night Riviera':'GW'};
 const TT_NAME = {ES:'Eurostar', GR:'LNER', EM:'East Midlands Railway', VT:'Avanti West Coast', XC:'CrossCountry', NT:'Northern', TP:'TransPennine Express', SR:'ScotRail', SN:'Southern', TL:'Thameslink', SW:'South Western Railway', SE:'Southeastern', GW:'Great Western Railway', CC:'c2c', LE:'Greater Anglia', GN:'Great Northern', CH:'Chiltern Railways', GC:'Grand Central', HT:'Hull Trains', AW:'Transport for Wales', LM:'West Midlands Railway', ME:'Merseyrail', LD:'Lumo', CS:'Caledonian Sleeper', HX:'Heathrow Express', GX:'Gatwick Express', IL:'Island Line', NI:'NI Railways'};
@@ -3942,9 +3942,36 @@ const TT_TFL = /elizabeth|overground|liberty|lioness|mildmay|suffragette|weaver|
 // map move asked for the same tiles three times in Paris's first 20 s (560 KB each time). A tile with buses also
 // answers for the same tile without them.
 const TT_CACHE = new Map();
+// A feed whose timetable has run out in the shared source, or hasn't begun yet (Taiwan's ended on 14 December 2026 and the island
+// emptied at midnight; Toronto's TTC had nothing until the 20th): the same weekday of the nearest good week stands in for it, moved
+// to today, until today's own is back (cities/tt-lapsed.json, made by cities/tt_lapsed.py). Asked of Transitous itself, 6 minutes'
+// worth at a time, and only over those places
+const LAPSE = {list:null, back:new Set(), mem:new Map()}, WEEK = 7*864e5;
+const lapLoad = () => LAPSE.p ||= fetch('cities/tt-lapsed.json?v=' + Math.floor(Date.now()/36e5)).then(r => r.ok ? r.json() : []).catch(() => []).then(l => { LAPSE.list = l; });
+function lapOff(e){ if(LAPSE.back.has(e.t)) return 0; const now = Date.now(), tz = (e.box[1] + e.box[3])/30*36e5; // (how far from now its good week is, in whole weeks)
+  return e.last ? -WEEK*Math.max(0, Math.ceil((now - (Date.parse(e.last) + 864e5 - tz))/WEEK)) : WEEK*Math.max(0, Math.ceil((Date.parse(e.first) - tz - now)/WEEK)); }
+const lapTrip = id => { const m = /^(\d{4})(\d\d)(\d\d)_/.exec(id || ''); return m ? Math.round((Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T12:00Z') - Date.now())/WEEK)*WEEK : 0; };
+const lapText = (t, off) => off ? t.replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?Z)"/g, (_, d) => '"' + new Date(Date.parse(d) - off).toISOString().replace('.000', '') + '"') : t;
+// a question to Transitous about a trip or a stop of such a feed: asked of its good week, the answer's times moved to today
+async function trFetch(path, opt){ await lapLoad(); let off = 0; const m = /[?&](tripId|stopId)=([^&]+)/.exec(path), id = m ? decodeURIComponent(m[2]) : '';
+  if(m && m[1] === 'tripId') off = lapTrip(id); else if(m){ const e = LAPSE.list.find(e => id.startsWith(e.t + '_')); off = e ? lapOff(e) : 0;
+    if(off){ const t = /([?&]time=)([^&]+)/.exec(path); path = t ? path.replace(t[0], t[1] + encodeURIComponent(new Date(Date.parse(decodeURIComponent(t[2])) + off).toISOString())) : path + '&time=' + encodeURIComponent(new Date(Date.now() + off).toISOString()); } }
+  const r = await fetch(TRS() + path, opt); return off && r.ok ? {ok:true, status:r.status, json:async () => JSON.parse(lapText(await r.text(), off))} : r; }
+async function lapMerge(r, path){ await lapLoad(); const q = new URLSearchParams(path.split('?')[1]), la = +q.get('la'), lo = +q.get('lo'), sz = +q.get('s') || 0.5, modes = q.get('modes') || 'rail'; let V = r.vehicles || [];
+  for(const e of LAPSE.list){ if(la > e.box[2] || la + sz < e.box[0] || lo > e.box[3] || lo + sz < e.box[1]) continue; const off = lapOff(e); if(!off) continue;
+    const key = [la, lo, sz, q.get('z'), off].join(), tag = '_' + e.t + '_'; let h = LAPSE.mem.get(key); const old = h && h.ok && Date.now() - h.at < 35e4 ? h.ok : null;
+    if(!h || Date.now() - h.at > 18e4){ const t = Math.floor(Date.now()/6e4)*6e4 + off;
+      h = {at:Date.now(), p:fetch(`https://api.transitous.org/api/v5/map/trips?zoom=${q.get('z') || 14}&min=${la},${lo}&max=${la + sz},${lo + sz}&startTime=${new Date(t).toISOString()}&endTime=${new Date(t + 36e4).toISOString()}`, {signal:AbortSignal.timeout(45000)}).then(x => x.ok ? x.json() : Promise.reject(x.status)).then(a => {
+        const st = x => { const o = [x.name, x.stopCode || null, +x.lat.toFixed(5), +x.lon.toFixed(5)], k = x.track || x.scheduledTrack; if(k) o.push(String(k).trim()); return o; };
+        return h.ok = a.map(x => [x.mode, x.routeColor || null, x.trips?.[0]?.displayName || '', st(x.from), st(x.to), Date.parse(x.departure) - off, Date.parse(x.arrival) - off, 0, x.trips?.[0]?.tripId || '', x.polyline || '']); })};
+      LAPSE.mem.set(key, h); h.p.catch(() => LAPSE.mem.delete(key)); if(LAPSE.mem.size > 80) LAPSE.mem.delete(LAPSE.mem.keys().next().value); }
+    const B = (!h.ok && old || await h.p.catch(() => old || [])) /* (the last answer while the next one is on its way) */ .filter(x => (x[8] + '_').includes(tag) && (modes.includes('bus') || !/BUS|COACH/.test(x[0])) && !/AIR/.test(x[0])), own = V.filter(x => (x[8] || '').includes(tag)), ids = a => new Set(a.map(x => x[8])).size;
+    if(!B.length) continue; if(ids(own) >= 8 && ids(own) > ids(B)*0.5){ LAPSE.back.add(e.t); continue; } // (its own timetable is back)
+    V = V.filter(x => !(x[8] || '').includes(tag)).concat(B); }
+  return V === r.vehicles ? r : {...r, vehicles:V}; }
 function ttGet(path){ const now = Date.now(), hit = TT_CACHE.get(path) || (path.includes(',bus&') ? null : TT_CACHE.get(path.replace('&z=', ',bus&z=')));
   if(hit && now - hit.at < 50000) return hit.p;
-  const p = railGet(path); TT_CACHE.set(path, {at:now, p}); p.then(() => health('tt', true), () => { TT_CACHE.delete(path); health('tt', false); });
+  const p = railGet(path).then(r => lapMerge(r, path)); TT_CACHE.set(path, {at:now, p}); p.then(() => health('tt', true), () => { TT_CACHE.delete(path); health('tt', false); });
   if(TT_CACHE.size > 300) for(const [k, v] of TT_CACHE) if(now - v.at > 60000) TT_CACHE.delete(k);
   return p; }
 // a timetable's route shape with a stray point far from both its stops (Milan's, 13 Dec 2026: 9 in 10 of its hops went by way of
@@ -4679,7 +4706,7 @@ async function showBusRoute(g){
   const c = map.getCenter(), mcr = c && Math.abs(c.lat() - 53.48) < 0.3 && Math.abs(c.lng() + 2.24) < 0.4;
   if(mcr){ try{ const r = await fetch('cities/mcr-bus/' + String(v.line).replace(/[^A-Za-z0-9]+/g, '_') + '.json', {signal:AbortSignal.timeout(8000)}); if(r.ok && BROUTE.key === key) BROUTE.polys = await r.json(); }catch(e){} return; }
   // abroad (timetable vehicles): the whole trip's route from Transitous, so a tapped bus, tram or boat shows where it goes
-  if(v.trip && String(v.id).startsWith('tf:')){ try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(v.trip), {signal:AbortSignal.timeout(10000)})).json();
+  if(v.trip && String(v.id).startsWith('tf:')){ try{ const j = await (await trFetch('/api/v5/trip?tripId=' + encodeURIComponent(v.trip), {signal:AbortSignal.timeout(10000)})).json();
       const polys = (j.legs || []).map(L => L.legGeometry && decodePolyP(L.legGeometry.points, L.legGeometry.precision || 6).filter((q, i, P) => !(i && i < P.length - 1 && dist(P[i-1], q) > 1e5 && dist(q, P[i+1]) > 1e5 && dist(P[i-1], P[i+1]) < 5e4)) /* (no stray points: noSpike) */).filter(p => p && p.length > 1);
       // (a trip with no route shape, only its stops joined up: along its drawn line, or a bus along the streets, hop by hop)
       const lv = g.v, lk = vkind(lv), own = (j.legs || []).map((L, i) => { const st = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean), q = polys[i]; if(!q || q.length > st.length*2.5 || st.length < 2) return q;
@@ -4719,7 +4746,7 @@ function schedStops(v){ const m = /^sch:(?:(\d+)\.)?(\d+):(\d+)$/.exec(String(v.
   pt._nm ||= pt.stops.map(q => { let b = null, bd = 550; for(const o of d.stations || []){ if(Math.abs(o[2] - q[0]) > 0.005) continue; const dd = dist(q, [o[2], o[3]]) + (o[4].some(r => r[0] === pt.line) ? 0 : 300); /* (a station on its line first: New Delhi's Yellow line stop took the Airport Express terminal's name) */ if(dd < bd){ bd = dd; b = o; } } return b ? stName(b[1]) : ''; });
   const now = Date.now(); return {tz:S.tz, stops:pt.stops.map((q, k) => ({name:pt._nm[k], t:now + (pt.off[k] - el)*1000, s:0, p:q, nt:!!pt.e /* (an estimated train: where it calls, not made-up times) */})).filter(x => x.name)}; }
 async function loadGFStops(trip, again){
-  try{ const j = await (await fetch(TRS() + '/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(); if(GF.trip !== trip) return;
+  try{ const j = await (await trFetch('/api/v5/trip?tripId=' + encodeURIComponent(trip), {signal:AbortSignal.timeout(10000)})).json(); if(GF.trip !== trip) return;
     const L = j.legs?.[0]; if(!L) return; GF.dest = tidyDest(legDest(L)); GF.tz = awayTz(L.from?.tz) ? L.from.tz : null;
     GF.stops = [L.from, ...(L.intermediateStops || []), L.to].filter(Boolean).map(o => ({name:tidyStop(o.name), t:Date.parse(o.arrival || o.departure), s:Date.parse(o.scheduledArrival || o.scheduledDeparture), p:[o.lat, o.lon]})).filter(x => x.t);
     GF.live = !!L.realTime; GF.alerts = altList([[L.routeShortName || '', [...(L.alerts || []), ...[L.from, ...(L.intermediateStops || []), L.to].flatMap(o => o?.alerts || [])]]]); renderGFollow(); }catch(e){ if(!again && GF.trip === trip) setTimeout(() => loadGFStops(trip, true), 3000); } } // (once more, a moment later: a slow or refused answer)
@@ -4731,7 +4758,7 @@ function renderGFollow(){
   // the next stops up to its destination (Transitous can send the vehicle's whole day of trips, looping back past it)
   const up = (GF.stops || []).filter(x => x.t >= now - 20000), di = dest ? up.findIndex(x => x.name && (x.name === dest || dest.startsWith(x.name) || x.name.startsWith(dest))) : -1;
   const next = (di >= 0 ? up.slice(0, di + 1) : up).slice(0, 6), late = next[0] && next[0].s ? Math.round((next[0].t - next[0].s)/60000) : null;
-  const how = v.guess ? 'estimated (no timetable is published here)' : v.sched && String(v.id).startsWith('sch:') ? 'timetable' /* (a city's own baked timetable: it said live GPS) */ : String(v.id).startsWith('tf:') ? (GF.live || v.est ? 'live timings' : 'timetable') : 'live GPS';
+  const how = v.guess ? 'estimated (no timetable is published here)' : v.sched && String(v.id).startsWith('sch:') ? 'timetable' /* (a city's own baked timetable: it said live GPS) */ : String(v.id).startsWith('tf:') ? (GF.live || v.est ? 'live timings' : lapTrip(v.trip) ? `${lapTrip(v.trip) > 0 ? 'next week' : lapTrip(v.trip) === -WEEK ? 'last week' : 'an earlier week'}'s timetable (this week's is not published yet)` : 'timetable') : 'live GPS';
   // how full it is, where the operator says (GTFS-RT occupancy from the server's feeds)
   const occ = v.occ == null ? '' : v.occ >= 100 ? (v.occ - 100 < 40 ? 'Plenty of seats' : v.occ - 100 < 75 ? 'Some seats' : v.occ - 100 < 95 ? 'Standing room' : 'Full') : ['Empty', 'Plenty of seats', 'Few seats', 'Standing room', 'Crowded', 'Full', 'Not taking passengers'][v.occ] || '';
   el.style.setProperty('--c', col);
