@@ -68,6 +68,7 @@ Thank you to everyone who publishes open transport data. This map would not exis
 | Live feeds from operators and agencies, including OVapi (Netherlands), VBB (Berlin), HSL (Helsinki), Entur (Norway), Trafiklab (Sweden), Transport for Edinburgh and many French networks | Live vehicle positions |
 | [OpenDataNI](https://www.opendatani.gov.uk) (Translink), Open Government Licence | Northern Ireland's train timetable |
 | [Photon](https://photon.komoot.io) (OpenStreetMap data) and [postcodes.io](https://postcodes.io) | Finding places by name and British postcodes |
+- Pakistan's city buses: [PakBus](https://pakbus.app) (free for non-commercial use). Routes mapped by their stops alone are led along the streets by FOSSGIS's [OSRM](https://routing.openstreetmap.de), on OpenStreetMap's data.
 | [AISStream](https://aisstream.io) | Live ferry positions |
 | GBFS feeds | Hire bikes and scooters |
 | [MapLibre GL JS](https://maplibre.org) | Drawing the map |

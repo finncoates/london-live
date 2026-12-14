@@ -7,6 +7,7 @@ import os, re, json, urllib.request, zipfile, csv, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bus_bake import bake
 H = os.path.dirname(os.path.abspath(__file__)); Z = os.path.join(H, '.build', 'buses'); os.makedirs(Z, exist_ok=True)
 C = { # id: (name, operator, feed, zone, middle[, its live network in index.html, which these give way to])
+ 'guadalajara': ('Guadalajara', 'Mi Transporte', 'mdb-3632', 'America/Mexico_City', [20.672, -103.338]),
  'new-orleans': ('New Orleans', 'RTA New Orleans', 'ntd-60032', 'America/Chicago', [29.955, -90.07]),
  'tampa': ('Tampa', 'HART', 'mdb-325', 'America/New_York', [27.95, -82.457]),
  'st-petersburg-fl': ('St Petersburg', 'PSTA', 'https://psta.net/latest/google_transit.zip', 'America/New_York', [27.77, -82.64]),

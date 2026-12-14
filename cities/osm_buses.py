@@ -69,23 +69,25 @@ def whole(P, ways): # cut where the route jumps more than 250 m with no street u
         else: cur.append(b)
     out.append(cur); L = lambda q: sum(D(x, y) for x, y in zip(q, q[1:])); best = max(out, key=L); return best, L(best)/(sum(map(L, out)) or 1)
 NIGHT = re.compile(r'夜|noct|\bnight|ночн', re.I)
-def roads(i, st): # a route mapped as its stops alone: the streets between them (FOSSGIS's OSRM, one question a second, kept)
+def roads(i, st, hop=4000, mid=900): # a route mapped as its stops alone: the streets between them (FOSSGIS's OSRM, one question a second, kept)
     f = os.path.join(B, 'osmbus', 'roads.json'); K = ROADS or ROADS.update(json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}) or ROADS
     q = [st[0]]
     for x in st[1:]:
         if D(q[-1][0], x[0]) > 40: q.append(x)
     air = [D(a[0], b[0]) for a, b in zip(q, q[1:])]
-    if len(q) < 6 or max(air) > 4000 or sorted(air)[len(air)//2] > 900: return None
+    if len(q) < 6 or max(air) > hop or sorted(air)[len(air)//2] > mid: return None
     if len(q) > 90: q = [x for k, x in enumerate(q) if k % 2 == 0 or k == len(q) - 1]
-    if i not in K:
-        try: d = json.load(urllib.request.urlopen(urllib.request.Request('https://routing.openstreetmap.de/routed-car/route/v1/driving/' + ';'.join(f'{x[0][1]},{x[0][0]}' for x in q) + '?overview=full&geometries=geojson', headers={'User-Agent': 'london-live-map/1.0'}), timeout=40)); K[i] = [[b, a] for a, b in d['routes'][0]['geometry']['coordinates']]
-        except urllib.error.HTTPError as e: K[i] = [] if e.code == 400 else None
-        except Exception: K[i] = None
-        time.sleep(1.1)
-        if K[i] is None: del K[i]; return None
-        if len(K) % 20 == 0: json.dump(K, open(f, 'w', encoding='utf-8'))
-    P = [tuple(x) for x in K[i]]
-    return P if len(P) > 5 and sum(D(a, b) for a, b in zip(P, P[1:])) < 1.45*sum(air) else None # (much longer than from stop to stop: the stops are out of order, or on the wrong side of the road)
+    for k, by in ((i, 'car'), ('foot' + i, 'foot')): # (on foot where a car would have to go round: stops on the far side of a one-way road or a busway)
+        if k not in K:
+            try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://routing.openstreetmap.de/routed-{by}/route/v1/driving/' + ';'.join(f'{x[0][1]},{x[0][0]}' for x in q) + '?overview=full&geometries=geojson', headers={'User-Agent': 'london-live-map/1.0'}), timeout=40)); K[k] = [[b, a] for a, b in d['routes'][0]['geometry']['coordinates']]
+            except urllib.error.HTTPError as e: K[k] = [] if e.code == 400 else None
+            except Exception: K[k] = None
+            time.sleep(1.1)
+            if K[k] is None: del K[k]; continue
+            if len(K) % 20 == 0: json.dump(K, open(f, 'w', encoding='utf-8'))
+        P = [tuple(x) for x in K[k]]
+        if len(P) > 5 and sum(D(a, b) for a, b in zip(P, P[1:])) < (1.45 if by == 'car' else 1.3)*sum(air): return P # (much longer than from stop to stop: the stops are out of order, or on the wrong side of the road)
+    return None
 ROADS = {}; POP = {}
 def through(ways, stops): # a route whose ways are out of order or have holes: from stop to stop along them, whatever their order (holes up to 60 m closed)
     import heapq
@@ -178,6 +180,8 @@ def city(name, cc, la, lo, ids):
             if cc == 'de' and not known and re.match(r'\d{3}', ref): e = 60 # (country lines)
             if h1 <= h0: h1 += 1440
             trips.append([ref, i, P, st, L, e, h0, h1, known])
+    return build(name, key, tz, trips, ops, bad, la, lo)
+def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6): # the trips as a small GTFS feed, baked -> cities/bs-<key>.json and its entry in the index
     by = collections.Counter(t[0] for t in trips); more = []
     for t in trips:
         if not t[8] and t[4] > 25000: t[5] = max(t[5], 40 if t[4] < 45000 else 60) # (out into the country)
@@ -194,7 +198,7 @@ def city(name, cc, la, lo, ids):
             for t in keep:
                 if not t[8]: t[5] = min(60, t[5]*f)
             bad['made rarer x'] = round(f, 1)
-    if len(keep) < 6: print(name, 'only', len(keep), 'routes usable', dict(bad)); return None
+    if len(keep) < least: print(name, 'only', len(keep), 'routes usable', dict(bad)); return None
     T = {n: [] for n in ('agency.txt', 'routes.txt', 'trips.txt', 'stops.txt', 'stop_times.txt', 'shapes.txt', 'frequencies.txt', 'calendar.txt')}; hms = lambda s: f'{int(s)//3600:02d}:{int(s)//60%60:02d}:{int(s)%60:02d}'; sid = {}
     T['agency.txt'] = [['agency_id', 'agency_name', 'agency_url', 'agency_timezone'], ['1', name, 'https://www.openstreetmap.org', tz]]; T['routes.txt'] = [['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type']]; T['trips.txt'] = [['route_id', 'service_id', 'trip_id', 'trip_headsign', 'shape_id']]; T['stops.txt'] = [['stop_id', 'stop_name', 'stop_lat', 'stop_lon']]
     T['stop_times.txt'] = [['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence']]; T['shapes.txt'] = [['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence']]; T['frequencies.txt'] = [['trip_id', 'start_time', 'end_time', 'headway_secs']]; d0 = datetime.date.today() - datetime.timedelta(days=7)
@@ -215,7 +219,7 @@ def city(name, cc, la, lo, ids):
     zf = os.path.join(Z, f'osm-{key}.zip')
     with zipfile.ZipFile(zf, 'w', zipfile.ZIP_DEFLATED) as a:
         for n, v in T.items(): s = io.StringIO(); csv.writer(s).writerows(v); a.writestr(n, s.getvalue())
-    out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note='route and frequency from OpenStreetMap' if sum(t[8] for t in keep) > len(keep)/2 else 'route from OpenStreetMap, how often it runs is not known', live=''), dict(bad), flush=True); os.remove(zf)
+    out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note=f'route and frequency from {src}' if sum(t[8] for t in keep) > len(keep)/2 else f'route from {src}, how often it runs is not known', live=''), dict(bad), flush=True); os.remove(zf)
     d = json.load(open(out, encoding='utf-8')); E, KN = {}, {}
     for t in keep: E[t[0]] = t[5]; KN[t[0]] = t[8]
     for p in d['sched']['patterns']:

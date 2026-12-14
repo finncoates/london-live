@@ -24987,25 +24987,6 @@
 ]
 },
 {
-"id": "bs-guadalajara",
-"name": "Guadalajara",
-"box": [
-20.436,
--103.509,
-20.791,
--103.16
-],
-"url": "cities/bs-guadalajara.json",
-"ctr": [
-20.672,
--103.338
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-kazan",
 "name": "Kazan",
 "box": [
@@ -29173,6 +29154,885 @@
 "bus": [
 "#4E6E9E",
 "#97A6BF"
+]
+},
+{
+"id": "bs-guadalajara",
+"name": "Guadalajara",
+"box": [
+20.437,
+-105.275,
+21.369,
+-101.907
+],
+"url": "cities/bs-guadalajara.json",
+"ctr": [
+20.672,
+-103.338
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lahore",
+"name": "Lahore",
+"box": [
+31.272,
+74.13,
+31.658,
+74.528
+],
+"url": "cities/bs-lahore.json",
+"ctr": [
+31.566,
+74.314
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-multan",
+"name": "Multan",
+"box": [
+29.887,
+71.273,
+30.425,
+71.639
+],
+"url": "cities/bs-multan.json",
+"ctr": [
+30.198,
+71.472
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-karachi",
+"name": "Karachi",
+"box": [
+24.767,
+66.877,
+25.035,
+67.376
+],
+"url": "cities/bs-karachi.json",
+"ctr": [
+24.855,
+67.021
+]
+},
+{
+"id": "bs-rawalpindi",
+"name": "Rawalpindi",
+"box": [
+33.528,
+72.904,
+33.764,
+73.156
+],
+"url": "cities/bs-rawalpindi.json",
+"ctr": [
+33.592,
+73.054
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-peshawar",
+"name": "Peshawar",
+"box": [
+33.92,
+71.377,
+34.116,
+71.68
+],
+"url": "cities/bs-peshawar.json",
+"ctr": [
+34.012,
+71.579
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sargodha",
+"name": "Sargodha",
+"box": [
+31.791,
+72.297,
+32.496,
+72.97
+],
+"url": "cities/bs-sargodha.json",
+"ctr": [
+32.089,
+72.678
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-narowal",
+"name": "Narowal",
+"box": [
+32.041,
+74.527,
+32.363,
+75.202
+],
+"url": "cities/bs-narowal.json",
+"ctr": [
+32.101,
+74.872
+]
+},
+{
+"id": "bs-okara",
+"name": "Okara",
+"box": [
+30.642,
+73.246,
+30.983,
+73.774
+],
+"url": "cities/bs-okara.json",
+"ctr": [
+30.809,
+73.449
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-hafizabad",
+"name": "Hafizabad",
+"box": [
+32.024,
+73.332,
+32.248,
+73.755
+],
+"url": "cities/bs-hafizabad.json",
+"ctr": [
+32.072,
+73.689
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-nankana-sahib",
+"name": "Nankana Sahib",
+"box": [
+31.285,
+73.441,
+31.603,
+73.89
+],
+"url": "cities/bs-nankana-sahib.json",
+"ctr": [
+31.448,
+73.716
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sheikhupura",
+"name": "Sheikhupura",
+"box": [
+31.438,
+73.581,
+31.839,
+74.328
+],
+"url": "cities/bs-sheikhupura.json",
+"ctr": [
+31.709,
+73.986
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-bhakkar",
+"name": "Bhakkar",
+"box": [
+31.382,
+70.974,
+31.818,
+71.348
+],
+"url": "cities/bs-bhakkar.json",
+"ctr": [
+31.63,
+71.068
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-rahim-yar-khan",
+"name": "Rahim Yar Khan",
+"box": [
+28.27,
+70.06,
+28.68,
+70.494
+],
+"url": "cities/bs-rahim-yar-khan.json",
+"ctr": [
+28.418,
+70.304
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-attock",
+"name": "Attock",
+"box": [
+33.715,
+72.205,
+33.93,
+72.72
+],
+"url": "cities/bs-attock.json",
+"ctr": [
+33.77,
+72.361
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sialkot",
+"name": "Sialkot",
+"box": [
+32.231,
+74.306,
+32.54,
+74.696
+],
+"url": "cities/bs-sialkot.json",
+"ctr": [
+32.495,
+74.542
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-murree",
+"name": "Murree",
+"box": [
+33.865,
+73.347,
+34.04,
+73.537
+],
+"url": "cities/bs-murree.json",
+"ctr": [
+33.927,
+73.452
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-talagang",
+"name": "Talagang",
+"box": [
+32.814,
+71.973,
+33.07,
+72.512
+],
+"url": "cities/bs-talagang.json",
+"ctr": [
+32.928,
+72.304
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-dera-ghazi-khan",
+"name": "Dera Ghazi Khan",
+"box": [
+29.82,
+70.456,
+30.304,
+70.772
+],
+"url": "cities/bs-dera-ghazi-khan.json",
+"ctr": [
+30.032,
+70.64
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-muzaffargarh",
+"name": "Muzaffargarh",
+"box": [
+30.011,
+71.09,
+30.181,
+71.452
+],
+"url": "cities/bs-muzaffargarh.json",
+"ctr": [
+30.074,
+71.191
+]
+},
+{
+"id": "bs-bahawalpur",
+"name": "Bahawalpur",
+"box": [
+29.286,
+71.52,
+29.582,
+71.88
+],
+"url": "cities/bs-bahawalpur.json",
+"ctr": [
+29.395,
+71.664
+]
+},
+{
+"id": "bs-chiniot",
+"name": "Chiniot",
+"box": [
+31.535,
+72.604,
+31.853,
+73.045
+],
+"url": "cities/bs-chiniot.json",
+"ctr": [
+31.722,
+72.98
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-toba-tek-singh",
+"name": "Toba Tek Singh",
+"box": [
+30.682,
+72.356,
+31.184,
+72.727
+],
+"url": "cities/bs-toba-tek-singh.json",
+"ctr": [
+30.947,
+72.495
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-gujrat",
+"name": "Gujrat",
+"box": [
+32.535,
+73.914,
+32.778,
+74.256
+],
+"url": "cities/bs-gujrat.json",
+"ctr": [
+32.569,
+74.072
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jhelum",
+"name": "Jhelum",
+"box": [
+32.835,
+73.534,
+33.153,
+73.791
+],
+"url": "cities/bs-jhelum.json",
+"ctr": [
+32.925,
+73.719
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-jhang",
+"name": "Jhang",
+"box": [
+31.215,
+72.261,
+31.378,
+72.429
+],
+"url": "cities/bs-jhang.json",
+"ctr": [
+31.273,
+72.31
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sahiwal",
+"name": "Sahiwal",
+"box": [
+30.398,
+73.0,
+30.783,
+73.32
+],
+"url": "cities/bs-sahiwal.json",
+"ctr": [
+31.973,
+72.33
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-khanewal",
+"name": "Khanewal",
+"box": [
+30.006,
+71.628,
+30.419,
+71.999
+],
+"url": "cities/bs-khanewal.json",
+"ctr": [
+30.302,
+71.928
+]
+},
+{
+"id": "bs-pakpattan",
+"name": "Pakpattan",
+"box": [
+30.266,
+73.017,
+30.531,
+73.561
+],
+"url": "cities/bs-pakpattan.json",
+"ctr": [
+30.342,
+73.389
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-chakwal",
+"name": "Chakwal",
+"box": [
+32.863,
+72.606,
+33.101,
+73.187
+],
+"url": "cities/bs-chakwal.json",
+"ctr": [
+32.933,
+72.863
+]
+},
+{
+"id": "bs-rajanpur",
+"name": "Rajanpur",
+"box": [
+28.935,
+70.281,
+29.32,
+70.49
+],
+"url": "cities/bs-rajanpur.json",
+"ctr": [
+29.106,
+70.335
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-bahawalnagar",
+"name": "Bahawalnagar",
+"box": [
+29.724,
+72.814,
+30.024,
+73.294
+],
+"url": "cities/bs-bahawalnagar.json",
+"ctr": [
+29.994,
+73.253
+]
+},
+{
+"id": "bs-mandi-bahauddin",
+"name": "Mandi Bahauddin",
+"box": [
+32.402,
+73.364,
+32.732,
+73.719
+],
+"url": "cities/bs-mandi-bahauddin.json",
+"ctr": [
+32.585,
+73.491
+]
+},
+{
+"id": "bs-hyderabad-pk",
+"name": "Hyderabad",
+"box": [
+25.349,
+68.293,
+25.475,
+68.582
+],
+"url": "cities/bs-hyderabad-pk.json",
+"ctr": [
+25.387,
+68.371
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-gujarkhan",
+"name": "Gujarkhan",
+"box": [
+33.102,
+73.14,
+33.54,
+73.459
+],
+"url": "cities/bs-gujarkhan.json",
+"ctr": [
+33.314,
+73.259
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-wazirabad",
+"name": "Wazirabad",
+"box": [
+32.118,
+73.772,
+32.474,
+74.231
+],
+"url": "cities/bs-wazirabad.json",
+"ctr": [
+32.442,
+74.118
+]
+},
+{
+"id": "bs-khushab",
+"name": "Khushab",
+"box": [
+32.045,
+72.053,
+32.559,
+72.607
+],
+"url": "cities/bs-khushab.json",
+"ctr": [
+32.29,
+72.352
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kasur",
+"name": "Kasur",
+"box": [
+30.928,
+74.197,
+31.426,
+74.509
+],
+"url": "cities/bs-kasur.json",
+"ctr": [
+31.117,
+74.448
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-mianwali",
+"name": "Mianwali",
+"box": [
+32.359,
+71.501,
+32.919,
+71.882
+],
+"url": "cities/bs-mianwali.json",
+"ctr": [
+32.571,
+71.524
+]
+},
+{
+"id": "bs-layyah",
+"name": "Layyah",
+"box": [
+30.665,
+70.891,
+30.998,
+71.253
+],
+"url": "cities/bs-layyah.json",
+"ctr": [
+30.965,
+70.946
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-faisalabad",
+"name": "Faisalabad",
+"box": [
+31.306,
+72.887,
+31.547,
+73.132
+],
+"url": "cities/bs-faisalabad.json",
+"ctr": [
+31.422,
+73.092
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-vehari",
+"name": "Vehari",
+"box": [
+29.952,
+71.847,
+30.193,
+72.721
+],
+"url": "cities/bs-vehari.json",
+"ctr": [
+30.042,
+72.228
+]
+},
+{
+"id": "bs-gujranwala",
+"name": "Gujranwala",
+"box": [
+32.084,
+73.973,
+32.255,
+74.282
+],
+"url": "cities/bs-gujranwala.json",
+"ctr": [
+32.153,
+74.193
+]
+},
+{
+"id": "bs-shaheed-benazirabad",
+"name": "Shaheed Benazirabad",
+"box": [
+26.106,
+68.236,
+26.284,
+68.471
+],
+"url": "cities/bs-shaheed-benazirabad.json",
+"ctr": [
+26.244,
+68.398
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-larkana",
+"name": "Larkana",
+"box": [
+27.334,
+68.057,
+27.612,
+68.26
+],
+"url": "cities/bs-larkana.json",
+"ctr": [
+27.556,
+68.21
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-mirpurkhas",
+"name": "Mirpurkhas",
+"box": [
+25.278,
+68.94,
+25.558,
+69.067
+],
+"url": "cities/bs-mirpurkhas.json",
+"ctr": [
+25.522,
+69.012
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-kot-addu",
+"name": "Kot Addu",
+"box": [
+30.135,
+70.914,
+30.475,
+71.014
+],
+"url": "cities/bs-kot-addu.json",
+"ctr": [
+30.469,
+70.968
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lodhran",
+"name": "Lodhran",
+"box": [
+29.459,
+71.497,
+29.86,
+71.788
+],
+"url": "cities/bs-lodhran.json",
+"ctr": [
+29.539,
+71.634
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-sukkur",
+"name": "Sukkur",
+"box": [
+27.628,
+68.774,
+27.764,
+68.926
+],
+"url": "cities/bs-sukkur.json",
+"ctr": [
+27.696,
+68.859
 ]
 }
 ]

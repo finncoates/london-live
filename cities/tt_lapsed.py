@@ -2,12 +2,13 @@
 # ended on 14 December 2026 and the whole island emptied at midnight; Toronto's TTC had nothing until the 20th. The page then
 # asks for the same weekday of the nearest good week (ttWeek in index.html) -> cities/tt-lapsed.json:
 #   [{"t": the feed's name in its trip ids, "box": where, "last": its last good day} or {"first": its first good day}]
-#   python -u cities/tt_lapsed.py          (about 25 minutes; every few days, and after a city is seen empty)
+#   python -u cities/tt_lapsed.py          (about 50 minutes, one question at a time; every few days, and after a city is seen empty)
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import os, re, json, gzip, time, datetime, collections, urllib.request, concurrent.futures as cf
 H = os.path.dirname(os.path.abspath(__file__)); R = .05; SKIP = ('ca-on-TTC',) # (Toronto: live, and with its own timetable file)
 def tags(la, lo, day, h): # vehicles out in the middle of town then, by feed
     u = f'https://api.transitous.org/api/v5/map/trips?min={la-R:.3f},{lo-R*1.4:.3f}&max={la+R:.3f},{lo+R*1.4:.3f}&startTime={day}T{h:02d}:00:00Z&endTime={day}T{h:02d}:04:00Z&zoom=14'
+    time.sleep(3) # (Transitous answers an address that asks more often by making it wait its turn)
     for k in range(3):
         try: q = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'london-live-map/1.0', 'Accept-Encoding': 'gzip'}), timeout=60); b = q.read(); break
         except Exception:
@@ -19,14 +20,14 @@ def tags(la, lo, day, h): # vehicles out in the middle of town then, by feed
         if m: c[m[1]] += 1
     return c
 if __name__ == '__main__':
-    W = json.load(open(os.path.join(H, 'world.json'), encoding='utf-8'))['cities']; P, n = [], collections.Counter(); CAP = {'us': 45, 'de': 20, 'fr': 25, 'jp': 20, 'it': 18, 'es': 18, 'pl': 14, 'ca': 12, 'au': 8, 'in': 8, 'br': 12, 'gb': 4, 'cn': 2}
-    for w in sorted(W, key=lambda w: -w[3]): # (the biggest few of each country: the service is run by volunteers, and takes 3 s a question)
-        if n[w[4]] < CAP.get(w[4], 5) and not any(abs(w[1] - a) < .5 and abs(w[2] - b) < .6 for a, b in P): n[w[4]] += 1; P.append((w[1], w[2]))
+    W = json.load(open(os.path.join(H, 'world.json'), encoding='utf-8'))['cities']; P, n = [], collections.Counter(); CAP = {'us': 14, 'de': 8, 'fr': 10, 'jp': 8, 'it': 8, 'es': 8, 'pl': 6, 'ca': 6, 'au': 5, 'br': 4, 'gb': 2, 'cn': 1}
+    for w in sorted(W, key=lambda w: -w[3]): # (the biggest few of each country: the service is run by volunteers, and lets one address ask about once in 3 s)
+        if n[w[4]] < CAP.get(w[4], 2) and not any(abs(w[1] - a) < .5 and abs(w[2] - b) < .6 for a, b in P): n[w[4]] += 1; P.append((w[1], w[2]))
     d0 = datetime.date.today() + datetime.timedelta(days=1); d0 += datetime.timedelta(days=(8 - d0.weekday()) % 7 if d0.weekday() > 3 else 0) # (a working day: holidays and weekends would look like gaps)
     day = lambda n: (d0 + datetime.timedelta(days=n)).isoformat(); bad = collections.defaultdict(list); n = 0; print(len(P), 'places,', day(0))
     def look(p):
         h = round(12 - p[1]/15) % 24; return p, [tags(*p, day(k), h) for k in (0, -7, 7)]
-    with cf.ThreadPoolExecutor(3) as ex:
+    with cf.ThreadPoolExecutor(1) as ex:
         for p, (a, b, c) in ex.map(look, P):
             n += 1
             if n % 50 == 0: print(n, 'places,', len(bad), 'feeds', flush=True)
