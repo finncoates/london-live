@@ -8,7 +8,7 @@
 # Needs .build/world/bus_int_cities.json: [[city, country, lat, lon, people, [relation ids]], …] (which cities have 10 such routes
 # and no buses in the shared timetable; made by cand.py, see the notes of 14 Dec 2026)
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, re, io, csv, json, math, time, zipfile, collections, unicodedata, datetime
+import os, re, io, csv, json, math, time, zipfile, urllib.request, urllib.error, collections, unicodedata, datetime
 H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); Z = os.path.join(H, '.build', 'buses'); Q = os.path.join(B, 'osmbus'); os.makedirs(Z, exist_ok=True); os.makedirs(Q, exist_ok=True); sys.path.insert(0, H)
 from qlever import q as ql; from bus_bake import bake
 IX = os.path.join(H, 'fr-index.json'); slug = lambda s: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()).strip('-')
@@ -16,7 +16,7 @@ TZ = {'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar'
       'pk': 'Asia/Karachi', 'bd': 'Asia/Dhaka', 'vn': 'Asia/Ho_Chi_Minh', 'ph': 'Asia/Manila', 'id': 'Asia/Jakarta', 'my': 'Asia/Kuala_Lumpur', 'pe': 'America/Lima', 'ec': 'America/Guayaquil', 'co': 'America/Bogota', 'do': 'America/Santo_Domingo', 'pa': 'America/Panama', 'mx': 'America/Mexico_City',
       'dz': 'Africa/Algiers', 'tn': 'Africa/Tunis', 'ma': 'Africa/Casablanca', 'ng': 'Africa/Lagos', 'za': 'Africa/Johannesburg', 'ge': 'Asia/Tbilisi', 'cl': 'America/Santiago', 'cu': 'America/Havana', 'et': 'Africa/Addis_Ababa', 'lk': 'Asia/Colombo', 'np': 'Asia/Kathmandu', 'iq': 'Asia/Baghdad',
       'mo': 'Asia/Macau', 'hk': 'Asia/Hong_Kong', 'tw': 'Asia/Taipei', 'ua': 'Europe/Kyiv', 'rs': 'Europe/Belgrade', 'bg': 'Europe/Sofia', 'ro': 'Europe/Bucharest', 'al': 'Europe/Tirane', 'bo': 'America/La_Paz', 'uy': 'America/Montevideo', 'py': 'America/Asuncion', 'gt': 'America/Guatemala', 'ni': 'America/Managua', 'ba': 'Europe/Sarajevo', 'mk': 'Europe/Skopje', 'md': 'Europe/Chisinau',
-      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain'}
+      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain', 'ye': 'Asia/Aden', 'us': 'America/Chicago'}
 def zone(cc, lo):
     if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
     if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
@@ -68,6 +68,25 @@ def whole(P, ways): # cut where the route jumps more than 250 m with no street u
         if (a, b) not in E and D(a, b) > 250: out.append(cur); cur = [b]
         else: cur.append(b)
     out.append(cur); L = lambda q: sum(D(x, y) for x, y in zip(q, q[1:])); best = max(out, key=L); return best, L(best)/(sum(map(L, out)) or 1)
+NIGHT = re.compile(r'夜|noct|\bnight|ночн', re.I)
+def roads(i, st): # a route mapped as its stops alone: the streets between them (FOSSGIS's OSRM, one question a second, kept)
+    f = os.path.join(B, 'osmbus', 'roads.json'); K = ROADS or ROADS.update(json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}) or ROADS
+    q = [st[0]]
+    for x in st[1:]:
+        if D(q[-1][0], x[0]) > 40: q.append(x)
+    air = [D(a[0], b[0]) for a, b in zip(q, q[1:])]
+    if len(q) < 6 or max(air) > 4000 or sorted(air)[len(air)//2] > 900: return None
+    if len(q) > 90: q = [x for k, x in enumerate(q) if k % 2 == 0 or k == len(q) - 1]
+    if i not in K:
+        try: d = json.load(urllib.request.urlopen(urllib.request.Request('https://routing.openstreetmap.de/routed-car/route/v1/driving/' + ';'.join(f'{x[0][1]},{x[0][0]}' for x in q) + '?overview=full&geometries=geojson', headers={'User-Agent': 'london-live-map/1.0'}), timeout=40)); K[i] = [[b, a] for a, b in d['routes'][0]['geometry']['coordinates']]
+        except urllib.error.HTTPError as e: K[i] = [] if e.code == 400 else None
+        except Exception: K[i] = None
+        time.sleep(1.1)
+        if K[i] is None: del K[i]; return None
+        if len(K) % 20 == 0: json.dump(K, open(f, 'w', encoding='utf-8'))
+    P = [tuple(x) for x in K[i]]
+    return P if len(P) > 5 and sum(D(a, b) for a, b in zip(P, P[1:])) < 1.45*sum(air) else None # (much longer than from stop to stop: the stops are out of order, or on the wrong side of the road)
+ROADS = {}; POP = {}
 def through(ways, stops): # a route whose ways are out of order or have holes: from stop to stop along them, whatever their order (holes up to 60 m closed)
     import heapq
     G = collections.defaultdict(dict); ends = []
@@ -123,13 +142,16 @@ def city(name, cc, la, lo, ids):
                 if not ALL or un(iv): bad['interval'] += 1; continue
                 e = 20 # (nobody has written down how often: one every 20 minutes by day, and the map says the frequency isn't known)
             ways = [W[m] for _, m, role in mm if m[0] == 'w' and not re.match(r'stop|platform', role) and len(W.get(m, [])) > 1]
-            if len(ways) < 2: bad['no ways'] += 1; continue
             st = []
             for want in (r'stop', r'platform'): # the stops themselves; else the platforms beside them
                 for _, m, role in mm:
                     if re.match(want, role) and m in W and S.get(m): st.append((W[m][0], S[m]))
                 if len(st) > 3: break
                 st = []
+            if len(ways) < 2:
+                P = ALL and len(st) > 5 and roads(i, st)
+                if not P: bad['no ways'] += 1; continue
+                ways = [P]; bad['by its stops'] += 1
             P, gap = chain(ways); L = sum(D(p, q) for p, q in zip(P, P[1:]))
             P, part = whole(P, ways)
             if part < .97 and len(st) > 3:
@@ -152,15 +174,26 @@ def city(name, cc, la, lo, ids):
                 if len(o) < 3: st = [(P[0], (part > .97 and fr) or st[0][1]), (P[-1], (part > .97 and to) or st[-1][1])]
                 else: st = [(p, nm) for p, nm, _ in o]
             h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290) if known else (360, 1260)
+            if len(h) != 2 and (NIGHT.search(un(n) + ref) or cc == 'de' and re.match(r'N\d', ref)): h0, h1 = 1380, 1740 # (night buses)
+            if cc == 'de' and not known and re.match(r'\d{3}', ref): e = 60 # (country lines)
             if h1 <= h0: h1 += 1440
             trips.append([ref, i, P, st, L, e, h0, h1, known])
     by = collections.Counter(t[0] for t in trips); more = []
+    for t in trips:
+        if not t[8] and t[4] > 25000: t[5] = max(t[5], 40 if t[4] < 45000 else 60) # (out into the country)
     for t in trips: # drawn one way only: the other way as well
         if by[t[0]] == 1 and D(t[2][0], t[2][-1]) > 800: more.append([t[0], t[1] + 'b', t[2][::-1], t[3][::-1], *t[4:]])
     trips += more; seen = collections.Counter(); keep = []
     for t in trips: # (variants of one line: each at the interval given, but not five copies of one direction)
         k = (t[0], round(t[2][0][0], 2), round(t[2][0][1], 2), round(t[2][-1][0], 2), round(t[2][-1][1], 2)); seen[k] += 1
         if seen[k] == 1: keep.append(t)
+    out_ = lambda kn: sum(t[4]/4.7/60/t[5] for t in keep if t[8] == kn) # no more buses out at once than a busy city has (London: about 90 for every 100,000 people): the assumed ones come less often
+    if POP.get(name) and out_(False) > 0:
+        room = max(.0009*POP[name] - out_(True), .0003*POP[name]); f = out_(False)/room
+        if f > 1:
+            for t in keep:
+                if not t[8]: t[5] = min(60, t[5]*f)
+            bad['made rarer x'] = round(f, 1)
     if len(keep) < 6: print(name, 'only', len(keep), 'routes usable', dict(bad)); return None
     T = {n: [] for n in ('agency.txt', 'routes.txt', 'trips.txt', 'stops.txt', 'stop_times.txt', 'shapes.txt', 'frequencies.txt', 'calendar.txt')}; hms = lambda s: f'{int(s)//3600:02d}:{int(s)//60%60:02d}:{int(s)%60:02d}'; sid = {}
     T['agency.txt'] = [['agency_id', 'agency_name', 'agency_url', 'agency_timezone'], ['1', name, 'https://www.openstreetmap.org', tz]]; T['routes.txt'] = [['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type']]; T['trips.txt'] = [['route_id', 'service_id', 'trip_id', 'trip_headsign', 'shape_id']]; T['stops.txt'] = [['stop_id', 'stop_name', 'stop_lat', 'stop_lon']]
@@ -198,8 +231,10 @@ if __name__ == '__main__':
     if ALL: C = [c for c in C if not os.path.exists(os.path.join(H, f'bs-{slug(c[0])}.json')) or only] # (goes on where it stopped)
     for name, cc, la, lo, pop, ids in C:
         if only and slug(name) not in only: continue
-        if slug(name) in ('havana', 'new-taipei'): continue # (no fuel for most of its buses in 2026; in Taiwan's timetable already)
+        if slug(name) in ('havana', 'santiago-de-cuba', 'new-taipei', 'gaza', 'mariupol', 'port-au-prince'): continue # (no fuel for most of Cuba's buses in 2026; in Taiwan's timetable already; war and gangs: a guess would show buses that aren't there)
+        POP[name] = pop
         try: k = city(name, cc, la, lo, ids)
         except Exception as e: print(name, 'failed:', repr(e)[:160], flush=True); continue
         if k: done.append(k)
+        if ROADS: json.dump(ROADS, open(os.path.join(B, 'osmbus', 'roads.json'), 'w', encoding='utf-8'))
     print(' '.join(done))
