@@ -45,7 +45,12 @@ def main():
         if e.get('remote') is None: e['remote'] = now; continue  # first look: remembered, not rebuilt
         if now != e['remote']: changed.append(key)
     print(f'{len(m)} build records · {len(changed)} changed · {len(failed)} not answering · {len(unknown)} built from local files')
-    if check or not changed: save(m); report(changed, failed, unknown, m, have); return
+    side = [] # (two tables with their own scripts: Sweden's live trips, Northern Ireland's trains)
+    if not check:
+        for f, out in (('rt_trips.py', 'cities/live'), ('ni_rail.py', 'cities/ni.json')):
+            if run([sys.executable, os.path.join(HERE, f)], timeout=1800).returncode: failed.append(f)
+            elif run(['git', 'diff', '--quiet', '--', out]).returncode: side.append(f[:-3])
+    if check or not changed and not side: save(m); report(changed, failed, unknown, m, have); return
     for key in changed:
         e = m[key]; args = list(e['args']); work = args[args.index('--work') + 1] if '--work' in args else os.path.join(B, args[0])
         try: os.remove(os.path.join(work, 'feed.zip'))  # (the builder reuses a downloaded feed: a refresh fetches it again)
@@ -65,13 +70,13 @@ def main():
             run([sys.executable, '-I', os.path.join(HERE, 'simplify_lines.py'), city])
         e['remote'] = remote(e['url']); e['refreshed'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); done.append(key)
     save(m)
-    if done:
+    if done or side:
         run([sys.executable, '-I', os.path.join(HERE, 'fr_stops.py')])
         bad = [f for f in glob.glob(os.path.join(HERE, '*.json')) if not ok_json(f)]
         if bad: print('NOT publishing: files that do not parse:', bad); return
         if run([sys.executable, '-I', os.path.join(HERE, 'pack.py')]).returncode: print('NOT publishing: the map tiles could not be bundled'); return
         run(['git', 'add', '-A', 'cities'])
-        r = run(['git', 'commit', '-q', '-m', 'Weekly refresh: ' + ', '.join(done) + ' rebuilt from their new timetables\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'])
+        r = run(['git', 'commit', '-q', '-m', 'Weekly refresh: ' + ', '.join(done + side) + ' rebuilt from their new timetables\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'])
         if r.returncode == 0: run(['git', 'push', '-q', 'origin', 'main'])  # (the smoke test runs first, and stops a broken page)
     report(done, failed, unknown, m, have)
 def ok_json(f):
