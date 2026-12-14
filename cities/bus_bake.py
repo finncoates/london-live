@@ -57,7 +57,7 @@ def along(S, stops): # each stop's place on the shape, in order, and the shape w
         else: Q = [q]
         si.append(len(Q) - 1)
     return Q, si
-def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None, thin=0, slow=0, name=None):
+def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None, thin=0, slow=0, name=None, skip=None):
     z = zipfile.ZipFile(zf); names = z.namelist(); TO = {}; rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig')) if n in names else []
     cal = {c['service_id']: c for c in rd('calendar.txt')}; exc = collections.defaultdict(dict)
     for c in rd('calendar_dates.txt'): exc[c['date'].strip()][c['service_id']] = c['exception_type'].strip()
@@ -85,6 +85,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
         k = KIND.get(r['route_type'].strip()); n = (r.get('route_short_name') or '').strip() or (r.get('route_long_name') or '').strip()
         n = re.sub(r'(?<=[\dA-Z)])\s*(?:UP|DOWN|DN)$', '', n).replace('(+)', '+') # (Delhi's '858UP': the 858, one way)
         if name: n, TO[r['route_id']] = name(n)
+        if skip and re.search(skip, r['route_id']): continue # (Trieste's Opicina tram, coded as a bus: it runs on its own line, world_sched.py)
         if k in kinds and not (drop and re.search(drop, n)): R[r['route_id']] = (n[:40], k, '#' + r['route_color'].strip().upper() if k == 'cable' and re.fullmatch(r'[0-9A-Fa-f]{6}', (r.get('route_color') or '').strip()) else None)
     T = {t['trip_id']: (t['route_id'], t['service_id'], t.get('trip_headsign') or '', t.get('shape_id') or '') for t in rd('trips.txt') if t['route_id'] in R and t['service_id'] in used}
     X = {}

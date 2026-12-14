@@ -42,3 +42,4 @@ for c in IX:
         if n % 25 == 0: json.dump(R, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)
         time.sleep(0.4)
 json.dump(R, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False); print(len(R), 'files,', sum(len(v['dark']) for v in R.values()), 'dark lines of', sum(v['n'] for v in R.values()), round(time.time() - t0), 's')
+# (a line here may run from another file: Miskolc's trams are in bs-miskolc, a suburb's metro in its city's. Look before adding a timetable)

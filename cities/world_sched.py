@@ -11,11 +11,13 @@ SRC = {'xw-jakarta': ('Asia/Jakarta', ['mdb-3723', 'mdb-3724', 'mdb-3693']), 'xw
        'xw-delhi': ('Asia/Kolkata', ['mdb-3668']), 'xw-noida': ('Asia/Kolkata', ['mdb-3668']), 'xw-gurgaon': ('Asia/Kolkata', ['mdb-3668']), 'xw-ghaziabad': ('Asia/Kolkata', ['mdb-3668']), 'xw-mexico-city': ('America/Mexico_City', ['mdb-1830']), 'xw-dubai': ('Asia/Dubai', ['mdb-3359']), 'xw-chennai': ('Asia/Kolkata', ['mdb-3360']),
        'xw-kochi-2': ('Asia/Kolkata', ['tld-1031']), 'xw-guadalajara': ('America/Mexico_City', ['mdb-3632']), 'xw-recife': ('America/Recife', ['mdb-3704']), 'xw-fortaleza': ('America/Fortaleza', ['mdb-2367']),
        'xw-addis-ababa': ('Africa/Addis_Ababa', ['tld-6782']), 'tr-izmir': ('Europe/Istanbul', ['mdb-1824', 'mdb-1829', 'mdb-1828']), 'xw-gaziantep': ('Europe/Istanbul', ['mdb-3401']), 'tr-antalya': ('Europe/Istanbul', ['mdb-3406']), 'tr-kocaeli': ('Europe/Istanbul', ['mdb-3398']), 'xw-buenos-aires': ('America/Argentina/Buenos_Aires', ['mdb-6']), 'xw-hyderabad': ('Asia/Kolkata', ['mdb-2457']), 'ca-toronto-ttc': ('America/Toronto', ['mdb-732']),
-       'xw-new-orleans': ('America/Chicago', ['ntd-60032']), 'xw-buffalo': ('America/New_York', ['tld-6748']), 'xw-tampa': ('America/New_York', ['mdb-325']), 'xw-oklahoma-city': ('America/Chicago', ['mdb-2062'])} # (Atlanta's and Miami's rail is in the shared timetable; Little Rock's and Milwaukee's operators publish none with trams in)
+       'xw-new-orleans': ('America/Chicago', ['ntd-60032']), 'xw-buffalo': ('America/New_York', ['tld-6748']), 'xw-tampa': ('America/New_York', ['mdb-325']), 'xw-oklahoma-city': ('America/Chicago', ['mdb-2062']),
+       'es-tenerife': ('Atlantic/Canary', ['mdb-788']), 'it-trieste': ('Europe/Rome', ['mdb-3566']), 'fr-corse': ('Europe/Paris', ['cfc']), 'xw-albuquerque': ('America/Denver', ['railrunner']), 'xw-ciudad-juarez': ('America/Denver', ['mdb-148'])} # (Atlanta's and Miami's rail is in the shared timetable; Little Rock's and Milwaukee's operators publish none with trams in)
 DAILY = {'xw-delhi', 'xw-gurgaon', 'xw-noida', 'xw-ghaziabad', 'xw-chennai'}
-ROUTES = {'xw-chennai': 'CMRL-'} # only these routes of the feed (Chennai's suburban trains are in the shared timetable already: they ran twice)
+URL = {'cfc': 'https://www.data.gouv.fr/api/1/datasets/r/69c3db8a-a5fd-471f-b59f-46b9faded381', 'railrunner': 'https://mjcaction.com/MJC_GTFS_Public/nmrailrunner_google_transit.zip'} # (feeds the Mobility Database hasn't got or has broken: Corsica's railway, New Mexico's)
+ROUTES = {'xw-chennai': 'CMRL-', 'xw-ciudad-juarez': '15554', 'it-trieste': 'TPLFVG#1:T02'} # only these routes of the feed (Chennai's suburban trains are in the shared timetable already: they ran twice)
 STALE = {'xw-chennai', 'xw-buenos-aires'} # a service past its dates still runs to its weekly pattern, and the map says which year's timetable it is (Chennai's metro's is from 2021, the same two lines as now; Buenos Aires' underground's too, its six lines every few minutes)
-TYPES = {'ca-toronto-ttc': {'1'}} # only these kinds of route (Toronto: the subway; its streetcars and buses are live)
+TYPES = {'ca-toronto-ttc': {'1'}, 'xw-ciudad-juarez': {'3'}, 'it-trieste': {'3'}} # only these kinds of route (Toronto: the subway; its streetcars and buses are live)
 CLEAN = {'ca-toronto-ttc': r' Station( - .*)?$', 'xw-dubai': r' Metro Station( \d)?$', 'xw-tampa': r' Station( #\d+)?$', 'xw-buffalo': r' Station$'} # (a destination as riders say it: 'Kennedy', not 'Kennedy Station - Subway Platform')
 PLAIN = {'ca-toronto-ttc'} # its plain week, whatever dates the feed covers
 FB = {'ca-toronto-ttc'} # a stand-in: the shared timetable has this network, with gaps (Toronto's starts a week late each time a new one is published); the page runs these trains only while the shared one has none
@@ -24,7 +26,7 @@ MDB = {r['id']: r for r in csv.DictReader(open(os.path.join(B, 'mdb.csv'), encod
 def feed(i):
     f = os.path.join(Z, i + '.zip')
     if not os.path.exists(f): # (the catalogue's own copy: it outlives a dead address)
-        b = urllib.request.urlopen(urllib.request.Request(MDB[i]['urls.latest'], headers={'User-Agent': 'london-live-map/1.0'}), timeout=300).read(); open(f, 'wb').write(b)
+        b = urllib.request.urlopen(urllib.request.Request(URL.get(i) or MDB[i]['urls.latest'], headers={'User-Agent': 'london-live-map/1.0'}), timeout=300).read(); open(f, 'wb').write(b)
     z = zipfile.ZipFile(f); n = z.namelist()
     if len(n) == 1 and z.read(n[0])[:2] == b'PK': z = zipfile.ZipFile(io.BytesIO(z.read(n[0]))) # (a timetable zipped inside a zip: Buenos Aires')
     return z
@@ -92,7 +94,7 @@ def bake(i, lines, P, W, city=''): # this feed's patterns into P, its trips into
         n += 1; st = [t for a, b, h in F[tid] for t in range(a, b, h)] if tid in F else [t0]
         for k, s in run.items():
             if T[tid][0] in s: W[k] += [[ix[key], t] for t in st]
-    print('  ', i, MDB[i]['provider'][:40], 'until', last, '|', n, 'trips on a line,', miss, 'on none;', len([v for v in ix.values() if v is not None]), 'patterns', old or '')
+    print('  ', i, MDB.get(i, {}).get('provider', i)[:40], 'until', last, '|', n, 'trips on a line,', miss, 'on none;', len([v for v in ix.values() if v is not None]), 'patterns', old or '')
     return old if n else None
 only = set(sys.argv[1:])
 for city, (tz, feeds) in SRC.items():

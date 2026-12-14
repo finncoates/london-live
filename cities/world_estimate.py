@@ -18,23 +18,31 @@ OFF = {'Mariupol', 'Kramatorsk', 'Horlivka', 'Avdiivka', 'Kostiantynivka', 'Druz
        'Ciudad Juárez', 'xw-istanbul', 'New Cairo'} # El Paso's streetcar, a minibus route (Istanbul's own file, tr-istanbul, has its metro), a monorail not yet open
 FORCE = {'madrid': {'3'}, 'xw-hong-kong': {'Hong Kong Tramways Causeway Bay to Shek ', 'Hong Kong Tramways Happy Valley to Kenne', 'Hong Kong Tramways North Point to Shek T', 'Hong Kong Tramways Shau Kei Wan to Happy', 'Hong Kong Tramways Shau Kei Wan to Kenne', 'Hong Kong Tramways Shau Kei Wan to Sheun'}}
 TRAMHW = {'xw-hong-kong': (3, 4, 6)} # trams far busier than a town's: Hong Kong's run a minute or two apart along the island (its six routes share one track, so two or three are estimated: see the twin rule) # one line with no timetable in a city that has one for the rest: Madrid's line 3 is not in Metro de Madrid's last open timetable
-SMALL = {'sarajevo'}
+SMALL = {'sarajevo', 'xw-port-louis'}
 # Suburban railways as busy as a metro with no open timetable, by name: minutes between trains (peak, daytime, evening), from what the railways say of themselves
 TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (10, 12, 15)}, # Western, Central, Harbour, Trans-Harbour (the Uran line's train or two an hour left out)
           'xw-buenos-aires': {'LM': (12, 15, 20), 'LGR': (15, 20, 30), 'LGR6': (12, 15, 20), 'LGR9': (15, 20, 30), 'LBS': (20, 20, 30)}, # Mitre, Roca and its branches, Belgrano Sur
-          'xw-santiago': {'MTN': (6, 10, 15)},
+          'xw-avellaneda': {'LGR7': (12, 20, 30)}, 'xw-berazategui': {'LGR5': (15, 24, 30)}, 'xw-gregorio-de-laferrere': {'LS': (10, 15, 20)}, 'xw-isidro-casanova': {'LU': (8, 12, 15)}, 'xw-caseros': {'TC': (20, 20, 30, 22)}, # Roca to Alejandro Korn and La Plata, Sarmiento, Urquiza, the Tren de la Costa
+          'xw-jose-c-paz': {'LSM': (12, 18, 25), 'LBN': (8, 12, 20)}, # San Martín, Belgrano Norte
+          'xw-vina-del-mar': {'Tren Limache': (8, 12, 18, 22.5)}, 'xw-concepcion': {'L1': (20, 30, 40, 22), 'L2': (12, 20, 30, 22)}, # EFE's trains along Valparaíso's bay, and the Biotren
+          'xw-duque-de-caxias': {'Santa Cruz': (10, 15, 20), 'Japeri': (15, 20, 30)}, # SuperVia
+          'xw-cape-town': {'Southern Line': (15, 25, 40, 19.5), 'Northern Line': (20, 30, 40, 19.5), 'Central Line': (30, 40, 60, 19.5)}, # Metrorail Western Cape (the other cities' Metrorail is still too irregular)
+          'xw-shanghai': {'Suburban Railway Airport Link Line': (12, 15, 20, 22)},
           'xw-ankara': {'B1': (15, 20, 30)}, # Başkentray, Sincan to Kayaş
           'xw-rio-de-janeiro': {'Deodoro': (10, 15, 20), 'Belford Roxo': (25, 30, 40), 'Saracuruna': (20, 25, 30)}, # SuperVia's lines as drawn (Santa Cruz's and Japeri's trains, beyond Deodoro, are not)
           'xw-sandton': {'North-South Commuter Line': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Airport Line': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
           'istanbul': {'Marmaray': (15, 15, 20)}, # Halkalı to Gebze every 15 minutes, as TCDD publishes (the Ataköy to Pendik short runs in between left out)
           'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters
 # Metros known to run far more often than a city of their size usually does (a Moscow train is 90 seconds behind the last at the peak)
-VFAST = {'xw-sandton': 26, 'xw-johannesburg': 24} # express railways: metres a second between stations (the Gautrain: Hatfield to Park in 42 minutes)
+MAXKM = {'xw-gregorio-de-laferrere': 40, 'xw-jose-c-paz': 75} # (a name shared with a country branch of a few trains a day: the Sarmiento's beyond Moreno)
+HWX = {('xw-pudong', 'Maglev'): ((15, 15, 20, 21.7), 62), ('xw-changsha', 'Maglev'): ((12, 12, 15, 22.5), 20)} # (two maglevs of two and three stations: minutes between trains, metres a second)
+VFAST = {'xw-shanghai': 24, 'xw-sandton': 26, 'xw-johannesburg': 24} # express railways: metres a second between stations (the Gautrain: Hatfield to Park in 42 minutes)
 FAST = {'xw-moscow': (2, 3, 4), 'xw-saint-petersburg': (3, 4, 5)} # Tren Nos # a tram network proper in a town under 300,000
 NOT = {'ESFECO', 'Dois Irmãos', 'Paula Mattos', 'Aeromovel', 'T1', 'T14'} # Rio's rack railway and heritage trams, a theme park's ride, Hanoi's lines not yet open (the names only where they are: see NOTC; Delhi's 4 is the Vaishali branch, which its real timetable runs as line 3)
 NOTC = {'4': 'Delhi', 'ESFECO': 'Rio de Janeiro', 'Dois Irmãos': 'Rio de Janeiro', 'Paula Mattos': 'Rio de Janeiro', 'Aeromovel': 'Jakarta', 'T1': 'Hanoi', 'T14': 'Hanoi'}
 import re; RIDE = re.compile(r'sightseeing|expo|tourist|heritage|观光|旅游', re.I) # rides, not transport
 SLOW = re.compile(r'RapidX|Intercity|城际|市域|^S\d') # regional express lines: every 10 to 15 minutes, not a metro's 5
+OWNL = {}
 ALL = [] # every line taken so far, any city: (kind, box, points): the same track again (the other direction, another name for the line, a neighbouring city's copy) is left out
 TZ = {'cn': 'Asia/Shanghai', 'ir': 'Asia/Tehran', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar': 'America/Argentina/Buenos_Aires', 'kp': 'Asia/Pyongyang', 'uz': 'Asia/Tashkent', 'kz': 'Asia/Almaty', 'by': 'Europe/Minsk',
       'ua': 'Europe/Kyiv', 'tr': 'Europe/Istanbul', 'eg': 'Africa/Cairo', 'sa': 'Asia/Riyadh', 'ae': 'Asia/Dubai', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'pk': 'Asia/Karachi', 'bd': 'Asia/Dhaka', 'vn': 'Asia/Ho_Chi_Minh', 'ph': 'Asia/Manila',
@@ -101,29 +109,31 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
         for l in d['lines']: # a line with a real timetable: nothing estimated along the same track (Delhi's line 4 shares most of line 3's)
             if (l['name'], l['kind']) in real and len(l['pts']) > 1: ALL.append((l['kind'], [min(p[0] for p in l['pts']) - .002, min(p[1] for p in l['pts']) - .003, max(p[0] for p in l['pts']) + .002, max(p[1] for p in l['pts']) + .003], l['pts']))
         for l in d['lines']:
-            if (l['kind'] in ('metro', 'tram') or l['kind'] == 'train' and l['name'] in TRAINS.get(city, ())) and (l['name'], l['kind']) not in real and len(l['pts']) > 1 and NOTC.get(l['name']) != e['name'] and not RIDE.search(l['name']) and (city not in FORCE or l['name'] in FORCE[city]): names[(l['name'], l['kind'])].append(l)
+            if (l['kind'] in ('metro', 'tram') and not (cc in SKIP) or l['name'] in TRAINS.get(city, ())) and (l['name'], l['kind']) not in real and len(l['pts']) > 1 and NOTC.get(l['name']) != e['name'] and not RIDE.search(l['name']) and (city not in FORCE or l['name'] in FORCE[city]): names[(l['name'], l['kind'])].append(l)
         nm = len({k for k in names if k[1] == 'metro'})
         for (name, kind), V in sorted(names.items()):
             if kind == 'metro' and not (sub < 2 or sub < 2*nm): continue
-            if kind == 'tram' and not (trm < 2 and (pop >= 300000 or city in SMALL)): continue
-            if kind == 'train': hw = TRAINS[city][name]
+            if kind == 'tram' and name not in TRAINS.get(city, ()) and not (trm < 2 and (pop >= 300000 or city in SMALL)): continue
+            if name in TRAINS.get(city, ()): hw = TRAINS[city][name]
             elif kind == 'tram' and city in TRAMHW: hw = TRAMHW[city]
             else: hw = kind == 'metro' and FAST.get(city) or ((4, 6, 8) if pop >= 5e6 else (5, 7, 10) if pop >= 1.5e6 else (7, 10, 12)) if kind == 'metro' else ((8, 10, 15) if pop >= 1e6 else (10, 12, 15))
             v, dwell, minL = (11.5, 25, 4000) if kind == 'metro' else (14, 30, 8000) if kind == 'train' else (6.5, 20, 3000)
             if SLOW.search(name) and kind != 'train': hw, v = (10, 12, 15), 16
             if kind == 'train' and city in VFAST: v = VFAST[city]
+            if (city, name) in HWX: (hw, v), minL = HWX[city, name], 4000
             if kind == 'tram' and city in TRAMHW: v = 4 # (and slower: Hong Kong's take over an hour end to end)
             for l in sorted(V, key=lambda l: -len(l['pts'])):
                 Pm, cum, k = along(l['pts'])
-                if cum[-1] < minL: continue
+                if cum[-1] < minL or cum[-1] > MAXKM.get(city, 999)*1000: continue
                 lo = [min(p[0] for p in l['pts']) - .002, min(p[1] for p in l['pts']) - .003, max(p[0] for p in l['pts']) + .002, max(p[1] for p in l['pts']) + .003]
-                smp = l['pts'][::max(1, len(l['pts'])//40)]; twin = False
-                for kd, bx, pts in ALL: # most of it within 80 m of one already taken: one pattern each way does for both
+                smp = l['pts'][::max(1, len(l['pts'])//40)]; twin = False; named = name in TRAINS.get(city, ())
+                for kd, bx, pts in (OWNL.setdefault((city, name), []) if named else ALL): # most of it within 80 m of one already taken: one pattern each way does for both
                     if kd != kind or bx[0] > lo[2] or bx[2] < lo[0] or bx[1] > lo[3] or bx[3] < lo[1]: continue
                     KP = [xy(p, k) for p in pts]
                     if sum(1 for q in smp if proj(KP, None, xy(q, k))[0] < 80) >= 0.7*len(smp): twin = True; break
                 if twin: continue
                 ALL.append((kind, lo, l['pts'])); st = []
+                if named: OWNL[city, name].append((kind, lo, l['pts'])) # (a railway named in TRAINS is there by choice: only its own other direction is a twin. The Roca's Alejandro Korn trains share half their track with the Ezeiza ones)
                 for s in d.get('stations', []):
                     if not (lo[0] < s[2] < lo[2] and lo[1] < s[3] < lo[3]) or not any(r[0] == name and r[2] == kind for r in s[4]): continue
                     dd, at, pt = proj(Pm, cum, xy((s[2], s[3]), k))
@@ -131,7 +141,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
                 st.sort(); stops = []
                 for s in st:
                     if not stops or s[0] - stops[-1][0] > 250: stops.append(s)
-                if len(stops) < (3 if kind == 'train' else 4): continue
+                if len(stops) < (2 if (city, name) in HWX else 3 if kind == 'train' else 4): print('  ', city, name, len(stops), 'stations only'); continue
                 for seq in (stops, [(stops[-1][0] - s[0], s[1], s[2]) for s in reversed(stops)]):
                     off = [0]
                     for a, b in zip(seq, seq[1:]): off.append(off[-1] + int((b[0]-a[0])/v) + dwell)

@@ -20378,21 +20378,6 @@
 ]
 },
 {
-"id": "bs-trieste",
-"name": "Trieste",
-"box": [
-45.57,
-12.421,
-46.563,
-13.876
-],
-"url": "cities/bs-trieste.json",
-"ctr": [
-45.65,
-13.777
-]
-},
-{
 "id": "bs-norwalk-ca",
 "name": "Los Angeles",
 "box": [
@@ -22073,5 +22058,20 @@
 29.25
 ],
 "url": "cities/boats-istanbul.json"
+},
+{
+"id": "bs-trieste",
+"name": "Trieste",
+"box": [
+45.57,
+12.421,
+46.563,
+13.876
+],
+"url": "cities/bs-trieste.json",
+"ctr": [
+45.65,
+13.777
+]
 }
 ]

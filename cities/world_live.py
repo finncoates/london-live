@@ -74,7 +74,7 @@ with F.ThreadPoolExecutor(5) as ex:
         if x[1] == 'ERR': print(x); continue
         i, nm, box, tt, kd, u, rt, n, named = x
         if any(v == u for v in U.values()) and i not in U: continue
-        I[i] = [i, nm, box, tt, kd]; U[i] = u; json.dump(rt, open(os.path.join(L, i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(i, nm, box, tt or '-', kd, n, 'live', named, 'named', flush=True)
+        I[i] = [i, nm, box, tt, kd]; U[i] = u; rt.update({r: [v[0], v[1], 'train'] for r, v in rt.items() if i == 'mdb-1427' and isinstance(v, list) and v[0] == '550'}); json.dump(rt, open(os.path.join(L, i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(i, nm, box, tt or '-', kd, n, 'live', named, 'named', flush=True)
 # one network in two feeds (Carris, ACTV): the first (the one with more vehicles) only
 P2 = sorted(I.values(), key=lambda x: -P.get(x[0], {}).get('n', 0)); keep = []
 for x in P2:
