@@ -2,6 +2,8 @@
 # runs (the route relation's "interval"): Hanoi, Ho Chi Minh City, Addis Ababa, Manila, cities in China and Russia…
 # Estimates, marked as such (the user's decision of 2026-12-12): a bus every so many minutes along the real route.
 #   python cities/osm_buses.py [city …]    -> cities/bs-<city>.json (by bus_bake.py, from a small GTFS made here) and fr-index.json
+#   python cities/osm_buses.py --all [city …]   the same for cities whose routes are mapped without a frequency: a bus every 20 minutes,
+#     marked 'a' (assumed), and the map says how often they run isn't known
 #   then bs_net.py <cities> and pack.py, as after bus_cities.py
 # Needs .build/world/bus_int_cities.json: [[city, country, lat, lon, people, [relation ids]], …] (which cities have 10 such routes
 # and no buses in the shared timetable; made by cand.py, see the notes of 14 Dec 2026)
@@ -19,6 +21,7 @@ def zone(cc, lo):
     if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
     if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
     return TZ[cc]
+ALL = '--all' in sys.argv # (also the cities whose routes have no frequency: bus_all_cities.json)
 K = 111320; D = lambda p, q: math.hypot((p[0]-q[0])*K, (p[1]-q[1])*K*math.cos(math.radians(p[0])))
 un = lambda s: re.sub(r'^"|"(@\w+|\^\^.*)?$', '', s or '').replace('\\"', '"').strip(); latin = lambda s: not re.search(r'[^\x00-ɏḀ-ỿ -⁯]', s or '')
 def minutes(s): # '10', '8-12', '00:15', '15;20' -> minutes
@@ -33,7 +36,7 @@ def fetch(name, ids):
         f = os.path.join(Q, f'{name}-{i}.json')
         if not os.path.exists(f):
             v = 'VALUES ?r { ' + ' '.join('osmrel:' + x for x in ids[i:i+50]) + ' } '; got = []
-            for s in ('SELECT ?r ?ref ?n ?i ?o ?a ?b ?ne ?op WHERE { ' + v + '?r osmkey:interval ?i . OPTIONAL{?r osmkey:ref ?ref} OPTIONAL{?r osmkey:name ?n} OPTIONAL{?r osmkey:opening_hours ?o} OPTIONAL{?r osmkey:from ?a} OPTIONAL{?r osmkey:to ?b} OPTIONAL{?r <https://www.openstreetmap.org/wiki/Key:name:en> ?ne} OPTIONAL{?r osmkey:operator ?op} }',
+            for s in ('SELECT ?r ?ref ?n ?i ?o ?a ?b ?ne ?op WHERE { ' + v + '?r osmkey:route ?t . OPTIONAL{?r osmkey:interval ?i} OPTIONAL{?r osmkey:ref ?ref} OPTIONAL{?r osmkey:name ?n} OPTIONAL{?r osmkey:opening_hours ?o} OPTIONAL{?r osmkey:from ?a} OPTIONAL{?r osmkey:to ?b} OPTIONAL{?r <https://www.openstreetmap.org/wiki/Key:name:en> ?ne} OPTIONAL{?r osmkey:operator ?op} }',
                       'SELECT ?r ?m ?role ?pos WHERE { ' + v + '?r osmrel:member ?b . ?b osmrel:member_id ?m . ?b osmrel:member_role ?role . ?b osmrel:member_pos ?pos }',
                       'SELECT DISTINCT ?m ?w ?n ?ne WHERE { ' + v + '?r osmrel:member ?b . ?b osmrel:member_id ?m . ?m geo:hasGeometry/geo:asWKT ?w . OPTIONAL{?m osmkey:name ?n} OPTIONAL{?m <https://www.openstreetmap.org/wiki/Key:name:en> ?ne} }'):
                 for t in range(3):
@@ -94,7 +97,7 @@ def through(ways, stops): # a route whose ways are out of order or have holes: f
     return P, hole
 def city(name, cc, la, lo, ids):
     key = slug(name); tz = zone(cc, lo); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
-    for tags, mem, geo in fetch(key + '-' + cc, sorted(ids, key=int)):
+    for tags, mem, geo in fetch(key + '-' + cc + ('-all' if ALL else ''), sorted(ids, key=int)):
         W, S = {}, {}
         for m, w, n, *ne in geo:
             x = rid(m); c = [(round(float(b), 6), round(float(a), 6)) for a, b in re.findall(r'([-\d.]+) ([-\d.]+)', w.split('^^')[0])]; nm = un(n); e = un(ne[0]) if ne else ''
@@ -103,10 +106,14 @@ def city(name, cc, la, lo, ids):
         for r, m, role, pos in mem: x = rid(m); M[rid(r)[2]].append((int(un(pos)), x[1] + x[2], un(role)))
         seen = set()
         for r, ref, n, iv, oh, a, b, ne, *op in tags:
+            if ALL and re.search(r'school|escolar|学生|скольн', un(n), re.I): continue
             i = rid(r)[2]
             if i in seen: continue
             seen.add(i); e = minutes(un(iv)); ref = un(ref) or re.sub(r'\s*[:：].*$', '', un(n))[:12]; mm = sorted(M[i]); ops[un(op[0]) if op else ''] += 1
-            if not e: bad['interval'] += 1; continue
+            known = bool(e)
+            if not e:
+                if not ALL or un(iv): bad['interval'] += 1; continue
+                e = 20 # (nobody has written down how often: one every 20 minutes by day, and the map says the frequency isn't known)
             ways = [W[m] for _, m, role in mm if m[0] == 'w' and not re.match(r'stop|platform', role) and len(W.get(m, [])) > 1]
             if len(ways) < 2: bad['no ways'] += 1; continue
             st = []
@@ -131,9 +138,9 @@ def city(name, cc, la, lo, ids):
                     if D(P[j], p) < 120 and (not o or cum[j] > o[-1][2] + 60): o.append((p, nm, cum[j])); i0 = j
                 if len(o) < 3: st = [(P[0], fr or st[0][1]), (P[-1], to or st[-1][1])]
                 else: st = [(p, nm) for p, nm, _ in o]
-            h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290)
+            h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290) if known else (360, 1260)
             if h1 <= h0: h1 += 1440
-            trips.append([ref, i, P, st, L, e, h0, h1])
+            trips.append([ref, i, P, st, L, e, h0, h1, known])
     by = collections.Counter(t[0] for t in trips); more = []
     for t in trips: # drawn one way only: the other way as well
         if by[t[0]] == 1 and D(t[2][0], t[2][-1]) > 800: more.append([t[0], t[1] + 'b', t[2][::-1], t[3][::-1], *t[4:]])
@@ -147,7 +154,7 @@ def city(name, cc, la, lo, ids):
     T['stop_times.txt'] = [['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence']]; T['shapes.txt'] = [['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence']]; T['frequencies.txt'] = [['trip_id', 'start_time', 'end_time', 'headway_secs']]; d0 = datetime.date.today() - datetime.timedelta(days=7)
     T['calendar.txt'] = [['service_id', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'start_date', 'end_date'], ['d', *'1111111', d0.strftime('%Y%m%d'), (d0 + datetime.timedelta(days=400)).strftime('%Y%m%d')]]
     for r in sorted({t[0] for t in keep}): T['routes.txt'].append([r, '1', r, '', '3'])
-    for n, (ref, i, P, st, L, e, h0, h1) in enumerate(keep):
+    for n, (ref, i, P, st, L, e, h0, h1, _) in enumerate(keep):
         T['trips.txt'].append([ref, 'd', i, st[-1][1], i]); cum = 0; at = 0
         for k, (p, nm) in enumerate(st):
             sk = (nm, round(p[0], 4), round(p[1], 4))
@@ -162,16 +169,19 @@ def city(name, cc, la, lo, ids):
     zf = os.path.join(Z, f'osm-{key}.zip')
     with zipfile.ZipFile(zf, 'w', zipfile.ZIP_DEFLATED) as a:
         for n, v in T.items(): s = io.StringIO(); csv.writer(s).writerows(v); a.writestr(n, s.getvalue())
-    out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note='route and frequency from OpenStreetMap', live=''), dict(bad), flush=True); os.remove(zf)
-    d = json.load(open(out, encoding='utf-8')); E = {}
-    for t in keep: E[t[0]] = t[5]
-    for p in d['sched']['patterns']: p['e'] = round(E.get(p['line'], 15))
+    out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note='route and frequency from OpenStreetMap' if sum(t[8] for t in keep) > len(keep)/2 else 'route from OpenStreetMap, how often it runs is not known', live=''), dict(bad), flush=True); os.remove(zf)
+    d = json.load(open(out, encoding='utf-8')); E, KN = {}, {}
+    for t in keep: E[t[0]] = t[5]; KN[t[0]] = t[8]
+    for p in d['sched']['patterns']:
+        p['e'] = round(E.get(p['line'], 20))
+        if not KN.get(p['line']): p['a'] = 1 # (frequency assumed)
     json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); S = d['stations']; A, O = sorted(s[2] for s in S), sorted(s[3] for s in S); qn = lambda v, f: v[int((len(v) - 1)*f)]
     ix = [e for e in json.load(open(IX, encoding='utf-8')) if e['id'] != 'bs-' + key]; ix.append({'id': 'bs-' + key, 'name': name, 'box': [round(qn(A, .01) - .03, 3), round(qn(O, .01) - .04, 3), round(qn(A, .99) + .03, 3), round(qn(O, .99) + .04, 3)], 'url': f'cities/bs-{key}.json', 'ctr': [round(la, 3), round(lo, 3)]}); json.dump(ix, open(IX, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
     return key
 import zlib; zlib_crc = lambda s: zlib.crc32(s.encode())
 if __name__ == '__main__':
-    C = json.load(open(os.path.join(B, 'bus_int_cities.json'), encoding='utf-8')); only = set(sys.argv[1:]); done = []
+    C = json.load(open(os.path.join(B, 'bus_all_cities.json' if ALL else 'bus_int_cities.json'), encoding='utf-8')); only = set(a for a in sys.argv[1:] if a[0] != '-'); done = []
+    if ALL: C = [c for c in C if not os.path.exists(os.path.join(H, f'bs-{slug(c[0])}.json')) or only] # (goes on where it stopped)
     for name, cc, la, lo, pop, ids in C:
         if only and slug(name) not in only: continue
         if slug(name) in ('havana', 'new-taipei'): continue # (no fuel for most of its buses in 2026; in Taiwan's timetable already)
