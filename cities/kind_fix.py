@@ -5,7 +5,7 @@
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import os, json
 H = os.path.dirname(os.path.abspath(__file__))
-METRO = {'xw-kuala-lumpur': 'AG KJ SP 11', 'xw-manila': '*', 'xw-busan': '*', 'xw-seoul': '*', 'xw-jakarta': '*', 'xw-palembang': '*', 'xw-daegu': '*',
+METRO = {'xw-montreal': 'A1 A3 A4', 'xw-kuala-lumpur': 'AG KJ SP 11', 'xw-manila': '*', 'xw-busan': '*', 'xw-seoul': '*', 'xw-jakarta': '*', 'xw-palembang': '*', 'xw-daegu': '*',
          'xw-astana': '*', 'xw-shanghai': '浦江|Pujiang', 'xw-guangzhou': 'APM', 'xw-recife': '', 'xw-incheon': '*', 'xw-gimhae': '*', 'xw-yongin-si': '*', 'xw-uijeongbu-si': '*'}
 for f, names in METRO.items():
     p = os.path.join(H, f + '.json')

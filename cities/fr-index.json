@@ -3074,7 +3074,7 @@
 },
 {
 "id": "munich",
-"name": "München",
+"name": "Munich",
 "box": [
 48.054,
 11.318,
@@ -3104,7 +3104,7 @@
 },
 {
 "id": "vienna",
-"name": "Wien",
+"name": "Vienna",
 "box": [
 48.044,
 16.195,
@@ -3119,7 +3119,7 @@
 },
 {
 "id": "rome",
-"name": "Roma",
+"name": "Rome",
 "box": [
 41.65,
 12.2,
@@ -3134,7 +3134,7 @@
 },
 {
 "id": "milan",
-"name": "Milano",
+"name": "Milan",
 "box": [
 45.35,
 9.0,
@@ -16331,7 +16331,7 @@
 },
 {
 "id": "warsaw",
-"name": "Warszawa",
+"name": "Warsaw",
 "box": [
 51.929,
 20.636,

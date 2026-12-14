@@ -67,6 +67,7 @@ Thank you to everyone who publishes open transport data. This map would not exis
 | [Mobility Database](https://mobilitydatabase.org), [transport.data.gouv.fr](https://transport.data.gouv.fr) and national open-data portals | The timetables each city's lines are drawn from |
 | Live feeds from operators and agencies, including OVapi (Netherlands), VBB (Berlin), HSL (Helsinki), Entur (Norway), Trafiklab (Sweden), Transport for Edinburgh and many French networks | Live vehicle positions |
 | [OpenDataNI](https://www.opendatani.gov.uk) (Translink), Open Government Licence | Northern Ireland's train timetable |
+| [Photon](https://photon.komoot.io) (OpenStreetMap data) and [postcodes.io](https://postcodes.io) | Finding places by name and British postcodes |
 | [AISStream](https://aisstream.io) | Live ferry positions |
 | GBFS feeds | Hire bikes and scooters |
 | [MapLibre GL JS](https://maplibre.org) | Drawing the map |
