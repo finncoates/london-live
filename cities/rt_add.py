@@ -39,6 +39,7 @@ for k, (nm, a, st) in T.items():
     try:
         f = next((i for i in D if a in i), None); u = D[f]['u'] if f else None
         if not u: print(k, 'not in the list'); continue
+        if u.startswith('http:') and not os.environ.get('RELAY'): print(k, 'needs the relay: a browser on a secure page will not fetch http'); continue # (Kyiv, Limassol: fine on the test server, blocked on the real site, 14 Dec 2026; RELAY=1 once the relay has them)
         s = st if st.startswith('http') else next(A[i] for i in A if st in i and A[i]); z = zipfile.ZipFile(io.BytesIO(get(s))); rt = {}
         n = next(x for x in z.namelist() if x.split('/')[-1] == 'routes.txt')
         for q in csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig', 'replace'))):
