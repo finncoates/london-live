@@ -16,6 +16,7 @@ def one(x):
     for i in range(3):
         try: R[k] = [x[4], x[3], x[1], x[2], sum(q['mode'] == 'BUS' for q in json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'london-live-map/1.0'}), timeout=60)))]; break
         except Exception as e: time.sleep(3)
+    if len(R) % 25 == 0: json.dump(dict(R), open(OUT, 'w', encoding='utf-8'), ensure_ascii=False); print('..', len(R), 'of', len(W), flush=True)
     time.sleep(.4)
 with ThreadPoolExecutor(2) as P: list(P.map(one, W))
 json.dump(R, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False)

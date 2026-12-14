@@ -1040,5 +1040,45 @@
 -6.595,
 106.8
 ]
+],
+"san-jose-cr": [
+"San José",
+"San José buses",
+"https://feeds.simovi.org/ctp/schedule/gtfs.zip",
+"America/Costa_Rica",
+[
+9.933,
+-84.08
+]
+],
+"port-said": [
+"Port Said",
+"Port Said city buses",
+"mdb-3459",
+"Africa/Cairo",
+[
+31.263,
+32.306
+]
+],
+"cochabamba": [
+"Cochabamba",
+"Cochabamba trufis and micros",
+"https://github.com/trufi-association/trufi-gtfs-builder/raw/refs/heads/main/examples/Bolivia-Cochabamba/out/cochabamba.gtfs.zip",
+"America/La_Paz",
+[
+-17.394,
+-66.157
+]
+],
+"west-hollywood": [
+"Los Angeles",
+"West Hollywood Cityline",
+"https://cityofwesthollywood.tripshot.com/v1/gtfs.zip",
+"America/Los_Angeles",
+[
+34.09,
+-118.37
+]
 ]
 }

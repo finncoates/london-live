@@ -3,7 +3,7 @@
 # along their road shapes and the stops' boards from it (bus_bake.py).
 #   python cities/bus_cities.py [city …]
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, json, urllib.request, zipfile, csv, io
+import os, re, json, urllib.request, zipfile, csv, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bus_bake import bake
 H = os.path.dirname(os.path.abspath(__file__)); Z = os.path.join(H, '.build', 'buses'); os.makedirs(Z, exist_ok=True)
 C = { # id: (name, operator, feed, zone, middle[, its live network in index.html, which these give way to])
@@ -78,13 +78,21 @@ def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a 
         n = {k[:-4] + '.txt': v for k, v in n.items() if k.endswith('.csv')}
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as a:
             for k, v in n.items(): a.writestr(k, v)
+def cr(n): # Costa Rica's lines have no numbers: 'SJ - SAN MIGUEL - LA CAPRI' and 'LA CAPRI - SAN MIGUEL - SJ' are the La Capri bus -> its name, where this way goes
+    sj = lambda x: re.fullmatch(r'SJ|S\.J\.?|SAN JOS[EÉ]', x, re.I)
+    def nice(t):
+        t = re.sub(r'\s+(POR|X|VIA|VÍA|CON)\s.*$', '', t, flags=re.I); t = re.sub(r'\bSJ\b\s*', '', t).strip(); W = t.split()
+        return ' '.join(w.lower() if i and w.lower() in ('de', 'la', 'el', 'los', 'las', 'y', 'del') else w[:1].upper() + w[1:].lower() for i, w in enumerate(W))
+    P = [x.strip() for x in re.split(r'(?<!\d)\s*[-–]\s*|\s+[-–]\s*', re.sub(r'\(.*?\)', '', n)) if x.strip()]
+    if len(P) < 2: return nice(P[0] if P else n)[:22] or n, ''
+    a, b = P[0], P[-1]; out = b if sj(a) else a; return nice(out)[:22] or n[:22], 'San José' if sj(b) else nice(b)
 for k in sys.argv[1:] or C:
     name, op, feed, tz, ctr, *live = C[k]; z = os.path.join(Z, k + '.zip'); out = os.path.join(H, f'bs-{k}.json')
     try:
         if not os.path.exists(z):
             with urllib.request.urlopen(urllib.request.Request(feed if feed.startswith('http') else f'https://files.mobilitydatabase.org/{feed}/latest.zip', headers={'User-Agent': 'london-live-map/1.0'}), timeout=120) as r: b = r.read()
             open(z, 'wb').write(b)
-        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', kinds=('bus', 'ferry', 'cable') if k == 'la-paz' else ('bus', 'ferry', 'tram') if k == 'miskolc' else ('bus', 'ferry'), thin=500 if k == 'mexico-state' else 0, note='one cabin drawn every 3 minutes' if k == 'la-paz' else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
+        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', kinds=('bus', 'ferry', 'cable') if k == 'la-paz' else ('bus', 'ferry', 'tram') if k == 'miskolc' else ('bus', 'ferry'), thin=500 if k == 'mexico-state' else 300 if k == 'cochabamba' else 0, slow=900 if k == 'cochabamba' else 0, name=cr if k == 'san-jose-cr' else None, note='one cabin drawn every 3 minutes' if k == 'la-paz' else 'estimated every 15 minutes, from volunteers\' map of the routes' if k == 'cochabamba' else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
         d = json.load(open(out, encoding='utf-8')); S = d['stations']; n = {x: len(d['sched']['listsD'][d['sched']['days'][x]]) for x in ('20261214', '20261219', '20261220') if x in d['sched']['days']}
         la, lo = sorted(s[2] for s in S), sorted(s[3] for s in S); q = lambda v, f: v[int((len(v) - 1)*f)]
         box = [round(q(la, .01) - .03, 3), round(q(lo, .01) - .04, 3), round(q(la, .99) + .03, 3), round(q(lo, .99) + .04, 3)]

@@ -1,6 +1,6 @@
 # Does the live site really serve every file? (13 Dec 2026: GitHub Pages sent rail/stations.json empty to every browser, whole only
 # to programs that don't ask for compression: no National Rail train in Britain.) Asks for each file as a browser does, headers only.
-#   python tools/livefiles.py [all]   ('all': the 30,000 map tiles too)
+#   python tools/livefiles.py [all]   ('all': the bundled map tiles too)
 import sys, os, subprocess, http.client, threading, queue
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HOST, ROOT = 'finncoates.github.io', '/london-live/'

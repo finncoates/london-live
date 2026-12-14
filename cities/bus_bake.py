@@ -57,8 +57,8 @@ def along(S, stops): # each stop's place on the shape, in order, and the shape w
         else: Q = [q]
         si.append(len(Q) - 1)
     return Q, si
-def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None, thin=0):
-    z = zipfile.ZipFile(zf); names = z.namelist(); rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig')) if n in names else []
+def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None, thin=0, slow=0, name=None):
+    z = zipfile.ZipFile(zf); names = z.namelist(); TO = {}; rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig')) if n in names else []
     cal = {c['service_id']: c for c in rd('calendar.txt')}; exc = collections.defaultdict(dict)
     for c in rd('calendar_dates.txt'): exc[c['date'].strip()][c['service_id']] = c['exception_type'].strip()
     WD = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']; today = datetime.date.today(); run = {}; wk = datetime.timedelta(days=7); day = lambda x: datetime.datetime.strptime(x.strip(), '%Y%m%d').date()
@@ -84,6 +84,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     for r in rd('routes.txt'):
         k = KIND.get(r['route_type'].strip()); n = (r.get('route_short_name') or '').strip() or (r.get('route_long_name') or '').strip()
         n = re.sub(r'(?<=[\dA-Z)])\s*(?:UP|DOWN|DN)$', '', n).replace('(+)', '+') # (Delhi's '858UP': the 858, one way)
+        if name: n, TO[r['route_id']] = name(n)
         if k in kinds and not (drop and re.search(drop, n)): R[r['route_id']] = (n[:40], k, '#' + r['route_color'].strip().upper() if k == 'cable' and re.fullmatch(r'[0-9A-Fa-f]{6}', (r.get('route_color') or '').strip()) else None)
     T = {t['trip_id']: (t['route_id'], t['service_id'], t.get('trip_headsign') or '', t.get('shape_id') or '') for t in rd('trips.txt') if t['route_id'] in R and t['service_id'] in used}
     X = {}
@@ -143,13 +144,13 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
             for i in ss:
                 if i not in stix: stix[i] = len(stations); stations.append([i if len(i) < 12 else str(len(stations)), X[i][2], *X[i][:2], []])
                 calls[i][(line, c, kind)] = 1
-            p = {'line': line, 'col': c, 'kind': kind, 'dest': dest_of(head, line) or X[ss[-1]][2], 's': [stix[i] for i in ss], 'off': off}
+            p = {'line': line, 'col': c, 'kind': kind, 'dest': dest_of(head, line) or TO.get(rid) or X[ss[-1]][2], 's': [stix[i] for i in ss], 'off': off}
             S = SH.get(sh) if kind != 'cable' else P; a = along(S, P) if S and len(S) > 1 else None # (a cable car goes straight from station to station)
             if a: p['sh'] = len(shapes); p['si'] = a[1]; shapes.append(enc([(y/111320, x/kx) for x, y in a[0]]))
             pix[key] = len(pats); pats.append(p)
         pi = pix[key]
         if pi is None: continue
-        if t in F: by[sid] += [(pi, x) for a, b, h in F[t] for x in range(a, b, max(h, 180) if pats[pi]['kind'] == 'cable' else h)] # (cabins seconds apart would lie on top of one another)
+        if t in F: by[sid] += [(pi, x) for a, b, h in F[t] for x in range(a, b, max(h, 180) if pats[pi]['kind'] == 'cable' else max(h, slow))] # (cabins seconds apart would lie on top of one another)
         else: by[sid].append((pi, t0))
     if guess > len(pats)/2: note = (note + ', ' if note else '') + 'departures from the timetable, the way on estimated'
     num = lambda n: (0, int(re.match(r'\d+', n[0]).group()), n[0]) if re.match(r'\d', n[0]) else (1, 0, n[0])

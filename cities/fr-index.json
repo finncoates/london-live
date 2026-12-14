@@ -20511,5 +20511,77 @@
 41.996,
 21.43
 ]
+},
+{
+"id": "bs-port-said",
+"name": "Port Said",
+"box": [
+31.179,
+32.217,
+31.303,
+32.365
+],
+"url": "cities/bs-port-said.json",
+"ctr": [
+31.263,
+32.306
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-west-hollywood",
+"name": "Los Angeles",
+"box": [
+34.045,
+-118.428,
+34.125,
+-118.304
+],
+"url": "cities/bs-west-hollywood.json",
+"ctr": [
+34.09,
+-118.37
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-cochabamba",
+"name": "Cochabamba",
+"box": [
+-17.561,
+-66.399,
+-17.3,
+-65.942
+],
+"url": "cities/bs-cochabamba.json",
+"ctr": [
+-17.394,
+-66.157
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-san-jose-cr",
+"name": "San José",
+"box": [
+9.628,
+-85.393,
+10.656,
+-83.657
+],
+"url": "cities/bs-san-jose-cr.json",
+"ctr": [
+9.933,
+-84.08
+]
 }
 ]
