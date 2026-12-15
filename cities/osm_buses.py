@@ -16,7 +16,7 @@ TZ = {'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar'
       'pk': 'Asia/Karachi', 'bd': 'Asia/Dhaka', 'vn': 'Asia/Ho_Chi_Minh', 'ph': 'Asia/Manila', 'id': 'Asia/Jakarta', 'my': 'Asia/Kuala_Lumpur', 'pe': 'America/Lima', 'ec': 'America/Guayaquil', 'co': 'America/Bogota', 'do': 'America/Santo_Domingo', 'pa': 'America/Panama', 'mx': 'America/Mexico_City',
       'dz': 'Africa/Algiers', 'tn': 'Africa/Tunis', 'ma': 'Africa/Casablanca', 'ng': 'Africa/Lagos', 'za': 'Africa/Johannesburg', 'ge': 'Asia/Tbilisi', 'cl': 'America/Santiago', 'cu': 'America/Havana', 'et': 'Africa/Addis_Ababa', 'lk': 'Asia/Colombo', 'np': 'Asia/Kathmandu', 'iq': 'Asia/Baghdad',
       'mo': 'Asia/Macau', 'hk': 'Asia/Hong_Kong', 'tw': 'Asia/Taipei', 'ua': 'Europe/Kyiv', 'rs': 'Europe/Belgrade', 'bg': 'Europe/Sofia', 'ro': 'Europe/Bucharest', 'al': 'Europe/Tirane', 'bo': 'America/La_Paz', 'uy': 'America/Montevideo', 'py': 'America/Asuncion', 'gt': 'America/Guatemala', 'ni': 'America/Managua', 'ba': 'Europe/Sarajevo', 'mk': 'Europe/Skopje', 'md': 'Europe/Chisinau',
-      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain', 'ye': 'Asia/Aden', 'us': 'America/Chicago'}
+      'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain', 'ye': 'Asia/Aden', 'us': 'America/Chicago', 'cv': 'Atlantic/Cape_Verde', 'na': 'Africa/Windhoek', 'bb': 'America/Barbados', 'bs': 'America/Nassau', 'gy': 'America/Guyana', 'mv': 'Indian/Maldives', 'pr': 'America/Puerto_Rico', 'ml': 'Africa/Bamako'}
 def zone(cc, lo):
     if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
     if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
@@ -30,6 +30,9 @@ def minutes(s): # '10', '8-12', '00:15', '15;20' -> minutes
         m = re.fullmatch(r'\s*(?:(\d{1,2}):)?(\d{1,3})(?::00)?\s*(?:min\w*)?\s*', x)
         if m: v.append(int(m[1] or 0)*60 + int(m[2]))
     v = [x for x in v if x]; n = sum(v)/len(v) if v else 0; return n if 2 <= n <= 240 else 0
+def keyof(name, cc, la, lo): # the city's file name; two cities of one name (Mexico's Córdoba and Argentina's): the second gets its country's letters
+    k = slug(name); e = next((e for e in json.load(open(IX, encoding='utf-8')) if e['id'] == 'bs-' + k and e.get('ctr')), None)
+    return k if not e or D(e['ctr'], (la, lo)) < 50000 else f'{k}-{cc}'
 def fetch(name, ids):
     out = []
     for i in range(0, len(ids), 50):
@@ -68,6 +71,12 @@ def whole(P, ways): # cut where the route jumps more than 250 m with no street u
         if (a, b) not in E and D(a, b) > 250: out.append(cur); cur = [b]
         else: cur.append(b)
     out.append(cur); L = lambda q: sum(D(x, y) for x, y in zip(q, q[1:])); best = max(out, key=L); return best, L(best)/(sum(map(L, out)) or 1)
+def spaced(P, gap): # points along a way, so far apart
+    o, c = [], 0
+    for a, b in zip(P, P[1:]):
+        c += D(a, b)
+        if c >= gap: o.append(b); c = 0
+    return o[:-1] if len(o) > 2 else [P[len(P)//3], P[2*len(P)//3]]
 NIGHT = re.compile(r'夜|noct|\bnight|ночн', re.I)
 def roads(i, st, hop=4000, mid=900): # a route mapped as its stops alone: the streets between them (FOSSGIS's OSRM, one question a second, kept)
     f = os.path.join(B, 'osmbus', 'roads.json'); K = ROADS or ROADS.update(json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}) or ROADS
@@ -125,8 +134,8 @@ def through(ways, stops): # a route whose ways are out of order or have holes: f
         last = n
     return P, hole
 def city(name, cc, la, lo, ids):
-    key = slug(name); tz = zone(cc, lo); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
-    for tags, mem, geo in fetch(key + '-' + cc + ('-all' if ALL else ''), sorted(ids, key=int)):
+    key = keyof(name, cc, la, lo); tz = zone(cc, lo); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
+    for tags, mem, geo in fetch(slug(name) + '-' + cc + ('-all' if ALL else ''), sorted(ids, key=int)):
         W, S = {}, {}
         for m, w, n, *ne in geo:
             x = rid(m); c = [(round(float(b), 6), round(float(a), 6)) for a, b in re.findall(r'([-\d.]+) ([-\d.]+)', w.split('^^')[0])]; nm = un(n); e = un(ne[0]) if ne else ''
@@ -175,6 +184,7 @@ def city(name, cc, la, lo, ids):
                     if D(P[j], p) < 120 and (not o or cum[j] > o[-1][2] + 60): o.append((p, nm, cum[j])); i0 = j
                 if len(o) < 3: st = [(P[0], (part > .97 and fr) or st[0][1]), (P[-1], (part > .97 and to) or st[-1][1])]
                 else: st = [(p, nm) for p, nm, _ in o]
+            if len(st) == 2 and D(st[0][0], st[1][0]) < .3*L: st = [st[0], *[(q, 'Unnamed stop') for q in spaced(P, 1100)], st[1]] # (round in a circle: a point every kilometre or so on the way, or it takes no time at all and is thrown away: 39 of Pereira's 42 routes)
             h = [int(x)*60 + int(y) for x, y in re.findall(r'(\d{1,2}):(\d{2})', un(oh))[:2]]; h0, h1 = h if len(h) == 2 else (330, 1290) if known else (360, 1260)
             if len(h) != 2 and (NIGHT.search(un(n) + ref) or cc == 'de' and re.match(r'N\d', ref)): h0, h1 = 1380, 1740 # (night buses)
             if cc == 'de' and not known and re.match(r'\d{3}', ref): e = 60 # (country lines)
@@ -232,7 +242,7 @@ def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6):
 import zlib; zlib_crc = lambda s: zlib.crc32(s.encode())
 if __name__ == '__main__':
     C = json.load(open(os.path.join(B, 'bus_all_cities.json' if ALL else 'bus_int_cities.json'), encoding='utf-8')); only = set(a for a in sys.argv[1:] if a[0] != '-'); done = []
-    if ALL: C = [c for c in C if not os.path.exists(os.path.join(H, f'bs-{slug(c[0])}.json')) or only] # (goes on where it stopped)
+    if ALL: C = [c for c in C if not os.path.exists(os.path.join(H, f'bs-{keyof(*c[:4])}.json')) or only] # (goes on where it stopped)
     for name, cc, la, lo, pop, ids in C:
         if only and slug(name) not in only: continue
         if slug(name) in ('havana', 'santiago-de-cuba', 'new-taipei', 'gaza', 'mariupol', 'port-au-prince'): continue # (no fuel for most of Cuba's buses in 2026; in Taiwan's timetable already; war and gangs: a guess would show buses that aren't there)
