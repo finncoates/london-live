@@ -32397,5 +32397,43 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "bs-alexandria-eg",
+"name": "Alexandria",
+"box": [
+30.912,
+29.553,
+31.348,
+30.102
+],
+"url": "cities/bs-alexandria-eg.json",
+"ctr": [
+31.205,
+29.92
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-lagos",
+"name": "Lagos",
+"box": [
+6.44,
+3.159,
+6.694,
+3.44
+],
+"url": "cities/bs-lagos.json",
+"ctr": [
+6.455,
+3.394
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
 }
 ]

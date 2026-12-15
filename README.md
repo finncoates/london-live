@@ -69,6 +69,8 @@ Thank you to everyone who publishes open transport data. This map would not exis
 | [OpenDataNI](https://www.opendatani.gov.uk) (Translink), Open Government Licence | Northern Ireland's train timetable |
 | [Photon](https://photon.komoot.io) (OpenStreetMap data) and [postcodes.io](https://postcodes.io) | Finding places by name and British postcodes |
 | Surveys of minibus and bus networks published by [DigitalTransport4Africa](https://gitlab.com/digitaltransport) (WhereIsMyTransport for the World Bank, and others) | Harare, Kampala, Kigali, Kinshasa, Freetown and Tétouan |
+| DigitalTransport4Africa and [Transport for Cairo](https://transportforcairo.com)'s [survey of Alexandria](https://gitlab.com/digitaltransport/data/africa/alexandria), 2022 ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); repacked, its routes simplified) | Alexandria's buses and microbuses |
+| [Survey of eight Lagos corridors](https://gitlab.com/digitaltransport/data/africa/lagos) by CPCS for LAMATA, 2023 ([ODbL](https://opendatacommons.org/licenses/odbl/); stops put in order, the way back added) | Lagos' danfo minibuses |
 | [PakBus](https://pakbus.app) (free for non-commercial use) | Pakistan's city buses |
 | FOSSGIS's [OSRM](https://routing.openstreetmap.de) (OpenStreetMap data) | The streets between a bus route's stops, where only its stops are mapped |
 | [AISStream](https://aisstream.io) | Live ferry positions |

@@ -3,7 +3,7 @@
 # along their road shapes and the stops' boards from it (bus_bake.py).
 #   python cities/bus_cities.py [city …]
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-import os, re, json, urllib.request, zipfile, csv, io
+import os, re, math, json, urllib.request, zipfile, csv, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bus_bake import bake
 H = os.path.dirname(os.path.abspath(__file__)); Z = os.path.join(H, '.build', 'buses'); os.makedirs(Z, exist_ok=True)
 C = { # id: (name, operator, feed, zone, middle[, its live network in index.html, which these give way to])
@@ -60,6 +60,8 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'kota-bharu': ('Kota Bharu', 'BAS.MY Kota Bharu', 'mdb-3159', 'Asia/Kuala_Lumpur', [6.13, 102.24]),
  'kuala-terengganu': ('Kuala Terengganu', 'BAS.MY Kuala Terengganu', 'mdb-3160', 'Asia/Kuala_Lumpur', [5.33, 103.14]),
  # Douala: its two surveys (mdb-1810, mdb-2077) have 40 trips a day or no route shapes; Vlorë (mdb-3182): one route, no shape
+ 'alexandria-eg': ('Alexandria', 'Alexandria buses and microbuses', 'https://gitlab.com/api/v4/projects/43016844/repository/files/data%2Falex_gtfs.zip/raw?ref=main', 'Africa/Cairo', [31.205, 29.92]), # (DigitalTransport4Africa and Transport for Cairo's survey of Nov-Dec 2022: 104 routes and how often each runs. CC BY-NC 4.0)
+ 'lagos': ('Lagos', 'Danfo minibuses', 'https://gitlab.com/api/v4/projects/56811694/repository/files/Lagos__Nigeria.zip/raw?ref=main', 'Africa/Lagos', [6.455, 3.394]), # (eight corridors surveyed for LAMATA by CPCS, 2023, ODbL: the only open file of the city's 485 routes; both_ways() adds the way back)
  'tetouan': ('Tétouan', 'Vitalis Transport', 'mdb-1816', 'Africa/Casablanca', [35.57, -5.37]),
  # Accra: its trotro survey (mdb-881) is in the shared timetable already; Kumasi's states no licence
  'kuching': ('Kuching', 'BAS.MY Kuching', 'mdb-3166', 'Asia/Kuala_Lumpur', [1.55, 110.35]),
@@ -83,6 +85,32 @@ def tidy(z): # the feed as it should be packed (Birmingham's is .csv files in a 
         n = {k[:-4] + '.txt': v for k, v in n.items() if k.endswith('.csv')}
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as a:
             for k, v in n.items(): a.writestr(k, v)
+def both_ways(z): # Lagos: its eight corridors are drawn one way only -> the way back as well, and the name people use, not the plan's corridor numbers
+    with zipfile.ZipFile(z) as a: n = {i: a.read(i).decode('utf-8-sig') for i in a.namelist()}
+    if '-R' in n['trips.txt']: return
+    T = {k: [{a.strip(): (b or '').strip() for a, b in x.items() if a} for x in csv.DictReader(io.StringIO(v)) if any(v for v in x.values() if isinstance(v, str))] for k, v in n.items()}; sec = lambda t: sum(int(x)*m for x, m in zip(t.split(':'), (3600, 60, 1))); hms = lambda s: f'{s//3600:02d}:{s//60%60:02d}:{s%60:02d}'
+    for x in T['routes.txt']: x['route_short_name'] = 'Danfo'
+    by = {}; pos = {x['stop_id']: (float(x['stop_lat']), float(x['stop_lon'])) for x in T['stops.txt']}; ends = {x['route_id']: [re.sub(r'\s+', ' ', y) for y in re.split(r'\s+[–-]\s+', x['route_long_name'])] for x in T['routes.txt']}
+    for x in T['stop_times.txt']: by.setdefault(x['trip_id'], []).append(x)
+    gap = lambda a, b: math.hypot((a[0] - b[0])*110600, (a[1] - b[1])*110600*math.cos(math.radians(a[0]))); ST, SH = [], []
+    for t in list(T['trips.txt']): # (five of the eight list their stops out of order, all of them on the street: in their order along it, at 16 km/h as the others go)
+        v = sorted(by[t['trip_id']], key=lambda x: int(x['stop_sequence'])); S = [(float(x['shape_pt_lat']), float(x['shape_pt_lon'])) for x in sorted((x for x in T['shapes.txt'] if x['shape_id'] == t['shape_id']), key=lambda x: int(x['shape_pt_sequence']))]
+        cum = [0.0]
+        for a, b in zip(S, S[1:]): cum.append(cum[-1] + gap(a, b))
+        at = sorted((cum[min(range(len(S)), key=lambda k: gap(S[k], pos[x['stop_id']]))], x['stop_id']) for x in v); o = [at[0]]
+        for x in at[1:]:
+            if x[0] > o[-1][0] + 80: o.append(x)
+        for k, (d, W, G) in enumerate(((1, o, S), (0, [(cum[-1] - c, q) for c, q in o[::-1]], S[::-1]))):
+            i = t['trip_id'] + '-R'[:2*k]; h = 'R'*k + t['shape_id']; T['trips.txt'].append({**t, 'trip_id': i, 'shape_id': h, 'direction_id': str(d), 'trip_headsign': ends[t['route_id']][-1 if not k else 0]}) if k else t.update(trip_headsign=ends[t['route_id']][-1])
+            for n2, (c, q) in enumerate(W): m = hms(21600 + round((c - W[0][0])/4.4)); ST.append({'trip_id': i, 'arrival_time': m, 'departure_time': m, 'stop_id': q, 'stop_sequence': str(n2 + 1)})
+            SH += [{'shape_id': h, 'shape_pt_lat': a, 'shape_pt_lon': b, 'shape_pt_sequence': str(n2 + 1)} for n2, (a, b) in enumerate(G)]
+            if k: T['frequencies.txt'] += [{**f, 'trip_id': i} for f in T['frequencies.txt'] if f['trip_id'] == t['trip_id']]
+    T['stop_times.txt'], T['shapes.txt'] = ST, SH
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as a:
+        for k, v in T.items():
+            s = io.StringIO()
+            if v: w = csv.DictWriter(s, v[0].keys(), extrasaction='ignore'); w.writeheader(); w.writerows(v)
+            a.writestr(k, s.getvalue())
 def cr(n): # Costa Rica's lines have no numbers: 'SJ - SAN MIGUEL - LA CAPRI' and 'LA CAPRI - SAN MIGUEL - SJ' are the La Capri bus -> its name, where this way goes
     sj = lambda x: re.fullmatch(r'SJ|S\.J\.?|SAN JOS[EÉ]', x, re.I)
     def nice(t):
@@ -97,7 +125,9 @@ for k in sys.argv[1:] or C:
         if not os.path.exists(z):
             with urllib.request.urlopen(urllib.request.Request(feed if feed.startswith('http') else f'https://files.mobilitydatabase.org/{feed}/latest.zip', headers={'User-Agent': 'london-live-map/1.0'}), timeout=120) as r: b = r.read()
             open(z, 'wb').write(b)
-        tidy(z); print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', kinds=('bus', 'ferry', 'cable') if k == 'la-paz' else ('bus', 'ferry', 'tram') if k == 'miskolc' else ('bus', 'ferry'), skip='#1:T02[AR]$' if k == 'trieste' else None, thin=500 if k == 'mexico-state' else 300 if k == 'cochabamba' else 0, slow=900 if k == 'cochabamba' else 0, name=cr if k == 'san-jose-cr' else None, note='one cabin drawn every 3 minutes' if k == 'la-paz' else 'estimated every 15 minutes, from volunteers\' map of the routes' if k == 'cochabamba' else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
+        tidy(z)
+        if k == 'lagos': both_ways(z)
+        print(k, bake(z, out, op, tz, '#4E6E9E', live=live[0] if live else '', kinds=('bus', 'ferry', 'cable') if k == 'la-paz' else ('bus', 'ferry', 'tram') if k == 'miskolc' else ('bus', 'ferry'), skip='#1:T02[AR]$' if k == 'trieste' else None, thin=500 if k == 'mexico-state' else 300 if k == 'cochabamba' else 0, slow=900 if k == 'cochabamba' else 0, name=cr if k == 'san-jose-cr' else (lambda n: (re.sub(r'^(Bus|Minibus)\s+(?=\d)', '', n), '')) if k == 'alexandria-eg' else None, note='one cabin drawn every 3 minutes' if k == 'la-paz' else 'estimated every 15 minutes, from volunteers\' map of the routes' if k == 'cochabamba' else '', sundays=() if tz.startswith(('Asia', 'Africa/C')) else ('20261225', '20270101')), flush=True)
         d = json.load(open(out, encoding='utf-8')); S = d['stations']; n = {x: len(d['sched']['listsD'][d['sched']['days'][x]]) for x in ('20261214', '20261219', '20261220') if x in d['sched']['days']}
         la, lo = sorted(s[2] for s in S), sorted(s[3] for s in S); q = lambda v, f: v[int((len(v) - 1)*f)]
         box = [round(q(la, .01) - .03, 3), round(q(lo, .01) - .04, 3), round(q(la, .99) + .03, 3), round(q(lo, .99) + .04, 3)]
