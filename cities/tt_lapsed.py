@@ -2,7 +2,7 @@
 # ended on 14 December 2026 and the whole island emptied at midnight; Toronto's TTC had nothing until the 20th. The page then
 # asks for the same weekday of the nearest good week (ttWeek in index.html) -> cities/tt-lapsed.json:
 #   [{"t": the feed's name in its trip ids, "box": where, "last": its last good day} or {"first": its first good day}]
-#   python -u cities/tt_lapsed.py          (about 50 minutes, one question at a time; every few days, and after a city is seen empty)
+#   python -u cities/tt_lapsed.py          (check each it finds by hand before committing: a feed split into others looks lapsed too; about 50 minutes, one question at a time; every few days, and after a city is seen empty)
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import os, re, json, gzip, time, datetime, collections, urllib.request, concurrent.futures as cf
 H = os.path.dirname(os.path.abspath(__file__)); R = .05; SKIP = ('ca-on-TTC',) # (Toronto: live, and with its own timetable file)
@@ -34,6 +34,8 @@ if __name__ == '__main__':
             if a is None: continue
             for t in set(b or ()) | set(c or ()):
                 x, y, z = a[t], (b or a)[t], (c or a)[t]
+                base = re.sub(r'[-_]?\d{2,4}$', '', t) # (renamed for the new year, not gone: Austria's '…-2026' became '…-2027', Switzerland's '…26' '…27' on 13 Dec 2026)
+                if any(u != t and re.sub(r'[-_]?\d{2,4}$', '', u) == base and n >= 3 for u, n in a.items()): continue
                 if max(y, z) >= 6 and x < .25*max(y, z): bad[t].append((p, x, y, z))
     out = []; [bad.pop(t, None) for t in SKIP]
     for t, v in sorted(bad.items(), key=lambda x: -sum(max(q[2], q[3]) for q in x[1])):
