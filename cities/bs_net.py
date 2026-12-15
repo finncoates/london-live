@@ -4,7 +4,7 @@
 #   python cities/bs_net.py [city …]
 import sys; sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import os, json, glob, math, collections
-H = os.path.dirname(os.path.abspath(__file__)); N = os.path.join(H, 'busnet'); IX = os.path.join(H, 'fr-index.json')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); from bus_bake import enc, b36; N = os.path.join(H, 'busnet'); IX = os.path.join(H, 'fr-index.json')
 def dec(s):
     out, i, la, lo = [], 0, 0, 0
     while i < len(s):
@@ -33,8 +33,15 @@ done = []
 for f in sorted(glob.glob(os.path.join(H, 'bs-*.json'))):
     k = os.path.basename(f)[3:-5]
     if len(sys.argv) > 1 and k not in sys.argv[1:]: continue
-    d = json.load(open(f, encoding='utf-8')); S = d['sched']; P = [p for p in S['patterns'] if p['kind'] == 'bus']; sh = [S['shapes'][p['sh']] for p in P if 'sh' in p]
-    if not P or len(sh) < 0.8*len(P): print(k, 'no road shapes'); continue
+    d = json.load(open(f, encoding='utf-8')); S = d['sched']; P = [p for p in S['patterns'] if p['kind'] == 'bus']; sh = [S['shapes'][p['sh']] for p in P if 'sh' in p]; W = S.get('ways') or {}; seqs = {tuple(p['s']) for p in P if 'sh' not in p} if W else set()
+    for q in seqs: # (the streets between the stops, road_ways.py: each route's pieces joined, apart where one is missing)
+        cur = []
+        for a, b in zip(q, q[1:]):
+            w = W.get(b36(a) + '_' + b36(b))
+            if w: cur += dec(w)
+            elif cur: sh.append(enc(cur)); cur = []
+        if len(cur) > 1: sh.append(enc(cur))
+    if not P or not W and len(sh) < 0.8*len(P): print(k, 'no road shapes'); continue
     la0 = sorted(s[2] for s in d['stations'])[len(d['stations'])//2]; kx = 111320*math.cos(math.radians(la0)); R = 14.0; G = collections.defaultdict(list); cell = lambda x, y: (int(x//25), int(y//25))
     def add(a, b): # a drawn piece, in every cell it passes
         n = max(1, int(math.hypot(b[0]-a[0], b[1]-a[1])/12))

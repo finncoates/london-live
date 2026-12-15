@@ -80,6 +80,18 @@ def along(S, stops): # each stop's place on the shape, in order, and the shape w
         else: Q = [q]
         si.append(len(Q) - 1)
     return Q, si
+def misplaced(d): # a stop put kilometres from where it is (40 of Ahmedabad's): the bus flew there and back between two neighbours. Left out of the routes that do it -> how many
+    X = d['stations']; n = 0
+    if not X: return 0
+    kx = 111320*math.cos(math.radians(X[len(X)//2][2])); D = lambda a, b: math.hypot((X[a][2]-X[b][2])*111320, (X[a][3]-X[b][3])*kx)
+    for p in d['sched']['patterns']:
+        if 'sh' in p or p['kind'] != 'bus': continue
+        s, o, i = p['s'], p['off'], 1
+        while i < len(s) - 1:
+            a, b = D(s[i-1], s[i]), D(s[i], s[i+1])
+            if min(a, b) > 1500 and D(s[i-1], s[i+1]) < .35*min(a, b) and (a + b)/max(1, o[i+1] - o[i-1]) > 25: del s[i], o[i]; n += 1
+            else: i += 1
+    return n
 def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('bus', 'ferry'), drop=None, thin=0, slow=0, name=None, skip=None):
     z = zipfile.ZipFile(zf); names = z.namelist(); TO = {}; rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'utf-8-sig')) if n in names else []
     cal = {c['service_id']: c for c in rd('calendar.txt')}; exc = collections.defaultdict(dict)
@@ -196,6 +208,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
     for p in pats:
         if p['kind'] == 'cable' and p['line'] not in L: L[p['line']] = {'name': p['line'], 'kind': 'cable', 'col': p['col'], 'pts': [list(stations[i][2:4]) for i in p['s']]}
     d = {'lines': list(L.values()), 'stations': stations, 'op': op, 'sched': {'patterns': pats, 'shapes': shapes, 'days': D, 'listsD': lists, 'tz': tz, **({'note': note} if note else {}), **({'live': live} if live else {})}}
+    misplaced(d)
     json.dump(d, open(outf, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     n = [sum(v.count(',') + 1 for v in L.values()) for L in lists]
     return (note + ': ' if note else '') + f'{len(R)} routes, {len(pats)} patterns, {len(shapes)} on their streets, {len(stations)} stops, {max(n, default=0)} trips a day, {bad} trips unusable, {os.path.getsize(outf)//1024} KB'
