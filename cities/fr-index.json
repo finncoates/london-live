@@ -18034,21 +18034,6 @@
 ]
 },
 {
-"id": "bs-casablanca",
-"name": "Casablanca",
-"box": [
-33.356,
--7.886,
-33.73,
--7.308
-],
-"url": "cities/bs-casablanca.json",
-"ctr": [
-33.59,
--7.61
-]
-},
-{
 "id": "bs-mexico-city",
 "name": "Mexico City",
 "box": [
@@ -20167,21 +20152,6 @@
 ]
 },
 {
-"id": "bs-hubli",
-"name": "Hubli",
-"box": [
-15.207,
-74.861,
-15.59,
-75.267
-],
-"url": "cities/bs-hubli.json",
-"ctr": [
-15.35,
-75.14
-]
-},
-{
 "id": "bs-bakersfield",
 "name": "Bakersfield",
 "box": [
@@ -20572,21 +20542,6 @@
 "bus": [
 "#4E6E9E",
 "#97A6BF"
-]
-},
-{
-"id": "bs-san-jose-cr",
-"name": "San José",
-"box": [
-9.628,
--85.393,
-10.656,
--83.657
-],
-"url": "cities/bs-san-jose-cr.json",
-"ctr": [
-9.933,
--84.08
 ]
 },
 {
@@ -33350,6 +33305,63 @@
 "ctr": [
 15.496,
 73.828
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-casablanca",
+"name": "Casablanca",
+"box": [
+33.356,
+-7.886,
+33.73,
+-7.308
+],
+"url": "cities/bs-casablanca.json",
+"ctr": [
+33.59,
+-7.61
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-san-jose-cr",
+"name": "San José",
+"box": [
+9.628,
+-85.393,
+10.656,
+-83.657
+],
+"url": "cities/bs-san-jose-cr.json",
+"ctr": [
+9.933,
+-84.08
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-hubli",
+"name": "Hubli",
+"box": [
+15.207,
+74.861,
+15.59,
+75.267
+],
+"url": "cities/bs-hubli.json",
+"ctr": [
+15.35,
+75.14
 ],
 "bus": [
 "#4E6E9E",

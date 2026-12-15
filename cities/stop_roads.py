@@ -1,6 +1,6 @@
-# City buses whose timetable gives their stops and times but no road shapes: the streets between the stops, from FOSSGIS's OSRM
+# City buses whose timetable gives their stops and times but no road shapes, or the wrong ones: the streets between the stops, from FOSSGIS's OSRM
 # (one question a second, answers kept in .build/buses/<city>-roads.json). Rewrites .build/buses/<city>.zip, which bus_cities.py
-# reads next; trips that have a shape keep it. Goa (KTCL, mdb-3630, CC BY 4.0) also gets its signs and its slips put right.
+# reads next; trips whose own shape fits keep it. Goa (KTCL, mdb-3630, CC BY 4.0) also gets its signs and its slips put right.
 #   python cities/stop_roads.py goa|hubli|san-jose-cr|casablanca      (the feed as published in .build/buses/<city>.src.zip)
 import sys; sys.stdout.reconfigure(encoding='utf-8')
 import os, io, re, csv, json, math, time, zipfile, urllib.request, urllib.error, collections
@@ -28,7 +28,14 @@ def ask(P): # the way through these points, by road
         except Exception: time.sleep(10*(n + 1))
     time.sleep(1.1); return C.get(k) or []
 long_ = lambda w: sum(D(a, b) for a, b in zip(w, w[1:]))
-have = {s['shape_id'] for s in T.get('shapes', [])}; bare = [t for t in T['trips'] if t.get('shape_id', '') not in have or not t.get('shape_id')]; shapes, sid, bad = [], {}, 0
+sys.path.insert(0, H); from bus_bake import along
+SH = collections.defaultdict(list); kx = K*math.cos(math.radians(sorted(p[0] for p in pos.values())[len(pos)//2])); FIT = {}
+for s in T.get('shapes', []): SH[s['shape_id']].append((int(float(s['shape_pt_sequence'])), float(s['shape_pt_lat'])*K, float(s['shape_pt_lon'])*kx))
+def fits(t): # its own drawn way passes its stops in their order, from either end (Hubli's are other routes' ways, San José's often older ones)
+    s = t.get('shape_id') or ''; p = tuple(i for _, i in sorted(by[t['trip_id']])); k = (s, p)
+    if k not in FIT: S = [x[1:] for x in sorted(SH.get(s, []))]; Q = [(pos[i][0]*K, pos[i][1]*kx) for i in p if i in pos]; FIT[k] = len(S) > 1 and len(Q) > 1 and bool(along(S, Q) or along(S[::-1], Q))
+    return FIT[k]
+bare = [t for t in T['trips'] if not fits(t)]; shapes, sid, bad = [], {}, 0
 pats = collections.Counter(tuple(s for _, s in sorted(by[t['trip_id']])) for t in bare); print(KEY, len(bare), 'of', len(T['trips']), 'trips without roads,', len(pats), 'patterns', flush=True)
 for n, p in enumerate(pats):
     P = [pos[s] for s in p if s in pos]; P = [q for i, q in enumerate(P) if not i or D(q, P[i-1]) > 30]

@@ -169,7 +169,7 @@ def bake(zf, outf, op, tz, col, note='', live='', days=75, sundays=(), kinds=('b
                 if i not in stix: stix[i] = len(stations); stations.append([i if len(i) < 12 else str(len(stations)), X[i][2], *X[i][:2], []])
                 calls[i][(line, c, kind)] = 1
             p = {'line': line, 'col': c, 'kind': kind, 'dest': dest_of(head, line) or TO.get(rid) or X[ss[-1]][2], 's': [stix[i] for i in ss], 'off': off}
-            S = SH.get(sh) if kind != 'cable' else P; a = along(S, P) if S and len(S) > 1 else None # (a cable car goes straight from station to station)
+            S = SH.get(sh) if kind != 'cable' else P; a = along(S, P) or along(S[::-1], P) if S and len(S) > 1 else None # (or the way drawn from the other end: half of Casablanca's and San José's)  # (a cable car goes straight from station to station)
             if a: p['sh'] = len(shapes); p['si'] = a[1]; shapes.append(enc([(y/111320, x/kx) for x, y in a[0]]))
             pix[key] = len(pats); pats.append(p)
         pi = pix[key]
