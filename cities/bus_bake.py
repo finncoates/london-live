@@ -34,7 +34,7 @@ def rdp(P, tol):
         if bi > 0: keep[bi] = True; st += [(a, bi), (bi, b)]
     return [p for p, f in zip(P, keep) if f]
 def dest_of(h, line): # where it is going, as a sign says it: not '10 East Broad', 'to Downtown' or 'Inbound'
-    h = re.sub(r'^' + re.escape(line) + r'\s*[-–:]?\s+(?=\S)', '', (h or '').strip()); h = re.sub(r'^(to|towards?)\s+(the\s+)?(?=\S)', '', h, flags=re.I)
+    h = re.sub(r'^' + re.escape(line) + r'\s*[-–:]?\s+(?=\S)', '', (h or '').strip()); h = re.sub(r'^(to|towards?)\s+(the\s+)?(?=\S)', '', h, flags=re.I); m = re.match(r'\d\.\d\s*\S.+\S\s*-\s*(\S.{3,})$', h); h = m[1][0].upper() + m[1][1:] if m else h # (Mexico City's '2.2 Miguel Hidalgo-Acueducto': its variant and both ends)
     return '' if re.fullmatch(r'(in|out)bound|loop|north|south|east|west|up|down|ida|volta|vuelta|\d*', h, re.I) else h
 def inorder(S, cum, stops): # the same for a way that doubles back (into a village and out again): all the stops placed together, never backwards, as near to each as can be
     rows = []
