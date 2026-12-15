@@ -17,9 +17,13 @@ TZ = {'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata', 've': 'America/Caracas', 'ar'
       'dz': 'Africa/Algiers', 'tn': 'Africa/Tunis', 'ma': 'Africa/Casablanca', 'ng': 'Africa/Lagos', 'za': 'Africa/Johannesburg', 'ge': 'Asia/Tbilisi', 'cl': 'America/Santiago', 'cu': 'America/Havana', 'et': 'Africa/Addis_Ababa', 'lk': 'Asia/Colombo', 'np': 'Asia/Kathmandu', 'iq': 'Asia/Baghdad',
       'mo': 'Asia/Macau', 'hk': 'Asia/Hong_Kong', 'tw': 'Asia/Taipei', 'ua': 'Europe/Kyiv', 'rs': 'Europe/Belgrade', 'bg': 'Europe/Sofia', 'ro': 'Europe/Bucharest', 'al': 'Europe/Tirane', 'bo': 'America/La_Paz', 'uy': 'America/Montevideo', 'py': 'America/Asuncion', 'gt': 'America/Guatemala', 'ni': 'America/Managua', 'ba': 'Europe/Sarajevo', 'mk': 'Europe/Skopje', 'md': 'Europe/Chisinau',
       'de': 'Europe/Berlin', 'it': 'Europe/Rome', 'fr': 'Europe/Paris', 'es': 'Europe/Madrid', 'pt': 'Europe/Lisbon', 'pl': 'Europe/Warsaw', 'cz': 'Europe/Prague', 'sk': 'Europe/Bratislava', 'hr': 'Europe/Zagreb', 'gr': 'Europe/Athens', 'gh': 'Africa/Accra', 'ke': 'Africa/Nairobi', 'kh': 'Asia/Phnom_Penh', 'mm': 'Asia/Yangon', 'th': 'Asia/Bangkok', 'mn': 'Asia/Ulaanbaatar', 'kg': 'Asia/Bishkek', 'la': 'Asia/Vientiane', 'jo': 'Asia/Amman', 'lb': 'Asia/Beirut', 'am': 'Asia/Yerevan', 'az': 'Asia/Baku', 'ir': 'Asia/Tehran', 'sn': 'Africa/Dakar', 'mr': 'Africa/Nouakchott', 'sy': 'Asia/Damascus', 'ug': 'Africa/Kampala', 'tz': 'Africa/Dar_es_Salaam', 'rw': 'Africa/Kigali', 'zm': 'Africa/Lusaka', 'cr': 'America/Costa_Rica', 'sv': 'America/El_Salvador', 'hn': 'America/Tegucigalpa', 'bn': 'Asia/Brunei', 'tm': 'Asia/Ashgabat', 'tj': 'Asia/Dushanbe', 'xk': 'Europe/Belgrade', 'me': 'Europe/Podgorica', 'cy': 'Asia/Nicosia', 'il': 'Asia/Jerusalem', 'kp': 'Asia/Pyongyang', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo', 'mu': 'Indian/Mauritius', 'mg': 'Indian/Antananarivo', 'cm': 'Africa/Douala', 'ly': 'Africa/Tripoli', 'ci': 'Africa/Abidjan', 'mz': 'Africa/Maputo', 'qa': 'Asia/Qatar', 'kw': 'Asia/Kuwait', 'om': 'Asia/Muscat', 'bh': 'Asia/Bahrain', 'ye': 'Asia/Aden', 'us': 'America/Chicago', 'cv': 'Atlantic/Cape_Verde', 'na': 'Africa/Windhoek', 'bb': 'America/Barbados', 'bs': 'America/Nassau', 'gy': 'America/Guyana', 'mv': 'Indian/Maldives', 'pr': 'America/Puerto_Rico', 'ml': 'Africa/Bamako'}
-def zone(cc, lo):
-    if cc == 'ru': return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' if lo < 45.5 else 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 115 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok'
-    if cc == 'br': return 'America/Manaus' if lo < -53 else 'America/Sao_Paulo'
+def zone(cc, lo, la=0): # (by place: 15 Dec 2026, Kazan, Kirov, Cheboksary, Denpasar, Makassar, Tijuana and eight more ran an hour or more out)
+    if cc == 'ru':
+        if 46.8 <= lo < 54.2 and (la > 58 or la > 55.1 and lo < 52.9) or lo < 45.5: return 'Europe/Kaliningrad' if lo < 22 else 'Europe/Moscow' # (Tatarstan, Chuvashia, Mari El, Kirov and Komi keep Moscow's time)
+        return 'Europe/Samara' if lo < 54 else 'Asia/Yekaterinburg' if lo < 70 or la > 58 and lo < 78 else 'Asia/Omsk' if lo < 78 else 'Asia/Novosibirsk' if lo < 100 else 'Asia/Irkutsk' if lo < 110 else 'Asia/Yakutsk' if lo < 130 else 'Asia/Vladivostok' if lo < 142 else 'Asia/Sakhalin' if lo < 150 else 'Asia/Kamchatka'
+    if cc == 'br': return 'America/Manaus' if lo < -53 and not (la < -23.9) else 'America/Sao_Paulo' # (Parana and the south keep Brasilia's)
+    if cc == 'mx' and (lo < -114 or lo < -106 and la > 31): return 'America/Tijuana' if lo < -114 else 'America/Denver'
+    if cc == 'id' and lo > 114.4: return 'Asia/Makassar' if lo < 126 else 'Asia/Jayapura'
     return TZ[cc]
 ALL = '--all' in sys.argv # (also the cities whose routes have no frequency: bus_all_cities.json)
 K = 111320; D = lambda p, q: math.hypot((p[0]-q[0])*K, (p[1]-q[1])*K*math.cos(math.radians(p[0])))
@@ -134,7 +138,7 @@ def through(ways, stops): # a route whose ways are out of order or have holes: f
         last = n
     return P, hole
 def city(name, cc, la, lo, ids):
-    key = keyof(name, cc, la, lo); tz = zone(cc, lo); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
+    key = keyof(name, cc, la, lo); tz = zone(cc, lo, la); trips = []; bad = collections.Counter(); ops = collections.Counter(); rid = lambda s: re.search(r'/(\w+)/(\d+)>?$', s)
     for tags, mem, geo in fetch(slug(name) + '-' + cc + ('-all' if ALL else ''), sorted(ids, key=int)):
         W, S = {}, {}
         for m, w, n, *ne in geo:
