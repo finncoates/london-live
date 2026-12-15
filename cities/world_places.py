@@ -50,9 +50,12 @@ for c in OUT.values():
 # b: towns whose buses alone are drawn (bs-*), so that the Explore menu has them and their countries too (Africa listed 9)
 for e in load(os.path.join(H, 'fr-index.json')):
     if e['id'].startswith('bs-'): add(e['name'], *e['ctr'], 0, 'b')
-for c in OUT.values(): # (and those whose buses come from the shared timetable: Accra, Abidjan, Bogotá)
-    g = GAP.get(f'{c[0]}|{c[4]}')
-    if not c[5] and (g and set(g[3]) - {'COACH'} or c[0] in ('Bogota', 'Victoria')): c[5] = 'b'
+# (and those whose buses come from the shared timetable: only where they were seen on the map or asked for with both ends of the trip near the
+# city. Milan's test trams, 'UMBTESTIMP', pass through half of Africa on their way to 0,0 and made 130 cities look served, 15 Dec 2026)
+TTBUS = {'Accra|gh', 'Bamako|ml', 'Managua|ni', 'Bogota|co', 'Victoria|ca'}
+tf = os.path.join(B, 'ttbus.json'); TTBUS |= set(load(tf)) if os.path.exists(tf) else set()
+for c in OUT.values():
+    if not c[5] and f'{c[0]}|{c[4]}' in TTBUS: c[5] = 'b'
 for c in OUT.values():
     if 'b' in c[5]: c[5] = c[5].replace('x', '') # (buses run there: not 'lines only')
 C = sorted(OUT.values(), key=lambda c: -c[3])
