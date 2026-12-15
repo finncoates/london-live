@@ -36,6 +36,27 @@ def rdp(P, tol):
 def dest_of(h, line): # where it is going, as a sign says it: not '10 East Broad', 'to Downtown' or 'Inbound'
     h = re.sub(r'^' + re.escape(line) + r'\s*[-–:]?\s+(?=\S)', '', (h or '').strip()); h = re.sub(r'^(to|towards?)\s+(the\s+)?(?=\S)', '', h, flags=re.I)
     return '' if re.fullmatch(r'(in|out)bound|loop|north|south|east|west|up|down|ida|volta|vuelta|\d*', h, re.I) else h
+def inorder(S, cum, stops): # the same for a way that doubles back (into a village and out again): all the stops placed together, never backwards, as near to each as can be
+    rows = []
+    for p in stops:
+        D = []
+        for i in range(len(S) - 1):
+            a, b = S[i], S[i+1]; dx, dy = b[0]-a[0], b[1]-a[1]; L2 = dx*dx + dy*dy; t = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L2)) if L2 else 0
+            x, y = a[0] + dx*t, a[1] + dy*t; D.append((math.hypot(p[0]-x, p[1]-y), i, t*math.sqrt(L2), (x, y)))
+        m = min(D)[0]
+        if m > 250: return None
+        c = [d for k, d in enumerate(D) if d[0] < m + 60 and (not k or D[k-1][0] >= d[0]) and (k == len(D) - 1 or D[k+1][0] >= d[0])]
+        rows.append(sorted(sorted(c)[:12], key=lambda d: (d[1], d[2])))
+    best = [(d[0]**1.5, None) for d in rows[0]]; back = [best]
+    for a, b in zip(rows, rows[1:]):
+        now = []
+        for d in b:
+            w = min(((back[-1][k][0], k) for k, e in enumerate(a) if back[-1][k] and (e[1], e[2]) <= (d[1], d[2])), default=None); now.append((w[0] + d[0]**1.5, w[1]) if w else None)
+        if not any(now): return None
+        back.append(now)
+    k = min((v[0], k) for k, v in enumerate(back[-1]) if v)[1]; out = []
+    for n in range(len(rows) - 1, -1, -1): out.append(rows[n][k]); k = back[n][k][1]
+    return out[::-1]
 def along(S, stops): # each stop's place on the shape, in order, and the shape with those points in it
     cum = [0.0]
     for a, b in zip(S, S[1:]): cum.append(cum[-1] + math.hypot(a[0]-b[0], a[1]-b[1]))
@@ -48,8 +69,10 @@ def along(S, stops): # each stop's place on the shape, in order, and the shape w
             if i == i0: t = max(t, min(1, u0/(math.sqrt(L2) or 1)))
             x, y = a[0] + dx*t, a[1] + dy*t; d = math.hypot(p[0]-x, p[1]-y)
             if best is None or d < best[0] - 1: best = (d, i, t*math.sqrt(L2), (x, y))
-        if best is None or best[0] > 250: return None # (the shape isn't this run's)
+        if best is None or best[0] > 250: out = None; break # (the shape isn't this run's, or it doubles back on itself)
         out.append(best); i0, u0 = best[1], best[2]
+    if out is None: out = inorder(S, cum, stops)
+    if out is None: return None
     Q, si = [], []
     for n, (d, i, u, q) in enumerate(out):
         if n:
