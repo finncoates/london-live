@@ -17909,25 +17909,6 @@
 ]
 },
 {
-"id": "bs-pune",
-"name": "Pune",
-"box": [
-18.206,
-73.48,
-18.86,
-74.412
-],
-"url": "cities/bs-pune.json",
-"ctr": [
-18.52,
-73.85
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-ahmedabad",
 "name": "Ahmedabad",
 "box": [
@@ -17977,25 +17958,6 @@
 ]
 },
 {
-"id": "bs-athens",
-"name": "Athens",
-"box": [
-37.777,
-23.458,
-38.206,
-24.044
-],
-"url": "cities/bs-athens.json",
-"ctr": [
-37.98,
-23.73
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-izmir",
 "name": "İzmir",
 "box": [
@@ -18008,25 +17970,6 @@
 "ctr": [
 38.42,
 27.14
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
-"id": "bs-dubai",
-"name": "Dubai",
-"box": [
-24.77,
-55.008,
-25.355,
-56.152
-],
-"url": "cities/bs-dubai.json",
-"ctr": [
-25.2,
-55.27
 ],
 "bus": [
 "#4E6E9E",
@@ -18213,25 +18156,6 @@
 "ctr": [
 8.48,
 -13.23
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
-"id": "bs-delhi",
-"name": "Delhi",
-"box": [
-28.43,
-76.835,
-28.907,
-77.4
-],
-"url": "cities/bs-delhi.json",
-"ctr": [
-28.632,
-77.22
 ],
 "bus": [
 "#4E6E9E",
@@ -20450,25 +20374,6 @@
 ]
 },
 {
-"id": "bs-fortaleza",
-"name": "Fortaleza",
-"box": [
--3.904,
--38.666,
--3.673,
--38.409
-],
-"url": "cities/bs-fortaleza.json",
-"ctr": [
--3.73,
--38.52
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-skopje",
 "name": "Skopje",
 "box": [
@@ -20883,25 +20788,6 @@
 ]
 },
 {
-"id": "bs-oita",
-"name": "Oita",
-"box": [
-32.771,
-131.48,
-33.282,
-132.019
-],
-"url": "cities/bs-oita.json",
-"ctr": [
-33.239,
-131.61
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
-]
-},
-{
 "id": "bs-oxford",
 "name": "Oxford",
 "box": [
@@ -21096,25 +20982,6 @@
 "ctr": [
 37.447,
 138.851
-]
-},
-{
-"id": "bs-erie",
-"name": "Erie",
-"box": [
-41.864,
--80.356,
-42.24,
--79.598
-],
-"url": "cities/bs-erie.json",
-"ctr": [
-42.109,
--80.0778
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
 ]
 },
 {
@@ -22250,25 +22117,6 @@
 "ctr": [
 14.693,
 -17.447
-]
-},
-{
-"id": "bs-montevideo",
-"name": "Montevideo",
-"box": [
--34.946,
--56.409,
--34.705,
--55.996
-],
-"url": "cities/bs-montevideo.json",
-"ctr": [
--34.906,
--56.185
-],
-"bus": [
-"#4E6E9E",
-"#97A6BF"
 ]
 },
 {
@@ -33362,6 +33210,158 @@
 "ctr": [
 15.35,
 75.14
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-delhi",
+"name": "Delhi",
+"box": [
+28.43,
+76.835,
+28.907,
+77.4
+],
+"url": "cities/bs-delhi.json",
+"ctr": [
+28.632,
+77.22
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-dubai",
+"name": "Dubai",
+"box": [
+24.77,
+55.008,
+25.355,
+56.152
+],
+"url": "cities/bs-dubai.json",
+"ctr": [
+25.2,
+55.27
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-pune",
+"name": "Pune",
+"box": [
+18.206,
+73.48,
+18.86,
+74.412
+],
+"url": "cities/bs-pune.json",
+"ctr": [
+18.52,
+73.85
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-fortaleza",
+"name": "Fortaleza",
+"box": [
+-3.904,
+-38.666,
+-3.673,
+-38.409
+],
+"url": "cities/bs-fortaleza.json",
+"ctr": [
+-3.73,
+-38.52
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-athens",
+"name": "Athens",
+"box": [
+37.777,
+23.458,
+38.206,
+24.044
+],
+"url": "cities/bs-athens.json",
+"ctr": [
+37.98,
+23.73
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-oita",
+"name": "Oita",
+"box": [
+32.771,
+131.48,
+33.282,
+132.019
+],
+"url": "cities/bs-oita.json",
+"ctr": [
+33.239,
+131.61
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-erie",
+"name": "Erie",
+"box": [
+41.864,
+-80.356,
+42.24,
+-79.598
+],
+"url": "cities/bs-erie.json",
+"ctr": [
+42.109,
+-80.0778
+],
+"bus": [
+"#4E6E9E",
+"#97A6BF"
+]
+},
+{
+"id": "bs-montevideo",
+"name": "Montevideo",
+"box": [
+-34.946,
+-56.409,
+-34.705,
+-55.996
+],
+"url": "cities/bs-montevideo.json",
+"ctr": [
+-34.906,
+-56.185
 ],
 "bus": [
 "#4E6E9E",
