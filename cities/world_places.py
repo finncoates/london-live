@@ -52,7 +52,7 @@ for e in load(os.path.join(H, 'fr-index.json')):
     if e['id'].startswith('bs-'): add(e['name'], *e['ctr'], 0, 'b')
 # (and those whose buses come from the shared timetable: only where they were seen on the map or asked for with both ends of the trip near the
 # city. Milan's test trams, 'UMBTESTIMP', pass through half of Africa on their way to 0,0 and made 130 cities look served, 15 Dec 2026)
-TTBUS = {'Accra|gh', 'Bamako|ml', 'Managua|ni', 'Bogota|co', 'Victoria|ca'}
+TTBUS = {'Accra|gh', 'Abidjan|ci', 'Bamako|ml', 'Managua|ni', 'Bogota|co', 'Victoria|ca'}
 tf = os.path.join(B, 'ttbus.json'); TTBUS |= set(load(tf)) if os.path.exists(tf) else set()
 for c in OUT.values():
     if not c[5] and f'{c[0]}|{c[4]}' in TTBUS: c[5] = 'b'

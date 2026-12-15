@@ -2635,7 +2635,7 @@ async function tripNames(id, V){ V = V.map(v => v.line && v.line === v.id && v.r
   return W.map(v => { const g = T.g[T.m.get(+String(v.trip).slice(-T.n))]; return g ? g[1] === 'train' ? null /* (Öresund trains: in the shared timetable already) */ : {...v, line:g[0], kind:g[1], dest:v.dest || g[2]} : v; }).filter(Boolean); }
 // the server asks a feed every 10 minutes while nobody looks at its city, and the first one to look was handed that copy: Prague's,
 // Rome's and Amsterdam's vehicles stood where they had been 6 to 11 minutes before, as 'live GPS' (15 Dec 2026). The timetable until the new one is in
-const srvOld = (id, j) => { const f = SRV.feeds[id], now = Date.now(); if(!(j.at > 1e12) || now - j.at < 150000) return false; if(f && now - (f.again || 0) > 60000){ f.again = now; for(const s of [10500, 22000]) setTimeout(() => refreshGps().catch(() => {}), s); } return true; };
+const srvOld = (id, j) => { const f = SRV.feeds[id], now = Date.now(); if(!(j.at > 1e12) || now - j.at < 110000) return false; if(f && now - (f.again || 0) > 60000){ f.again = now; for(const s of [10500, 22000]) setTimeout(() => refreshGps().catch(() => {}), s); } return true; };
 async function srvSetup(){
   if(!RAIL.relay || RAIL.relay === 'demo' || !RAIL.darwin) return;
   try{ const h = await (await fetch(RAIL.relay + '/srv/health', {signal:AbortSignal.timeout(10000)})).json(); if(h.error || !h.feeds) throw new Error(h.error || 'no feeds'); health('server', true); SRV.at = Date.now(); SRV.railAt = h.lastMessage ? Date.parse(h.lastMessage) : 0; SRV.ferries = !!(h.ferries && h.ferries.on && h.ferries.ships);
