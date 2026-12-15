@@ -68,7 +68,7 @@ Thank you to everyone who publishes open transport data. This map would not exis
 | Live feeds from operators and agencies, including OVapi (Netherlands), VBB (Berlin), HSL (Helsinki), Entur (Norway), Trafiklab (Sweden), Transport for Edinburgh and many French networks | Live vehicle positions |
 | [OpenDataNI](https://www.opendatani.gov.uk) (Translink), Open Government Licence | Northern Ireland's train timetable |
 | [Photon](https://photon.komoot.io) (OpenStreetMap data) and [postcodes.io](https://postcodes.io) | Finding places by name and British postcodes |
-| Surveys of minibus and bus networks published by [DigitalTransport4Africa](https://gitlab.com/digitaltransport) (WhereIsMyTransport for the World Bank, and others) | Harare, Kampala, Kigali, Kinshasa and Freetown |
+| Surveys of minibus and bus networks published by [DigitalTransport4Africa](https://gitlab.com/digitaltransport) (WhereIsMyTransport for the World Bank, and others) | Harare, Kampala, Kigali, Kinshasa, Freetown and Tétouan |
 | [PakBus](https://pakbus.app) (free for non-commercial use) | Pakistan's city buses |
 | FOSSGIS's [OSRM](https://routing.openstreetmap.de) (OpenStreetMap data) | The streets between a bus route's stops, where only its stops are mapped |
 | [AISStream](https://aisstream.io) | Live ferry positions |

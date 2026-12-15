@@ -30053,5 +30053,20 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "bs-tetouan",
+"name": "Tétouan",
+"box": [
+35.309,
+-5.553,
+35.838,
+-5.056
+],
+"url": "cities/bs-tetouan.json",
+"ctr": [
+35.57,
+-5.37
+]
 }
 ]

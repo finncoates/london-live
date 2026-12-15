@@ -59,6 +59,8 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'malacca': ('Malacca', 'BAS.MY Melaka', 'mdb-3164', 'Asia/Kuala_Lumpur', [2.2, 102.25]),
  'kota-bharu': ('Kota Bharu', 'BAS.MY Kota Bharu', 'mdb-3159', 'Asia/Kuala_Lumpur', [6.13, 102.24]),
  'kuala-terengganu': ('Kuala Terengganu', 'BAS.MY Kuala Terengganu', 'mdb-3160', 'Asia/Kuala_Lumpur', [5.33, 103.14]),
+ # Douala: its two surveys (mdb-1810, mdb-2077) have 40 trips a day or no route shapes; Vlorë (mdb-3182): one route, no shape
+ 'tetouan': ('Tétouan', 'Vitalis Transport', 'mdb-1816', 'Africa/Casablanca', [35.57, -5.37]),
  'kuching': ('Kuching', 'BAS.MY Kuching', 'mdb-3166', 'Asia/Kuala_Lumpur', [1.55, 110.35]),
  'ibague': ('Ibagué', 'SETP Ibagué', 'mdb-3188', 'America/Bogota', [4.44, -75.23]),
  'cuenca': ('Cuenca', 'Cuenca buses', 'mdb-3631', 'America/Guayaquil', [-2.9, -79.0]),
