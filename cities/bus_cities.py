@@ -62,6 +62,7 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  # Douala: its two surveys (mdb-1810, mdb-2077) have 40 trips a day or no route shapes; Vlorë (mdb-3182): one route, no shape
  'alexandria-eg': ('Alexandria', 'Alexandria buses and microbuses', 'https://gitlab.com/api/v4/projects/43016844/repository/files/data%2Falex_gtfs.zip/raw?ref=main', 'Africa/Cairo', [31.205, 29.92]), # (DigitalTransport4Africa and Transport for Cairo's survey of Nov-Dec 2022: 104 routes and how often each runs. CC BY-NC 4.0)
  'lagos': ('Lagos', 'Danfo minibuses', 'https://gitlab.com/api/v4/projects/56811694/repository/files/Lagos__Nigeria.zip/raw?ref=main', 'Africa/Lagos', [6.455, 3.394]), # (eight corridors surveyed for LAMATA by CPCS, 2023, ODbL: the only open file of the city's 485 routes; both_ways() adds the way back)
+ 'goa': ('Panaji', 'Kadamba Transport (KTCL)', 'mdb-3630', 'Asia/Kolkata', [15.496, 73.828]), # (Goa's state buses, CC BY 4.0; dates ended August 2025)
  'tetouan': ('Tétouan', 'Vitalis Transport', 'mdb-1816', 'Africa/Casablanca', [35.57, -5.37]),
  # Accra: its trotro survey (mdb-881) is in the shared timetable already; Kumasi's states no licence
  'kuching': ('Kuching', 'BAS.MY Kuching', 'mdb-3166', 'Asia/Kuala_Lumpur', [1.55, 110.35]),
