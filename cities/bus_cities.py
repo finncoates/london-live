@@ -47,6 +47,7 @@ C = { # id: (name, operator, feed, zone, middle[, its live network in index.html
  'kinshasa': ('Kinshasa', 'Kinshasa buses and taxis', 'mdb-1964', 'Africa/Kinshasa', [-4.33, 15.31]),
  'kigali': ('Kigali', 'Kigali buses', 'mdb-1961', 'Africa/Kigali', [-1.95, 30.06]),
  'kampala': ('Kampala', 'Kampala taxis and buses', 'mdb-1813', 'Africa/Kampala', [0.31, 32.58]),
+ 'harare': ('Harare', 'Harare kombis', 'mdb-1960', 'Africa/Harare', [-17.83, 31.05]), # (its zip holds two zips: the kombis' one goes in .build/buses/harare.zip by hand; WhereIsMyTransport's 2018 survey for the World Bank)
  # Douala's (mdb-2077) is a survey with each route run once: no timetable to run
  'freetown': ('Freetown', 'Freetown poda-podas and buses', 'mdb-1812', 'Africa/Freetown', [8.48, -13.23]),
  'curitiba': ('Curitiba', 'URBS', 'mdb-3225', 'America/Sao_Paulo', [-25.43, -49.27]),
