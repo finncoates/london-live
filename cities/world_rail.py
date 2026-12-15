@@ -22,7 +22,8 @@ CC = {}
 def country(la, lo): # per ~2 km cell
     k = (round(la*50), round(lo*40)); v = CC.get(k)
     if v is None:
-        v = next((cc for a, b, c, d, R, cc in N if a <= lo <= c and b <= la <= d and inside(lo, la, R)), ''); CC[k] = v
+        at = lambda la, lo: next((cc for a, b, c, d, R, cc in N if a <= lo <= c and b <= la <= d and inside(lo, la, R)), '')
+        v = at(la, lo) or next((c for r in (.02, .05, .1, .2, .3) for j in range(12) if (c := at(la + r*math.sin(j*math.pi/6), lo + r*math.cos(j*math.pi/6)/max(.2, math.cos(math.radians(la)))))), ''); CC[k] = v # (the map of countries is coarse: a line along the shore is in the sea on it, and Colombo's coast railway, with every other like it, wasn't drawn until 15 Dec 2026)
     return v
 W = {}
 for f, main in (('rail_route.tsv', False), ('rail_main.tsv', True)):
