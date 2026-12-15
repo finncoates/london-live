@@ -93,7 +93,7 @@ def ref_of(t):
     r = (t.get('ref') or '').strip()
     if r and latin(r): return r
     n = name_of(t) or r; n = re.split(r'\s*(?:[(（:：]|=>|→|–>|->| - | – )', n)[0].strip()
-    return (t.get('ref:en') or n or r)[:40]
+    n = t.get('ref:en') or n or r; return n if len(n) <= 60 else n[:60].rsplit(' ', 1)[0]
 P = []
 for x in load(os.path.join(B, 'places.json'))['elements']:
     t = x['tags']; pop = re.sub(r'\D', '', t.get('population', '') or '')[:9]; en = t.get('name:en', '').split(';')[0]
