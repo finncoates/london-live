@@ -2294,13 +2294,14 @@ let me = null, meAcc = 0; // (no location on this page; the engine draws "you" o
 const SHOW_LOC = false;
 
 // ---------- status + legend ----------
+const busesHeld = () => { const z = map.getZoom(); return z >= 11 && !GPS_OFF.has('bus') && (Math.round(z) < 13 && !!CITYL.cur && ![...GPS.list.values()].some(g => vkind(g.v) === 'bus' && !g.v.coach) || cityData().some(d => z < (d._crowd ? 14 : d.sched?.patterns.length > 350 ? 13 : 12) && (d._crowd || d.sched?.patterns.some(q => q.kind === 'bus')))); }; /* (a city's buses that wait for a closer look: Santiago's and Lima's said nothing at zoom 12) */
 const ttWaiting = () => { const R = TTV.run; return !!(TTV.busy && R && R.pend.size && Date.now() - R.at > 1500); }; /* (parts of this view not answered yet, for the first time: Santiago's 4,900 buses take a minute, and the map said nothing) */
 window.onTrainsUpdate = n => {
   if(document.body.classList.contains('away')){ // somewhere else: count what's live here
     const bnd = map.getBounds(), gl = typeof GPS !== 'undefined' ? [...GPS.list].filter(([k, g]) => !gOff(g.v) && (!(g.v.coach || k.startsWith('es:') || k.startsWith('gr:')) || !bnd || bnd.contains({lat:g.to[0], lng:g.to[1]}))).map(x => x[1]) : [], /* coaches, and the trains of a whole country's live feed (Spain's 340 were counted as Algiers'): the ones in view (the note counts them all) */ gt = gl.filter(g => g.v.train).length, rt = [...trains.values()].filter(t => t.rail && BY[t.line] && shown(BY[t.line])).length;
     const sh = typeof SHARE !== 'undefined' && SHARE.city && !MODES_OFF.has('bike') ? SHARE.city[3].reduce((n, x) => { const q = SHARE.sys.get(x[1]); return n + (q ? q.vehicles.length + [...q.stations.values()].reduce((m, d) => m + (d.open !== false && d.bikes || 0), 0) : 0); }, 0) : 0;
     if(sh && !(gt + rt || gl.length)){ $('status').innerHTML = `<b>${sh}</b> bikes &amp; scooters to hire · updated ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`; renderLegend(); return; }
-    $('status').innerHTML = (gt + rt || gl.length) ? `${gt + rt ? `<b>${gt + rt}</b> train${gt + rt === 1 ? '' : 's'}` : ''}${gt + rt && gl.length - gt ? ' · ' : ''}${gl.length - gt ? `<b>${gl.length - gt}</b> ${(k => k.length > 1 ? k.slice(0, -1).join(', ') + ' &amp; ' + k.at(-1) : k[0])([gl.some(g => g.v.tram) && (gl.some(g => g.v.tram && g.v.kind !== 'cable') ? 'trams' : 'cable cars'), gl.some(g => g.v.metro) && 'metros', gl.some(g => !g.v.train && !g.v.tram && !g.v.metro && !g.v.coach && vkind(g.v) !== 'ferry') && 'buses', gl.some(g => vkind(g.v) === 'ferry') && 'ferries', gl.some(g => g.v.coach) && 'coaches'].filter(Boolean).map(w => gl.length - gt === 1 ? {buses:'bus', coaches:'coach', trams:'tram', metros:'metro', ferries:'ferry'}[w] : w))}` : ''}${map.getZoom() < 14 && cityData().some(d => d._crowd) ? ' · zoom in for the buses' : ttWaiting() ? ' · more loading…' : ''} · updated ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})}` : GPS_OFF.has('bus') && !document.body.classList.contains('abroad') ? (GPS_OFF.has('coach') ? 'Buses and coaches are switched off' : 'Buses are switched off') : !document.body.classList.contains('abroad') && map.getZoom() < 6 ? 'Zoom in to see buses, coaches and trams live' : !document.body.classList.contains('abroad') ? 'Nothing on the move here right now' : noTimetable() ? T('Lines only: no open timetable here yet') : map.getZoom() < 14 && cityData().some(d => d._crowd) ? 'Zoom in to see the buses here' : noneHere() ? 'No timetable is published openly here yet' : ttWaiting() ? 'Loading what’s moving here…' : /zoom in/i.test(BUS.note) ? 'Zoom in to see what’s live here' : !TTV.at || TTV.allFailed ? 'Loading what’s moving here…' : 'Nothing running here right now'; /* (no answer yet, or every area turned away for now and being asked again) */
+    $('status').innerHTML = (gt + rt || gl.length) ? `${gt + rt ? `<b>${gt + rt}</b> train${gt + rt === 1 ? '' : 's'}` : ''}${gt + rt && gl.length - gt ? ' · ' : ''}${gl.length - gt ? `<b>${gl.length - gt}</b> ${(k => k.length > 1 ? k.slice(0, -1).join(', ') + ' &amp; ' + k.at(-1) : k[0])([gl.some(g => g.v.tram) && (gl.some(g => g.v.tram && g.v.kind !== 'cable') ? 'trams' : 'cable cars'), gl.some(g => g.v.metro) && 'metros', gl.some(g => !g.v.train && !g.v.tram && !g.v.metro && !g.v.coach && vkind(g.v) !== 'ferry') && 'buses', gl.some(g => vkind(g.v) === 'ferry') && 'ferries', gl.some(g => g.v.coach) && 'coaches'].filter(Boolean).map(w => gl.length - gt === 1 ? {buses:'bus', coaches:'coach', trams:'tram', metros:'metro', ferries:'ferry'}[w] : w))}` : ''}${busesHeld() ? ' · zoom in for the buses' : ttWaiting() ? ' · more loading…' : ''} · updated ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})}` : GPS_OFF.has('bus') && !document.body.classList.contains('abroad') ? (GPS_OFF.has('coach') ? 'Buses and coaches are switched off' : 'Buses are switched off') : !document.body.classList.contains('abroad') && map.getZoom() < 6 ? 'Zoom in to see buses, coaches and trams live' : !document.body.classList.contains('abroad') ? 'Nothing on the move here right now' : noTimetable() ? T('Lines only: no open timetable here yet') : TTV.at && !TTV.busy && busesHeld() ? 'Zoom in to see the buses here' : noneHere() ? 'No timetable is published openly here yet' : ttWaiting() ? 'Loading what’s moving here…' : /zoom in/i.test(BUS.note) ? 'Zoom in to see what’s live here' : !TTV.at || TTV.allFailed ? 'Loading what’s moving here…' : 'Nothing running here right now'; /* (no answer yet, or every area turned away for now and being asked again) */
     if(sh && (gt + rt || gl.length)) $('status').innerHTML = $('status').innerHTML.replace(' · updated', ` · <b>${sh}</b> bikes &amp; scooters · updated`); // hire bikes too
     renderLegend(); return; }
   let nb = ACTIVE.reduce((s, l) => s + (l.mode === 'bus' && shown(l) ? l.count : 0), 0); n -= nb; let nc = 0; if(typeof GPS !== 'undefined'){ const L = [...GPS.list.values()], gt = L.filter(g => g.v.train).length, b = map.getBounds();
@@ -2711,17 +2712,22 @@ function gpsOnly(...keep){ keep.push('ais:'); for(const k of [...GPS.list.keys()
 // ---- Berlin & Brandenburg: S-Bahn, U-Bahn, trams, buses, regional trains (VBB "radar": real-time positions, no key) ----
 const inOslo = p => p[0] > 59.75 && p[0] < 60.10 && p[1] > 10.45 && p[1] < 11.05, inBergen = p => p[0] > 60.25 && p[0] < 60.50 && p[1] > 5.15 && p[1] < 5.50, inTrondheim = p => p[0] > 63.35 && p[0] < 63.48 && p[1] > 10.20 && p[1] < 10.60;
 const inBerlin = p => p[0] > 52.2 && p[0] < 52.8 && p[1] > 12.9 && p[1] < 13.9;
-const VBB = {hosts:null, down:0};
+const VBB = {hosts:null};
+// places with a live feed of their own whose feed isn't answering: treated as the rest of the world (its timetable) for five
+// minutes, then asked again. (15 Dec 2026: both of Berlin's hung, and its 'timetable instead' was never asked for: an empty city)
+const OWN = {berlin:0, boston:0, city:0}, ownUp = k => !(OWN[k] > Date.now()), ownFail = k => { OWN[k] = Date.now() + 300000; TTV.at = 0; setTimeout(() => { refreshGps(); refreshTT(); }, 300); },
+  ownOk = k => { if(OWN[k]){ OWN[k] = 0; TTV.ferries?.clear(); for(const x of [...GPS.list.keys()]) if(x.startsWith('tf:') || x.startsWith('la:')) GPS.list.delete(x); } }, ownKeep = k => OWN[k] ? ['tf:', 'la:'] : []; /* (the timetable's stay until the live ones are really back) */
 const VBB_COL = {suburban:'#008D4F', subway:'#115D91', tram:'#CC0A22', bus:'#A5027D', regional:'#E30613', express:'#7F7F7F', ferry:'#0080BA'};
 async function berlinVehicles(){
   const b = fetchBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), c = map.getCenter(), f = x => x.toFixed(4);
   const w = Math.min(0.5, ne.lng() - sw.lng())/2, h = Math.min(0.3, ne.lat() - sw.lat())/2;
   // two copies of the service (BVG's, Berlin; VBB's, Berlin and Brandenburg): whichever answers, the one that last did first
   // (1 Dec 2026: VBB's stopped answering and Berlin showed nothing at all)
-  const q = `/radar?north=${f(c.lat()+h)}&west=${f(c.lng()-w)}&south=${f(c.lat()-h)}&east=${f(c.lng()+w)}&results=400&duration=30&frames=1&polylines=false`; let r = null, err = null;
+  const q = `/radar?north=${f(c.lat()+h)}&west=${f(c.lng()-w)}&south=${f(c.lat()-h)}&east=${f(c.lng()+w)}&results=2000&duration=30&frames=1&polylines=false`; /* (400 left out half of the city: 780 on the move in one view at teatime, 391 of them buses, 75 shown) */ let r = null, err = null;
   VBB.hosts ||= ['https://v6.bvg.transport.rest', 'https://v6.vbb.transport.rest'];
-  for(const host of [...VBB.hosts]){ try{ r = await fetch(host + q, {signal:AbortSignal.timeout(8000)}); if(r.ok){ VBB.hosts = [host, ...VBB.hosts.filter(x => x !== host)]; break; } err = new Error('Berlin live data: HTTP ' + r.status); r = null; }catch(e){ err = e; r = null; } }
-  if(!r) throw err || new Error('Berlin live data: no answer'); const j = await r.json(), bus = !busOff();
+  const one = async (host, wait) => { if(wait) await new Promise(ok => setTimeout(ok, wait)); if(r) throw 0; const x = await fetch(host + q, {signal:AbortSignal.timeout(12000)}); if(!x.ok) throw err = new Error('Berlin live data: HTTP ' + x.status); if(!r){ r = x; VBB.hosts = [host, ...VBB.hosts.filter(h => h !== host)]; } return x; };
+  await Promise.any([one(VBB.hosts[0], 0), one(VBB.hosts[1], 6000)]).catch(() => {}); /* (the second copy while the first one is still being waited for) */
+  if(!r) throw err || new Error('Berlin live data: no answer'); const j = await r.json(), bus = !busOff(); if(!(j.movements || j || []).length) throw new Error('Berlin live data: empty'); /* (trains run there all night) */
   return {vehicles:(j.movements || j || []).filter(m => m.location && m.line && (bus || m.line.product !== 'bus')).map(m => { const pr = m.line.product;
     return {id:'de:' + m.tripId, line:m.line.name || '', op:'VBB ' + ({suburban:'S-Bahn', subway:'U-Bahn', tram:'tram', bus:'bus', regional:'regional train', express:'long-distance train', ferry:'ferry'}[pr] || ''),
       dest:m.direction || '', lat:m.location.latitude, lon:m.location.longitude, brg:null, t:null, train:pr === 'suburban' || pr === 'regional' || pr === 'express', metro:pr === 'subway', tram:pr === 'tram',
@@ -3187,35 +3193,35 @@ async function refreshGps(){ if(document.hidden) return;
     GPS.busy = false; renderBusNote(); return;
   }
   for(const k of [...GPS.list.keys()]) if(k.startsWith('no:')) GPS.list.delete(k);
-  if(inBoston(p) && TRAINS_ON){
-    gpsOnly('us:', 'sch:'); schedVehicles(); // (the towns around with buses of their own: Lowell's, the Merrimack Valley's were loaded and never drawn)
+  if(inBoston(p) && TRAINS_ON && ownUp('boston')){
+    gpsOnly('us:', 'sch:', ...ownKeep('boston')); schedVehicles(); // (the towns around with buses of their own: Lowell's, the Merrimack Valley's were loaded and never drawn)
     if(z < 9){ for(const k of [...GPS.list.keys()]) if(k.startsWith('us:')) GPS.list.delete(k); BUS.note = 'Boston: zoom in to see the MBTA live'; renderBusNote(); return; }
     if(GPS.busy) return; GPS.busy = true;
-    try{ gpsMerge(await bostonVehicles(), 'us:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('us:')).length;
+    try{ { const b = await bostonVehicles(); ownOk('boston'); gpsMerge(b, 'us:'); } const n = [...GPS.list.keys()].filter(k => k.startsWith('us:')).length;
       BUS.note = `${n} MBTA vehicles live (GPS)${busOff() ? '. Turn on Buses for buses too' : ''}`; }
-    catch(e){ BUS.note = feedErr(e, 'The MBTA (Boston)'); }
+    catch(e){ BUS.note = feedErr(e, 'The MBTA (Boston)'); GPS.busy = false; ownFail('boston'); return; }
     GPS.busy = false; renderBusNote(); return;
   }
-  if(inBerlin(p) && TRAINS_ON && !(VBB.down > Date.now())){ // (both copies down: the timetable instead, for five minutes, rather than an empty map)
-    gpsOnly('de:');
+  if(inBerlin(p) && TRAINS_ON && ownUp('berlin')){ // (both copies down: the timetable instead, for five minutes, rather than an empty map)
+    gpsOnly('de:', ...ownKeep('berlin'));
     if(z < 11){ GPS.list.clear(); BUS.note = 'Berlin: zoom in to see S-Bahn, U-Bahn, trams and buses live'; renderBusNote(); return; }
     if(GPS.busy) return; GPS.busy = true;
-    try{ gpsMerge(await berlinVehicles(), 'de:'); const n = [...GPS.list.keys()].filter(k => k.startsWith('de:')).length;
+    try{ { const b = await berlinVehicles(); ownOk('berlin'); gpsMerge(b, 'de:'); } const n = [...GPS.list.keys()].filter(k => k.startsWith('de:')).length;
       BUS.note = `${n} BVG and S-Bahn ${n === 1 ? 'vehicle' : 'vehicles'} live here (VBB real-time positions)${busOff() ? '. Turn on Buses for buses too' : ''}`; }
-    catch(e){ BUS.note = feedErr(e, 'VBB (Berlin)'); VBB.down = Date.now() + 300000; GPS.busy = false; setTimeout(refreshGps, 500); return; }
+    catch(e){ BUS.note = feedErr(e, 'VBB (Berlin)'); GPS.busy = false; ownFail('berlin'); return; }
     GPS.busy = false; renderBusNote(); return;
   }
   gpsOnly('uk', 'sch:', 'co:', 'tf:', ...(regionOf(p) === 'world' ? ['la:', 'es:'] : [])); schedVehicles(); // (abroad, a city's live vehicles stay while their feed is fetched again: Bordeaux's live trams vanished for a moment every refresh and their timetable copies popped up)
-  const rc = relayCity(p);
+  const rc = ownUp('city') && relayCity(p);
   if(rc && TRAINS_ON){
     if(!RAIL.relay || RAIL.relay === 'demo'){ GPS.list.clear(); BUS.note = `Live buses and trams in ${rc[2]} are ready: they switch on once the relay is set up (no key needed for ${rc[2]}).`; renderBusNote(); return; }
     if(z < 11){ GPS.list.clear(); BUS.note = `${rc[2]}: zoom in to see buses and trams live`; renderBusNote(); return; }
     if(GPS.busy) return; GPS.busy = true;
-    try{ const res = await railGet('/vehicles?src=' + rc[0]); if(busOff()) res.vehicles = res.vehicles.filter(v => v.tram);
+    try{ const res = await railGet('/vehicles?src=' + rc[0]); ownOk('city'); if(busOff()) res.vehicles = res.vehicles.filter(v => v.tram);
       { const tl = cityData().flatMap(d => d.lines).filter(l => l.kind === 'tram'); for(const v of res.vehicles) if(v.tram && !v.col){ const l = tl.find(l => String(l.name).replace(/^T/, '') === String(v.line).replace(/^T/, '')) || tl[0]; if(l) v.col = l.col; } } // trams in their line's colour, as the lines are drawn
       gpsMerge(res);
       BUS.note = `${GPS.list.size} ${(t => busOff() ? 'trams' : t ? 'buses and trams' : 'buses and trolleybuses')([...GPS.list.values()].some(g => g.v.tram))} live in ${rc[2]} (GPS)${busOff() ? '. Turn on Buses for buses too' : ''}`; }
-    catch(e){ BUS.note = feedErr(e, rc[2] + '’s live feed'); }
+    catch(e){ BUS.note = feedErr(e, rc[2] + '’s live feed'); GPS.busy = false; ownFail('city'); return; }
     GPS.busy = false; renderBusNote(); return;
   }
   if(regionOf(p) === 'world'){ gpsOnly('tf:', 'es:', 'la:', 'sch:'); /* (sch: a city's own timetable abroad, Madrid's Metro: it was cleared here as soon as it was placed) */
@@ -4002,7 +4008,7 @@ async function refreshTT(){ if(document.hidden) return;
     tiles.sz = sz;
     if(tiles.length > (sz >= 4 ? 20 : sz >= 2 ? 15 : 12)){ const m = [c0.lat() - 0.25, c0.lng() - 0.25]; tiles.sort((x, y) => Math.hypot(x[0] - m[0], (x[1] - m[1])*0.6) - Math.hypot(y[0] - m[0], (y[1] - m[1])*0.6)); tiles.length = 12; }
     TTV.busy = true; const run = TTV.run = {la0:sw.lat(), la1:ne.lat(), lo0:sw.lng(), lo1:ne.lng(), z:map.getZoom(), at:Date.now(), pend:new Set()}; TTV.seen ||= new Set();
-    try{ const now = Date.now(), modes = 'rail,tram,ferry' + (zq >= 13 && !busOff() ? ',bus' : ''); // buses from zoom 13, as London's (15 Dec 2026: only where the city's bus map was drawn, so Sydney, Auckland, Vancouver and Honolulu looked bus-less until zoom 14)
+    try{ const now = Date.now(), modes = 'rail,tram,ferry' + (zq >= 13 && !GPS_OFF.has('bus') ? ',bus' : ''); /* (the switch for places beyond London, not busOff(): on the first look the page did not know yet it was elsewhere, asked without buses, and asked for everything again once the last answer was in) */ // buses from zoom 13, as London's (15 Dec 2026: only where the city's bus map was drawn, so Sydney, Auckland, Vancouver and Honolulu looked bus-less until zoom 14)
       // each tile is added as soon as it arrives (no waiting for the slowest); every stretch of each journey is kept
       // (keyed by trip and time: a bus passing three stops in the window has three), and older ones go once all are in
       const fresh = new Set(), failed = new Set(), add = (r, tk) => { const at = r?.at || 0; TTV.byFT ||= new Map();
@@ -4024,7 +4030,7 @@ async function refreshTT(){ if(document.hidden) return;
       const nowT = Date.now(), covers = new Set(); for(const [k, e] of TTV.ferries) if(fresh.has(k) && e.s[5] <= nowT + 5000 && e.s[6] >= nowT) covers.add(e.s[8]);
       for(const [k, e] of [...TTV.ferries]) if(!fresh.has(k) && !failed.has(e.tk)){ const here = e.s[4][2] > sw.lat() - 0.3 && e.s[4][2] < ne.lat() + 0.3 && e.s[4][3] > sw.lng() - 0.4 && e.s[4][3] < ne.lng() + 0.4; /* (not the last city's: Santiago's 6,000 were in Hamburg's count) */ if((here || zq < 10) && !covers.has(e.s[8]) && e.s[5] <= nowT && e.s[6] >= nowT - (kind0(e.s[0]) === 'train' ? 180000 : 20000)) continue; TTV.ferries.delete(k); } // (an area that failed this time keeps what it had)
       TTV.n = TTV.ferries.size; TTV.at = now; TTV.world = true; TTV.allFailed = failed.size >= tiles.length;
-      BUS.note = (TTV.esLive && Date.now() - TTV.esLive < 120000 ? `${TTV.esN} Renfe trains live · ` : '') + (TTV.cityLive && Date.now() - TTV.cityLive.at < 120000 ? `${TTV.cityLive.n} ${TTV.cityLive.name} ${TTV.cityLive.name === 'Toronto' ? 'buses and streetcars' : TTV.cityLive.what || 'buses'} live · ` : '') + `${TTV.n} ${zq < 7 ? 'high-speed and intercity trains' : zq < 9 ? 'trains' : 'trains, trams' + (zq >= 13 ? ', buses' : '') + ' and ferries'} here${(() => { let r = 0; for(const e of TTV.ferries.values()) if(e.s[7]) r++; const k = TTV.ferries.size ? Math.round(r/TTV.ferries.size*100) : 0; return k >= 10 ? `, placed from the timetable with live delays for ${k}% of them` : ', placed from the timetable'; })()} (Transitous open data${(TTV.esLive && Date.now() - TTV.esLive < 120000) || (TTV.cityLive && Date.now() - TTV.cityLive.at < 120000) ? '' : '; no GPS positions here yet'})${zq < 7 ? ' · zoom in for regional trains' : zq < 9 ? ' · zoom in for trams and metros' : zq < (CITYL.cur?.bus ? 13 : 14) ? ' · zoom in for buses' : ''}`;
+      BUS.note = (TTV.esLive && Date.now() - TTV.esLive < 120000 ? `${TTV.esN} Renfe trains live · ` : '') + (TTV.cityLive && Date.now() - TTV.cityLive.at < 120000 ? `${TTV.cityLive.n} ${TTV.cityLive.name} ${TTV.cityLive.name === 'Toronto' ? 'buses and streetcars' : TTV.cityLive.what || 'buses'} live · ` : '') + `${TTV.n} ${zq < 7 ? 'high-speed and intercity trains' : zq < 9 ? 'trains' : 'trains, trams' + (zq >= 13 ? ', buses' : '') + ' and ferries'} here${(() => { let r = 0; for(const e of TTV.ferries.values()) if(e.s[7]) r++; const k = TTV.ferries.size ? Math.round(r/TTV.ferries.size*100) : 0; return k >= 10 ? `, placed from the timetable with live delays for ${k}% of them` : ', placed from the timetable'; })()} (Transitous open data${(TTV.esLive && Date.now() - TTV.esLive < 120000) || (TTV.cityLive && Date.now() - TTV.cityLive.at < 120000) ? '' : '; no GPS positions here yet'})${zq < 7 ? ' · zoom in for regional trains' : zq < 9 ? ' · zoom in for trams and metros' : zq < 13 ? ' · zoom in for buses' : ''}`;
       if(!TTV.n){ const c = map.getCenter(), h = (new Date().getUTCHours() + Math.round(c.lng()/15) + 24) % 24; // rough local hour from longitude
         if(h >= 0 && h < 5) BUS.note = `Nothing running here right now: it's about ${h || 12} am locally and services have stopped for the night. They come back from about 5 am.`; }
       renderBusNote();
@@ -4527,7 +4533,7 @@ function ttTick(){ if(!TTV.ferries || !TRAINS_ON || inTfLArea([map.getCenter().l
   // removed: removed, it came back a moment later as a new vehicle somewhere else, which looked like a jump
   for(const [k, g] of [...GPS.list]) if(k.startsWith('tf:')){ if(seen.has(k)){ g.miss = 0; continue; } g.miss ||= now; if(now - g.miss > 8000) GPS.list.delete(k); }
   /* the first vehicles are on the map: the count shown now, not "Loading…" until the slowest area's timetable is in (Paris: 20 s) */
-  if(seen.size && document.body.classList.contains('away') && (/^Loading/.test($('status').textContent) || TTV.busy && now - (TTV.stAt || 0) > 3000) && typeof onTrainsUpdate === 'function'){ TTV.stAt = now; onTrainsUpdate(0); } } /* (and every 3 s while the rest come in) */
+  if(seen.size && document.body.classList.contains('away') && (/^Loading/.test($('status').textContent) || (TTV.busy || Math.abs(GPS.list.size - (TTV.stN || 0)) > 5 + GPS.list.size*0.02) && now - (TTV.stAt || 0) > 3000) && typeof onTrainsUpdate === 'function'){ TTV.stAt = now; TTV.stN = GPS.list.size; onTrainsUpdate(0); } } /* (and every 3 s while the rest come in, or once many have come or gone since: Nairobi's 1,951 buses were on the map for 13 s under 'Zoom in to see what's live here') */
 setInterval(ttTick, 2000);
 // Trains standing at a station abroad: the timetable's moving stretches (4 minutes ahead) leave out a train that waits
 // longer (Zürich HB looked nearly empty), so the main stations in view are asked for their trains: one between arriving
@@ -5214,7 +5220,7 @@ const inIrelandNotUK = p => p[0] > 51.35 && p[0] < 55.45 && p[1] < -5.4 && !(p[1
 // border, which runs from Hendaye (43.36°N, 1.78°W) down to Cerbère (42.43°N, 3.17°E)
 const pyrenees = lon => lon < -1.78 ? 43.4 : lon < 0 ? 43.36 - (lon + 1.78)/1.78*0.66 : lon < 1.5 ? 42.70 - lon/1.5*0.2 : 42.50 - (lon - 1.5)/1.67*0.07;
 const inSpain = p => !inPT(p) && !(p[1] > -0.9 && p[0] < 37.3) /* (Algiers) */ && p[0] > 35.8 && p[0] < 43.9 && p[1] > -9.6 && p[1] < 3.4 && p[0] < pyrenees(p[1]);
-function regionOf(p){ return inLondonView(p) ? 'london' : inFinland(p) ? 'finland' : inNorway(p) ? 'norway' : inBoston(p) ? 'boston' : inBerlin(p) ? 'berlin' : relayCity(p) ? 'city' : inEdinburgh(p) ? 'edinburgh' : (p[0] > 49.8 && p[0] < 60.9 && p[1] > -8.7 && p[1] < 1.9 && !inIrelandNotUK(p) || inChannelIs(p)) ? 'uk' : 'world'; }
+function regionOf(p){ return inLondonView(p) ? 'london' : inFinland(p) ? 'finland' : inNorway(p) ? 'norway' : inBoston(p) && ownUp('boston') ? 'boston' : inBerlin(p) && ownUp('berlin') ? 'berlin' : relayCity(p) && ownUp('city') ? 'city' : inEdinburgh(p) ? 'edinburgh' : (p[0] > 49.8 && p[0] < 60.9 && p[1] > -8.7 && p[1] < 1.9 && !inIrelandNotUK(p) || inChannelIs(p)) ? 'uk' : 'world'; }
 // Jersey, Guernsey, Alderney and Sark (Normandy's Cotentin coast, from -1.95, outside): their buses live through bustimes.org, as Britain's
 const inChannelIs = p => p[0] > 49.15 && p[0] < 49.75 && p[1] > -2.75 && p[1] < -2.0;
 const NO_TOWNS = [['Stavanger', 58.970, 5.733], ['Sandnes', 58.852, 5.737], ['Kristiansand', 58.146, 7.996], ['Drammen', 59.744, 10.204], ['Fredrikstad', 59.218, 10.930], ['Sarpsborg', 59.284, 11.110], ['Tønsberg', 59.267, 10.407], ['Sandefjord', 59.131, 10.217], ['Larvik', 59.054, 10.028], ['Skien', 59.209, 9.609], ['Porsgrunn', 59.141, 9.656], ['Arendal', 58.461, 8.772], ['Haugesund', 59.414, 5.268], ['Ålesund', 62.472, 6.150], ['Molde', 62.737, 7.161], ['Kristiansund', 63.110, 7.728], ['Bodø', 67.280, 14.405], ['Tromsø', 69.649, 18.955], ['Alta', 69.968, 23.272], ['Hammerfest', 70.663, 23.682], ['Narvik', 68.438, 17.427], ['Harstad', 68.798, 16.541], ['Hamar', 60.795, 11.068], ['Lillehammer', 61.115, 10.466], ['Gjøvik', 60.795, 10.692], ['Moss', 59.434, 10.658], ['Halden', 59.122, 11.388], ['Kongsberg', 59.668, 9.650], ['Steinkjer', 64.015, 11.495], ['Mo i Rana', 66.313, 14.143], ['Lillestrøm', 59.956, 11.050], ['Asker', 59.833, 10.435], ['Sandvika', 59.889, 10.523], ['Ski', 59.719, 10.835], ['Jessheim', 60.142, 11.175], ['Elverum', 60.881, 11.564], ['Førde', 61.452, 5.857], ['Florø', 61.600, 5.033], ['Kirkenes', 69.727, 30.045], ['Vadsø', 70.074, 29.750]];
@@ -5629,7 +5635,7 @@ function spellFix(text, away){ const q = text.trim().toLowerCase(); if(q.length 
       for(const L of [q.length - 1, q.length, q.length + 1]){ const c = n.slice(w, w + L); if(c.length < L) continue; const d = editDist(q, c, bd - 1 < 0 ? 0 : bd); if(d < bd){ bd = d; best = c; } } } }
   return bd <= lim && best && best !== q ? best : null; }
 $('q').addEventListener('input', () => { const away = document.body.classList.contains('away'); let qv = $('q').value, L = searchLines(qv), S = away ? searchCityStations(qv) : searchStations(qv);
-  if(!L.length && !S.length){ const f = spellFix(qv, away); if(f){ qv = f; S = away ? searchCityStations(f) : searchStations(f); } } // (a slip of the keyboard: what it was probably meant to be)
+  if(!L.length && !S.length){ const f = spellFix(qv, away); if(f){ qv = f; S = (away ? searchCityStations(f) : searchStations(f)).map(x => ({...x, slip:true})); } } // (a slip of the keyboard: what it was probably meant to be)
   // a line first only when its name is what was typed ('Victoria', 'Jubilee', '172'); else the stations ('Waterloo': the station, then the Waterloo & City line)
   const P0 = searchPlaces(qv), P = [...P0, ...worldSearch($('q').value, P0)].sort((a, b) => b.exact - a.exact).slice(0, 4), LX = L.filter(x => x.exact), LO = L.filter(x => !x.exact).slice(0, 2), NR = away || L.length + S.length >= 6 ? [] : searchNrElsewhere(qv, S);
   const PX = P.filter(x => x.ci.pop === undefined && x.country !== 'Country' || !S.length && !LX.length || x.exact && (x.country === 'Country' || x.ci.pop > 1e6)), PY = P.filter(x => !PX.includes(x)); /* (Richmond, Victoria: the stations here before the cities in Virginia and Mexico) */
@@ -5661,7 +5667,8 @@ function geoSearch(text){ clearTimeout(GEO.t); const q = text.trim(); if(q.lengt
       mergeGeo(); }catch(e){} }, 350); }
 function mergeGeo(){ const local = SR.items.filter(x => !x.geoHit), names = new Set(local.map(x => String(x.name || x.st?.[1] || x.ci?.name || '').toLowerCase()));
   const seen = new Set(), geo = GEO.items.filter(g => { const k = g.name.toLowerCase() + '|' + g.area; if(g.type !== 'POSTCODE' && names.has(g.name.toLowerCase()) && !(g.type === 'PLACE' && local.every(x => { const at = x.ci?.at || (x.st ? [x.st[2], x.st[3]] : x.p); return !at || String(x.name || x.st?.[1] || x.ci?.name || '').toLowerCase() !== g.name.toLowerCase() || dist(at, [g.lat, g.lon]) > 60000; })) /* (Hollywood in Florida has a live map; the one people mean is in Los Angeles) */ || seen.has(k)) return false; seen.add(k); return true; });
-  SR.items = [...local, ...geo.slice(0, Math.max(3, 8 - local.length))]; if(SR.sel < 0 && SR.items.length) SR.sel = 0; renderResults(); }
+  const words = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u), q = words($('q').value.trim()).filter(Boolean), real = geo.some(g => { if(g.type !== 'STOP' || !(g.modes || []).some(m => /RAIL|SUBWAY|METRO|TRAM|SUBURBAN/.test(m))) return false; /* (not 'Wembly', a hamlet in Delaware, before Wembley) */ const w = words(g.name); return q.length && q.every(t => w.includes(t)); }), slips = real ? local.filter(x => x.slip) : [], sure = real ? local.filter(x => !x.slip) : local; /* (a name that is a real one somewhere was no slip of the keyboard: 'Termini' offered five Heathrow terminals before Rome's station, 'Heuston' Euston before Dublin's) */
+  SR.items = [...sure, ...geo.slice(0, Math.max(3, 8 - local.length, slips.length ? 6 : 0)), ...slips.slice(0, 2)]; if(SR.sel < 0 && SR.items.length) SR.sel = 0; renderResults(); }
 $('q').addEventListener('keydown', e => {
   const n = SR.items.length;
   if(e.key === 'ArrowDown' && n){ e.preventDefault(); SR.sel = (SR.sel + 1) % n; renderResults(); }

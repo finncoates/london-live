@@ -1,10 +1,10 @@
 # The world's cities for the map's search and its Explore menu: cities/world.json
 #   {"countries": {cc: [name, continent, lat, lon]}, "cities": [[name, lat, lon, population, cc, kinds, own name?], ...]}
 # every place=city over 100,000 people (OpenStreetMap, .build/world/places.json) and every city drawn from OpenStreetMap
-# (xw-*: kinds m metro, t tram, r suburban trains, x no open timetable). Countries: Natural Earth (.build/world/ne.geojson, public domain).
+# (xw-*: kinds m metro, t tram, r suburban trains, x no open timetable; b: buses only, bs-*). Countries: Natural Earth (.build/world/ne.geojson, public domain).
 #   python -I cities/world_places.py
 import sys; sys.stdout.reconfigure(encoding='utf-8')
-import json, os, re, math
+import json, os, re, math, unicodedata
 H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '.build', 'world'); load = lambda p: json.load(open(p, encoding='utf-8'))
 N = []
 for f in load(os.path.join(B, 'ne.geojson'))['features']:
@@ -26,16 +26,18 @@ def country(la, lo):
             m = min(math.hypot((q[0]-lo)*math.cos(math.radians(la)), q[1]-la) for q in R)
             if m < 0.55 and (not best or m < best[0]): best = (m, cc, p)
     return best[1:] if best else ('', None)
+plain = lambda t: re.sub(r'^saint ', 'st ', re.sub(r'[.\-]', '', ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))))
 CO = {}; OUT = {}
 def add(name, la, lo, pop, kinds, own=''):
     cc, p = country(la, lo)
     if not cc: return
-    if cc not in CO: CO[cc] = [p['NAME_EN'] if len(p['NAME_EN']) < 26 else p['NAME'], {'Seven seas (open ocean)': 'Africa'}.get(p['CONTINENT'], p['CONTINENT']), round(p['LABEL_Y'], 2), round(p['LABEL_X'], 2)]
-    k = next((k for k in OUT if k[0] == name and math.hypot(k[1]-la, k[2]-lo) < 0.5), None)
+    if cc not in CO: CO[cc] = [p['NAME_EN'] if len(p['NAME_EN']) < 26 else p['NAME'], 'Asia' if cc == 'mv' else {'Seven seas (open ocean)': 'Africa'}.get(p['CONTINENT'], p['CONTINENT']), round(p['LABEL_Y'], 2), round(p['LABEL_X'], 2)]
+    k = next((k for k in OUT if math.hypot(k[1]-la, k[2]-lo) < 0.5 and plain(name) in (plain(k[0]), plain((OUT[k] + [''])[6]))), None) # ('Bogotá' is 'Bogota', 'St. Louis' is 'St Louis')
     if k: OUT[k][3] = max(pop, OUT[k][3]); OUT[k][5] = ''.join(sorted(set(OUT[k][5] + kinds)))
     else: OUT[(name, la, lo)] = [name, round(la, 4), round(lo, 4), pop, cc, kinds] + ([own] if own and own != name else [])
 for x in load(os.path.join(B, 'places.json'))['elements']:
     t = x['tags']; pop = int(re.sub(r'\D', '', t.get('population', '') or '')[:9] or 0); n = (t.get('name:en') or t.get('name', '')).split(';')[0]; n = re.sub(r'\s+[\u0600-\u06ff\u2d30-\u2d7f].*$', '', n) if re.match(r'[A-Za-zÀ-ɏ]', n) else n # (Morocco's own names carry three scripts, 'Tétouan ⵜⵉⵟⵟⴰⵡⵉⵏ تطوان': the Latin one)
+    if n == 'Saanich': n, x['lat'], x['lon'] = 'Victoria', 48.4284, -123.3656 # (the city's own name, not its biggest suburb's)
     if n and 100000 <= pop < 50e6: add(n, x['lat'], x['lon'], pop, '', t.get('name', ''))
 for e in load(os.path.join(H, 'fr-index.json')):
     if not e['id'].startswith('xw-'): continue
@@ -45,6 +47,14 @@ gf = os.path.join(B, 'gaps.json'); GAP = load(gf) if os.path.exists(gf) else {}
 for c in OUT.values():
     g = GAP.get(f'{c[0]}|{c[4]}')
     if c[5] and g and not set(g[3]) - {'COACH'} and not os.path.exists(os.path.join(B, 'sched', 'xw-' + re.sub(r'[^a-z0-9]+', '-', c[0].lower()) + '.json')): c[5] += 'x'
+# b: towns whose buses alone are drawn (bs-*), so that the Explore menu has them and their countries too (Africa listed 9)
+for e in load(os.path.join(H, 'fr-index.json')):
+    if e['id'].startswith('bs-'): add(e['name'], *e['ctr'], 0, 'b')
+for c in OUT.values(): # (and those whose buses come from the shared timetable: Accra, Abidjan, Bogotá)
+    g = GAP.get(f'{c[0]}|{c[4]}')
+    if not c[5] and (g and set(g[3]) - {'COACH'} or c[0] in ('Bogota', 'Victoria')): c[5] = 'b'
+for c in OUT.values():
+    if 'b' in c[5]: c[5] = c[5].replace('x', '') # (buses run there: not 'lines only')
 C = sorted(OUT.values(), key=lambda c: -c[3])
 json.dump({'countries': CO, 'cities': C}, open(os.path.join(H, 'world.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(CO), 'countries', len(C), 'cities', sum(1 for c in C if c[5]), 'with lines', os.path.getsize(os.path.join(H, 'world.json'))//1024, 'KB'); print(C[:4], [c for c in C if c[0] in ('Singapore', 'Seoul', 'Bergen')])
