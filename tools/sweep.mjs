@@ -1,8 +1,8 @@
 ﻿// Visits places on the map and says what is there: vehicles by kind, trains on their own tracks, piles, frame rate, errors.
-//   node tools/sweep.mjs places.txt [outdir] [seconds] [base]     places.txt: one "Name lat,lng,zoom" a line; # skips a line
+//   node tools/sweep.mjs places.txt [outdir] [seconds] [base, else BASE, else the live site]     places.txt: one "Name lat,lng,zoom" a line; # skips a line
 // With an outdir, a screenshot of each place goes there (Name.png). PHONE=1: a phone's screen. Run from PowerShell.
 import puppeteer from 'puppeteer-core'; import fs from 'node:fs'; import path from 'node:path';
-const [,, file, out, wait = '30', base = 'http://127.0.0.1:8791/'] = process.argv, N = +(process.env.TABS || 2), phone = !!process.env.PHONE;
+const [,, file, out, wait = '30', base = process.env.BASE || 'https://finncoates.github.io/london-live/'] = process.argv, N = +(process.env.TABS || 2), phone = !!process.env.PHONE;
 const V = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => /^([^#].*?)\s+(-?[\d.]+,-?[\d.]+(?:,[\d.]+)?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]);
 if(out) fs.mkdirSync(out, {recursive:true});
 const open_ = () => puppeteer.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:'new', args:['--disable-component-update', '--disable-background-networking', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows']});

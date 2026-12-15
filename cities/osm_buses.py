@@ -189,7 +189,7 @@ def city(name, cc, la, lo, ids):
             if len(h) != 2 and (NIGHT.search(un(n) + ref) or cc == 'de' and re.match(r'N\d', ref)): h0, h1 = 1380, 1740 # (night buses)
             if cc == 'de' and not known and re.match(r'\d{3}', ref): e = 60 # (country lines)
             if h1 <= h0: h1 += 1440
-            trips.append([ref, i, P, st, L, e, h0, h1, known])
+            trips.append([ref, i, P, st, L, e, h0, h1, known, un(op[0]) if op else ''])
     return build(name, key, tz, trips, ops, bad, la, lo)
 def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6): # the trips as a small GTFS feed, baked -> cities/bs-<key>.json and its entry in the index
     by = collections.Counter(t[0] for t in trips); more = []
@@ -214,7 +214,7 @@ def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6):
     T['stop_times.txt'] = [['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence']]; T['shapes.txt'] = [['shape_id', 'shape_pt_lat', 'shape_pt_lon', 'shape_pt_sequence']]; T['frequencies.txt'] = [['trip_id', 'start_time', 'end_time', 'headway_secs']]; d0 = datetime.date.today() - datetime.timedelta(days=7)
     T['calendar.txt'] = [['service_id', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'start_date', 'end_date'], ['d', *'1111111', d0.strftime('%Y%m%d'), (d0 + datetime.timedelta(days=400)).strftime('%Y%m%d')]]
     for r in sorted({t[0] for t in keep}): T['routes.txt'].append([r, '1', r, '', '3'])
-    for n, (ref, i, P, st, L, e, h0, h1, _) in enumerate(keep):
+    for n, (ref, i, P, st, L, e, h0, h1, *_) in enumerate(keep):
         T['trips.txt'].append([ref, 'd', i, st[-1][1], i]); cum = 0; at = 0
         for k, (p, nm) in enumerate(st):
             sk = (nm, round(p[0], 4), round(p[1], 4))
@@ -232,6 +232,7 @@ def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6):
     out = os.path.join(H, f'bs-{key}.json'); op = re.sub(r'\s*[;（(].*$', '', next((o for o, _ in ops.most_common() if o and latin(o)), '')) or f'{name} buses'; print(name, bake(zf, out, op[:40], tz, '#4E6E9E', note=f'route and frequency from {src}' if sum(t[8] for t in keep) > len(keep)/2 else f'route from {src}, how often it runs is not known', live=''), dict(bad), flush=True); os.remove(zf)
     d = json.load(open(out, encoding='utf-8')); E, KN = {}, {}
     for t in keep: E[t[0]] = t[5]; KN[t[0]] = t[8]
+    own_ops(d, name, [(t[0], t[9] if len(t) > 9 else '') for t in trips])
     for p in d['sched']['patterns']:
         p['e'] = round(E.get(p['line'], 20))
         if p['dest'] == 'Unnamed stop': p['dest'] = ''
@@ -239,6 +240,19 @@ def build(name, key, tz, trips, ops, bad, la, lo, src='OpenStreetMap', least=6):
     json.dump(d, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); S = d['stations']; A, O = sorted(s[2] for s in S), sorted(s[3] for s in S); qn = lambda v, f: v[int((len(v) - 1)*f)]
     ix = [e for e in json.load(open(IX, encoding='utf-8')) if e['id'] != 'bs-' + key]; ix.append({'id': 'bs-' + key, 'name': name, 'box': [round(qn(A, .01) - .03, 3), round(qn(O, .01) - .04, 3), round(qn(A, .99) + .03, 3), round(qn(O, .99) + .04, 3)], 'url': f'cities/bs-{key}.json', 'ctr': [round(la, 3), round(lo, 3)]}); json.dump(ix, open(IX, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
     return key
+def opclean(o): # an operator's name as a sign would give it: '' if it isn't in Latin letters or is only a number
+    o = re.sub(r'\s*[;（(].*$', '', o or ''); o = re.sub(r'\s*-?\s*RUC:?.*$', '', o).strip(' -.,' if not re.search(r'\.[A-Z]\.?$', o) else ' -,')
+    if not latin(o) or not re.search(r'[^\W\d_]{2}', o) or re.match(r'(sin|no|not|un)\W*(especificad|especificar|specified|known|identificad)|n/a$|desconocid|varios$|various$', o, re.I): return ''
+    return o if len(o) <= 48 else o[:49].rsplit(' ', 1)[0].rstrip(' -,')
+def own_ops(d, name, rows): # each line's own operator (rows: [line, operator]); the city's name on the rest: every bus in Buenos Aires said 'La Cabaña S.A.', the company with the most routes
+    by = collections.defaultdict(collections.Counter)
+    for ref, o in rows:
+        for x in {o} if not o else {opclean(o)}: by[re.sub(r'(?<=[\dA-Z)])\s*(?:UP|DOWN|DN)$', '', ref).replace('(+)', '+')[:40]][x] += 1
+    L = {k: c.most_common(1)[0][0] for k, c in by.items()}; P = d['sched']['patterns']; lines = {p['line'] for p in P}; n = collections.Counter(L.get(l, '') for l in lines); top, k = n.most_common(1)[0] if n else ('', 0)
+    d['op'] = top if top and k == len(lines) else f'{name} buses'
+    for p in P:
+        p.pop('op', None); o = L.get(p['line'], '')
+        if o and o != d['op']: p['op'] = o
 import zlib; zlib_crc = lambda s: zlib.crc32(s.encode())
 if __name__ == '__main__':
     C = json.load(open(os.path.join(B, 'bus_all_cities.json' if ALL else 'bus_int_cities.json'), encoding='utf-8')); only = set(a for a in sys.argv[1:] if a[0] != '-'); done = []
