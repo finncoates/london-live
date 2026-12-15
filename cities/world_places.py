@@ -35,7 +35,7 @@ def add(name, la, lo, pop, kinds, own=''):
     if k: OUT[k][3] = max(pop, OUT[k][3]); OUT[k][5] = ''.join(sorted(set(OUT[k][5] + kinds)))
     else: OUT[(name, la, lo)] = [name, round(la, 4), round(lo, 4), pop, cc, kinds] + ([own] if own and own != name else [])
 for x in load(os.path.join(B, 'places.json'))['elements']:
-    t = x['tags']; pop = int(re.sub(r'\D', '', t.get('population', '') or '')[:9] or 0); n = (t.get('name:en') or t.get('name', '')).split(';')[0]
+    t = x['tags']; pop = int(re.sub(r'\D', '', t.get('population', '') or '')[:9] or 0); n = (t.get('name:en') or t.get('name', '')).split(';')[0]; n = re.sub(r'\s+[\u0600-\u06ff\u2d30-\u2d7f].*$', '', n) if re.match(r'[A-Za-zÀ-ɏ]', n) else n # (Morocco's own names carry three scripts, 'Tétouan ⵜⵉⵟⵟⴰⵡⵉⵏ تطوان': the Latin one)
     if n and 100000 <= pop < 50e6: add(n, x['lat'], x['lon'], pop, '', t.get('name', ''))
 for e in load(os.path.join(H, 'fr-index.json')):
     if not e['id'].startswith('xw-'): continue
