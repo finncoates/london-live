@@ -26,7 +26,8 @@ if pbf == 'osm':
     LIST = list({x[0]: x for x in LIST}.values())
 else:
     import osmium
-    LIST = ((w.id, w.tags, [(n.lat, n.lon) for n in w.nodes if n.location.valid()]) for w in osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)).with_filter(osmium.filter.KeyFilter('highway')))
+    if os.path.exists(pbf + '.nodes'): os.remove(pbf + '.nodes') # (where each point is: beside the region's file, not in memory: a country's is 700 MB and the computer has 8 GB)
+    LIST = ((w.id, w.tags, [(n.lat, n.lon) for n in w.nodes if n.location.valid()]) for w in osmium.FileProcessor(pbf).with_locations('sparse_file_array,' + pbf + '.nodes').with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)).with_filter(osmium.filter.KeyFilter('highway')))
 if pbf != 'osm':
   for r in osmium.FileProcessor(pbf, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('route')):
       if r.tags.get('route') in ('bus', 'trolleybus') and r.tags.get('type') == 'route': m = [x.ref for x in r.members if x.type == 'w' and not (x.role or '').startswith(('stop', 'platform'))]; REL.append(m); use.update(m)
