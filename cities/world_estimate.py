@@ -112,7 +112,7 @@ for e in sorted(IX, key=lambda e: -near(e)[3] if e['id'].startswith('xw-') or e[
     real = {(p['line'], p['kind']) for p in S0['patterns']} if S0 else set(); P = []
     if cc == 'dz' and g: g = [*g[:3], {k: v for k, v in g[3].items() if k != 'TRAM'}] # (the shared timetable answers with Milan's trams anywhere in Algeria)
     if g is not None and (cc not in SKIP or city in FORCE or city in TRAINS) and e['name'] not in OFF and city not in OFF and (own or c[0] not in OFF):
-        m = g[3]; sub = m.get('SUBWAY', 0) + m.get('METRO', 0); trm = m.get('TRAM', 0) + sub
+        m = g[3]; sub = m.get('SUBWAY', 0) + m.get('METRO', 0); trm = m.get('TRAM', 0) + m.get('SUBWAY', 0) # ('METRO' is how it gives suburban trains: Rabat's trams were left out for two of those)
         names = collections.defaultdict(list)
         for l in d['lines']: # a line with a real timetable: nothing estimated along the same track (Delhi's line 4 shares most of line 3's)
             if (l['name'], l['kind']) in real and len(l['pts']) > 1: ALL.append((l['kind'], [min(p[0] for p in l['pts']) - .002, min(p[1] for p in l['pts']) - .003, max(p[0] for p in l['pts']) + .002, max(p[1] for p in l['pts']) + .003], l['pts']))
