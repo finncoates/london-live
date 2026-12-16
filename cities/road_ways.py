@@ -3,6 +3,7 @@
 # however many routes run it (Chennai: 12,500 pairs, not 3,900 routes). Worked out here, on OpenStreetMap's roads: each stop's nearest
 # roads, the cheapest way through them all in a route's order (big roads before lanes, one-way streets kept), the way most routes take.
 #   python -I cities/road_ways.py <region.osm.pbf> <city> …      after bus_cities.py; then bs_net.py <city> and pack.py
+#   python -I cities/road_ways.py osm <city> …      the same without a region's file: only the roads about the routes that lack them, from Overpass
 # (the roads read are kept in .build/roads/<city>.json, so '-' in place of the region's file works the second time)
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.stdout.reconfigure(encoding='utf-8')
 import json, math, heapq, collections, time
@@ -10,6 +11,40 @@ from bus_bake import enc, rdp, b36
 B = os.path.join(H, '.build', 'roads'); os.makedirs(B, exist_ok=True); K = 111320
 COST = {'motorway': 1, 'trunk': 1, 'primary': 1, 'secondary': 1, 'tertiary': 1.08, 'unclassified': 1.3, 'residential': 1.4, 'living_street': 1.8, 'busway': .9, 'bus_guideway': .9, 'service': 2.2, 'road': 1.5, 'pedestrian': 4}
 COST.update({k + '_link': v*1.03 for k, v in list(COST.items())[:5]})
+def way(t, P): # a road a bus can use: [cost, forward, back, points], or None
+    h = t.get('highway'); c = COST.get(h); bus = t.get('bus') or t.get('psv')
+    if c is None or t.get('area') == 'yes' or bus == 'no': return None
+    if bus not in ('yes', 'designated') and (h == 'pedestrian' or t.get('access') in ('no', 'private') or t.get('motor_vehicle') in ('no', 'private') or t.get('service') in ('driveway', 'parking_aisle', 'drive-through')): return None
+    o = t.get('oneway') or ('yes' if t.get('junction') in ('roundabout', 'circular') or h in ('motorway', 'motorway_link') else 'no')
+    both = t.get('oneway:bus') == 'no' or t.get('oneway:psv') == 'no' or (t.get('busway') or '').startswith('opposite')
+    return [c, o != '-1' or both, o not in ('yes', '1', 'true') or both, P] if len(P) > 1 else None
+def osm(key, segs=None): # the roads along the hops that have none, in squares of 0.04 degrees, asked of Overpass a few at a time
+    import urllib.request, urllib.parse
+    d = json.load(open(os.path.join(H, f'bs-{key}.json'), encoding='utf-8')); X = [s[2:4] for s in d['stations']]; C = set(); Z = .04; M = .012
+    for a, b in segs or {(tuple(X[i]), tuple(X[j])) for p in d['sched']['patterns'] if 'sh' not in p and p['kind'] == 'bus' for i, j in zip(p['s'], p['s'][1:])}:
+        n = int(math.hypot(a[0]-b[0], a[1]-b[1])/.015) + 1
+        if n > 40: continue # (60 km without a stop: a misplaced one, or a coach)
+        for k in range(n + 1):
+            la, lo = a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n; C |= {(math.floor((la + x)/Z), math.floor((lo + y)/Z)) for x in (-M, 0, M) for y in (-M, 0, M)}
+    rows = []
+    for y, x in sorted(C):
+        if rows and rows[-1][0] == y and rows[-1][2] == x - 1 and x - rows[-1][1] < 5: rows[-1][2] = x
+        else: rows.append([y, x, x])
+    print(key, len(C), 'squares in', len(rows), 'strips', flush=True); W = {}
+    for k in range(0, len(rows), 8):
+        q = '[out:json][timeout:120];(' + ''.join(f'way[highway~"^({"|".join(COST)})$"]({y*Z:.3f},{a*Z:.3f},{(y+1)*Z:.3f},{(b+1)*Z:.3f});' for y, a, b in rows[k:k+8]) + ');out tags geom;'
+        for n in range(6):
+            try:
+                with urllib.request.urlopen(urllib.request.Request('https://overpass-api.de/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), {'User-Agent': 'london-live-map/1.0'}), timeout=180) as f: j = json.load(f)
+                if j.get('remark'): raise ValueError(j['remark'][:80])
+                break
+            except Exception as e: print('  again:', e, flush=True); time.sleep(30*(n + 1))
+        else: raise SystemExit('Overpass does not answer')
+        for w in j['elements']:
+            v = way(w.get('tags') or {}, [(round(g['lat'], 6), round(g['lon'], 6)) for g in w.get('geometry') or [] if g])
+            if v: W[w['id']] = v
+        print('  ', key, min(k + 8, len(rows)), 'of', len(rows), len(W), 'roads', flush=True); time.sleep(6)
+    W = list(W.values()); json.dump(W, open(os.path.join(B, key + ('-gaps' if segs else '') + '.json'), 'w'), separators=(',', ':')); return W
 def roads(pbf, boxes): # {city: [[cost, forward, back, [points]], …]}: the roads a bus can use in each box
     import osmium
     out = {k: [] for k in boxes}
@@ -141,6 +176,7 @@ if __name__ == '__main__':
     pbf, keys = sys.argv[1], sys.argv[2:]; boxes = {}; R = {}
     for k in keys:
         f = os.path.join(B, k + '.json')
+        if pbf == 'osm': R[k] = osm(k); continue
         if pbf == '-' and os.path.exists(f): R[k] = json.load(open(f)); R[k] = [[c, a, b, [tuple(p) for p in P]] for c, a, b, P in R[k]]; continue
         X = json.load(open(os.path.join(H, f'bs-{k}.json'), encoding='utf-8'))['stations']; A, O = sorted(s[2] for s in X), sorted(s[3] for s in X); m = lambda v, q: v[int((len(v) - 1)*q)]
         boxes[k] = (m(A, .002) - .05, m(O, .002) - .05, m(A, .998) + .05, m(O, .998) + .05)
