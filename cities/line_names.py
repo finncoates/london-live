@@ -49,6 +49,7 @@ for e in json.load(open(os.path.join(H, 'fr-index.json'), encoding='utf-8')):
             if not (b[0] - .6 < la < b[2] + .6 and b[1] - .9 < lo < b[3] + .9) or not {fold(t) for t in w} - town: continue
             d = min((math.hypot(la - p[0], (lo - p[1])*kx) for p in pts if isinstance(p[0], (int, float))), default=9)*111
             if d < 1.5: C[fold(x)] += 1; N.setdefault(fold(x), x)
+        C = collections.Counter({k: c for k, c in C.items() if not re.search(r'\d', name) or not re.fullmatch(r'\w[\w-]*\s+' + re.escape(name) + r'(?:\s+\w+)?', N[k])}) # ('Tåg 41' says no more than 41)
         if C: got[name] = [N[k] for k, _ in C.most_common(5)]
     if got: out[key] = dict(sorted(got.items())); n += len(got)
 # the everyday names the routes do not give, or give one end's half of
