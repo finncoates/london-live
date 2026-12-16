@@ -2,7 +2,7 @@
 # 'Ekimae-dori'), from each feed's translations.txt; where a feed has none, OpenStreetMap's English name of the stop at that place.
 #   python cities/jp_names.py [city …]     every cities/bs-*.json in Japan still with Japanese names (bus_cities.json, bus_cities.py have their feeds)
 # The readings are kept in .build/jpnames/<city>.json. bus_bake.py calls names_of() itself for what is baked from now on.
-import sys, os, re, io, csv, json, math, zipfile, unicodedata, collections
+import sys, os, re, io, csv, json, math, zipfile, unicodedata, collections, difflib
 H = os.path.dirname(os.path.abspath(__file__)); CJK = re.compile(r'[ぁ-ヿ一-鿿々]')
 KA = dict(zip('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわゐゑをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔぁぃぅぇぉゃゅょゎ',
     'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa i e o n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po vu a i u e o ya yu yo wa'.split()))
@@ -44,6 +44,7 @@ def named(ja, kana): # a stop's reading as its sign would have it: 'Chuo 2-chome
 LOAN = [('バスセンター', 'basusenta', 'Bus Center'), ('バスターミナル', 'basutaminaru', 'Bus Terminal'), ('センター', 'senta', 'Center'), ('ターミナル', 'taminaru', 'Terminal'), ('ホテル', 'hoteru', 'Hotel'), ('ニュータウン', 'nyutaun', 'New Town'), ('スポーツ', 'supotsu', 'Sports'), ('プラザ', 'puraza', 'Plaza'), ('パーク', 'paku', 'Park'), ('ゴルフ', 'gorufu', 'Golf'), ('テニス', 'tenisu', 'Tennis'), ('プール', 'puru', 'Pool'), ('グランド', 'gurando', 'Ground'), ('クリニック', 'kurinikku', 'Clinic'), ('イオン', 'ion', 'Aeon'), ('モール', 'moru', 'Mall'), ('ショッピング', 'shoppingu', 'Shopping'), ('タウン', 'taun', 'Town'), ('ハイツ', 'haitsu', 'Heights'), ('ビル', 'biru', 'Bldg.')]
 cap = lambda w: re.sub(r'n(?=[bmp][a-z])', 'm', re.sub(r'(^|[\s(/・])([a-z])', lambda m: m[1] + m[2].upper(), w.strip(' -')))
 flat = lambda s: unicodedata.normalize('NFC', unicodedata.normalize('NFD', s).replace('̄', '')).strip()
+ENG = re.compile(r'(?i)sta\b|station|school|hosp|univ|center|centre|office|shrine|temple|park|museum|hall|plaza|bldg|college|junior|near|bridge|street|town|city|chome|hotel|\d')
 def names_of(z): # {a name in Japanese: in Latin letters} from a feed's translations, in the old format or the new one
     N = next((n for n in z.namelist() if n.endswith('translations.txt')), None); en, ka, ja, out = {}, {}, {}, {}
     if not N: return {}
@@ -58,6 +59,11 @@ def names_of(z): # {a name in Japanese: in Latin letters} from a feed's translat
         if l == 'ja': ja[k] = v
         elif l == 'en': en[k] = v
         elif l == 'ja-hrkt': ka[k] = v
+    if ka and en: # (a feed whose English is a machine's guess, not its reading: Akita's 桜町, Sakuramachi, was 'Chilling': the readings alone)
+        P = lambda e: re.sub(r'[^a-z]', '', e.lower()).replace('ou', 'o').replace('uu', 'u').replace('oo', 'o'); nm = lambda k: k if isinstance(k, str) else ja.get(k) or ''
+        R = {k: difflib.SequenceMatcher(None, P(en[k]), P(romaji(ka[k]))).ratio() for k in ka if en.get(k) and CJK.search(nm(k)) and not re.search('[ァ-ヴ]', nm(k)) and not ENG.search(en[k])}; low = [k for k, v in R.items() if v < .72]
+        if len(R) > 20 and len(low) > .08*len(R): print('  its English left out:', len(low), 'of', len(R), 'nothing like their readings', [(nm(k), en[k]) for k in low[:3]]); low = [k for k in en if not re.search('[ァ-ヴ]', nm(k))]
+        for k in low: del en[k]
     for k in {**ka, **en}:
         n = k if isinstance(k, str) else ja.get(k) or (ST.get(k[2]) if k[0] == 'stops' else None)
         if not n or not CJK.search(n): continue
@@ -66,8 +72,10 @@ def names_of(z): # {a name in Japanese: in Latin letters} from a feed's translat
         e = re.sub(r'\s+Eki[ -]?[Mm]ae$', ' Sta.', e)
         if not e or CJK.search(e) or len(e) < 2: e = named(n, ka.get(k, ''))
         elif e == e.lower() or e == e.upper() and len(e) > 4: e = cap(e.lower())
+        e = re.sub(r'[ -]?(\d+) ?-?ch[oō]u?me\b', r' \1-chome', re.sub(r'^For (?=[A-Z])', '', e), flags=re.I).strip()
         if e: out.setdefault(n.strip(), e[:48])
     return out
+PREF = {'yokohama': '神奈川県', 'kawasaki': '神奈川県', 'fujisawa': '神奈川県', 'machida': '東京都 神奈川県', 'osaka': '大阪府 兵庫県', 'sakai': '大阪府', 'hirakata': '大阪府', 'kobe': '兵庫県', 'himeji': '兵庫県', 'nishinomiya': '兵庫県', 'kyoto': '京都府', 'saitama': '埼玉県', 'chiba': '千葉県', 'kashiwa': '千葉県 茨城県', 'utsunomiya': '栃木県', 'nagoya': '愛知県', 'fukuoka': '福岡県', 'kitakyushu': '福岡県 山口県', 'matsuyama': '愛媛県', 'niigata': '新潟県'}
 def apply(d, T, by=None, la=None): # the names put into a baked city -> how many it had, and how many are still in Japanese
     near = lambda s: next((e for e, a, b in (by or {}).get(unicodedata.normalize('NFKC', s[1]).replace(' ', ''), ()) if math.hypot(a - s[2], (b - s[3])*.8) < .02), None); had = left = 0
     for s in d['stations']:
@@ -121,6 +129,14 @@ if __name__ == '__main__':
         for s in d['stations']:
             q = unicodedata.normalize('NFKC', s[1]).replace(' ', '')
             if CJK.search(s[1]) and s[1].strip() not in T and q in SAME and not any(math.hypot(a - s[2], (b - s[3])*.8) < .02 for _, a, b in by.get(q, ())): T[s[1].strip()] = SAME[q]
+        if src == 'no feed' and k in PREF: # (the rest by the postcode list's readings and everyday words, where that is sure: jp_read.py)
+            from jp_read import reader
+            R = reader(PREF[k].split())
+            for s in d['stations']:
+                q = unicodedata.normalize('NFKC', s[1]).replace(' ', '')
+                if CJK.search(s[1]) and s[1].strip() not in T and not any(math.hypot(a - s[2], (b - s[3])*.8) < .02 for _, a, b in by.get(q, ())):
+                    e = R(s[1])
+                    if e: T[s[1].strip()] = e
         h, l = apply(d, T, by); tot[0] += h; tot[1] += l
         if l < h: json.dump(d, open(f, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
         print(k, h, 'names,', l, 'still in Japanese;', src, [s[1] for s in d['stations'][5:400:80]], flush=True)
