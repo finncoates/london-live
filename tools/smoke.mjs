@@ -27,6 +27,7 @@ const PLACES = [
   ['Zürich', '47.377,8.54,14', (s, t) => /Z.R/.test(t) || !/Z.rich/.test(t) ? 'title ' + t : s.cityLines < 10 ? `only ${s.cityLines} lines` : null],
   ['Lisbon', '38.72,-9.14,14', (s, t) => !/Lisbo/.test(t) ? 'title ' + t : s.cityLines < 5 ? `only ${s.cityLines} lines` : null],
   ['Helsinki', '60.1710,24.9414,14', (s, t) => !/Helsinki/.test(t) ? 'title ' + t : s.cityLines < 40 ? `only ${s.cityLines} lines` : null], // (a hand-built city with a world-build file beside it: it once kept 3 lines of 83)
+  ['Guangzhou', '23.13,113.27,15', (s, t) => !/Guangzhou/.test(t) ? 'title ' + t : s.cityLines < 5 ? `only ${s.cityLines} lines` : null], // (its own buses, put on the bus map's streets)
   ['Tokyo', '35.6896,139.7005,16', (s, t) => !/Tokyo/.test(t) ? 'title ' + t : s.cityLines < 100 ? `only ${s.cityLines} lines` : null], // (zoomed in at Shinjuku: its tracks, and trains routed on them)
 ];
 // noise that isn't the page's fault: the relay only answers the live site, favicons, missing optional tiles
@@ -45,6 +46,7 @@ try {
   for(const [name, view, check] of PLACES) for(let attempt = 1; attempt <= 2; attempt++){ // a failure is tried once more before it counts (a slow tile, a busy relay)
     const page = await browser.newPage(); await page.setViewport({width: 1200, height: 800}); const errs = [];
     page.on('pageerror', e => errs.push('script: ' + e.message));
+    page.on('request', r => { const m = /\/(cities\/(?:stops|tracks|nr|stn|busnet)\/.+)$/.exec(r.url()); if(m && !r.url().includes('/pk/') && !/nr\/(all|world)\.json/.test(m[1])) errs.push('script: asks for ' + m[1] + ', which is only published in a bundle'); }); // (the files are there on this computer and not on the site: bus maps came up empty at random, 16 Dec 2026)
     page.on('console', m => { if(m.type() === 'error' && !IGNORE.test(m.text())) errs.push('console: ' + m.text().slice(0, 160)); });
     const t0 = Date.now(); await page.goto(`http://127.0.0.1:${PORT}/?view=${view}`, {waitUntil: 'domcontentloaded', timeout: 60000});
     let s = null, title = '', why = 'no state';
