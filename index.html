@@ -2478,9 +2478,9 @@ async function finlandInfo(){ // train type, line and route for every running tr
 async function finlandTrains(){
   finlandInfo();
   const r = await fetch('https://rata.digitraffic.fi/api/v1/train-locations/latest/', {signal:AbortSignal.timeout(10000)}); if(!r.ok) throw new Error('Finnish rail data: HTTP ' + r.status);
-  return {vehicles:(await r.json()).map(v => { const i = FI.info.get(v.trainNumber) || {};
+  return {vehicles:(await r.json()).filter(v => !FI.info.size || FI.info.has(v.trainNumber) || v.speed > 5 /* (not among the trains running, and standing still: its run is over, its radio left on. A dozen nameless 'Train 8038's stood about Helsinki, 16 Dec 2026) */).map(v => { const i = FI.info.get(v.trainNumber) || {};
     const pax = i.cat === 'Long-distance' || i.cat === 'Commuter';
-    return {id:'fi:' + v.trainNumber, line:i.line || (i.type ? i.type + ' ' + v.trainNumber : 'Train ' + v.trainNumber), op:i.line ? 'HSL commuter train' : i.cat || 'VR',
+    return {id:'fi:' + v.trainNumber, line:i.line || (i.type ? i.type + ' ' + v.trainNumber : 'Train ' + v.trainNumber), op:i.line ? (/^[AEIKLPTUXY]$/.test(i.line) ? 'HSL commuter train' : 'VR commuter train') : i.cat || 'VR',
       dest:i.to || '', from:i.from || '', lat:v.location.coordinates[1], lon:v.location.coordinates[0], brg:null, speed:v.speed, t:Date.parse(v.timestamp), train:true,
       col:i.line ? '#8C4799' : pax ? '#3DAE2B' : '#7A7F87', freight:!pax && !!i.cat}; })};
 }
