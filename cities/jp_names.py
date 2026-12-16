@@ -75,12 +75,12 @@ def names_of(z): # {a name in Japanese: in Latin letters} from a feed's translat
         e = re.sub(r'[ -]?(\d+) ?-?ch[oō]u?me\b', r' \1-chome', re.sub(r'^For (?=[A-Z])', '', e), flags=re.I).strip()
         if e: out.setdefault(n.strip(), e[:48])
     return out
-PREF = {'yokohama': '神奈川県', 'kawasaki': '神奈川県', 'fujisawa': '神奈川県', 'machida': '東京都 神奈川県', 'osaka': '大阪府 兵庫県', 'sakai': '大阪府', 'hirakata': '大阪府', 'kobe': '兵庫県', 'himeji': '兵庫県', 'nishinomiya': '兵庫県', 'kyoto': '京都府', 'saitama': '埼玉県', 'chiba': '千葉県', 'kashiwa': '千葉県 茨城県', 'utsunomiya': '栃木県', 'nagoya': '愛知県', 'fukuoka': '福岡県', 'kitakyushu': '福岡県 山口県', 'matsuyama': '愛媛県', 'niigata': '新潟県'}
+PREF = {'yokohama': '神奈川県', 'kawasaki': '神奈川県', 'fujisawa': '神奈川県', 'machida': '東京都 神奈川県', 'osaka': '大阪府 兵庫県', 'sakai': '大阪府', 'hirakata': '大阪府', 'kobe': '兵庫県', 'himeji': '兵庫県', 'nishinomiya': '兵庫県', 'kyoto': '京都府', 'saitama': '埼玉県', 'chiba': '千葉県', 'kashiwa': '千葉県 茨城県', 'utsunomiya': '栃木県', 'nagoya': '愛知県', 'fukuoka': '福岡県', 'kitakyushu': '福岡県 山口県', 'matsuyama': '愛媛県', 'niigata': '新潟県', 'naha': '沖縄県', 'asahikawa': '北海道', 'kagoshima': '鹿児島県'}
 def apply(d, T, by=None, la=None): # the names put into a baked city -> how many it had, and how many are still in Japanese
     near = lambda s: next((e for e, a, b in (by or {}).get(unicodedata.normalize('NFKC', s[1]).replace(' ', ''), ()) if math.hypot(a - s[2], (b - s[3])*.8) < .02), None); had = left = 0
     for s in d['stations']:
         if not CJK.search(s[1]): continue
-        had += 1; e = T.get(s[1].strip()) or T.get(re.sub(r'\s*[(（].*?[)）]$', '', s[1])) or near(s)
+        had += 1; e = T.get(s[1].strip()) or T.get(re.sub(r'方面$', '', s[1].strip())) or T.get(re.sub(r'\s*[(（].*?[)）]$', '', s[1])) or near(s)
         if e: T.setdefault(s[1].strip(), e); s[1] = e
         else: left += 1
     for p in d['sched']['patterns']:
@@ -129,7 +129,7 @@ if __name__ == '__main__':
         for s in d['stations']:
             q = unicodedata.normalize('NFKC', s[1]).replace(' ', '')
             if CJK.search(s[1]) and s[1].strip() not in T and q in SAME and not any(math.hypot(a - s[2], (b - s[3])*.8) < .02 for _, a, b in by.get(q, ())): T[s[1].strip()] = SAME[q]
-        if src == 'no feed' and k in PREF: # (the rest by the postcode list's readings and everyday words, where that is sure: jp_read.py)
+        if k in PREF: # (the rest by the postcode list's readings and everyday words, where that is sure: jp_read.py)
             from jp_read import reader
             R = reader(PREF[k].split())
             for s in d['stations']:
