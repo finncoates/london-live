@@ -33,7 +33,7 @@ TRAINS = {'xw-mumbai': {'W': (4, 5, 8), 'C': (4, 5, 8), 'H': (6, 8, 12), 'T': (1
           'xw-shanghai': {'Suburban Railway Airport Link Line': (12, 15, 20, 22)},
           'xw-ankara': {'B1': (15, 20, 30)}, # Başkentray, Sincan to Kayaş
           'xw-rio-de-janeiro': {'Deodoro': (10, 15, 20), 'Belford Roxo': (25, 30, 40), 'Saracuruna': (20, 25, 30)}, # SuperVia's lines as drawn (Santa Cruz's and Japeri's trains, beyond Deodoro, are not)
-          'xw-sandton': {'North-South Commuter Line': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Airport Line': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
+          'xw-sandton': {'Gautrain North-South': (10, 20, 30, 20.5)}, 'xw-johannesburg': {'Gautrain Airport': (12, 20, 30, 20.5)}, # the Gautrain (its East-West line shares the Airport line's track); Metrorail is too irregular to estimate
           'istanbul': {'Marmaray': (15, 15, 20)}, # Halkalı to Gebze every 15 minutes, as TCDD publishes (the Ataköy to Pendik short runs in between left out)
           'xw-moscow': {'14': (4, 8, 10), 'D1': (6, 10, 15), 'D2': (6, 10, 15), 'D3': (10, 15, 20), 'D4': (10, 15, 20)}} # the Central Circle and the Diameters
 # Metros known to run far more often than a city of their size usually does (a Moscow train is 90 seconds behind the last at the peak)
