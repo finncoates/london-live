@@ -78,14 +78,18 @@ class Net:
             for k, x, w in at.get(n, ()): better(k, d + x, (n, w))
             for m, x, e, w in N.adj.get(n, ()):
                 if d + x < dist.get(m, 1e18): dist[m] = d + x; prev[m] = (n, e, w); heapq.heappush(h, (d + x, m))
-        return res, prev
-    def line(N, a, b, p, prev): # the points of one of those paths
+        for k, r in enumerate(res): # (only the way itself kept, not the whole search: Chennai's took all the memory there was)
+            if r and r[1][0] != 'same':
+                n, w = r[1]; mid = []
+                while prev[n] is not None: m, e, d = prev[n]; mid.append((e, d)); n = m
+                res[k] = (r[0], (n, w, tuple(mid[::-1])))
+        return res
+    def line(N, a, b, p): # the points of one of those paths
         cut = lambda e, s, t: (lambda Q, cum: [N.pt(e, s)] + [q for q, c in zip(Q, cum) if s < c < t] + [N.pt(e, t)] if s <= t else ([N.pt(e, t)] + [q for q, c in zip(Q, cum) if t < c < s] + [N.pt(e, s)])[::-1])(*N.E[e][5:])
         if p[0] == 'same': return cut(a[1], a[2], b[2])
-        n, w = p; mid = []; L = lambda e: N.E[e][6][-1]
-        while prev[n] is not None: m, e, d = prev[n]; mid.append((e, d)); n = m
+        n, w, mid = p; L = lambda e: N.E[e][6][-1]
         s = N.E[a[1]]; o = cut(a[1], a[2], L(a[1])) if n == s[1] and s[3] and not (n == s[0] and s[4] and a[2] < L(a[1]) - a[2]) else cut(a[1], a[2], 0)
-        for e, d in mid[::-1]: o += N.E[e][5] if d else N.E[e][5][::-1]
+        for e, d in mid: o += N.E[e][5] if d else N.E[e][5][::-1]
         return o + (cut(b[1], 0, b[2]) if w else cut(b[1], L(b[1]), b[2]))
     def pt(N, e, s):
         Q, cum = N.E[e][5:]
@@ -109,7 +113,7 @@ def city(key, W):
             for i, j in zip(run, run[1:]):
                 M = hop(i, j); now = []
                 for k, x in enumerate(spots(j)):
-                    w = min(((back[-1][q][0] + M[q][0][k][0], q) for q in range(len(M)) if back[-1][q] and M[q][0][k]), default=None); now.append((w[0] + x[0]*4, w[1]) if w else None)
+                    w = min(((back[-1][q][0] + M[q][k][0], q) for q in range(len(M)) if back[-1][q] and M[q][k]), default=None); now.append((w[0] + x[0]*4, w[1]) if w else None)
                 if not any(now): cut = [run[:run.index(i) + 1], run[run.index(i) + 1:]]; back.append(None); break
                 back.append(now)
             if back[-1] is None: flush(cut[0]); flush(cut[1]); return
@@ -127,7 +131,7 @@ def city(key, W):
         if n % 500 == 499: print('  ', key, n + 1, 'of', len(seqs), round(time.time() - t0), 's', flush=True)
     out = {}; long_ = 0; want = {h for s in seqs for h in zip(s, s[1:]) if D(*h) > 30}
     for (i, j), v in sorted(votes.items()):
-        q, k = v.most_common(1)[0][0]; res, prev = HOP[i, j][q]; w = N.line(SP[i][q], SP[j][k], res[k][1], prev); L = sum(math.hypot(a[0]-b[0], a[1]-b[1]) for a, b in zip(w, w[1:])); a = D(i, j)
+        q, k = v.most_common(1)[0][0]; w = N.line(SP[i][q], SP[j][k], HOP[i, j][q][k][1]); L = sum(math.hypot(a[0]-b[0], a[1]-b[1]) for a, b in zip(w, w[1:])); a = D(i, j)
         if a < 30: continue
         if L > 3*a + 800: long_ += 1; continue # (no way that makes sense: the page finds one, or goes straight)
         out[b36(i) + '_' + b36(j)] = enc([(y/K, x/kx) for x, y in rdp([p for x, p in enumerate(w) if not x or p != w[x-1]], 5.0)])
