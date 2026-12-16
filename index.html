@@ -1047,7 +1047,7 @@ new ResizeObserver(fitMapToSheet).observe($('panel')); addEventListener('resize'
 // Both directions are loaded: some stations only appear in the inbound sequence
 // (e.g. Mildmay's Clapham Junction platform), and inbound routes give inbound stop order.
 // real track shapes for every station-to-station hop (from OpenStreetMap; cities/london-tracks.json), so lines follow the railway
-const TRACKS_P = fetch('cities/london-tracks.json', {signal:AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+let LTR = null; const TRACKS_P = fetch('cities/london-tracks.json', {signal:AbortSignal.timeout(8000)}).then(r => r.ok ? r.json() : {}).catch(() => ({})); TRACKS_P.then(j => { LTR = j; });
 // Elizabeth line: a few early/late Shenfield trains leave from Liverpool Street's main-line platforms and run non-stop to Stratford
 // via Bethnal Green; drawn, it looks like a separate purple line, so the link is kept for those trains but not drawn
 const HIDE_HOP = new Set(['elizabeth:910GLIVST>910GSTFD']);
@@ -1695,7 +1695,9 @@ function originPlat(t, crs){ if(t.plats?.[crs] || t.platG?.[crs] || !RAIL.plats?
   const used = new Set(); for(const x of trains.values()) if(x !== t){ const pl = x.plats?.[crs] || x.platG?.[crs]; if(pl && x.ahead?.some(a => a[0] === crs && Math.abs(a[1] - (t.ahead?.[0]?.[1] || 0)) < 20*60000)) used.add(pl); if(x.onPlat?.startsWith(crs + ' ')) used.add(x.onPlat.slice(crs.length + 1)); }
   let h = 0; for(const ch of t.key) h = (h*31 + ch.charCodeAt(0)) >>> 0;
   for(let i = 0; i < ok.length; i++){ const k = ok[(h + i) % ok.length][0]; if(!used.has(k)){ (t.platG ||= {})[crs] = k; return; } } }
-function platInfo(t, crs, nb){ let pl = t.plats?.[crs] || t.platG?.[crs], path = pl && platPathL(crs, pl, t.rail ? null : t.line); if(!path && t.platG?.[crs] && pl !== t.platG[crs]){ pl = t.platG[crs]; path = platPathL(crs, pl, t.rail ? null : t.line); } /* (the one given isn't its line's: the one its route reached) */ if(!path || path.len < 30) return null;
+function platBeside(crs, pl, path, line){ const C = RAIL.platB ||= new Map(), k = crs + '|' + pl + '|' + line; let v = C.get(k); if(v !== undefined) return v; const S = path.pts, m = S[Math.floor(S.length/2)], M = S.length > 2 ? m : [(S[0][0] + S.at(-1)[0])/2, (S[0][1] + S.at(-1)[1])/2]; let d = Infinity, n = 0;
+  for(const [a, b, G] of LTR?.[line] || []) if(a === crs || b === crs){ n++; for(let i = 1; i < G.length; i++) d = Math.min(d, segDist(M, G[i-1], G[i])); } if(!n) return true; /* (not known: as before) */ v = d < 60; C.set(k, v); return v; }
+function platInfo(t, crs, nb){ let pl = t.plats?.[crs] || t.platG?.[crs], path = pl && platPathL(crs, pl, t.rail ? null : t.line); if(!path && t.platG?.[crs] && pl !== t.platG[crs]){ pl = t.platG[crs]; path = platPathL(crs, pl, t.rail ? null : t.line); } /* (the one given isn't its line's: the one its route reached) */ if(!path || path.len < 30) return null; if(!t.rail && PV && PV.z < TRK.Z - 1 && !platBeside(crs, pl, path, t.line)) return null;
   const end = S => { const o = stopP(S); return o ? (dist(path.pts[0], o) < dist(path.pts.at(-1), o) ? 0 : 1) : null; }, nbEnd = end(nb) ?? 0;
   // where it stands: against the buffers at a dead-end platform; at a through platform its front at the end it leaves
   // by (towards its next stop, or away from where it came from); the middle of a platform shorter than the train
@@ -1748,6 +1750,7 @@ function placeTrain(t){
   // standing at a station (arrived, waiting to leave, or at the end of its run)
   if(!r.path || f >= 0.999 || (f <= 0.001 && t.curPrev)){ const S = !r.path || f >= 0.999 ? t.cur : t.curPrev, I = !t.pass?.has(S) && platInfo(t, S, nbOf(S)), p = I && platAt(I, 0, S === t.cur ? 'in' : 'out');
     if(p){ t.onPlat = S + ' ' + p.plat; return p; } return r; }
+  // (from afar, a Tube platform that isn't beside the line it is drawn on is left alone: the train went there and back across the blocks. Close up, the line's own tracks tell)
   // coming in: the last stretch along its platform's track; going out: the first
   const In = !t.pass?.has(t.cur) && platInfo(t, t.cur, t.curPrev), pin = In && platAt(In, (1 - f)*L, 'in'); if(pin){ t.onPlat = t.cur + ' ' + pin.plat; return pin; }
   const Out = t.curPrev && !t.pass?.has(t.curPrev) && platInfo(t, t.curPrev, t.cur), pout = Out && platAt(Out, f*L, 'out'); if(pout){ t.onPlat = t.curPrev + ' ' + pout.plat; return pout; }
@@ -1864,11 +1867,17 @@ function frame(ts, sync){
     // ~200 km/h (no leap); one behind is waited for (the train stands; after 45 s it's put where it is); a stretch is
     // run to its end before the next begins
     let on = pos, PP = pos.path, off = false;
-    if(pos.path && pos.path.cum){ const P = pos.path, sT = pos.s != null ? pos.s : sAlong(P, project(P, pos.p)); let m = t.mv;
+    if(pos.path && pos.path.cum){ let P = pos.path, sT = pos.s != null ? pos.s : sAlong(P, project(P, pos.p)), m = t.mv;
+      // put back a stretch (TfL's next report often puts it forward again): it stands where it is on the last one, up to 45 s, as within a stretch. It slid there straight across the blocks, up to 450 m off its line, and back (16 Dec 2026)
+      if(m && m.path && m.path !== P && t.d && m.path.pts && !m.carry && !m.path.plat && dist(m.path.pts[0], P.pts.at(-1)) < 250 && (!P.plat || dist(m.path.pts[0], P.pts[0]) < dist(m.path.pts.at(-1), P.pts[0]))){ const o = project(P, t.d); if(o && dist(o.p, t.d) > 40){ t.back ||= wall; if(wall - t.back < 45000){ P = m.path; sT = m.s; } else { t.back = 0; t.d = null; t.mv = m = null; t.fx = wall + 2500; } } else t.back = 0; } else t.back = 0;
       if(!m || m.path !== P){ const o = t.d && project(P, t.d), od = o ? dist(o.p, t.d) : Infinity;
-        const carry = m && m.path && !m.path.plat && m.s < m.path.len - 2 && dist(m.path.pts.at(-1), P.pts[0]) < 150 && od > 15 ? {path:m.path, s:m.s} : null; // (the last stretch, not yet run to its end)
+        let held = null; if(m && m.carry && t.d && m.path.pts){ /* (still running the stretch before, when the one after it changes: its platform known, or the next stretch begun. It keeps to its way; the last one was forgotten, and it slid up to 450 m across the blocks) */ const E = m.path.pts, z = E.at(-1), near = (a, b) => dist(a, b) < 25, same = near(E[0], P.pts[0]) && near(z, P.pts.at(-1)) || near(E[0], P.pts.at(-1)) && near(z, P.pts[0]);
+          if(same){ const e = project(P, m.carry.path.pts.at(-1)); held = {path:P, s:sAlong(P, e), carry:m.carry, hold:0, off:null}; }
+          else if(dist(z, P.pts[0]) < 150){ const pts = [...m.carry.path.pts, ...E.filter((_, i) => m.path.cum[i] > m.s + 1)], cum = [0]; for(let i = 1; i < pts.length; i++) cum.push(cum[i-1] + dist(pts[i-1], pts[i])); const e = project(P, z); held = {path:P, s:dist(e.p, z) < 60 ? sAlong(P, e) : 0, carry:{path:{pts, cum, len:cum.at(-1)}, s:m.carry.s}, hold:0, off:null}; } }
+        const carry = m && m.path && !m.path.plat && m.s < m.path.len - 2 && (dist(m.path.pts.at(-1), P.pts[0]) < 150 || P.plat && dist(project(P, m.path.pts.at(-1)).p, m.path.pts.at(-1)) < 60) && od > 15 ? {path:m.path, s:m.s} : null; // (the last stretch, not yet run to its end)
         const ce = carry && project(P, m.path.pts.at(-1)), c0 = ce && dist(ce.p, m.path.pts.at(-1)) < 60 ? sAlong(P, ce) : 0; // (the last stretch ends part way along this one, at a platform's middle: it carries on from there, not from this one's start)
-        m = t.mv = {path:P, s:carry ? c0 : od < 600 ? sAlong(P, o) : sT, carry, hold:0, off:!carry && od >= 3 && od < 600 ? [t.d[0] - o.p[0], t.d[1] - o.p[1]] : null}; } // (onto a path beside it, e.g. the map's line → its real track: glides across)
+        if(window.__offLog && !held && !carry && od > 60 && od < 600) window.__offLog.push([t.key, m && m.path ? Math.round(dist(m.path.pts[0], P.pts.at(-1))) : null, m && m.path ? Math.round(dist(m.path.pts.at(-1), P.pts[0])) : null, Math.round(od), m && m.path ? Math.round(m.path.len - m.s) : null, !!P.plat, !!(m && m.path && m.path.plat), t.fk]);
+        if(held) m = t.mv = held; else m = t.mv = {path:P, s:carry ? c0 : od < 600 ? sAlong(P, o) : sT, carry, hold:0, off:!carry && od >= 3 && od < 600 ? [t.d[0] - o.p[0], t.d[1] - o.p[1]] : null}; } // (onto a path beside it, e.g. the map's line → its real track: glides across)
       const togo = (m.carry ? m.carry.path.len - m.carry.s : 0) + sT - m.s;
       off = Math.abs(togo) > CATCH_M || !!m.off && Math.hypot(m.off[0]*111320, m.off[1]*70000) > 15; // (catching up, held back, or gliding across onto its track: not where it really is)
       if(togo > 2500 || togo < -2500) { m.s = sT; m.carry = null; t.fx = wall + 2500; }
