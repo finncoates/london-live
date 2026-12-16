@@ -35,7 +35,7 @@ def osm(key, segs=None): # the roads along the hops that have none, in squares o
         q = '[out:json][timeout:120];(' + ''.join(f'way[highway~"^({"|".join(COST)})$"]({y*Z:.3f},{a*Z:.3f},{(y+1)*Z:.3f},{(b+1)*Z:.3f});' for y, a, b in rows[k:k+8]) + ');out tags geom;'
         for n in range(6):
             try:
-                with urllib.request.urlopen(urllib.request.Request('https://overpass-api.de/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), {'User-Agent': 'london-live-map/1.0'}), timeout=180) as f: j = json.load(f)
+                with urllib.request.urlopen(urllib.request.Request('https://overpass.private.coffee/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), {'User-Agent': 'london-live-map/1.0'}), timeout=180) as f: j = json.load(f)
                 if j.get('remark'): raise ValueError(j['remark'][:80])
                 break
             except Exception as e: print('  again:', e, flush=True); time.sleep(30*(n + 1))

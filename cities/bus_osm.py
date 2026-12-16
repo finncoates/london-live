@@ -15,7 +15,7 @@ if pbf == 'osm':
     def ask(q):
         for n in range(8):
             try:
-                with urllib.request.urlopen(urllib.request.Request('https://overpass-api.de/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), {'User-Agent': 'london-live-map/1.0'}), timeout=200) as f: j = json.load(f)
+                with urllib.request.urlopen(urllib.request.Request('https://overpass.private.coffee/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), {'User-Agent': 'london-live-map/1.0'}), timeout=200) as f: j = json.load(f)
                 if j.get('remark'): raise ValueError(j['remark'][:80])
                 time.sleep(5); return j['elements']
             except Exception as e: print('  again:', e, flush=True); time.sleep(30*(n + 1))

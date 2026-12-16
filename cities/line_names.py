@@ -1,5 +1,5 @@
 # What people call the lines that a city's map knows by a code only (Tokyo's JY is the Yamanote Line, G the Ginza Line), from OpenStreetMap's
-# routes, for the search box:   python -I -X utf8 cities/line_names.py       -> cities/line-names.json {"jp-tokyo.json": {"JY": ["Yamanote Line"]}}
+# routes, for the search box:   python -I -X utf8 cities/line_names.py       -> cities/line-names.json {"jp-tokyo.json": {"JY": ["Yamanote Line"]}; "=" before a name: sure, though the code has others}
 # A route counts for a city's line when the code is the same and it begins beside that line (or inside the city's box).
 import unicodedata, json, os, re, glob, sys, time, math, collections, urllib.request, urllib.parse; H = os.path.dirname(os.path.abspath(__file__)); sys.stdout.reconfigure(encoding='utf-8')
 CACHE = sys.argv[1] if len(sys.argv) > 1 else None
@@ -52,8 +52,9 @@ for e in json.load(open(os.path.join(H, 'fr-index.json'), encoding='utf-8')):
         if C: got[name] = [N[k] for k, _ in C.most_common(5)]
     if got: out[key] = dict(sorted(got.items())); n += len(got)
 # the everyday names the routes do not give, or give one end's half of
-MORE = {'jp-tokyo.json': {'C': 'Chiyoda Line', 'E': 'Ōedo Line', 'JK': 'Keihin-Tōhoku Line', 'JA': 'Saikyō Line', 'JE': 'Keiyō Line', 'JO': 'Yokosuka Line|Sōbu Rapid Line', 'JM': 'Musashino Line', 'JI': 'Tsurumi Line', 'JL': 'Jōban Local Line', 'U': 'Yurikamome', 'R': 'Rinkai Line', 'NT': 'Nippori-Toneri Liner', 'SO': 'Sōtetsu Line', 'DT': 'Tōkyū Den-en-toshi Line', 'TY': 'Tōkyū Tōyoko Line', 'MG': 'Tōkyū Meguro Line', 'SG': 'Tōkyū Setagaya Line', 'KK': 'Keikyū Line', 'KO': 'Keiō Line', 'OH': 'Odakyū Odawara Line', 'TS': 'Tōbu Skytree Line', 'SI': 'Seibu Ikebukuro Line', 'SS': 'Seibu Shinjuku Line', 'JC': 'Chūō Line', 'JU': 'Ueno-Tōkyō Line'},
+MORE = {'jp-osaka.json': {'M': 'Midosuji Line', 'T': 'Tanimachi Line', 'Y': 'Yotsubashi Line', 'C': 'Chūō Line', 'S': 'Sennichimae Line', 'K': 'Sakaisuji Line', 'N': 'Nagahori Tsurumi-ryokuchi Line', 'I': 'Imazatosuji Line'},
+  'jp-tokyo.json': {'G': 'Ginza Line', 'T': 'Tōzai Line', 'S': 'Shinjuku Line', 'Z': 'Hanzōmon Line', 'C': 'Chiyoda Line', 'E': 'Ōedo Line', 'JK': 'Keihin-Tōhoku Line', 'JA': 'Saikyō Line', 'JE': 'Keiyō Line', 'JO': 'Yokosuka Line|Sōbu Rapid Line', 'JM': 'Musashino Line', 'JI': 'Tsurumi Line', 'JL': 'Jōban Local Line', 'U': 'Yurikamome', 'R': 'Rinkai Line', 'NT': 'Nippori-Toneri Liner', 'SO': 'Sōtetsu Line', 'DT': 'Tōkyū Den-en-toshi Line', 'TY': 'Tōkyū Tōyoko Line', 'MG': 'Tōkyū Meguro Line', 'SG': 'Tōkyū Setagaya Line', 'KK': 'Keikyū Line', 'KO': 'Keiō Line', 'OH': 'Odakyū Odawara Line', 'TS': 'Tōbu Skytree Line', 'SI': 'Seibu Ikebukuro Line', 'SS': 'Seibu Shinjuku Line', 'JC': 'Chūō Line', 'JU': 'Ueno-Tōkyō Line'},
   'xw-taipei.json': {'BL': 'Bannan Line|Blue Line', 'R': 'Tamsui-Xinyi Line|Red Line', 'G': 'Songshan-Xindian Line|Green Line', 'O': 'Zhonghe-Xinlu Line|Orange Line', 'BR': 'Wenhu Line|Brown Line', 'Y': 'Circular Line|Yellow Line'}}
 for k, m in MORE.items():
-    for c, v in m.items(): v = v.split('|'); L = out.setdefault(k, {}).get(c) or []; out[k][c] = (v + [x for x in L if not any(fold(x).split()[-2:] == fold(y).split()[-2:] for y in v)])[:6]
+    for c, v in m.items(): v = v.split('|'); v[0] = ('' if c in ('JO', 'JU', 'SI', 'SS', 'OH', 'TS', 'KK') else '=') + v[0]; L = out.setdefault(k, {}).get(c) or []; out[k][c] = (v + [x for x in L if not any(fold(x).split()[-2:] == fold(y).split()[-2:] for y in v)])[:6]
 json.dump(out, open(os.path.join(H, 'line-names.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(len(out), 'cities', n, 'lines', os.path.getsize(os.path.join(H, 'line-names.json')), 'bytes')
