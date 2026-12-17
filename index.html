@@ -2771,8 +2771,8 @@ function alongHop(d, pt, i, f){
   if(h === undefined && pt.sh == null && pt.s && d.sched?.ways){ /* a bus whose timetable has no shapes: the streets between each two stops (road_ways.py), on from where the last piece ended */ const W = d.sched.ways, way = k => { const w = k > 0 && W[pt.s[k-1].toString(36) + '_' + pt.s[k].toString(36)]; return w ? decodePoly(w) : null; }, w = way(i);
     if(w && w.length){ const e = way(i - 1)?.at(-1), pts = e && dist(e, w[0]) > 1 && dist(e, w[0]) < 150 ? [e, ...w] : w.length > 1 ? w : [a, b], cum = [0]; for(let k = 1; k < pts.length; k++) cum.push(cum[k-1] + dist(pts[k-1], pts[k])); h = hops[i] = {pts, cum}; } }
   if(h === undefined && pt.kind === 'bus' && pt.sh == null){ /* (Mumbai's timetable has no shapes: along the streets once they are in, straight until then) */ const sz = BUSG.nodes.size, nr = pt._nr ||= [], r = sz && nr[i] !== sz && (schedVehicles.left = (schedVehicles.left ?? 60) - 1) > 0 && dist(a, b) > 40 ? (nr[i] = sz, busRoute(a, b)) : null; if(r && r.length > 1){ const c = [0]; for(let k = 1; k < r.length; k++) c.push(c[k-1] + dist(r[k-1], r[k])); if(c.at(-1) < 4*dist(a, b) + 400) h = hops[i] = {pts:r, cum:c}; } if(h === undefined) return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, Math.atan2(-(b[0]-a[0]), (b[1]-a[1])*Math.cos(a[0]*rad))]; }
-  if(h === undefined){ h = hops[i] = null;
-    for(const l of (d.lines || []).slice().sort((x, y) => (y.name === pt.line) - (x.name === pt.line))){ if(l.kind !== (pt.kind || 'tram')) continue;
+  if(h === undefined){ h = hops[i] = null; let alt = null; /* (a line is drawn once each way: the track drawn the way the train goes, else the other; both ways ran on one, nose to nose) */
+    for(const l of (d.lines || []).slice().sort((x, y) => (y.name === pt.line) - (x.name === pt.line))){ if(l.kind !== (pt.kind || 'tram')) continue; if(alt && l.name !== pt.line) break;
       const pa = projLine(l.pts, a), pb = projLine(l.pts, b); const lim = l.name === pt.line ? 360 : 120; if(!pa || !pb || pa.d > lim || pb.d > lim) continue; /* (its own line: a station's point can be a few hundred metres off, Delhi's) */
       const pos = p => p.i - 1 + p.t, A = pos(pa), B = pos(pb); if(Math.abs(B - A) < 1e-6) continue;
       const pts = [], at = x => { const k = Math.min(l.pts.length - 2, Math.floor(x)), u = x - k, P0 = l.pts[k], P1 = l.pts[k+1]; return [P0[0] + (P1[0]-P0[0])*u, P0[1] + (P1[1]-P0[1])*u]; };
@@ -2780,7 +2780,8 @@ function alongHop(d, pt, i, f){
       let cum = [0]; for(let k = 1; k < pts.length; k++) cum.push(cum[k-1] + dist(pts[k-1], pts[k]));
       const L0 = l.pts, Ln = L0.length - 1; if(cum.at(-1) > 3*dist(a, b) + 300 && Ln > 8 && dist(L0[0], L0[Ln]) < 400){ /* a ring (Beijing's lines 2 and 10): on past the point where the drawn line starts and ends */ const fwd = B < A, q = [at(A)]; if(fwd){ for(let k = Math.floor(A) + 1; k <= Ln; k++) q.push(L0[k]); for(let k = 0; k <= Math.ceil(B) - 1; k++) q.push(L0[k]); } else { for(let k = Math.ceil(A) - 1; k >= 0; k--) q.push(L0[k]); for(let k = Ln; k >= Math.floor(B) + 1; k--) q.push(L0[k]); } q.push(at(B)); pts.length = 0; pts.push(...q); cum = [0]; for(let k = 1; k < pts.length; k++) cum.push(cum[k-1] + dist(pts[k-1], pts[k])); }
       if(cum[cum.length-1] > 3*dist(a, b) + 300) continue; // went the long way round: not this line
-      h = hops[i] = {pts, cum}; break; } }
+      if(B < A && l.name === pt.line){ alt ||= {pts, cum}; continue; } if(alt && cum.at(-1) > 1.3*alt.cum.at(-1) + 100) continue;
+      h = {pts, cum}; break; } h = hops[i] = h || alt; }
   if(!h) return [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, Math.atan2(-(b[0]-a[0]), (b[1]-a[1])*Math.cos(a[0]*rad))];
   const L = h.cum[h.cum.length-1]*f; let k = 1; while(k < h.cum.length - 1 && h.cum[k] < L) k++;
   const u = Math.max(0, Math.min(1, (L - h.cum[k-1]) / ((h.cum[k] - h.cum[k-1]) || 1))), P0 = h.pts[k-1], P1 = h.pts[k];
@@ -3095,7 +3096,7 @@ function depGroups(rows, per = 4, own = null){
 function cityStationAt(x, y, rad0){
   if(PV.z < 12 || !SHOW_ST) return null; let best = null, bd = rad0 || (matchMedia('(pointer:coarse)').matches ? 20 : 12);
   for(const d of cityData()) for(const st of d.stations || []){ if(!showSt(d, st)) continue; const tramOnly = st[4].every(l => l[2] === 'tram'); if(tramOnly && PV.z < 15) continue;
-    const c = scr([st[2], st[3]]), k = Math.hypot(c.x - x, c.y - y) + (tramOnly ? 6 : 0); if(k < bd){ /* a tram stop next to a station: the station wins */ bd = k; best = {st, src:d.src || CITYL.cur.name, url:d.url}; } }
+    const c = scr([st[2], st[3]]), k = Math.hypot(c.x - x, c.y - y) + (tramOnly ? 6 : 0); if(k < bd && !(st[4].length && st[4].every(l => l[2] === 'bus') && busNearer(x, y, st[2], st[3]))){ /* a tram stop next to a station: the station wins */ bd = k; best = {st, src:d.src || CITYL.cur.name, url:d.url}; } }
   if(nrOn() && PV.z >= 12) for(const [crs, n, la, lo] of RAIL.stations){ const c = scr([la, lo]), k = Math.hypot(c.x - x, c.y - y); if(k < bd){ bd = k; best = {st:[crs, n, la, lo, [['National Rail', '#5D6670', 'train']]], src:'National Rail', url:'nr'}; } }
   return best;
 }
@@ -3135,7 +3136,7 @@ async function openCityStation(hit){
           if(k < 0 || k === pt.stops.length - 1) continue; // not here, or terminates here
           const at = t0 + pt.off[k]; if(at > sec + 5400 && at < later) later = at; if(at < sec - 30 || at > sec + 5400) continue;
           if(pt.e){ if(!estSeen.has(pi)){ estSeen.add(pi); rows.push({when:now + estSeen.size, key:'e' + pi, ln:String(pt.line).toLowerCase(), cat:{bus:'Buses', tram:'Trams', metro:'Metro', train:'Trains', ferry:'Ferries', cable:'Cable cars'}[pt.kind] || 'Trams', html:`<li><span class="sw" style="background:${pt.col}"></span><span class="to">${esc(jaen(pt.dest || pt.line))}<small>${pt.dest ? esc(jaBus(pt.line) || jaen(pt.line)) + ' · ' : ''}estimate (no timetable is published here)</small></span><b>${pt.a ? 'how often: not known' : 'every ' + pt.e + ' min'}</b></li>`}); } continue; } /* (an estimated line: how often, not made-up minutes) */
-          rows.push({when:now + (at - sec)*1000, key:pt.line + '|' + pt.dest, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries', bus:'Buses', train:'Trains', cable:'Cable cars'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, tcase(jaen(pt.dest)), (jaBus(pt.line) || jaen(pt.line.replace(/ Line$/, ' line'))) + ' · ' + (/timetable/.test(S.note || '') ? S.note : 'timetable') /* (Madrid's metro: its last one ended in May 2026) */, Math.max(0, Math.round((at - sec)/60)))}); }
+          rows.push({when:now + (at - sec)*1000, key:pt.line + '|' + pt.dest, cat:{tram:'Trams', metro:'Metro', ferry:'Ferries', bus:'Buses', train:'Trains', cable:'Cable cars'}[pt.kind || 'tram'] || 'Trams', html:row(pt.col, tcase(jaen(pt.dest)), (jaBus(pt.line) || longLn(pt.line, pt.kind) || jaen(pt.line.replace(/ Line$/, ' line'))) + ' · ' + (/timetable/.test(S.note || '') ? S.note : 'timetable') /* (Madrid's metro: its last one ended in May 2026) */, Math.max(0, Math.round((at - sec)/60)))}); }
         const seen = new Set(); rows = rows.filter(r => { const k2 = r.html; if(seen.has(k2)) return false; seen.add(k2); return true; }).sort((a, b) => a.when - b.when).slice(0, 60); /* (soonest first before the cut: in the list's order, by when each train set off, a line's next train could fall outside it) */
         const hm = t => String(Math.floor(t/3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t/60) % 60).padStart(2, '0');
         note = later < Infinity ? `No departures in the next 90 minutes; the next is at ${hm(later)} (timetable).` : st[4].some(q => cityData().some(d => d.sched && d.sched.patterns.some(p => p.line === q[0]))) ? 'No more departures today (timetable).' : 'No timetable is published for this line yet.'; /* (Doha's Mushayrib tram at two in the afternoon) */
@@ -6054,13 +6055,15 @@ function setLive(on){ LIVE.on = !!on; try{ localStorage.setItem('liveMode', LIVE
   if(!LIVE.on && FW.ride) setRide(false); $('follow').dataset.k = ''; renderFollow(); if(FOCUS_ST && !$('station').hidden) goStation(FOCUS_ST); }
 $('mLive').onchange = () => setLive($('mLive').checked);
 $('mLive').checked = LIVE.on; document.body.classList.toggle('livemode', LIVE.on); $('bLook').hidden = !(LIVE.on && AR_OK);
+/* a finger right on a bus opens the bus, not the stop it is passing: the vehicle wins where it is clearly nearer than the stop's dot (in Ho Chi Minh City, stops every 200 m took nearly every tap) */
+const busNearer = (x, y, la, lo) => { const c = scr([la, lo]), ds = Math.hypot(c.x - x, c.y - y); let dv = 13; for(const [, gx, gy] of draw.ghit || []) dv = Math.min(dv, Math.hypot(gx - x, gy - y)); return dv < 13 && dv + 4 < ds; };
 map.addListener('click', ev => { if(!ev.pixel) return; const {x, y} = ev.pixel, coarse = matchMedia('(pointer:coarse)').matches;
   { const pl = planeAt(x, y); if(pl) return openPlane(pl); } // a plane (drawn on top)
-  if(document.body.classList.contains('away')){ const cs = cityStationAt(x, y); if(cs) return openCityStation(cs); const us = ukStopAt(x, y); if(us) return openUKStop(us);
+  if(document.body.classList.contains('away')){ const cs = cityStationAt(x, y); if(cs) return openCityStation(cs); const us = ukStopAt(x, y); if(us && busNearer(x, y, us[0][2], us[0][3])) return; if(us) return openUKStop(us);
     const mc = map.getCenter(), rc = mc && railC([mc.lat(), mc.lng()]); if(rc && rc.list && PV.z >= 12 && SHOW_ST && !STOPS_OFF.has('train')){ let bd = coarse ? 14 : 10, best = null; // France: an SNCF station's dot
       for(const s0 of rc.list){ const c = scr(s0.slice(2, 4)); if(Math.abs(c.x - x) > bd || Math.abs(c.y - y) > bd) continue; const k = Math.hypot(c.x - x, c.y - y); if(k < bd){ bd = k; best = s0; } }
       if(best) return openCityStation({st:[best[0], best[1], best[2], best[3], gareLines(best)], src:rc.op, url:'frgare'}); } }
-  else if(document.body.classList.contains('edge')){ const us = ukStopAt(x, y); if(us) return openUKStop(us); } // Watford, Epping…: their bus stops // abroad: the city's stations first
+  else if(document.body.classList.contains('edge')){ const us = ukStopAt(x, y); if(us && busNearer(x, y, us[0][2], us[0][3])) return; if(us) return openUKStop(us); } // Watford, Epping…: their bus stops // abroad: the city's stations first
   const onDot = stationAt(x, y, coarse ? 12 : 8); if(onDot) return goStation(onDot);
   if(nrLondon() && PV.z >= 13 && SHOW_ST && !STOPS_OFF.has('train')){ let bd = coarse ? 14 : 9, best = null; for(const x0 of nrOnlyStations()){ const c = scr([x0[2], x0[3]]), k = Math.hypot(c.x - x, c.y - y); if(k < bd){ bd = k; best = x0; } }
     if(best) return openCityStation({st:[best[0], best[1], best[2], best[3], [['National Rail', '#5D6670', 'train']]], src:'National Rail', url:'nr'}); } // a National Rail-only station
