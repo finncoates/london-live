@@ -33699,5 +33699,35 @@
 "#4E6E9E",
 "#97A6BF"
 ]
+},
+{
+"id": "xw-whoosh",
+"name": "Karawang",
+"box": [
+-7.011,
+106.834,
+-6.203,
+107.765
+],
+"url": "cities/xw-whoosh.json",
+"ctr": [
+-6.365,
+107.25
+]
+},
+{
+"id": "xw-myanmar",
+"name": "Myanmar",
+"box": [
+16.433,
+94.692,
+22.016,
+97.686
+],
+"url": "cities/xw-myanmar.json",
+"ctr": [
+19.75,
+96.1
+]
 }
 ]
