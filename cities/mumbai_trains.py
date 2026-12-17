@@ -133,7 +133,7 @@ for k in range(7):
         if t: o[str(i)] = ','.join(b36(a - b) for a, b in zip(t, [0] + t))
     if o not in lists: lists.append(o)
     day[x.strftime('%Y%m%d')] = lists.index(o)
-d['sched'] = {'patterns': [p for p, _ in P], 'days': day, 'listsD': lists, 'tz': 'Asia/Kolkata'}
+d['sched'] = {'patterns': [p for p, _ in P], 'days': day, 'listsD': lists, 'tz': 'Asia/Kolkata', 'twin': {'src': '_in-Indian-Railways_', 'nos': sorted({x for x, in db.execute('select number from trains')})}} # (twin: the numbers of its trains that the shared timetable of Indian Railways has too: not drawn twice)
 json.dump(d, open(F('mumbai'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 Q = [q for l in d['lines'] for q in l['pts']]; box = [round(min(q[0] for q in Q) - 0.04, 3), round(min(q[1] for q in Q) - 0.05, 3), round(max(q[0] for q in Q) + 0.04, 3), round(max(q[1] for q in Q) + 0.05, 3)]
 f = os.path.join(H, 'fr-index.json'); ix = json.load(open(f, encoding='utf-8'))
